@@ -58,11 +58,11 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ### 3.2 Veri paletleri
 
-- **Kategori paleti (10 sınıf):** alkali metaller, toprak alkali metaller, geçiş metalleri, geçiş sonrası metaller, yarı metaller, reaktif ametaller, soy gazlar, lantanitler, aktinitler, bilinmeyen.
+- **Kategori paleti (10 sınıf):** alkali metaller, toprak alkali metaller, geçiş metalleri, geçiş sonrası metaller, yarı metaller, reaktif ametaller, halojenler, soy gazlar, lantanitler, aktinitler. Sınıflar PubChem'in 10 kategorisidir (kullanıcı kararı, 2026-12-03; `docs/plan/ASAMA-1.md` K3).
   - Mat, pigment karakterli tonlar kullanılır; neon veya doygun "SaaS" renkleri kullanılmaz.
   - Renk körlüğü simülasyonunda (protanopi, döteranopi, tritanopi) ayırt edilebilirlik test edilir. Okabe–Ito paleti başlangıç noktası olarak alınabilir; seçilen zemine göre ayarlanır.
   - Renk tek başına bilgi taşımaz. Kategori, inceleme panelinde ve erişilebilir adlarda yazıyla da belirtilir.
-  - "Bilinmeyen" nötr renkle ve taramayla (hatch) gösterilir.
+  - **Süper ağır elementler** (Z ≥ 104, `superheavy` bayrağı) kendi kategori renginde, üzerine taramayla (hatch) gösterilir: kategorileri deneysel değil, gruptan çıkarımdır. Tarama ayrı bir renk sınıfı değildir.
 - **Sıralı palet (özellik değerleri):** Algısal olarak düzgün ve renk körlüğüne uygun bir ölçek (cividis veya viridis ailesinden ya da eşdeğeri). Gökkuşağı (jet) paleti yasaktır.
 - **Ayrışan palet:** Yalnızca işaretli büyüklükler için (ör. bir referansa göre fark).
 - **Emisyon çizgisi renkleri:** Kategori paleti olarak **kullanılmaz.** Yalnızca v2'deki spektrum katmanında, gerçek dalga boylarından üretilir.

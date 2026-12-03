@@ -10,6 +10,7 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 | `mendeleev` | mendeleev Python paketi ve `mendeleev-data` deposu (lmmentel) | Elektronegatiflik ölçekleri, yarıçaplar, izotoplar, keşif yılı, Mendeleev ve Glawe numaraları | MIT | |
 | `elementembeddings` | ElementEmbeddings (WMD-group) — Magpie, Mat2Vec vektörleri | Benzerlik haritası | MIT; vektörlerin orijinal kaynakları ayrıca atıflandırılır | |
 | `iupac-pt` | IUPAC Periodic Table of the Elements (güncel sürüm) | 3. grup varsayılan gösterimi | Kontrol edilecek | |
+| `ciaaw` | CIAAW standart atom kütleleri tablosu (güncel sürüm) | Hangi elementlerin standart atom kütlesi olduğu; başvuru izotopu kuralı | Kontrol edilecek | |
 
 ## v1 — Görelilik vaka kartları
 
