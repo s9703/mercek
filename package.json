@@ -12,6 +12,7 @@
     "shots": "playwright test --project=shots",
     "lint": "eslint . && tsc -b",
     "data": "cd pipeline && uv run python run_all.py",
+    "data:fetch": "cd pipeline && uv run python fetch_sources.py",
     "test:data": "cd pipeline && uv run pytest",
     "check:slop": "impeccable detect src/"
   },

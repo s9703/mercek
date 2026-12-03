@@ -6,11 +6,11 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 
 | Kimlik | Kaynak | Kullanım | Lisans / koşul | Doğrulandı |
 |---|---|---|---|---|
-| `pubchem` | PubChem Periodic Table — `https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON` | Temel özellikler | PubChem kullanım koşulları kontrol edilecek | |
-| `mendeleev` | mendeleev Python paketi ve `mendeleev-data` deposu (lmmentel) | Elektronegatiflik ölçekleri, yarıçaplar, izotoplar, keşif yılı, Mendeleev ve Glawe numaraları | MIT | |
-| `elementembeddings` | ElementEmbeddings (WMD-group) — Magpie, Mat2Vec vektörleri | Benzerlik haritası | MIT; vektörlerin orijinal kaynakları ayrıca atıflandırılır | |
-| `iupac-pt` | IUPAC Periodic Table of the Elements (güncel sürüm) | 3. grup varsayılan gösterimi | Kontrol edilecek | |
-| `ciaaw` | CIAAW standart atom kütleleri tablosu (güncel sürüm) | Hangi elementlerin standart atom kütlesi olduğu; başvuru izotopu kuralı | Kontrol edilecek | |
+| `pubchem` | PubChem Periodic Table — `https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON` | Temel özellikler | NLM kamu malı ("PubChem Elements"); açık lisans metni yok, atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
+| `mendeleev` | mendeleev Python paketi 1.4.0 ve `mendeleev-data` deposu (lmmentel) | Elektronegatiflik ölçekleri, yarıçaplar, izotoplar, keşif yılı, Mendeleev ve Glawe numaraları | MIT (paket ve veri deposu) | 2026-12-03, Claude Code (G1a) |
+| `elementembeddings` | ElementEmbeddings (WMD-group), commit `5ebc154` — Magpie, Mat2Vec vektörleri | Benzerlik haritası | MIT; dosyalar lisanssız ara depo CBFV'den gelir, Magpie'nin özgün deposu erişilemez, Mat2Vec özgün deposu MIT. ElementEmbeddings MIT'iyle ve atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
+| `iupac-pt` | IUPAC Periodic Table of the Elements, 4 Mayıs 2022 sürümü (hâlâ güncel) | 3. grup varsayılan gösterimi | Açık lisans yok (© IUPAC, "yours to use"); PDF depoya alınmaz, yalnızca sha256 ve gözlem kaydı tutulur (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
+| `ciaaw` | CIAAW standart atom kütleleri tablosu, 2024 ("Atomic Weights 2021" raporuna dayanır) | Hangi elementlerin standart atom kütlesi olduğu; başvuru izotopu kuralı | Açık lisans yok (© CIAAW), olgusal veri; atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
 
 ## v1 — Görelilik vaka kartları
 

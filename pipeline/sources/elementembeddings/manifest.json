@@ -1,0 +1,35 @@
+{
+  "commit": "5ebc15430ef1ed013b82046bf96ef5e7a133dcd7",
+  "files": [
+    {
+      "bytes": 1079,
+      "name": "LICENSE.md",
+      "sha256": "0228f086b504e2f12b8e6ba4bab8216f09f747cdb84a3f6b9dbbcabb937a51ba",
+      "stored": true,
+      "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/LICENSE.md"
+    },
+    {
+      "bytes": 9678,
+      "name": "README.md",
+      "sha256": "e79bc1e5aefb36ce9957203a8b99b16c5d5c7e4c0f1cf2b54579880ddf28496a",
+      "stored": true,
+      "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/README.md"
+    },
+    {
+      "bytes": 10915,
+      "name": "magpie.csv",
+      "sha256": "402782379c950c10865b07c4e3044fe6a20c841aef6ffe81bcb912e0bf8de41d",
+      "stored": true,
+      "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/magpie.csv"
+    },
+    {
+      "bytes": 476891,
+      "name": "mat2vec.csv",
+      "sha256": "5dcde1a0fe13040af99dbcb7b3d73eb022ffd085e7f598dce70844d0af83b137",
+      "stored": true,
+      "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/mat2vec.csv"
+    }
+  ],
+  "id": "elementembeddings",
+  "retrieved": "2026-12-03"
+}

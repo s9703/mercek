@@ -17,6 +17,8 @@ Plan yazılırken kaynakların kendisi de incelendi (2026-12-03): PubChem Period
 - **Kategori modeli (R1 #2):** PubChem'in 10 sınıfı (halojenler ayrı sınıf, "bilinmeyen" sınıfı yok). `DESIGN.md` §3.2 buna göre güncellendi; taramalı gösterim `superheavy` bayrağına geçti.
 - **"Reaktif ametaller" terimi korunur** (H, C, N, O, P, S, Se). Yöntem sayfasında halojenlerin ayrı sınıf olarak gösterildiği belirtilir.
 
+- **Lisans kararları (G1a, 2026-12-03):** Magpie ve Mat2Vec dosyaları ElementEmbeddings'in MIT lisansıyla ve atıfla kullanılır (ara depo CBFV lisanssız; Yöntem sayfasında belirtilir). IUPAC PDF'i depoya alınmaz; `iupac_group3.json` URL, sha256 ve gözlemi tutar, test PDF'i değil kaydı denetler. CIAAW ve PubChem açık lisans metni taşımaz; olgusal veri olarak atıfla kullanılır.
+
 R1 plan denetimine (`docs/review/ASAMA-1-plan.md`) verilen yanıtlar bu plana işlendi (2026-12-03).
 
 ---
@@ -241,7 +243,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
 ## Görevler (her biri tek commit)
 
 - [x] **G0: R1 yanıtları.** `docs/review/ASAMA-1-plan.md` içindeki her maddeye "uygulandı / reddedildi (gerekçe) / ertelendi" yanıtı; bu plan, `DESIGN.md` §3.2, `TERIMLER.md` onay kaydı ve `KAYNAKLAR.md` güncellendi. | Test: yok
-- [ ] **G1a: Kaynak anlık görüntüleri ve lisanslar.**
+- [x] **G1a: Kaynak anlık görüntüleri ve lisanslar.** (2026-12-03; IUPAC PDF kullanıcı kararıyla depoya alınmadı, yalnızca sha256 ve gözlem kaydı tutuldu)
   - Python bağımlılıkları (`mendeleev==1.4.0`, `numpy`, `umap-learn==0.6.0`).
   - `pipeline/fetch_sources.py` (yalnızca elle çalıştırılır, ağ kullanır) ve `npm run data:fetch`.
   - `pipeline/sources/<id>/` altında ham dosyalar ve `manifest.json`: PubChem, mendeleev `elements.db`, ElementEmbeddings (`magpie.csv`, `mat2vec.csv`), IUPAC tablosu PDF'i, **CIAAW standart atom kütleleri tablosu**.

@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0 tamam (2026-12-03): R1 raporunun 15 maddesinin hepsi uygulandı, plan güncellendi. **Sıradaki görev: G1a** (kaynak anlık görüntüleri ve lisanslar; ağ gerektirir). Görev listesi `docs/plan/ASAMA-1.md` içindedir; G1 artık G1a ve G1b olarak bölünmüştür.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0 ve G1a tamam (2026-12-03). **Sıradaki görev: G1b** (ortak modül `pipeline/mercek_pipeline/`, `build_00_sources.py` → `src/data/sources.json`). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -24,6 +24,7 @@ Aşama 1 — Veri hattı, B adımı (uygulama). G0 tamam (2026-12-03): R1 raporu
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
 - [ ] Açık erişimli metni olmayan görelilik kartları için alternatif kaynak — Aşama 1, G9 (gerekirse)
 - [x] Yarı metal sınırı: altı element (B, Si, Ge, As, Sb, Te); Po geçiş sonrası metal — verildi, 2026-12-03
+- [x] Kaynak lisansları: Magpie/Mat2Vec ElementEmbeddings MIT'iyle; IUPAC PDF depoya alınmaz; CIAAW ve PubChem atıfla — verildi, 2026-12-03
 - [x] 32 sütunlu Klasik düzen yalnızca La–Ac ve Lu–Lr seçenekleriyle — verildi, 2026-12-03
 
 ## Ortam (Aşama 0'da doğrulandı)
@@ -64,3 +65,5 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - `npm run check:slop` kaynak dosyaları yalnızca kalıp kurallarıyla tarar; kontrast ve küçük yazı gibi kurallar için çalışan sayfa taranmalıdır: `npx impeccable detect http://localhost:5173`.
 - `npm run data` şimdilik yalnızca `pipeline/build_*.py` betiklerini arar; henüz betik yok (Aşama 1).
 - Git kimliği yalnızca bu depo için ayarlandı (genel ayar değiştirilmedi).
+- **Kaynak anlık görüntüleri (G1a):** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları.
+- **G7 ve R2 için not:** `magpie.csv` bazı boşlukları doldurulmuş değerlerle içeriyor gibi görünüyor (ör. helyum için elektronegatiflik 1,63 ve erime sıcaklığı 1211,4). Bu dosya yalnızca benzerlik haritası için kullanılır, ekranda değer olarak gösterilmez; yine de Yöntem sayfasında ve R2'de değerlendirilmeli.

@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 55608,
+      "name": "IUPAC_Periodic_Table-04May22_CRA.pdf",
+      "sha256": "ef6ca2f6d46554f96e30ad3a60693d6630fe45ad81ce83cb14e508c6cbb7d3b3",
+      "stored": false,
+      "url": "https://iupac.org/wp-content/uploads/2022/07/IUPAC_Periodic_Table-04May22_CRA.pdf"
+    }
+  ],
+  "id": "iupac-pt",
+  "retrieved": "2026-12-03",
+  "version": "2022-05-04"
+}

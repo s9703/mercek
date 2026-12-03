@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 3149824,
+      "name": "elements.db",
+      "sha256": "8a6312b57603e22c58ab28005bb8cacfbff721bc859eea8ddc2b784c17ffd717",
+      "stored": true,
+      "url": "https://pypi.org/project/mendeleev/1.4.0/"
+    }
+  ],
+  "id": "mendeleev",
+  "retrieved": "2026-12-03",
+  "version": "1.4.0"
+}
