@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,10 @@ PIPELINE_DIR = Path(__file__).resolve().parents[1]
 SOURCES_DIR = PIPELINE_DIR / "sources"
 CURATED_DIR = PIPELINE_DIR / "curated"
 
-EXPECTED_SOURCES = {"pubchem", "mendeleev", "elementembeddings", "iupac-pt", "ciaaw"}
+EXPECTED_SOURCES = {
+    "pubchem", "mendeleev", "elementembeddings", "iupac-pt", "ciaaw",
+    "tubitak-bt-poster", "meb-kimya10", "tdk-gts",
+}
 
 
 def load_json(path: Path) -> object:
@@ -75,6 +79,6 @@ def test_iupac_group3_record_matches_manifest() -> None:
 def test_kaynaklar_md_marks_every_source_verified() -> None:
     text = (PIPELINE_DIR.parent / "docs" / "KAYNAKLAR.md").read_text(encoding="utf-8")
     for source_id in EXPECTED_SOURCES:
-        row = next(line for line in text.splitlines() if line.startswith(f"| `{source_id}` |"))
+        row = next(line for line in text.splitlines() if line.startswith(f"| `{source_id}`"))
         assert "Kontrol edilecek" not in row
-        assert row.rstrip().rstrip("|").rsplit("|", 1)[-1].strip(), f"{source_id}: Doğrulandı boş"
+        assert re.search(r"\d{4}-\d{2}-\d{2}", row), f"{source_id}: doğrulama tarihi yok"

@@ -254,7 +254,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - Ortak modül `pipeline/mercek_pipeline/` (JSON yazımı, değer şeması, doğrulayıcı).
   - `build_00_sources.py` → `src/data/sources.json`. mendeleev için paket sürümü ve `elements.db`'nin sha256'sı.
   - Test: sha256 eşleşiyor; her kaynakta lisans, URL ve sürüm veya tarih var; "kontrol edilecek" diye bırakılmış lisans yok.
-- [ ] **G2: Türkçe adlar.**
+- [x] **G2: Türkçe adlar.** (2026-12-03; kaynaklar: TÜBİTAK Bilim ve Teknik posteri 2019, MEB Kimya 10 s. 288, farklarda TDK; 14 fark kullanıcı kararıyla çözüldü, 118 ad dolu)
   - `pipeline/curated/names_tr.csv` (`Z, sembol, ad_tr, kaynak, not`), iki yayımlanmış kaynaktan derlenir: TÜBİTAK Bilim ve Teknik posteri ve MEB ders kitabı ya da eşdeğeri.
   - Bütün farklar `docs/plan/ASAMA-1-ad-farklari.md` dosyasına tablo olarak yazılır. Kararı bekleyen satırlarda `ad_tr` geçici olarak boş kalır; G3–G10 bu hâlde ilerleyebilir, ama **Aşama 1 kapanışı (C adımı) 118 elementin tamamında `name_tr` dolu olmadan yapılmaz.**
   - Ajan ad üretmez ve çevirmez. Kaynaklara erişemezse kullanıcıdan ister.

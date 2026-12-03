@@ -111,6 +111,30 @@
   },
   {
     "attribution_required": true,
+    "citation": "T.C. Millî Eğitim Bakanlığı, Kimya 10. Sınıf Ders Kitabı, s. 288.",
+    "files": [
+      {
+        "name": "kimya-10sinif-ders-kitabi_20261004_173619_390.pdf",
+        "sha256": "4e1e77b2e0f251d7580f83127c732a18f51af877e05264425caf36a5d87390f3",
+        "stored": false,
+        "url": "https://tymm.meb.gov.tr/assets/pdf/kimya-10sinif-ders-kitabi_20261004_173619_390.pdf"
+      }
+    ],
+    "id": "meb-kimya10",
+    "license": "Açık lisans yok (© MEB)",
+    "license_note": "Yalnızca s. 288'deki periyodik tablodan Türkçe element adları alınır; PDF depoya alınmaz, sha256'sı kaydedilir.",
+    "license_url": "https://tymm.meb.gov.tr/",
+    "name": "MEB Kimya 10. Sınıf Ders Kitabı",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://tymm.meb.gov.tr/kitap/75/kimya-10sinif-ders-kitabi",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": "PDF 2026-10-04 (kimya-10sinif-ders-kitabi_20261004_173619_390.pdf)"
+  },
+  {
+    "attribution_required": true,
     "citation": "Mentel, Ł. mendeleev — A Python resource for properties of chemical elements, ions and isotopes. Sürüm 1.4.0.",
     "files": [
       {
@@ -162,5 +186,215 @@
     "verified_by": "Claude Code (Opus 5.5), G1a",
     "verified_on": "2026-12-03",
     "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "Türk Dil Kurumu, Güncel Türkçe Sözlük, sozluk.gov.tr (erişim 2026-12-03).",
+    "files": [
+      {
+        "name": "gts-disprosyum.json",
+        "sha256": "6b69cc8312ff42bda52e075460531d8265020aa4cc8d1fb4263305edf4eb7a91",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=disprosyum"
+      },
+      {
+        "name": "gts-disprozyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=disprozyum"
+      },
+      {
+        "name": "gts-fleroviyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=fleroviyum"
+      },
+      {
+        "name": "gts-flerovyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=flerovyum"
+      },
+      {
+        "name": "gts-livermoriyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=livermoriyum"
+      },
+      {
+        "name": "gts-livermoryum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=livermoryum"
+      },
+      {
+        "name": "gts-lutesyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=lutesyum"
+      },
+      {
+        "name": "gts-lütesyum.json",
+        "sha256": "2b8f3dac7bc508ef9651f65f8b2ee4e5239ed5a683540c191640bded15092094",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=l%C3%BCtesyum"
+      },
+      {
+        "name": "gts-meitneriyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=meitneriyum"
+      },
+      {
+        "name": "gts-metneryum.json",
+        "sha256": "3c92eb188466c502812a46dab61403ec1e7bbce47674dfc9cbd6de54f1b40181",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=metneryum"
+      },
+      {
+        "name": "gts-moskoviyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=moskoviyum"
+      },
+      {
+        "name": "gts-moskovyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=moskovyum"
+      },
+      {
+        "name": "gts-neo.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=neo"
+      },
+      {
+        "name": "gts-neodim.json",
+        "sha256": "a1f7b43d90f50ab63bf3bf2f9e8409455ff5aeeb239a337052884dbfe3b9af11",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=neodim"
+      },
+      {
+        "name": "gts-neodimyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=neodimyum"
+      },
+      {
+        "name": "gts-neon.json",
+        "sha256": "b4030a879daf4f95dfae435c5bbcc7d6a843854317797bc7bfebd8c564e8fc80",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=neon"
+      },
+      {
+        "name": "gts-nibobyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=nibobyum"
+      },
+      {
+        "name": "gts-nihoniyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=nihoniyum"
+      },
+      {
+        "name": "gts-nihonyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=nihonyum"
+      },
+      {
+        "name": "gts-niyobyum.json",
+        "sha256": "81c2fd22e1f017fe6891067e1a467e4c501d8937c2d7a2a8b409bb7b711c233e",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=niyobyum"
+      },
+      {
+        "name": "gts-rutherfordiyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=rutherfordiyum"
+      },
+      {
+        "name": "gts-rutherfordyum.json",
+        "sha256": "e4882df2f48d82ff149fd76b9fcb6851285de28ba26d40079054ed1e9e61bb5b",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=rutherfordyum"
+      },
+      {
+        "name": "gts-seaborgiyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=seaborgiyum"
+      },
+      {
+        "name": "gts-siborgiyum.json",
+        "sha256": "8ad4eac0d0aadbe4e2d9fed802c817fdbeb068d2a16e1660d4306fed078f5cd8",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=siborgiyum"
+      },
+      {
+        "name": "gts-teknesyum.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=teknesyum"
+      },
+      {
+        "name": "gts-teknetyum.json",
+        "sha256": "56e381fdf2628493fa6c1b0cb0435c51ca615a218a75b22b581ace3f8a0255d2",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=teknetyum"
+      },
+      {
+        "name": "gts-tenesin.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=tenesin"
+      },
+      {
+        "name": "gts-tennesin.json",
+        "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+        "stored": false,
+        "url": "https://sozluk.gov.tr/gts?ara=tennesin"
+      }
+    ],
+    "id": "tdk-gts",
+    "license": "Açık lisans yok (© Türk Dil Kurumu)",
+    "license_note": "Yalnızca iki ad kaynağı ayrıştığında bir biçimin sözlükte bulunup bulunmadığına bakılır; yanıtlar depoya alınmaz.",
+    "license_url": "https://sozluk.gov.tr/",
+    "name": "TDK Güncel Türkçe Sözlük",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://sozluk.gov.tr/",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "TÜBİTAK Bilim ve Teknik, Elementlerin Bilimsel Verileri (periyodik tablo posteri), 2019.",
+    "files": [
+      {
+        "name": "Elementlerin-Bilimsel-Verileri.pdf",
+        "sha256": "6d2749428a93e096d48d6782ec9b49f7d2a382f2d1c2b6933c8f1d638405e1f9",
+        "stored": false,
+        "url": "https://bilimteknik.tubitak.gov.tr/wp-content/uploads/sites/154/2025/07/Elementlerin-Bilimsel-Verileri.pdf"
+      }
+    ],
+    "id": "tubitak-bt-poster",
+    "license": "Açık lisans yok (© TÜBİTAK)",
+    "license_note": "Yalnızca Türkçe element adları alınır; PDF depoya alınmaz, sha256'sı kaydedilir.",
+    "license_url": "https://bilimteknik.tubitak.gov.tr/",
+    "name": "TÜBİTAK Bilim ve Teknik — \"Elementlerin Bilimsel Verileri\" periyodik tablo posteri",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://bilimteknik.tubitak.gov.tr/wp-content/uploads/sites/154/2025/07/Elementlerin-Bilimsel-Verileri.pdf",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": "PDF oluşturma tarihi 2019-10-25"
   }
 ]

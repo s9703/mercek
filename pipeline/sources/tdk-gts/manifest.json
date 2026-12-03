@@ -1,0 +1,202 @@
+{
+  "files": [
+    {
+      "bytes": 969,
+      "name": "gts-disprosyum.json",
+      "sha256": "6b69cc8312ff42bda52e075460531d8265020aa4cc8d1fb4263305edf4eb7a91",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=disprosyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-disprozyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=disprozyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-fleroviyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=fleroviyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-flerovyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=flerovyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-livermoriyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=livermoriyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-livermoryum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=livermoryum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-lutesyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=lutesyum"
+    },
+    {
+      "bytes": 976,
+      "name": "gts-lütesyum.json",
+      "sha256": "2b8f3dac7bc508ef9651f65f8b2ee4e5239ed5a683540c191640bded15092094",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=l%C3%BCtesyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-meitneriyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=meitneriyum"
+    },
+    {
+      "bytes": 956,
+      "name": "gts-metneryum.json",
+      "sha256": "3c92eb188466c502812a46dab61403ec1e7bbce47674dfc9cbd6de54f1b40181",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=metneryum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-moskoviyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=moskoviyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-moskovyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=moskovyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-neo.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=neo"
+    },
+    {
+      "bytes": 896,
+      "name": "gts-neodim.json",
+      "sha256": "a1f7b43d90f50ab63bf3bf2f9e8409455ff5aeeb239a337052884dbfe3b9af11",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=neodim"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-neodimyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=neodimyum"
+    },
+    {
+      "bytes": 1550,
+      "name": "gts-neon.json",
+      "sha256": "b4030a879daf4f95dfae435c5bbcc7d6a843854317797bc7bfebd8c564e8fc80",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=neon"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-nibobyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=nibobyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-nihoniyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=nihoniyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-nihonyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=nihonyum"
+    },
+    {
+      "bytes": 1128,
+      "name": "gts-niyobyum.json",
+      "sha256": "81c2fd22e1f017fe6891067e1a467e4c501d8937c2d7a2a8b409bb7b711c233e",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=niyobyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-rutherfordiyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=rutherfordiyum"
+    },
+    {
+      "bytes": 946,
+      "name": "gts-rutherfordyum.json",
+      "sha256": "e4882df2f48d82ff149fd76b9fcb6851285de28ba26d40079054ed1e9e61bb5b",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=rutherfordyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-seaborgiyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=seaborgiyum"
+    },
+    {
+      "bytes": 1063,
+      "name": "gts-siborgiyum.json",
+      "sha256": "8ad4eac0d0aadbe4e2d9fed802c817fdbeb068d2a16e1660d4306fed078f5cd8",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=siborgiyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-teknesyum.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=teknesyum"
+    },
+    {
+      "bytes": 1060,
+      "name": "gts-teknetyum.json",
+      "sha256": "56e381fdf2628493fa6c1b0cb0435c51ca615a218a75b22b581ace3f8a0255d2",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=teknetyum"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-tenesin.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=tenesin"
+    },
+    {
+      "bytes": 32,
+      "name": "gts-tennesin.json",
+      "sha256": "d87b983a939facfdb331046726cb7577e9148aabe20fd517f9511f8d2b283f4a",
+      "stored": false,
+      "url": "https://sozluk.gov.tr/gts?ara=tennesin"
+    }
+  ],
+  "id": "tdk-gts",
+  "retrieved": "2026-12-03"
+}

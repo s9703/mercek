@@ -69,6 +69,22 @@
   },
   {
     "attribution_required": true,
+    "citation": "T.C. Millî Eğitim Bakanlığı, Kimya 10. Sınıf Ders Kitabı, s. 288.",
+    "id": "meb-kimya10",
+    "license": "Açık lisans yok (© MEB)",
+    "license_note": "Yalnızca s. 288'deki periyodik tablodan Türkçe element adları alınır; PDF depoya alınmaz, sha256'sı kaydedilir.",
+    "license_url": "https://tymm.meb.gov.tr/",
+    "name": "MEB Kimya 10. Sınıf Ders Kitabı",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://tymm.meb.gov.tr/kitap/75/kimya-10sinif-ders-kitabi",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": "PDF 2026-10-04 (kimya-10sinif-ders-kitabi_20261004_173619_390.pdf)"
+  },
+  {
+    "attribution_required": true,
     "citation": "Mentel, Ł. mendeleev — A Python resource for properties of chemical elements, ions and isotopes. Sürüm 1.4.0.",
     "id": "mendeleev",
     "license": "MIT",
@@ -104,5 +120,37 @@
     "verified_by": "Claude Code (Opus 5.5), G1a",
     "verified_on": "2026-12-03",
     "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "Türk Dil Kurumu, Güncel Türkçe Sözlük, sozluk.gov.tr (erişim 2026-12-03).",
+    "id": "tdk-gts",
+    "license": "Açık lisans yok (© Türk Dil Kurumu)",
+    "license_note": "Yalnızca iki ad kaynağı ayrıştığında bir biçimin sözlükte bulunup bulunmadığına bakılır; yanıtlar depoya alınmaz.",
+    "license_url": "https://sozluk.gov.tr/",
+    "name": "TDK Güncel Türkçe Sözlük",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://sozluk.gov.tr/",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "TÜBİTAK Bilim ve Teknik, Elementlerin Bilimsel Verileri (periyodik tablo posteri), 2019.",
+    "id": "tubitak-bt-poster",
+    "license": "Açık lisans yok (© TÜBİTAK)",
+    "license_note": "Yalnızca Türkçe element adları alınır; PDF depoya alınmaz, sha256'sı kaydedilir.",
+    "license_url": "https://bilimteknik.tubitak.gov.tr/",
+    "name": "TÜBİTAK Bilim ve Teknik — \"Elementlerin Bilimsel Verileri\" periyodik tablo posteri",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://bilimteknik.tubitak.gov.tr/wp-content/uploads/sites/154/2025/07/Elementlerin-Bilimsel-Verileri.pdf",
+    "verified_by": "Claude Code (Opus 5.5), G2",
+    "verified_on": "2026-12-03",
+    "version": "PDF oluşturma tarihi 2019-10-25"
   }
 ]

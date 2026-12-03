@@ -9,7 +9,8 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 - 118 elementin Türkçe adı `pipeline/curated/names_tr.csv` dosyasında tutulur: `Z, sembol, ad_tr, kaynak, not`.
 - **Yapay zekâ adları kendisi üretmez veya çevirmez.** Liste en az iki yayımlanmış Türkçe kaynaktan derlenir (ör. TÜBİTAK Bilim ve Teknik'in periyodik tablo posteri ve MEB ders kitabı ya da başka bir resmî kaynak). İki kaynak arasındaki her fark ayrı satırda işaretlenir ve kararı kullanıcı verir.
 - **Bilinen tuzak:** TÜBİTAK Bilim ve Teknik posterinde 104 numaralı element "Kurçatovyum" olarak geçiyor. Bu ad IUPAC tarafından kabul edilmemiştir; doğrusu **Rutherfordiyum**dur. Resmî kaynaklar bile denetlenmelidir.
-- Son eklenen dört elementin Türkçe adları: **Nihonyum (113), Moskovyum (115), Tenesin (117), Oganesson (118).**
+- Son eklenen dört elementin Türkçe adları: **Nihonyum (113), Moskovyum (115), Tennesin (117), Oganesson (118).**
+- Kaynaklar arasındaki farklar ve verilen kararlar: `docs/plan/ASAMA-1-ad-farklari.md`.
 - Element adları cümle içinde küçük harfle başlar ("altın", "demir"); başlıkta ve kutu etiketinde büyük harfle başlar.
 - **Sembole ek getirilmez** ("Au'nun" değil, "altının").
 
@@ -90,3 +91,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | Tarih | Değişiklik | Onaylayan |
 |---|---|---|
 | 2026-12-03 | Kategori sınıfları PubChem'in 10 sınıfıdır; "halojenler" ayrı sınıf, "bilinmeyen" sınıfı yok. "Reaktif ametaller" terimi halojenler hariç ametaller (H, C, N, O, P, S, Se) için korunur. | Kullanıcı |
+| 2026-12-03 | Element adları: TÜBİTAK posteri ve MEB 10. sınıf kitabı arasındaki 10 farkta TÜBİTAK/TDK yazımı (Neon, Niyobyum, Teknetyum, Neodim, Disprosyum, Lütesyum, Siborgiyum, Metneryum, Flerovyum, Livermoryum); 104 Rutherfordiyum korunur; 117 "Tenesin" yerine iki kaynağın ortak yazımı "Tennesin". | Kullanıcı |

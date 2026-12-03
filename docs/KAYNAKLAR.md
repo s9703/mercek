@@ -37,8 +37,11 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 
 | Kaynak | Not |
 |---|---|
-| TÜBİTAK Bilim ve Teknik, periyodik tablo posteri | 104 numaralı element "Kurçatovyum" yazılmış; IUPAC adı Rutherfordiyum. Bu nedenle tek başına kullanılmaz. |
-| İkinci kaynak | Aşama 1'de belirlenecek (MEB ders kitabı veya eşdeğeri) |
+| `tubitak-bt-poster` — TÜBİTAK Bilim ve Teknik, "Elementlerin Bilimsel Verileri" posteri (2019) | 104 numaralı element "Rutherfordyum (Kurçatovyum)" yazılmış. Tek başına kullanılmaz. Doğrulandı: 2026-12-03, Claude Code (G2). |
+| `meb-kimya10` — MEB Kimya 10. Sınıf Ders Kitabı (2026), s. 288 | İkinci kaynak. Bazı biçimler yazım hatası görünüyor ("Neo", "Nibobyum"). Doğrulandı: 2026-12-03, Claude Code (G2). |
+| `tdk-gts` — TDK Güncel Türkçe Sözlük | Yalnızca iki kaynağın ayrıştığı adlarda karşılaştırma için. Doğrulandı: 2026-12-03, Claude Code (G2). |
+
+Farklar ve kararlar: `docs/plan/ASAMA-1-ad-farklari.md`.
 
 ## Kavramsal kaynaklar (Yöntem ve kaynaklar sayfası için)
 

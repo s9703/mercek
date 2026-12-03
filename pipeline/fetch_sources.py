@@ -17,6 +17,7 @@ import hashlib
 import json
 import shutil
 import sys
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from importlib.metadata import version
@@ -30,12 +31,22 @@ ELEMENTEMBEDDINGS_COMMIT = "5ebc15430ef1ed013b82046bf96ef5e7a133dcd7"
 _EE_RAW = f"https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/{ELEMENTEMBEDDINGS_COMMIT}"
 MENDELEEV_VERSION = "1.4.0"
 
+# TÜBİTAK posteri ile MEB kitabı arasındaki ad farklarında TDK Güncel Türkçe Sözlük'e bakılan biçimler.
+TDK_WORDS = (
+    "neon", "neo", "niyobyum", "nibobyum", "teknetyum", "teknesyum", "neodim", "neodimyum",
+    "disprosyum", "disprozyum", "lütesyum", "lutesyum", "rutherfordyum", "rutherfordiyum",
+    "siborgiyum", "seaborgiyum", "metneryum", "meitneriyum", "nihonyum", "nihoniyum",
+    "flerovyum", "fleroviyum", "moskovyum", "moskoviyum", "livermoryum", "livermoriyum",
+    "tenesin", "tennesin",
+)
+
 
 @dataclass(frozen=True)
 class RemoteFile:
     name: str
     url: str
     store: bool = True
+    referer: str | None = None
 
 
 @dataclass(frozen=True)
@@ -75,6 +86,35 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         ),
         {"version": "2022-05-04"},
     ),
+    # Türkçe element adları (G2). Telifli yayınlar: yalnızca adlar alınır, dosyalar depoya girmez.
+    Source(
+        "tubitak-bt-poster",
+        (
+            RemoteFile(
+                "Elementlerin-Bilimsel-Verileri.pdf",
+                "https://bilimteknik.tubitak.gov.tr/wp-content/uploads/sites/154/2025/07/Elementlerin-Bilimsel-Verileri.pdf",
+                store=False,
+            ),
+        ),
+    ),
+    Source(
+        "meb-kimya10",
+        (
+            RemoteFile(
+                "kimya-10sinif-ders-kitabi_20261004_173619_390.pdf",
+                "https://tymm.meb.gov.tr/assets/pdf/kimya-10sinif-ders-kitabi_20261004_173619_390.pdf",
+                store=False,
+                referer="https://tymm.meb.gov.tr/kitap/75/kimya-10sinif-ders-kitabi",
+            ),
+        ),
+    ),
+    Source(
+        "tdk-gts",
+        tuple(
+            RemoteFile(f"gts-{word}.json", "https://sozluk.gov.tr/gts?ara=" + urllib.parse.quote(word), store=False)
+            for word in TDK_WORDS
+        ),
+    ),
 )
 
 
@@ -82,9 +122,12 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def download(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (sabit https adresleri)
+def download(url: str, referer: str | None = None) -> bytes:
+    headers = {"User-Agent": USER_AGENT}
+    if referer:
+        headers["Referer"] = referer
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310 (sabit https adresleri)
         return response.read()
 
 
@@ -104,7 +147,7 @@ def fetch_remote(source: Source) -> None:
     source_dir.mkdir(parents=True, exist_ok=True)
     records = []
     for remote in source.files:
-        data = download(remote.url)
+        data = download(remote.url, remote.referer)
         if remote.store:
             (source_dir / remote.name).write_bytes(data)
         records.append(
@@ -143,14 +186,21 @@ def snapshot_mendeleev() -> None:
     print(f"  mendeleev/elements.db: {len(data)} bayt")
 
 
-def main() -> int:
+def main(argv: list[str]) -> int:
+    """Kaynak kimlikleri verilirse yalnızca onları indirir (ör. `fetch_sources.py pubchem`)."""
+    wanted = set(argv)
+    known = {s.id for s in REMOTE_SOURCES} | {"mendeleev"}
+    if wanted - known:
+        sys.exit(f"Bilinmeyen kaynak: {sorted(wanted - known)}")
     print("Kaynaklar indiriliyor…")
     for source in REMOTE_SOURCES:
-        fetch_remote(source)
-    snapshot_mendeleev()
+        if not wanted or source.id in wanted:
+            fetch_remote(source)
+    if not wanted or "mendeleev" in wanted:
+        snapshot_mendeleev()
     print("Bitti. Değişiklikleri git diff ile inceleyin.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

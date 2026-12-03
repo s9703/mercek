@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0, G1a ve G1b tamam (2026-12-03). **Sıradaki görev: G2** (Türkçe element adları; iki yayımlanmış kaynak gerekir, erişilemezse kullanıcıdan istenir). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0–G2 tamam (2026-12-03). **Sıradaki görev: G3** (element kimliği). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -18,7 +18,7 @@ Aşama 1 — Veri hattı, B adımı (uygulama). G0, G1a ve G1b tamam (2026-12-03
 
 - [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — Aşama 2
 - [ ] Font — Aşama 2
-- [ ] Türkçe element adlarındaki kaynak farkları — Aşama 1
+- [x] Türkçe element adlarındaki kaynak farkları — verildi, 2026-12-03 (`docs/plan/ASAMA-1-ad-farklari.md`; 117 Tennesin, 104 Rutherfordiyum)
 - [ ] `TERIMLER.md`'ye eklenecek yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — Aşama 1, G5
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
