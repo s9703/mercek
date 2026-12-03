@@ -1,0 +1,102 @@
+.wrap {
+  position: fixed;
+  top: var(--bosluk-3);
+  right: var(--bosluk-4);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  height: 32px;
+  padding: 0 var(--bosluk-3);
+  border-radius: var(--yaricap-panel);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--hareket-durum) var(--egri-yavaslayan),
+    color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.trigger:hover {
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
+}
+
+.shortcut {
+  padding: 1px 5px;
+  border-radius: var(--yaricap-ic);
+  border: 1px solid var(--cizgi);
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  height: 34px;
+  padding: 0 var(--bosluk-2) 0 var(--bosluk-3);
+  border-radius: var(--yaricap-panel);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+}
+
+.box:focus-within {
+  border-color: var(--odak);
+}
+
+.icon {
+  color: var(--metin-ikincil);
+  flex-shrink: 0;
+}
+
+.input {
+  width: 210px;
+  border: none;
+  background: transparent;
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--metin-ikincil);
+}
+
+.count {
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin-ikincil);
+  cursor: pointer;
+  transition:
+    background-color var(--hareket-durum) var(--egri-yavaslayan),
+    color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.closeBtn:hover {
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
+}
