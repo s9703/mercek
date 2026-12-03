@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0–G10 tamam (2026-12-03). **Sıradaki görev: G11** (bütünlük kontrolü). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı: **B adımı (uygulama) tamam** (G0–G11, 2026-12-03). Sırada **R2 bilimsel denetimi** (Antigravity, `prompts/R2-bilimsel-denetim.md`, rapor `docs/review/ASAMA-1-bilim.md`), ardından C adımı (kapanış, Opus 5.5 High). Kabul kontrolü: `docs/plan/ASAMA-1.md` sonu. Veri raporu: `docs/veri-raporu.md`.
 
 ## Tamamlanan aşamalar
 

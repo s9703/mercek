@@ -316,7 +316,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
     - Benzerlik yer değiştirme istatistikleri.
     - Kararı bekleyen ad sayısı.
   - Test: rapor yeniden üretilince değişmiyor; bütün bölümler mevcut.
-- [ ] **G11: Bütünlük kontrolü.**
+- [x] **G11: Bütünlük kontrolü.** (2026-12-03; `src/data/*.json` ve rapor silinip ağ ad alanı kapalıyken (`unshare -rn`) yeniden üretildi, `git diff` boş)
   - `rm src/data/*.json && npm run data && git diff --exit-code` temiz geçiyor (ağsız).
   - `test_iskelet.py` gerçek testlerle değiştirilir.
   - `docs/DURUM.md` güncellenir.
@@ -359,3 +359,19 @@ Görevlerden biri tek commit'e sığmayacak kadar büyürse uygulayıcı durur v
 - Görelilik ısı haritası, basınç, kozmik köken, spektrum: v2.
 - Glawe ve Pettifor numaraları; Magpie ve Mat2Vec dışındaki gömmeler.
 - 32 sütunlu IUPAC düzeni (kullanıcı kararı).
+
+## Uygulama sonu kabul kontrolü (B adımı, 2026-12-03)
+
+| # | Kriter | Durum |
+|---|---|---|
+| 1 | `npm run data` ağsız, sıfırdan, `git diff` boş | Sağlandı (G11) |
+| 2 | `test:data` (156), `test` (12), `lint`, `build`, `check:slop` | Sağlandı |
+| 3 | 118 element, §4.2 şeması, kayıtlı kaynaklar, elle yazılmış değer yok | Sağlandı (`test_element_values.py`, `test_integrity.py`) |
+| 4 | Og/Cn'de ölçüm yok, sert kurallar, soy gaz Pauling | Sağlandı; Kr kaynakta yok (`not_measured`) |
+| 5 | Janet ve Klasik kontrol noktaları | Sağlandı (`test_layouts.py`) |
+| 6 | Benzerlik: belirlenimci, çakışmasız, yer değiştirme ≤ 0,1 | Sağlandı (en büyük 0,0375) |
+| 7 | Komşular çok boyutlu uzayda | Sağlandı (`test_neighbors.py`) |
+| 8 | Yalnızca doğrulanmış kartlar; dışlananların gerekçesi | 3 kart; Au ve Hg dışarıda, gerekçe raporda ve `DURUM.md`'de |
+| 9 | Veri raporu; 118 ad dolu, farklar karara bağlı | Sağlandı |
+| 10 | Her kaynakta doğrulama tarihi ve lisans | Sağlandı; açık lisansı olmayanlar kullanıcı kararıyla atıfla |
+| 11 | Yeni terimler onaylı, `tr.ts`'te | Sağlandı |
