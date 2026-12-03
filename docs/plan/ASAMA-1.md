@@ -291,7 +291,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
 - [x] **G7: Benzerlik haritası.** (2026-12-03; Magpie 77 turda, Mat2Vec 24 turda çözüldü, en büyük yer değiştirme 0,0375 ve 0,0181. Koordinatlar doğrudan [s/2, 1 − s/2] karesine ölçeklenir; kayan nokta artığının sonsuz döngü yaratmaması için 10⁻⁹ tolerans eklendi)
   - `build_40_similarity.py` → `similarity.json` (K6).
   - Test: iki ayrı çalıştırmada çıktı bayt bayt aynı; yuvarlanmış çıktıda hiçbir kare çakışmıyor ve hepsi sınır içinde; en büyük yer değiştirme ≤ 0,1; her iki haritada 118 kayıt; Magpie'de Cf–Og `absent`; girdi vektörlerinde `NaN`/sonsuz yok ve sıfır normlu vektör yok.
-- [ ] **G8: Komşuluklar.**
+- [x] **G8: Komşuluklar.** (2026-12-03)
   - `build_50_neighbors.py` → `neighbors.json` (K7).
   - Test:
     - Izgara komşuluğu simetrik ve en fazla 4.
