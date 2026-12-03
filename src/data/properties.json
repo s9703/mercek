@@ -1,11 +1,11 @@
 [
   {
     "axis": true,
-    "cross_check_source": "pubchem",
+    "cross_check_source": "mendeleev",
     "id": "atomic_mass",
     "label_key": "properties.atomic_mass",
     "log_allowed": false,
-    "primary_source": "mendeleev",
+    "primary_source": "ciaaw",
     "scale": "linear",
     "unit": null
   },

@@ -4,12 +4,19 @@ from __future__ import annotations
 
 import collections
 import sys
+from decimal import Decimal
 from typing import Any
 
 from build_10_elements import SUPPRESSED, clean_float, phase_rows, pubchem_number
 from build_10_elements import build as build_elements
 from mercek_pipeline import econf
-from mercek_pipeline.inputs import mendeleev_elements, mendeleev_query, pubchem_rows, read_curated_csv
+from mercek_pipeline.inputs import (
+    ciaaw_atomic_weights,
+    mendeleev_elements,
+    mendeleev_query,
+    pubchem_rows,
+    read_curated_csv,
+)
 from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR, DATA_DIR, REPO_DIR
 from mercek_pipeline.properties import PROPERTIES
@@ -53,12 +60,17 @@ def differs(a: float, b: float, tol: float) -> bool:
     return abs(a - b) > max(tol, 0.01 * abs(a))
 
 
+def exact_diff(a: float, b: float) -> float:
+    return float(Decimal(str(b)) - Decimal(str(a)))
+
+
 def cross_checks(pc: dict[int, dict[str, str]], md: dict[int, Any]) -> dict[str, list[list[Any]]]:
     ie = {r["atomic_number"]: r["ionization_energy"] for r in mendeleev_query("SELECT * FROM ionizationenergies WHERE ion_charge = 0")}
     phases = phase_rows()
+    ciaaw_masses = ciaaw_atomic_weights()
     pairs: dict[str, tuple[str, str, str, Any, Any]] = {
         # özellik: (birincil adı, ikincil adı, tolerans anahtarı, birincil, ikincil)
-        "atomic_mass": ("mendeleev", "PubChem", "mass", lambda z: md[z]["atomic_weight"], lambda z: pubchem_number(pc[z]["AtomicWeight"])),
+        "atomic_mass": ("CIAAW 2024", "mendeleev", "mass", lambda z: ciaaw_masses[z], lambda z: md[z]["atomic_weight"]),
         "covalent_radius": ("Cordero", "Pyykkö", "pm", lambda z: md[z]["covalent_radius_cordero"], lambda z: md[z]["covalent_radius_pyykko"]),
         "en_pauling": ("mendeleev", "PubChem", "en", lambda z: md[z]["en_pauling"], lambda z: pubchem_number(pc[z]["Electronegativity"])),
         "ionization_energy_1": ("mendeleev", "PubChem", "eV", lambda z: ie.get(z), lambda z: pubchem_number(pc[z]["IonizationEnergy"])),
@@ -76,7 +88,7 @@ def cross_checks(pc: dict[int, dict[str, str]], md: dict[int, Any]) -> dict[str,
                 continue
             a, b = clean_float(float(a)), clean_float(float(b))
             if differs(a, b, ABS_TOL[tol_key]):
-                rows.append([z, pc[z]["Symbol"], a, b, clean_float(b - a)])
+                rows.append([z, pc[z]["Symbol"], a, b, exact_diff(a, b)])
         out[prop] = rows
     return out
 
@@ -112,19 +124,19 @@ def main() -> int:
           "Mutlak toleranslar: pm 1; eV 0,01; K 1; g/cm³ 0,0001; elektronegatiflik 0,02; atom kütlesi 0,001. "
           "Karşılaştırma ham kaynak değerleriyle yapılır (bastırılan değerler dahil).", ""]
     checks = cross_checks(pc, md)
-    names = {"atomic_mass": ("mendeleev", "PubChem"), "covalent_radius": ("Cordero 2008", "Pyykkö 2009"),
+    names = {"atomic_mass": ("CIAAW 2024", "mendeleev"), "covalent_radius": ("Cordero 2008", "Pyykkö 2009"),
              "density": ("PubChem", "mendeleev")}
     for prop, rows in checks.items():
         a_name, b_name = names.get(prop, ("mendeleev", "PubChem"))
         L += [f"### {PROP_TR[prop]} ({len(rows)} fark)", ""]
         L += table(["Z", "Sembol", f"Birincil ({a_name})", f"İkincil ({b_name})", "Fark"], rows)
     mass_diff = [r[1] for r in checks["atomic_mass"]]
-    without_std = [r[1] for r in checks["atomic_mass"] if not elements[r[0] - 1]["standard_atomic_weight"]["exists"]]
-    L += [f"Atom kütlesi farkı olan elementler: {', '.join(mass_diff) or 'yok'}. Bunlardan standart atom kütlesi olmayanlar "
-          f"({', '.join(without_std) or 'yok'}) çıktıda `absent/undefined`; başvuru izotopu ayrı alanda (bölüm 6). "
-          "Aralık biçimli standart değerlerde mendeleev, CIAAW'ın geleneksel değerini kullanır.", ""]
+    L += [f"Atom kütlesi eşiği aşan elementler (CIAAW 2024 ile mendeleev 2016 karşılaştırması): {', '.join(mass_diff) or 'yok'}. "
+          "Standart atom kütlesi olan 84 elementte CIAAW 2024 (aralık biçimli 14 elementte CIAAW 2024 kısaltılmış değeri) kullanılır; "
+          "diğer 34 element `absent/undefined` olup başvuru izotopu ayrı alandadır (bölüm 6). "
+          "Yoğunluktaki gaz farkları (N, O, F, Cl, Ar, Kr, Xe, Rn) sıcaklık koşulu farkından kaynaklanır (PubChem 0 °C STP, mendeleev 25 °C ideal gaz).", ""]
 
-    L += ["### Elektron dizilimi (PubChem ile mendeleev alt kabuk dolulukları)", ""]
+    L += ["### Elektron dizilimi (çıktı ile mendeleev alt kabuk dolulukları)", ""]
     rows = []
     for e in elements:
         z = e["z"]
@@ -133,24 +145,26 @@ def main() -> int:
         p_full = {(s["n"], s["l"]): s["electrons"] for s in e["electron_configuration"]["subshells"]}
         if m_full != p_full:
             rows.append([z, sym[z], e["electron_configuration"]["shorthand"], econf.format_occ({k: v for k, v in m_full.items() if k not in _core(core, md)} if core else m_full)])
-    L += table(["Z", "Sembol", "PubChem (birincil)", "mendeleev (değerlik)"], rows)
+    L += table(["Z", "Sembol", "Çıktı (PubChem)", "mendeleev (değerlik)"], rows)
+    L += ["Lavrensiyum (Z = 103) `econf_overrides.csv` ile mendeleev/NIST ASD görelilikli temel durumuna (`[Rn] 5f14 7s2 7p1`) çekildiği için fark listesinde yalnızca Ds ve Rg kalır.", ""]
 
     L += ["### Blok (Madelung ile mendeleev)", ""]
     rows = [[e["z"], e["symbol"], e["block"], md[e["z"]]["block"]] for e in elements if e["block"] != md[e["z"]]["block"]]
     L += table(["Z", "Sembol", "Madelung (çıktı)", "mendeleev"], rows)
     L += ["Beklenen farklar La, Ac (f) ve Lu, Lr (d): çıktı idealleştirilmiş Madelung dolumunu kullanır (K4).", ""]
 
-    L += ["### Keşif yılı (PubChem ile mendeleev)", ""]
+    L += ["### Keşif yılı (mendeleev ile PubChem)", ""]
     rows = []
     for e in elements:
         z, d = e["z"], e["discovery"]
-        m = md[z]["discovery_year"]
-        if d["ancient"] and m is None:
+        p = pc[z]["YearDiscovered"]
+        p_ancient = p == "Ancient"
+        if d["ancient"] and p_ancient:
             continue
-        if d["year"] != m:
-            rows.append([z, sym[z], "antik" if d["ancient"] else str(d["year"]), "—" if m is None else str(m)])
-    L += table(["Z", "Sembol", "PubChem (birincil)", "mendeleev"], rows)
-    L += ["Farkların bir kısmı tanım farkıdır (ör. helyum: 1868'de tayfta gözlem, 1895'te yalıtım); çıktı PubChem'i kullanır.", ""]
+        if (d["ancient"] != p_ancient) or (not d["ancient"] and str(d["year"]) != p):
+            rows.append([z, sym[z], "antik" if d["ancient"] else str(d["year"]), "antik" if p_ancient else p])
+    L += table(["Z", "Sembol", "mendeleev (birincil)", "PubChem"], rows)
+    L += ["Çıktı elementin yalıtım yılını esas alan mendeleev'i kullanır (Al 1825, Ca 1808, F 1886, Si 1824; PubChem bileşik tarihlerini verebiliyor).", ""]
 
     L += ["## 3. İkincil kaynakta olup birincilde olmayan değerler", "",
           "Bu değerler otomatik doldurulmaz (K1); `absent/not_measured` kalırlar.", ""]
@@ -201,10 +215,19 @@ def main() -> int:
     L += table(["Z", "Sembol", "Süblimleşme sıcaklığı (ham)"], rows)
 
     L += ["## 6. Başvuru izotopları", "",
-          "CIAAW standart atom kütlesi vermeyen elementler; en uzun yarılanma süreli izotopun kütle numarası (mendeleev, NUBASE). PubChem'in atom kütlesi sütunu karşılaştırma için verilmiştir.", ""]
-    rows = [[e["z"], e["symbol"], str(e["reference_isotope"]["mass_number"]), pc[e["z"]]["AtomicWeight"]]
-            for e in elements if e["reference_isotope"]]
-    L += table(["Z", "Sembol", "Başvuru izotopu", "PubChem atom kütlesi"], rows)
+          "CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler tablosu (2 Aralık 2026, Nubase2026) üzerinden en uzun yarılanma süreli izotop ve CIAAW'ın ayırt edilemez saydığı adaylar. PubChem atom kütlesi sütunu karşılaştırma içindir.", ""]
+    rows = [
+        [
+            e["z"],
+            e["symbol"],
+            str(e["reference_isotope"]["mass_number"]),
+            ", ".join(str(a) for a in e["reference_isotope"]["candidates"]),
+            pc[e["z"]]["AtomicWeight"],
+        ]
+        for e in elements
+        if e["reference_isotope"]
+    ]
+    L += table(["Z", "Sembol", "Başvuru izotopu", "CIAAW adayları", "PubChem atom kütlesi"], rows)
 
     L += ["## 7. Benzerlik haritası", ""]
     rows = []
@@ -220,12 +243,18 @@ def main() -> int:
                  f"`{c['source_id']}`, DOI {c['doi']}" if c["verified"] else c["exclusion_reason"]] for c in cards])
 
     L += ["## 9. Doğrulanamayan kaynaklar ve açık noktalar", ""]
-    L += ["- Polonyumun kategori istisnası kullanıcı kararıdır; Vernon (2013, J. Chem. Educ. 90, 1703) metni ücretli erişim nedeniyle doğrulanamadı.",
-          "- Helyumun 1 atm'de katılaşmadığını belirten açık bir kaynak bulunamadı; erime noktası \"tanımsız\" yerine \"ölçülmemiş\".",
+    L += ["- Yarı metal sınırı altı elementle çizilir: B, Si, Ge, As, Sb, Te. Polonyumun geçiş sonrası metal istisnası kullanıcı kararıdır; Vernon (2013, J. Chem. Educ. 90, 1703) metni ücretli erişim nedeniyle doğrulanamadı. 12. grup elementleri (Zn, Cd, Hg, Cn) PubChem sınıflandırmasıyla geçiş metali grubundadır.",
+          "- Helyumun standart basınçtaki (101,325 kPa) erime noktası `mendeleev` açıklamasına dayanarak `absent/undefined` olarak işaretlendi.",
           "- Süper ağır bayrağı (Z ≥ 104) için IUPAC'ın sayısal bir tanımı bulunamadı; bayrak Red Book 2005 IR-3.5'teki aktinit tanımından (Ac–Lr) türetildi.",
-          "- Kullanıcı kararıyla (2026-12-03), durumu kaynakta belirtilmeyen ve doğrulanamayan şüpheli değerler bastırıldı (bölüm 5).",
+          "- Kullanıcı kararıyla (2026-12-03), durumu kaynakta belirtilmeyen veya güncel ölçümlerle çelişen şüpheli değerler bastırıldı (bölüm 5; R2 düzeltmesiyle Hf/Po/At elektron ilgisi, Po/At/Rn Allen elektronegatifliği, Ac kaynama noktası ve Lu Pauling `1,0` hatası dahil).",
+          "- Pauling elektronegatifliğinde mendeleev (CRC 2014) bazı 6. periyot metallerinde Pauling 1960 değerlerini verir (W 1,7; Au 2,4; Pb 1,8; Tl 1,8), PubChem ise Allred 1961 güncellemesini (W 2,36; Au 2,54; Pb 2,33; Tl 1,62); bu ayrım Yöntem sayfasında açıklanır.",
+          "- Yoğunluk (PubChem) gaz elementler için 0 °C (1 atm, STP), katı ve sıvılar için yaklaşık oda sıcaklığı (20–25 °C) değerlerini verir; mendeleev ise gazlarda 25 °C ideal gaz yoğunluğunu kullanır.",
+          "- Birinci iyonlaşma enerjisinde hidrojenin 12 basamaklı NIST ASD QED sınırı `calculated`, yarı ampirik köşeli parantezli değerler (Pr, Pa, Fm, Md, Sg, Bh, Hs) `estimated` olarak etiketlenir; Yöntem sayfasında açıklanır.",
+          "- Kovalent yarıçapta (Cordero 2008) mendeleev, karbonun hibritlenme değerleri (sp³/sp²/sp → 73 pm) ile mangan, demir ve kobaltın düşük/yüksek spin değerlerinin aritmetik ortalamasını saklar.",
+          "- Benzerlik haritasındaki `magpie.csv` (CBFV/ElementEmbeddings) eksik özellikleri medyan/sabit değerlerle doldurur (ör. He ve Fr erime sıcaklığı 1211,4 K; He, Ne, Ar, Rn elektronegatifliği 1,63); `mat2vec.csv` ise İngilizce kelime çakışmalarından (In, As, At, I, C, K) ve süper ağır seyrekliğinden (Og) etkilenir. Bu dosyalar ekranda özellik değeri olarak gösterilmez; Yöntem sayfasında belgelenir.",
           "- Magpie ve Mat2Vec dosyaları lisanssız ara depo CBFV'den gelir; ElementEmbeddings'in MIT lisansıyla kullanılır (kullanıcı kararı).",
-          "- Varsayılan \"ölçüm\" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; R2 örneklemesiyle denetlenmelidir.",
+          "- Kimlik alanlarında `derived:` öneki (ör. `sources.block: \"derived:madelung\"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.",
+          "- Varsayılan \"ölçüm\" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.",
           ""]
     no_license = [s for s in sources.values() if "Açık lisans yok" in s["license"]]
     L += ["Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: " + ", ".join(f"`{s['id']}`" for s in no_license) + ".", ""]

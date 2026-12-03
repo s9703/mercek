@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import collections
+from pathlib import Path
 
+import pytest
+
+import mercek_pipeline.inputs as inputs_mod
 from mercek_pipeline.inputs import mendeleev_query, pubchem_rows, read_curated_csv
 from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR
@@ -73,3 +77,21 @@ def test_phase_choices_cover_exactly_multi_row_elements() -> None:
         check_basis(r["basis"])
         (row,) = mendeleev_query("SELECT atomic_number, allotrope FROM phasetransitions WHERE id = ?", (int(r["row_id"]),))
         assert row["atomic_number"] == int(r["z"]) and row["allotrope"] == r["allotrope"]
+
+
+def test_econf_overrides_are_valid() -> None:
+    rows = read_curated_csv("econf_overrides.csv")
+    assert {int(r["z"]) for r in rows} == {103}
+    for row in rows:
+        check_common(row)
+        assert row["source"] in REGISTERED
+        assert row["status"] in {"measured", "calculated"}
+        assert row["locator"].strip()
+
+
+def test_read_curated_csv_rejects_unquoted_comma(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    bad = tmp_path / "bad.csv"
+    bad.write_text("a,b\n1,286,35 K\n", encoding="utf-8")
+    monkeypatch.setattr(inputs_mod, "CURATED_DIR", tmp_path)
+    with pytest.raises(ValueError, match="sütun sayısı"):
+        inputs_mod.read_curated_csv("bad.csv")

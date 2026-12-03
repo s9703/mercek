@@ -70,11 +70,17 @@ def test_lanthanides_and_actinides_are_15_each() -> None:
 def test_ancient_elements() -> None:
     for e in ELEMENTS:
         d = e["discovery"]
+        assert d["source"] == "mendeleev"
         if d["ancient"]:
             assert d["year"] is None
         else:
             assert isinstance(d["year"], int) and 1500 < d["year"] < 2100
     assert BY_SYMBOL["Au"]["discovery"]["ancient"] is True
+    # R2 #5: yalıtım yılları; Al ve Ca antik çağ değil, F 1886, Si 1824.
+    assert BY_SYMBOL["Al"]["discovery"] == {"year": 1825, "ancient": False, "source": "mendeleev"}
+    assert BY_SYMBOL["Ca"]["discovery"] == {"year": 1808, "ancient": False, "source": "mendeleev"}
+    assert BY_SYMBOL["F"]["discovery"] == {"year": 1886, "ancient": False, "source": "mendeleev"}
+    assert BY_SYMBOL["Si"]["discovery"] == {"year": 1824, "ancient": False, "source": "mendeleev"}
 
 
 def test_group_null_only_for_f_rows() -> None:
@@ -119,6 +125,9 @@ def test_full_configuration_matches_subshells_and_z() -> None:
     assert BY_SYMBOL["Fe"]["electron_configuration"]["shorthand"] == "[Ar] 3d6 4s2"
     assert BY_SYMBOL["Fe"]["electron_configuration"]["full"] == "1s2 2s2 2p6 3s2 3p6 3d6 4s2"
     assert BY_SYMBOL["Cr"]["electron_configuration"]["shorthand"] == "[Ar] 3d5 4s1"
+    # R2 #1: lavrensiyumun görelilikli temel durumu (NIST ASD / mendeleev).
+    assert BY_SYMBOL["Lr"]["electron_configuration"]["shorthand"] == "[Rn] 5f14 7s2 7p1"
+    assert BY_SYMBOL["Lr"]["electron_configuration"]["source"] == "mendeleev"
 
 
 def test_configuration_status_rules() -> None:
@@ -149,10 +158,18 @@ def test_standard_atomic_weight_follows_ciaaw() -> None:
         assert ciaaw[BY_SYMBOL[sym]["z"]].startswith("[")
 
 
-def test_reference_isotopes_for_og_and_cn() -> None:
-    assert BY_SYMBOL["Cn"]["reference_isotope"]["mass_number"] == 285
-    assert 290 <= BY_SYMBOL["Og"]["reference_isotope"]["mass_number"] <= 300
-    assert BY_SYMBOL["Tc"]["reference_isotope"]["mass_number"] in {97, 98}
+def test_reference_isotopes_follow_ciaaw_2026() -> None:
+    for e in ELEMENTS:
+        ri = e["reference_isotope"]
+        if ri is not None:
+            assert ri["source"] == "ciaaw"
+            assert ri["mass_number"] in ri["candidates"]
+    assert BY_SYMBOL["Cn"]["reference_isotope"]["mass_number"] == 286
+    assert BY_SYMBOL["Cn"]["reference_isotope"]["candidates"] == [285, 286, 287]
+    assert BY_SYMBOL["Og"]["reference_isotope"]["mass_number"] == 295
+    assert BY_SYMBOL["Mt"]["reference_isotope"]["candidates"] == [276, 278]
+    assert BY_SYMBOL["Mc"]["reference_isotope"]["mass_number"] == 286
+    assert BY_SYMBOL["Tc"]["reference_isotope"]["candidates"] == [97, 98]
 
 
 def test_parse_rejects_garbage() -> None:

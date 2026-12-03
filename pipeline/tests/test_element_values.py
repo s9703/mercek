@@ -101,6 +101,7 @@ def test_hard_rules() -> None:
 
 
 def test_sublimation_and_phase_choices() -> None:
+    assert v("He", "melting_point")["status"] == "absent" and v("He", "melting_point")["note"] == "undefined"
     for s in ("C", "As"):
         assert BY[s]["sublimes"]["value"] is True
         assert v(s, "melting_point")["note"] == "undefined"
@@ -122,9 +123,29 @@ def test_ionization_flag_mapping() -> None:
 
 def test_atomic_mass_and_radius_rules() -> None:
     assert v("Og", "atomic_mass") == {"value": None, "unit": None, "status": "absent", "source": "ciaaw", "note": "undefined"}
-    assert v("Fe", "atomic_mass")["value"] == 55.845
+    assert v("Fe", "atomic_mass")["value"] == 55.845 and v("Fe", "atomic_mass")["source"] == "ciaaw"
+    # R2 #8: CIAAW 2024 güncellemeleri ve kısaltılmış değer (Ar 39,95).
+    assert v("Zr", "atomic_mass")["value"] == 91.222
+    assert v("Gd", "atomic_mass")["value"] == 157.249
+    assert v("Lu", "atomic_mass")["value"] == 174.96669
+    assert v("Hf", "atomic_mass")["value"] == 178.486
+    assert v("Ar", "atomic_mass")["value"] == 39.95
     assert all(e["properties"]["atomic_radius"]["status"] in {"calculated", "absent"} for e in ELEMENTS)
     assert all(e["properties"]["mendeleev_number"]["status"] == "calculated" for e in ELEMENTS)
+
+
+def test_r2_suppressions_and_unbound_affinities() -> None:
+    # R2 #2 ve #4: yanlış ölçüm etiketli eski tahminler ve Lu Pauling 1,0 hatası bastırıldı.
+    for sym, prop in [
+        ("Lu", "en_pauling"), ("Hf", "electron_affinity"), ("Po", "electron_affinity"),
+        ("At", "electron_affinity"), ("Po", "en_allen"), ("At", "en_allen"),
+        ("Rn", "en_allen"), ("Ac", "boiling_point"),
+    ]:
+        assert v(sym, prop)["status"] == "absent" and v(sym, prop)["note"] == "unknown", (sym, prop)
+    # R2 #6: kararlı anyonu olmayan elementler tutarlı biçimde undefined.
+    for sym in ("He", "Be", "N", "Ne", "Mg", "Ar", "Mn", "Zn", "Kr", "Cd", "Xe", "Yb", "Hg", "Rn"):
+        assert v(sym, "electron_affinity")["status"] == "absent", sym
+        assert v(sym, "electron_affinity")["note"] == "undefined", sym
 
 
 def test_curated_rows_are_applied() -> None:

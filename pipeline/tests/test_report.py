@@ -35,6 +35,10 @@ def test_report_has_all_sections_and_no_timestamp() -> None:
     assert "2026-12-03 " not in text.split("## 9.")[0]  # tarih damgası yok; tarihler yalnızca kararlarda
 
 
-def test_report_uses_turkish_decimal_comma() -> None:
+def test_report_uses_turkish_decimal_comma_and_has_no_float_noise() -> None:
     text = REPORT.read_text(encoding="utf-8")
-    assert "| 43 | Tc | 97,90721 |" in text
+    assert "| 79 | Au | 2,4 | 2,54 | 0,14 |" in text
+    assert "| 5 | B | 2,37 | 2,34 | -0,03 |" in text
+    assert "| 84 | Po | 9,32 | 9,2 | -0,12 |" in text
+    assert "0000000000" not in text
+    assert "286,35 K gri→beyaz dönüşüm sıcaklığı" in text

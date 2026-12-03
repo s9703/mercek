@@ -4,24 +4,44 @@
     "citation": "IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW), Standard Atomic Weights, www.ciaaw.org.",
     "files": [
       {
+        "name": "abridged-atomic-weights.htm",
+        "sha256": "f9e9554471749c55a624aec55151922470a7f4104c62811eb194fed9731b907d",
+        "stored": true,
+        "url": "https://www.ciaaw.org/abridged-atomic-weights.htm"
+      },
+      {
         "name": "atomic-weights.htm",
         "sha256": "b48282594b1fb01eee3cbc9d469ce5e3483b628157ea1b09ede33e3476895cf2",
         "stored": true,
         "url": "https://www.ciaaw.org/atomic-weights.htm"
+      },
+      {
+        "name": "radioactive-elements.htm",
+        "sha256": "19d2865c242e595f4673d4efc6ac387f6717075e4f5bb2fb36c9930e8fa168ae",
+        "stored": true,
+        "url": "https://www.ciaaw.org/radioactive-elements.htm"
       }
     ],
     "id": "ciaaw",
     "license": "Açık lisans yok (© CIAAW); olgusal veri",
-    "license_note": "Yalnızca hangi elementlerin standart atom kütlesi olduğunu belirlemek için kullanılır. Kullanıcı kararı (2026-12-03): atıfla kullanılır.",
+    "license_note": "Standart atom kütleleri (2024 tam ve kısaltılmış tablolar) ile radyoaktif elementlerin başvuru izotopları (Nubase2026, 2 Aralık 2026 güncellemesi) için kullanılır. Kullanıcı kararı (2026-12-03): atıfla kullanılır.",
     "license_url": "https://www.ciaaw.org/atomic-weights.htm",
-    "name": "CIAAW Standard Atomic Weights (2024 tablosu)",
+    "name": "CIAAW Standard Atomic Weights (2024) ve Radioactive Elements (2026)",
     "retrieved": "2026-12-03",
     "stored_in_repo": true,
-    "upstream": [],
+    "upstream": [
+      {
+        "citation": "Kondev, F. G. ve ark. (2026). The Nubase2026 Evaluation of Fundamental Nuclear Physics Properties. Chinese Physics C 50, 120001. doi:10.1088/1674-1137/aebced",
+        "license": null,
+        "name": "NUBASE2026",
+        "note": "CIAAW radyoaktif elementler tablosunun dayanağı.",
+        "url": "https://doi.org/10.1088/1674-1137/aebced"
+      }
+    ],
     "url": "https://www.ciaaw.org/atomic-weights.htm",
-    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_by": "Claude Code (Opus 5.5), G1a; Antigravity (R2 düzeltmesi)",
     "verified_on": "2026-12-03",
-    "version": "2024 (\"Atomic Weights 2021\" raporuna dayanır; Gd, Lu ve Zr 2024'te güncellendi)"
+    "version": "2024 standart/kısaltılmış atom kütleleri (Gd, Lu, Zr 2024'te güncellendi); radyoaktif elementler 2026-12-02 (Nubase2026)"
   },
   {
     "attribution_required": true,
@@ -180,6 +200,69 @@
         "license": "MIT",
         "name": "mendeleev-data",
         "url": "https://github.com/lmmentel/mendeleev-data"
+      },
+      {
+        "citation": "Kramida, A., Ralchenko, Yu., Reader, J. ve NIST ASD Ekibi. NIST Atomic Spectra Database.",
+        "license": "ABD hükümeti eseri (kamu malı); atıf istenir",
+        "name": "NIST Atomic Spectra Database (ASD)",
+        "note": "Birinci iyonlaşma enerjileri ve temel durum elektron dizilimleri (ör. lavrensiyum).",
+        "url": "https://physics.nist.gov/asd"
+      },
+      {
+        "citation": "Haynes, W. M. (Ed.) (2014, 2016). CRC Handbook of Chemistry and Physics, 95. ve 97. baskılar. CRC Press.",
+        "license": "Telifli derleme",
+        "name": "CRC Handbook of Chemistry and Physics",
+        "note": "Pauling elektronegatifliği, elektron ilgisi, erime ve kaynama noktaları.",
+        "url": "https://hbcp.chemnetbase.com/"
+      },
+      {
+        "citation": "Rahm, M., Hoffmann, R., Ashcroft, N. W. (2016, düzeltme 2017). Atomic and Ionic Radii of Elements 1–96. Chem. Eur. J. 22, 14625–14632; 23, 4017.",
+        "license": null,
+        "name": "Rahm, Hoffmann & Ashcroft (2016/2017)",
+        "note": "Hesaplanmış serbest atom yarıçapı (Z = 1–96).",
+        "url": "https://doi.org/10.1002/chem.201602949"
+      },
+      {
+        "citation": "Cordero, B. ve ark. (2008). Covalent radii revisited. Dalton Trans. 2832–2838.",
+        "license": null,
+        "name": "Cordero ve ark. (2008)",
+        "note": "Kovalent yarıçap (Z = 1–96; C, Mn, Fe, Co ortalamalı).",
+        "url": "https://doi.org/10.1039/b801115j"
+      },
+      {
+        "citation": "Pyykkö, P., Atsumi, M. (2009). Molecular Single-Bond Covalent Radii for Elements 1–118. Chem. Eur. J. 15, 186–197.",
+        "license": null,
+        "name": "Pyykkö & Atsumi (2009)",
+        "note": "Kovalent yarıçap çapraz kontrolü.",
+        "url": "https://doi.org/10.1002/chem.200800987"
+      },
+      {
+        "citation": "Mann, J. B., Meek, T. L., Allen, L. C. (2000). Configuration Energies of the Main Group / d-Block Elements. J. Am. Chem. Soc. 122, 2780–2783 ve 5132–5137.",
+        "license": null,
+        "name": "Mann, Meek & Allen (2000)",
+        "note": "Allen elektronegatifliği (eV).",
+        "url": "https://doi.org/10.1021/ja992866e"
+      },
+      {
+        "citation": "Villars, P. ve ark. (2004). Data-driven atomic environment prediction for binaries using the Mendeleev number. J. Alloys Compd. 367, 293–297.",
+        "license": null,
+        "name": "Villars ve ark. (2004)",
+        "note": "Mendeleev numarası (mendeleev paketi tarafından 118 elemente genişletilmiş).",
+        "url": "https://doi.org/10.1016/j.jallcom.2003.08.058"
+      },
+      {
+        "citation": "Kondev, F. G. ve ark. (2021). The NUBASE2020 evaluation of nuclear physics properties. Chinese Physics C 45, 030001.",
+        "license": null,
+        "name": "NUBASE2020",
+        "note": "mendeleev izotop tablosu (v1'de başvuru izotopu doğrudan CIAAW 2026'dan okunur).",
+        "url": "https://doi.org/10.1088/1674-1137/abddae"
+      },
+      {
+        "citation": "English Wikipedia — Densities of the elements (data page), rev. 1039678864.",
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (enwiki:1039678864)",
+        "note": "mendeleev density meta verisinde astatin yoğunluğunun kuramsal tahmin olduğunu belgeleyen not; sayısal değer PubChem'den alınır.",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1039678864"
       }
     ],
     "url": "https://pypi.org/project/mendeleev/1.4.0/",

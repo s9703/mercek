@@ -14,7 +14,7 @@ class Property:
 
 
 PROPERTIES: tuple[Property, ...] = (
-    Property("atomic_mass", None, "mendeleev"),
+    Property("atomic_mass", None, "ciaaw"),
     Property("atomic_radius", "pm", "mendeleev"),
     Property("covalent_radius", "pm", "mendeleev"),
     Property("en_pauling", None, "mendeleev"),

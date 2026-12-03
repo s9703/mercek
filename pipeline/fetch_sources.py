@@ -63,7 +63,11 @@ REMOTE_SOURCES: tuple[Source, ...] = (
     ),
     Source(
         "ciaaw",
-        (RemoteFile("atomic-weights.htm", "https://www.ciaaw.org/atomic-weights.htm"),),
+        (
+            RemoteFile("atomic-weights.htm", "https://www.ciaaw.org/atomic-weights.htm"),
+            RemoteFile("abridged-atomic-weights.htm", "https://www.ciaaw.org/abridged-atomic-weights.htm"),
+            RemoteFile("radioactive-elements.htm", "https://www.ciaaw.org/radioactive-elements.htm"),
+        ),
     ),
     Source(
         "elementembeddings",

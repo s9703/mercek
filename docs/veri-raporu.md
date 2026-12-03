@@ -9,13 +9,13 @@ Bu dosya `pipeline/build_90_report.py` tarafından `npm run data` sırasında ü
 | Atom kütlesi | birimsiz | 84 | 0 | 0 | 34 | tanımsız 34 |
 | Atom yarıçapı | pm | 0 | 96 | 0 | 22 | ölçülmemiş 22 |
 | Kovalent yarıçap | pm | 77 | 0 | 0 | 41 | ölçülmemiş 22, bilinmiyor 19 |
-| Pauling elektronegatifliği | birimsiz | 75 | 0 | 0 | 43 | ölçülmemiş 30, tanımsız 3, bilinmiyor 10 |
-| Allen elektronegatifliği | eV | 71 | 0 | 0 | 47 | ölçülmemiş 47 |
+| Pauling elektronegatifliği | birimsiz | 74 | 0 | 0 | 44 | ölçülmemiş 30, tanımsız 3, bilinmiyor 11 |
+| Allen elektronegatifliği | eV | 68 | 0 | 0 | 50 | ölçülmemiş 47, bilinmiyor 3 |
 | Birinci iyonlaşma enerjisi | eV | 98 | 3 | 7 | 10 | ölçülmemiş 10 |
-| Elektron ilgisi | eV | 67 | 0 | 0 | 51 | ölçülmemiş 42, tanımsız 6, bilinmiyor 3 |
+| Elektron ilgisi | eV | 64 | 0 | 0 | 54 | ölçülmemiş 34, tanımsız 14, bilinmiyor 6 |
 | Yoğunluk | g/cm³ | 95 | 0 | 1 | 22 | ölçülmemiş 22 |
-| Erime noktası | K | 94 | 0 | 0 | 24 | ölçülmemiş 22, tanımsız 2 |
-| Kaynama noktası | K | 86 | 0 | 0 | 32 | ölçülmemiş 30, tanımsız 2 |
+| Erime noktası | K | 94 | 0 | 0 | 24 | ölçülmemiş 21, tanımsız 3 |
+| Kaynama noktası | K | 85 | 0 | 0 | 33 | ölçülmemiş 30, tanımsız 2, bilinmiyor 1 |
 | Mendeleev numarası | birimsiz | 0 | 118 | 0 | 0 | — |
 
 Toplam her satırda 118'dir. "Tahmini" değerler arayüzde varsayılan olarak gizlidir.
@@ -24,13 +24,9 @@ Toplam her satırda 118'dir. "Tahmini" değerler arayüzde varsayılan olarak gi
 
 Birincil kaynak her zaman kullanılır; ikincil yalnızca çapraz kontroldür. Eşik: |a − b| > max(mutlak tolerans, %1 × |a|). Mutlak toleranslar: pm 1; eV 0,01; K 1; g/cm³ 0,0001; elektronegatiflik 0,02; atom kütlesi 0,001. Karşılaştırma ham kaynak değerleriyle yapılır (bastırılan değerler dahil).
 
-### Atom kütlesi (3 fark)
+### Atom kütlesi (0 fark)
 
-| Z | Sembol | Birincil (mendeleev) | İkincil (PubChem) | Fark |
-|---|---|---|---|---|
-| 43 | Tc | 97,90721 | 96,90636 | -1,00085 |
-| 103 | Lr | 262 | 266,12 | 4,12 |
-| 107 | Bh | 274 | 270,133 | -3,867 |
+*(yok)*
 
 ### Kovalent yarıçap (86 fark)
 
@@ -175,7 +171,7 @@ Birincil kaynak her zaman kullanılır; ikincil yalnızca çapraz kontroldür. E
 
 | Z | Sembol | Birincil (PubChem) | İkincil (mendeleev) | Fark |
 |---|---|---|---|---|
-| 5 | B | 2,37 | 2,34 | -0,03000000000000025 |
+| 5 | B | 2,37 | 2,34 | -0,03 |
 | 6 | C | 2,267 | 2,2 | -0,067 |
 | 7 | N | 0,0012506 | 0,001145 | -0,0001056 |
 | 8 | O | 0,001429 | 0,001308 | -0,000121 |
@@ -185,7 +181,7 @@ Birincil kaynak her zaman kullanılır; ikincil yalnızca çapraz kontroldür. E
 | 36 | Kr | 0,003733 | 0,003425 | -0,000308 |
 | 54 | Xe | 0,005887 | 0,005366 | -0,000521 |
 | 55 | Cs | 1,93 | 1,873 | -0,057 |
-| 84 | Po | 9,32 | 9,2 | -0,120000000000001 |
+| 84 | Po | 9,32 | 9,2 | -0,12 |
 | 86 | Rn | 0,00973 | 0,009074 | -0,000656 |
 | 95 | Am | 13,69 | 12 | -1,69 |
 | 97 | Bk | 14 | 14,78 | 0,78 |
@@ -205,15 +201,16 @@ Birincil kaynak her zaman kullanılır; ikincil yalnızca çapraz kontroldür. E
 | 49 | In | 2300,15 | 2345 | 44,85 |
 | 56 | Ba | 2118,15 | 2170 | 51,85 |
 
-Atom kütlesi farkı olan elementler: Tc, Lr, Bh. Bunlardan standart atom kütlesi olmayanlar (Tc, Lr, Bh) çıktıda `absent/undefined`; başvuru izotopu ayrı alanda (bölüm 6). Aralık biçimli standart değerlerde mendeleev, CIAAW'ın geleneksel değerini kullanır.
+Atom kütlesi eşiği aşan elementler (CIAAW 2024 ile mendeleev 2016 karşılaştırması): yok. Standart atom kütlesi olan 84 elementte CIAAW 2024 (aralık biçimli 14 elementte CIAAW 2024 kısaltılmış değeri) kullanılır; diğer 34 element `absent/undefined` olup başvuru izotopu ayrı alandadır (bölüm 6). Yoğunluktaki gaz farkları (N, O, F, Cl, Ar, Kr, Xe, Rn) sıcaklık koşulu farkından kaynaklanır (PubChem 0 °C STP, mendeleev 25 °C ideal gaz).
 
-### Elektron dizilimi (PubChem ile mendeleev alt kabuk dolulukları)
+### Elektron dizilimi (çıktı ile mendeleev alt kabuk dolulukları)
 
-| Z | Sembol | PubChem (birincil) | mendeleev (değerlik) |
+| Z | Sembol | Çıktı (PubChem) | mendeleev (değerlik) |
 |---|---|---|---|
-| 103 | Lr | [Rn] 5f14 6d1 7s2 | 5f14 7s2 7p1 |
 | 110 | Ds | [Rn] 5f14 6d8 7s2 | 5f14 6d9 7s1 |
 | 111 | Rg | [Rn] 5f14 6d9 7s2 | 5f14 6d10 7s1 |
+
+Lavrensiyum (Z = 103) `econf_overrides.csv` ile mendeleev/NIST ASD görelilikli temel durumuna (`[Rn] 5f14 7s2 7p1`) çekildiği için fark listesinde yalnızca Ds ve Rg kalır.
 
 ### Blok (Madelung ile mendeleev)
 
@@ -226,35 +223,35 @@ Atom kütlesi farkı olan elementler: Tc, Lr, Bh. Bunlardan standart atom kütle
 
 Beklenen farklar La, Ac (f) ve Lu, Lr (d): çıktı idealleştirilmiş Madelung dolumunu kullanır (K4).
 
-### Keşif yılı (PubChem ile mendeleev)
+### Keşif yılı (mendeleev ile PubChem)
 
-| Z | Sembol | PubChem (birincil) | mendeleev |
+| Z | Sembol | mendeleev (birincil) | PubChem |
 |---|---|---|---|
-| 2 | He | 1868 | 1895 |
-| 9 | F | 1670 | 1886 |
-| 13 | Al | antik | 1825 |
-| 14 | Si | 1854 | 1824 |
-| 20 | Ca | antik | 1808 |
-| 23 | V | 1801 | 1830 |
-| 27 | Co | 1735 | 1739 |
-| 30 | Zn | 1746 | — |
-| 34 | Se | 1817 | 1818 |
-| 39 | Y | 1794 | 1789 |
-| 44 | Ru | 1827 | 1844 |
-| 60 | Nd | 1885 | 1925 |
-| 76 | Os | 1803 | 1804 |
-| 77 | Ir | 1803 | 1804 |
-| 83 | Bi | 1753 | — |
-| 86 | Rn | 1900 | 1898 |
-| 91 | Pa | 1913 | 1917 |
-| 95 | Am | 1944 | 1945 |
-| 100 | Fm | 1952 | 1953 |
-| 104 | Rf | 1964 | 1969 |
-| 105 | Db | 1967 | 1970 |
-| 113 | Nh | 2004 | 2015 |
-| 118 | Og | 2006 | 2002 |
+| 2 | He | 1895 | 1868 |
+| 9 | F | 1886 | 1670 |
+| 13 | Al | 1825 | antik |
+| 14 | Si | 1824 | 1854 |
+| 20 | Ca | 1808 | antik |
+| 23 | V | 1830 | 1801 |
+| 27 | Co | 1739 | 1735 |
+| 30 | Zn | antik | 1746 |
+| 34 | Se | 1818 | 1817 |
+| 39 | Y | 1789 | 1794 |
+| 44 | Ru | 1844 | 1827 |
+| 60 | Nd | 1925 | 1885 |
+| 76 | Os | 1804 | 1803 |
+| 77 | Ir | 1804 | 1803 |
+| 83 | Bi | antik | 1753 |
+| 86 | Rn | 1898 | 1900 |
+| 91 | Pa | 1917 | 1913 |
+| 95 | Am | 1945 | 1944 |
+| 100 | Fm | 1953 | 1952 |
+| 104 | Rf | 1969 | 1964 |
+| 105 | Db | 1970 | 1967 |
+| 113 | Nh | 2015 | 2004 |
+| 118 | Og | 2002 | 2006 |
 
-Farkların bir kısmı tanım farkıdır (ör. helyum: 1868'de tayfta gözlem, 1895'te yalıtım); çıktı PubChem'i kullanır.
+Çıktı elementin yalıtım yılını esas alan mendeleev'i kullanır (Al 1825, Ca 1808, F 1886, Si 1824; PubChem bileşik tarihlerini verebiliyor).
 
 ## 3. İkincil kaynakta olup birincilde olmayan değerler
 
@@ -294,7 +291,6 @@ Bu değerler otomatik doldurulmaz (K1); `absent/not_measured` kalırlar.
 | Yoğunluk | 116 | Lv | 12,9 |
 | Yoğunluk | 117 | Ts | 7,2 |
 | Yoğunluk | 118 | Og | 7 |
-| Erime noktası | 2 | He | 0,95 |
 | Kaynama noktası | 61 | Pm | 3273 |
 | Kaynama noktası | 88 | Ra | 1413 |
 | Kaynama noktası | 93 | Np | 4175 |
@@ -335,17 +331,19 @@ Her özellik için "veri yok" olan elementler (nedenleriyle). Bu elementler aray
 | Kovalent yarıçap | bilinmiyor | 19 | He, Ne, Ar, Kr, Xe, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Am, Cm |
 | Pauling elektronegatifliği | ölçülmemiş | 30 | Kr, Pm, Eu, Tb, Yb, Rn, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Pauling elektronegatifliği | tanımsız | 3 | He, Ne, Ar |
-| Pauling elektronegatifliği | bilinmiyor | 10 | Po, At, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
+| Pauling elektronegatifliği | bilinmiyor | 11 | Lu, Po, At, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 | Allen elektronegatifliği | ölçülmemiş | 47 | La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Tl, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
+| Allen elektronegatifliği | bilinmiyor | 3 | Po, At, Rn |
 | Birinci iyonlaşma enerjisi | ölçülmemiş | 10 | Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
-| Elektron ilgisi | ölçülmemiş | 42 | Ne, Mg, Mn, Zn, Kr, Cd, Pm, Sm, Gd, Ho, Er, Hg, Rn, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
-| Elektron ilgisi | tanımsız | 6 | He, Be, N, Ar, Xe, Yb |
-| Elektron ilgisi | bilinmiyor | 3 | Fr, Ra, Ac |
+| Elektron ilgisi | ölçülmemiş | 34 | Pm, Sm, Gd, Ho, Er, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
+| Elektron ilgisi | tanımsız | 14 | He, Be, N, Ne, Mg, Ar, Mn, Zn, Kr, Cd, Xe, Yb, Hg, Rn |
+| Elektron ilgisi | bilinmiyor | 6 | Hf, Po, At, Fr, Ra, Ac |
 | Yoğunluk | ölçülmemiş | 22 | Fr, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
-| Erime noktası | ölçülmemiş | 22 | He, At, Fr, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
-| Erime noktası | tanımsız | 2 | C, As |
+| Erime noktası | ölçülmemiş | 21 | At, Fr, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
+| Erime noktası | tanımsız | 3 | He, C, As |
 | Kaynama noktası | ölçülmemiş | 30 | Pm, At, Fr, Ra, Pa, Np, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Kaynama noktası | tanımsız | 2 | C, As |
+| Kaynama noktası | bilinmiyor | 1 | Ac |
 
 ## 5. Durum istisnaları ve bastırılan değerler
 
@@ -363,6 +361,7 @@ Birincil kaynakta değer olduğu hâlde kullanılmayanlar (`absent_reasons.csv` 
 |---|---|---|---|---|---|
 | Kaynama noktası | 6 | C | 4098,15 | tanımsız | mendeleev |
 | Kaynama noktası | 33 | As | 889,15 | tanımsız | mendeleev |
+| Kaynama noktası | 89 | Ac | 3473,15 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Kovalent yarıçap | 2 | He | 28 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Kovalent yarıçap | 10 | Ne | 58 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Kovalent yarıçap | 18 | Ar | 106 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
@@ -388,10 +387,17 @@ Birincil kaynakta değer olduğu hâlde kullanılmayanlar (`absent_reasons.csv` 
 | Elektron ilgisi | 18 | Ar | -11,5 | tanımsız | mendeleev |
 | Elektron ilgisi | 54 | Xe | -0,056 | tanımsız | mendeleev |
 | Elektron ilgisi | 70 | Yb | -0,02 | tanımsız | rule:K1b.2 |
+| Elektron ilgisi | 72 | Hf | 0,014 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
+| Elektron ilgisi | 84 | Po | 1,9 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
+| Elektron ilgisi | 85 | At | 2,8 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 87 | Fr | 0,486 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 88 | Ra | 0,1 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 89 | Ac | 0,35 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 118 | Og | 0,056 | ölçülmemiş | rule:K1b.6 |
+| Allen elektronegatifliği | 84 | Po | 13 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
+| Allen elektronegatifliği | 85 | At | 14,1 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
+| Allen elektronegatifliği | 86 | Rn | 15,4 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
+| Pauling elektronegatifliği | 71 | Lu | 1 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Pauling elektronegatifliği | 84 | Po | 2 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Pauling elektronegatifliği | 85 | At | 2,2 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Pauling elektronegatifliği | 87 | Fr | 0,7 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
@@ -419,7 +425,7 @@ Ayrıca 34 elementin atom kütlesi CIAAW standart değeri olmadığı için `abs
 | 15 | P | white | Standart referans hâli beyaz fosfor; kırmızı fosfor satırı süblimleşme noktası. |
 | 16 | S | monoclinic | Standart hâl rombik kükürttür (density annotations: 'Sulfur (rhombic)'), ama rombik satırdaki 368,35 K katı–katı dönüşüm sıcaklığıdır; erime monoklinik hâlden 388,36 K'de olur. Kaynama iki satırda aynı (717,76 K). |
 | 34 | Se | gray | Standart hâl gri selenyum; camsı satır (id=83) dönüşüm sıcaklığı. |
-| 50 | Sn | white | Oda sıcaklığındaki hâl beyaz kalay; gri satırdaki 286 |
+| 50 | Sn | white | Oda sıcaklığındaki hâl beyaz kalay; gri satırdaki 286,35 K gri→beyaz dönüşüm sıcaklığı. Kaynama iki satırda aynı. |
 
 Standart basınçta süblimleşen elementler; süblimleşme sıcaklığı (K) kaynama noktası yerine yazılmaz:
 
@@ -430,44 +436,44 @@ Standart basınçta süblimleşen elementler; süblimleşme sıcaklığı (K) ka
 
 ## 6. Başvuru izotopları
 
-CIAAW standart atom kütlesi vermeyen elementler; en uzun yarılanma süreli izotopun kütle numarası (mendeleev, NUBASE). PubChem'in atom kütlesi sütunu karşılaştırma için verilmiştir.
+CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler tablosu (2 Aralık 2026, Nubase2026) üzerinden en uzun yarılanma süreli izotop ve CIAAW'ın ayırt edilemez saydığı adaylar. PubChem atom kütlesi sütunu karşılaştırma içindir.
 
-| Z | Sembol | Başvuru izotopu | PubChem atom kütlesi |
-|---|---|---|---|
-| 43 | Tc | 97 | 96.90636 |
-| 61 | Pm | 145 | 144.91276 |
-| 84 | Po | 209 | 208.98243 |
-| 85 | At | 210 | 209.98715 |
-| 86 | Rn | 222 | 222.01758 |
-| 87 | Fr | 223 | 223.01973 |
-| 88 | Ra | 226 | 226.02541 |
-| 89 | Ac | 227 | 227.02775 |
-| 93 | Np | 237 | 237.048172 |
-| 94 | Pu | 244 | 244.06420 |
-| 95 | Am | 243 | 243.061380 |
-| 96 | Cm | 247 | 247.07035 |
-| 97 | Bk | 247 | 247.07031 |
-| 98 | Cf | 251 | 251.07959 |
-| 99 | Es | 252 | 252.0830 |
-| 100 | Fm | 257 | 257.09511 |
-| 101 | Md | 258 | 258.09843 |
-| 102 | No | 259 | 259.10100 |
-| 103 | Lr | 266 | 266.120 |
-| 104 | Rf | 267 | 267.122 |
-| 105 | Db | 268 | 268.126 |
-| 106 | Sg | 269 | 269.128 |
-| 107 | Bh | 270 | 270.133 |
-| 108 | Hs | 269 | 269.1336 |
-| 109 | Mt | 277 | 277.154 |
-| 110 | Ds | 282 | 282.166 |
-| 111 | Rg | 282 | 282.169 |
-| 112 | Cn | 285 | 286.179 |
-| 113 | Nh | 286 | 286.182 |
-| 114 | Fl | 290 | 290.192 |
-| 115 | Mc | 290 | 290.196 |
-| 116 | Lv | 293 | 293.205 |
-| 117 | Ts | 294 | 294.211 |
-| 118 | Og | 295 | 295.216 |
+| Z | Sembol | Başvuru izotopu | CIAAW adayları | PubChem atom kütlesi |
+|---|---|---|---|---|
+| 43 | Tc | 97 | 97, 98 | 96.90636 |
+| 61 | Pm | 145 | 145 | 144.91276 |
+| 84 | Po | 209 | 209 | 208.98243 |
+| 85 | At | 210 | 210 | 209.98715 |
+| 86 | Rn | 222 | 222 | 222.01758 |
+| 87 | Fr | 223 | 223 | 223.01973 |
+| 88 | Ra | 226 | 226 | 226.02541 |
+| 89 | Ac | 227 | 227 | 227.02775 |
+| 93 | Np | 237 | 237 | 237.048172 |
+| 94 | Pu | 244 | 244 | 244.06420 |
+| 95 | Am | 243 | 243 | 243.061380 |
+| 96 | Cm | 247 | 247 | 247.07035 |
+| 97 | Bk | 247 | 247 | 247.07031 |
+| 98 | Cf | 251 | 251 | 251.07959 |
+| 99 | Es | 252 | 252 | 252.0830 |
+| 100 | Fm | 257 | 257 | 257.09511 |
+| 101 | Md | 258 | 258 | 258.09843 |
+| 102 | No | 259 | 259 | 259.10100 |
+| 103 | Lr | 266 | 262, 264, 266 | 266.120 |
+| 104 | Rf | 267 | 267 | 267.122 |
+| 105 | Db | 268 | 268 | 268.126 |
+| 106 | Sg | 269 | 267, 269 | 269.128 |
+| 107 | Bh | 270 | 270, 274 | 270.133 |
+| 108 | Hs | 271 | 269, 270, 271 | 269.1336 |
+| 109 | Mt | 276 | 276, 278 | 277.154 |
+| 110 | Ds | 282 | 281, 282 | 282.166 |
+| 111 | Rg | 282 | 282 | 282.169 |
+| 112 | Cn | 286 | 285, 286, 287 | 286.179 |
+| 113 | Nh | 286 | 285, 286, 290 | 286.182 |
+| 114 | Fl | 291 | 289, 290, 291 | 290.192 |
+| 115 | Mc | 286 | 286 | 290.196 |
+| 116 | Lv | 293 | 291, 292, 293 | 293.205 |
+| 117 | Ts | 294 | 294 | 294.211 |
+| 118 | Og | 295 | 295 | 295.216 |
 
 ## 7. Benzerlik haritası
 
@@ -488,12 +494,18 @@ CIAAW standart atom kütlesi vermeyen elementler; en uzun yarılanma süreli izo
 
 ## 9. Doğrulanamayan kaynaklar ve açık noktalar
 
-- Polonyumun kategori istisnası kullanıcı kararıdır; Vernon (2013, J. Chem. Educ. 90, 1703) metni ücretli erişim nedeniyle doğrulanamadı.
-- Helyumun 1 atm'de katılaşmadığını belirten açık bir kaynak bulunamadı; erime noktası "tanımsız" yerine "ölçülmemiş".
+- Yarı metal sınırı altı elementle çizilir: B, Si, Ge, As, Sb, Te. Polonyumun geçiş sonrası metal istisnası kullanıcı kararıdır; Vernon (2013, J. Chem. Educ. 90, 1703) metni ücretli erişim nedeniyle doğrulanamadı. 12. grup elementleri (Zn, Cd, Hg, Cn) PubChem sınıflandırmasıyla geçiş metali grubundadır.
+- Helyumun standart basınçtaki (101,325 kPa) erime noktası `mendeleev` açıklamasına dayanarak `absent/undefined` olarak işaretlendi.
 - Süper ağır bayrağı (Z ≥ 104) için IUPAC'ın sayısal bir tanımı bulunamadı; bayrak Red Book 2005 IR-3.5'teki aktinit tanımından (Ac–Lr) türetildi.
-- Kullanıcı kararıyla (2026-12-03), durumu kaynakta belirtilmeyen ve doğrulanamayan şüpheli değerler bastırıldı (bölüm 5).
+- Kullanıcı kararıyla (2026-12-03), durumu kaynakta belirtilmeyen veya güncel ölçümlerle çelişen şüpheli değerler bastırıldı (bölüm 5; R2 düzeltmesiyle Hf/Po/At elektron ilgisi, Po/At/Rn Allen elektronegatifliği, Ac kaynama noktası ve Lu Pauling `1,0` hatası dahil).
+- Pauling elektronegatifliğinde mendeleev (CRC 2014) bazı 6. periyot metallerinde Pauling 1960 değerlerini verir (W 1,7; Au 2,4; Pb 1,8; Tl 1,8), PubChem ise Allred 1961 güncellemesini (W 2,36; Au 2,54; Pb 2,33; Tl 1,62); bu ayrım Yöntem sayfasında açıklanır.
+- Yoğunluk (PubChem) gaz elementler için 0 °C (1 atm, STP), katı ve sıvılar için yaklaşık oda sıcaklığı (20–25 °C) değerlerini verir; mendeleev ise gazlarda 25 °C ideal gaz yoğunluğunu kullanır.
+- Birinci iyonlaşma enerjisinde hidrojenin 12 basamaklı NIST ASD QED sınırı `calculated`, yarı ampirik köşeli parantezli değerler (Pr, Pa, Fm, Md, Sg, Bh, Hs) `estimated` olarak etiketlenir; Yöntem sayfasında açıklanır.
+- Kovalent yarıçapta (Cordero 2008) mendeleev, karbonun hibritlenme değerleri (sp³/sp²/sp → 73 pm) ile mangan, demir ve kobaltın düşük/yüksek spin değerlerinin aritmetik ortalamasını saklar.
+- Benzerlik haritasındaki `magpie.csv` (CBFV/ElementEmbeddings) eksik özellikleri medyan/sabit değerlerle doldurur (ör. He ve Fr erime sıcaklığı 1211,4 K; He, Ne, Ar, Rn elektronegatifliği 1,63); `mat2vec.csv` ise İngilizce kelime çakışmalarından (In, As, At, I, C, K) ve süper ağır seyrekliğinden (Og) etkilenir. Bu dosyalar ekranda özellik değeri olarak gösterilmez; Yöntem sayfasında belgelenir.
 - Magpie ve Mat2Vec dosyaları lisanssız ara depo CBFV'den gelir; ElementEmbeddings'in MIT lisansıyla kullanılır (kullanıcı kararı).
-- Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; R2 örneklemesiyle denetlenmelidir.
+- Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
+- Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
 Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `iupac-pt`, `iupac-redbook-2005`, `meb-kimya10`, `tdk-gts`, `tubitak-bt-poster`.
 

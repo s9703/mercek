@@ -1,11 +1,25 @@
 {
   "files": [
     {
+      "bytes": 18489,
+      "name": "abridged-atomic-weights.htm",
+      "sha256": "f9e9554471749c55a624aec55151922470a7f4104c62811eb194fed9731b907d",
+      "stored": true,
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm"
+    },
+    {
       "bytes": 21501,
       "name": "atomic-weights.htm",
       "sha256": "b48282594b1fb01eee3cbc9d469ce5e3483b628157ea1b09ede33e3476895cf2",
       "stored": true,
       "url": "https://www.ciaaw.org/atomic-weights.htm"
+    },
+    {
+      "bytes": 11429,
+      "name": "radioactive-elements.htm",
+      "sha256": "19d2865c242e595f4673d4efc6ac387f6717075e4f5bb2fb36c9930e8fa168ae",
+      "stored": true,
+      "url": "https://www.ciaaw.org/radioactive-elements.htm"
     }
   ],
   "id": "ciaaw",

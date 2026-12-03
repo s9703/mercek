@@ -7,11 +7,14 @@ pipeline/curated/ altındaki dosyalardan gelir.
 
 from __future__ import annotations
 
+import re
 import sys
 from typing import Any
 
 from mercek_pipeline import econf
 from mercek_pipeline.inputs import (
+    ciaaw_atomic_weights,
+    ciaaw_radioactive_isotopes,
     ciaaw_standard_weights,
     mendeleev_elements,
     mendeleev_query,
@@ -49,6 +52,19 @@ YEAR = 365.2422 * 86400.0
 YEAR_PREFIX = {"": 1.0, "k": 1e3, "M": 1e6, "G": 1e9, "T": 1e12, "P": 1e15, "E": 1e18, "Z": 1e21, "Y": 1e24}
 
 
+CIAAW_HALF_LIFE_RE = re.compile(r"^(\d+(?:\.\d+)?)(?:\([^)]+\))?\s*(Ma|ka|a|d|h|min|s|ms)$")
+CIAAW_UNITS = {
+    "ms": 1e-3,
+    "s": 1.0,
+    "min": 60.0,
+    "h": 3600.0,
+    "d": 86400.0,
+    "a": YEAR,
+    "ka": 1e3 * YEAR,
+    "Ma": 1e6 * YEAR,
+}
+
+
 def half_life_seconds(value: float, unit: str) -> float:
     if unit in SECONDS:
         return value * SECONDS[unit]
@@ -57,31 +73,58 @@ def half_life_seconds(value: float, unit: str) -> float:
     raise ValueError(f"Bilinmeyen yarılanma süresi birimi: {unit!r}")
 
 
+def ciaaw_half_life_seconds(text: str) -> float:
+    m = CIAAW_HALF_LIFE_RE.fullmatch(text.strip())
+    if not m:
+        raise ValueError(f"Beklenmeyen CIAAW yarılanma süresi biçimi: {text!r}")
+    return float(m.group(1)) * CIAAW_UNITS[m.group(2)]
+
+
 def noble_core(symbol: str) -> econf.Occupancy:
     rows = {r["Symbol"]: r for r in pubchem_rows().values()}
     core, valence = econf.parse(rows[symbol]["ElectronConfiguration"], noble_core)
     return econf.expand(core, valence, noble_core)
 
 
-def electron_configuration(z: int, raw: str) -> dict[str, Any]:
-    core, valence = econf.parse(raw, noble_core)
-    full = econf.expand(core, valence, noble_core)
+def mendeleev_noble_core(symbol: str) -> econf.Occupancy:
+    rows = {r["symbol"]: r for r in mendeleev_elements().values()}
+    core, valence = econf.parse(rows[symbol]["electronic_configuration"], mendeleev_noble_core, implicit_one=True)
+    return econf.expand(core, valence, mendeleev_noble_core)
+
+
+def electron_configuration(
+    z: int, raw: str, md_raw: str, overrides: dict[int, dict[str, str]]
+) -> dict[str, Any]:
+    if z in overrides:
+        o = overrides[z]
+        core, valence = econf.parse(md_raw, mendeleev_noble_core, implicit_one=True)
+        full = econf.expand(core, valence, mendeleev_noble_core)
+        shorthand = (f"[{core}] " if core else "") + econf.format_occ(valence)
+        if shorthand != o["shorthand"]:
+            raise ValueError(f"Z={z}: econf_overrides {o['shorthand']!r} bekliyor, mendeleev {shorthand!r} diyor.")
+        status = "calculated" if z >= SUPERHEAVY_MIN_Z else o["status"]
+        note = "z_ge_104" if z >= SUPERHEAVY_MIN_Z else (o["note"].strip() or None)
+        source = o["source"]
+    else:
+        core, valence = econf.parse(raw, noble_core)
+        full = econf.expand(core, valence, noble_core)
+        if z >= SUPERHEAVY_MIN_Z:
+            status, note = "calculated", "z_ge_104"
+        elif any(mark in raw for mark in econf.ANNOTATIONS):
+            status, note = "calculated", "predicted"
+        else:
+            status, note = "measured", None
+        shorthand = (f"[{core}] " if core else "") + econf.format_occ(valence)
+        source = "pubchem"
     if econf.electron_count(full) != z:
         raise ValueError(f"Z={z}: dizilimdeki elektron sayısı {econf.electron_count(full)}")
-    if z >= SUPERHEAVY_MIN_Z:
-        status, note = "calculated", "z_ge_104"
-    elif any(mark in raw for mark in econf.ANNOTATIONS):
-        status, note = "calculated", "predicted"
-    else:
-        status, note = "measured", None
-    shorthand = (f"[{core}] " if core else "") + econf.format_occ(valence)
     return {
         "shorthand": shorthand,
         "full": econf.format_occ(full),
         "subshells": [{"n": n, "l": l, "electrons": full[(n, l)]} for n, l in econf.ordered(full)],
         "status": status,
         "note": note,
-        "source": "pubchem",
+        "source": source,
     }
 
 
@@ -96,24 +139,21 @@ def category(z: int, raw: str, overrides: dict[int, dict[str, str]]) -> dict[str
     return result
 
 
-def discovery(raw: str) -> dict[str, Any]:
-    if raw == "Ancient":
-        return {"year": None, "ancient": True, "source": "pubchem"}
-    if not raw.isdigit():
-        raise ValueError(f"Beklenmeyen keşif yılı: {raw!r}")
-    return {"year": int(raw), "ancient": False, "source": "pubchem"}
+def discovery(year: int | None) -> dict[str, Any]:
+    if year is None:
+        return {"year": None, "ancient": True, "source": "mendeleev"}
+    return {"year": int(year), "ancient": False, "source": "mendeleev"}
 
 
 def reference_isotope(z: int) -> dict[str, Any]:
-    rows = mendeleev_query(
-        "SELECT mass_number, half_life, half_life_unit FROM isotopes "
-        "WHERE atomic_number = ? AND half_life IS NOT NULL AND half_life_unit IS NOT NULL",
-        (z,),
-    )
-    if not rows:
-        raise ValueError(f"Z={z}: yarılanma süresi bilinen izotop yok.")
-    best = max(rows, key=lambda r: (half_life_seconds(r["half_life"], r["half_life_unit"]), -r["mass_number"]))
-    return {"mass_number": best["mass_number"], "basis": "longest_half_life", "source": "mendeleev"}
+    entries = ciaaw_radioactive_isotopes()[z]
+    best_a, _ = max(entries, key=lambda item: (ciaaw_half_life_seconds(item[1]), -item[0]))
+    return {
+        "mass_number": best_a,
+        "candidates": [a for a, _ in entries],
+        "basis": "ciaaw_radioactive_elements_2026",
+        "source": "ciaaw",
+    }
 
 
 # ---------------------------------------------------------------- özellik değerleri
@@ -164,10 +204,12 @@ def first_ionization() -> dict[int, Any]:
     return {r["atomic_number"]: r for r in mendeleev_query("SELECT * FROM ionizationenergies WHERE ion_charge = 0")}
 
 
-def raw_value(prop: str, z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any) -> tuple[float | None, str]:
+def raw_value(
+    prop: str, z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any, ciaaw_mass: float | None
+) -> tuple[float | None, str]:
     """Birincil kaynaktaki ham değer ve varsayılan durum (K1b.3–4)."""
     if prop == "atomic_mass":
-        return md["atomic_weight"], "measured"
+        return ciaaw_mass, "measured"
     if prop == "atomic_radius":
         return md["atomic_radius_rahm"], "calculated"  # K2: hesaplanmış serbest atom yarıçapı
     if prop == "covalent_radius":
@@ -192,21 +234,21 @@ def raw_value(prop: str, z: int, md: Any, pc: dict[str, str], phase: Any, ie: An
 
 
 def property_values(
-    z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any, has_standard_weight: bool,
+    z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any, ciaaw_mass: float | None, has_standard_weight: bool,
     overrides: dict[tuple[int, str], dict[str, str]], reasons: dict[tuple[int, str], dict[str, str]],
 ) -> tuple[dict[str, Value], list[dict[str, Any]]]:
     values: dict[str, Value] = {}
     suppressed: list[dict[str, Any]] = []
     for p in PROPERTIES:
-        raw, status = raw_value(p.id, z, md, pc, phase, ie)
+        raw, status = raw_value(p.id, z, md, pc, phase, ie, ciaaw_mass)
         if isinstance(raw, float):
             raw = clean_float(raw)
         source = p.primary
         if p.id == "atomic_mass" and not has_standard_weight:
             # Standart atom kütlesi yok (CIAAW); başvuru izotopu ayrı alanda (K1).
             values[p.id] = absent("ciaaw", "undefined", p.unit)
-            if raw is not None:
-                suppressed.append({"z": z, "property": p.id, "raw": raw, "basis": "ciaaw"})
+            if md["atomic_weight"] is not None:
+                suppressed.append({"z": z, "property": p.id, "raw": clean_float(float(md["atomic_weight"])), "basis": "ciaaw"})
             continue
         if (z, p.id) in reasons:
             r = reasons[(z, p.id)]
@@ -261,8 +303,10 @@ def build() -> list[dict[str, Any]]:
     pubchem = pubchem_rows()
     mendeleev = mendeleev_elements()
     ciaaw = ciaaw_standard_weights()
+    ciaaw_masses = ciaaw_atomic_weights()
     names = {int(r["z"]): r for r in read_curated_csv("names_tr.csv")}
     overrides = {int(r["z"]): r for r in read_curated_csv("category_overrides.csv")}
+    econf_overrides = {int(r["z"]): r for r in read_curated_csv("econf_overrides.csv")}
     status_overrides = load_curated_index("status_overrides.csv")
     absent_reasons = load_curated_index("absent_reasons.csv")
     phases = phase_rows()
@@ -277,7 +321,7 @@ def build() -> list[dict[str, Any]]:
         name = names[z]["ad_tr"].strip() or None
         has_standard_weight = ciaaw[z] is not None
         values, suppressed = property_values(
-            z, md, pc, phases.get(z), ies.get(z), has_standard_weight, status_overrides, absent_reasons
+            z, md, pc, phases.get(z), ies.get(z), ciaaw_masses[z], has_standard_weight, status_overrides, absent_reasons
         )
         SUPPRESSED.extend(suppressed)
         elements.append(
@@ -288,11 +332,11 @@ def build() -> list[dict[str, Any]]:
                 "period": md["period"],
                 "group": None if z in GROUPLESS else md["group_id"],
                 "block": block(z),
-                "electron_configuration": electron_configuration(z, pc["ElectronConfiguration"]),
+                "electron_configuration": electron_configuration(z, pc["ElectronConfiguration"], md["electronic_configuration"], econf_overrides),
                 "category": category(z, pc["GroupBlock"], overrides),
                 "superheavy": z >= SUPERHEAVY_MIN_Z,
                 "sublimes": sublimes(phases.get(z)),
-                "discovery": discovery(pc["YearDiscovered"]),
+                "discovery": discovery(md["discovery_year"]),
                 "standard_atomic_weight": {"exists": has_standard_weight, "source": "ciaaw"},
                 "reference_isotope": None if has_standard_weight else reference_isotope(z),
                 "sources": {

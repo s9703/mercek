@@ -3,7 +3,7 @@
     "claims": [
       {
         "id": "melting_point_relativistic",
-        "locator": "Özet ve sonuç (PTMC ile TI birleşik tahmini)",
+        "locator": "Sonuç (PTMC ile TI birleşik tahmini; ana özette ≈325 K)",
         "match": "final estimate of 325±15 K",
         "status": "calculated",
         "uncertainty": 15,
@@ -21,7 +21,7 @@
       },
       {
         "id": "boiling_point_relativistic",
-        "locator": "Özet ve sonuç",
+        "locator": "Grafik özet ve sonuç",
         "match": "450±10 K",
         "status": "calculated",
         "uncertainty": 10,
@@ -39,10 +39,10 @@
     "claims": [
       {
         "id": "band_gap_solid",
-        "locator": "Özet",
-        "match": "7.1 eV and 1.5 eV for the unknown solids of Rn and Og",
+        "locator": "Özet (1,5 eV) ve sonuç (1,5±0,6 eV)",
+        "match": "1.5±0.6 eV",
         "status": "calculated",
-        "uncertainty": null,
+        "uncertainty": 0.6,
         "unit": "eV",
         "value": 1.5
       }

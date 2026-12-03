@@ -47,3 +47,9 @@ def test_excluded_cards_have_reasons() -> None:
 def test_no_prose_in_output() -> None:
     for card in OUT:
         assert set(card) == {"id", "z", "source_id", "doi", "verified_on", "claims"}
+
+
+def test_og_semiconductor_includes_uncertainty() -> None:
+    card = next(c for c in OUT if c["id"] == "og_semiconductor")
+    (claim,) = card["claims"]
+    assert claim["value"] == 1.5 and claim["uncertainty"] == 0.6 and claim["match"] == "1.5±0.6 eV"

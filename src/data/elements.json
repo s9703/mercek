@@ -8,7 +8,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1766
     },
     "electron_configuration": {
@@ -31,7 +31,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 1.008
@@ -141,8 +141,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1868
+      "source": "mendeleev",
+      "year": 1895
     },
     "electron_configuration": {
       "full": "1s2",
@@ -164,7 +164,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 4.002602
@@ -226,7 +226,7 @@
         "value": 24.587389011
       },
       "melting_point": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "K",
@@ -274,7 +274,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1817
     },
     "electron_configuration": {
@@ -302,7 +302,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 6.94
@@ -412,7 +412,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1798
     },
     "electron_configuration": {
@@ -440,7 +440,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 9.0121831
@@ -550,7 +550,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1808
     },
     "electron_configuration": {
@@ -583,7 +583,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 10.81
@@ -693,7 +693,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -726,7 +726,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 12.011
@@ -836,7 +836,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1772
     },
     "electron_configuration": {
@@ -869,7 +869,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 14.007
@@ -979,7 +979,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1774
     },
     "electron_configuration": {
@@ -1012,7 +1012,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 15.999
@@ -1122,8 +1122,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1670
+      "source": "mendeleev",
+      "year": 1886
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p5",
@@ -1155,10 +1155,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 18.998403163
+        "value": 18.998403162
       },
       "atomic_radius": {
         "note": null,
@@ -1265,7 +1265,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1898
     },
     "electron_configuration": {
@@ -1298,7 +1298,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 20.1797
@@ -1332,7 +1332,7 @@
         "value": 0.0008999
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -1408,7 +1408,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1807
     },
     "electron_configuration": {
@@ -1446,7 +1446,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 22.98976928
@@ -1556,7 +1556,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1808
     },
     "electron_configuration": {
@@ -1594,7 +1594,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 24.305
@@ -1628,7 +1628,7 @@
         "value": 1.74
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -1703,9 +1703,9 @@
       "source": "pubchem"
     },
     "discovery": {
-      "ancient": true,
-      "source": "pubchem",
-      "year": null
+      "ancient": false,
+      "source": "mendeleev",
+      "year": 1825
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p1",
@@ -1747,10 +1747,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 26.9815385
+        "value": 26.9815384
       },
       "atomic_radius": {
         "note": null,
@@ -1857,8 +1857,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1854
+      "source": "mendeleev",
+      "year": 1824
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p2",
@@ -1900,7 +1900,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 28.085
@@ -2010,7 +2010,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1669
     },
     "electron_configuration": {
@@ -2053,7 +2053,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 30.973761998
@@ -2163,7 +2163,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -2206,7 +2206,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 32.06
@@ -2316,7 +2316,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1774
     },
     "electron_configuration": {
@@ -2359,7 +2359,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 35.45
@@ -2469,7 +2469,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1894
     },
     "electron_configuration": {
@@ -2512,10 +2512,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 39.948
+        "value": 39.95
       },
       "atomic_radius": {
         "note": null,
@@ -2622,7 +2622,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1807
     },
     "electron_configuration": {
@@ -2670,7 +2670,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 39.0983
@@ -2779,9 +2779,9 @@
       "source": "pubchem"
     },
     "discovery": {
-      "ancient": true,
-      "source": "pubchem",
-      "year": null
+      "ancient": false,
+      "source": "mendeleev",
+      "year": 1808
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 4s2",
@@ -2828,7 +2828,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 40.078
@@ -2938,7 +2938,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1879
     },
     "electron_configuration": {
@@ -2991,10 +2991,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 44.955908
+        "value": 44.955907
       },
       "atomic_radius": {
         "note": null,
@@ -3101,7 +3101,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1791
     },
     "electron_configuration": {
@@ -3154,7 +3154,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 47.867
@@ -3264,8 +3264,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1801
+      "source": "mendeleev",
+      "year": 1830
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d3 4s2",
@@ -3317,7 +3317,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 50.9415
@@ -3427,7 +3427,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1797
     },
     "electron_configuration": {
@@ -3480,7 +3480,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 51.9961
@@ -3590,7 +3590,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1774
     },
     "electron_configuration": {
@@ -3643,10 +3643,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 54.938044
+        "value": 54.938043
       },
       "atomic_radius": {
         "note": null,
@@ -3677,7 +3677,7 @@
         "value": 7.3
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -3753,7 +3753,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -3806,7 +3806,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 55.845
@@ -3916,8 +3916,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1735
+      "source": "mendeleev",
+      "year": 1739
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d7 4s2",
@@ -3969,7 +3969,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 58.933194
@@ -4079,7 +4079,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1751
     },
     "electron_configuration": {
@@ -4132,7 +4132,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 58.6934
@@ -4242,7 +4242,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -4295,7 +4295,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 63.546
@@ -4404,9 +4404,9 @@
       "source": "pubchem"
     },
     "discovery": {
-      "ancient": false,
-      "source": "pubchem",
-      "year": 1746
+      "ancient": true,
+      "source": "mendeleev",
+      "year": null
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2",
@@ -4458,7 +4458,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 65.38
@@ -4492,7 +4492,7 @@
         "value": 7.134
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -4568,7 +4568,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1875
     },
     "electron_configuration": {
@@ -4626,7 +4626,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 69.723
@@ -4736,7 +4736,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1886
     },
     "electron_configuration": {
@@ -4794,7 +4794,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 72.63
@@ -4904,7 +4904,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -4962,7 +4962,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 74.921595
@@ -5072,8 +5072,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1817
+      "source": "mendeleev",
+      "year": 1818
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p4",
@@ -5130,7 +5130,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 78.971
@@ -5240,7 +5240,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1826
     },
     "electron_configuration": {
@@ -5298,7 +5298,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 79.904
@@ -5408,7 +5408,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1898
     },
     "electron_configuration": {
@@ -5466,7 +5466,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 83.798
@@ -5500,7 +5500,7 @@
         "value": 0.003733
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -5576,7 +5576,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1861
     },
     "electron_configuration": {
@@ -5639,7 +5639,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 85.4678
@@ -5749,7 +5749,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1790
     },
     "electron_configuration": {
@@ -5812,7 +5812,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 87.62
@@ -5922,8 +5922,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1794
+      "source": "mendeleev",
+      "year": 1789
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d1 5s2",
@@ -5990,10 +5990,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 88.90584
+        "value": 88.905838
       },
       "atomic_radius": {
         "note": null,
@@ -6100,7 +6100,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1789
     },
     "electron_configuration": {
@@ -6168,10 +6168,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 91.224
+        "value": 91.222
       },
       "atomic_radius": {
         "note": null,
@@ -6278,7 +6278,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1801
     },
     "electron_configuration": {
@@ -6346,7 +6346,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 92.90637
@@ -6456,7 +6456,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1778
     },
     "electron_configuration": {
@@ -6524,7 +6524,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 95.95
@@ -6634,7 +6634,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1937
     },
     "electron_configuration": {
@@ -6779,9 +6779,13 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        97,
+        98
+      ],
       "mass_number": 97,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -6816,8 +6820,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1827
+      "source": "mendeleev",
+      "year": 1844
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d7 5s1",
@@ -6884,7 +6888,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 101.07
@@ -6994,7 +6998,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1803
     },
     "electron_configuration": {
@@ -7062,10 +7066,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 102.9055
+        "value": 102.90549
       },
       "atomic_radius": {
         "note": null,
@@ -7172,7 +7176,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1803
     },
     "electron_configuration": {
@@ -7235,7 +7239,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 106.42
@@ -7345,7 +7349,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -7413,7 +7417,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 107.8682
@@ -7523,7 +7527,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1817
     },
     "electron_configuration": {
@@ -7591,7 +7595,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 112.414
@@ -7625,7 +7629,7 @@
         "value": 8.69
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -7701,7 +7705,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1863
     },
     "electron_configuration": {
@@ -7774,7 +7778,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 114.818
@@ -7884,7 +7888,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -7957,7 +7961,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 118.71
@@ -8067,7 +8071,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -8140,7 +8144,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 121.76
@@ -8250,7 +8254,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1782
     },
     "electron_configuration": {
@@ -8323,7 +8327,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 127.6
@@ -8433,7 +8437,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1811
     },
     "electron_configuration": {
@@ -8506,7 +8510,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 126.90447
@@ -8616,7 +8620,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1898
     },
     "electron_configuration": {
@@ -8689,7 +8693,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 131.293
@@ -8799,7 +8803,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1860
     },
     "electron_configuration": {
@@ -8877,7 +8881,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 132.90545196
@@ -8987,7 +8991,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1808
     },
     "electron_configuration": {
@@ -9065,7 +9069,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 137.327
@@ -9175,7 +9179,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1839
     },
     "electron_configuration": {
@@ -9258,7 +9262,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 138.90547
@@ -9368,7 +9372,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1803
     },
     "electron_configuration": {
@@ -9456,7 +9460,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 140.116
@@ -9566,7 +9570,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1885
     },
     "electron_configuration": {
@@ -9649,7 +9653,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 140.90766
@@ -9759,8 +9763,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1885
+      "source": "mendeleev",
+      "year": 1925
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f4 5s2 5p6 6s2",
@@ -9842,7 +9846,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 144.242
@@ -9952,7 +9956,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1945
     },
     "electron_configuration": {
@@ -10112,9 +10116,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        145
+      ],
       "mass_number": 145,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -10149,7 +10156,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1879
     },
     "electron_configuration": {
@@ -10232,7 +10239,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 150.36
@@ -10342,7 +10349,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1901
     },
     "electron_configuration": {
@@ -10425,7 +10432,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 151.964
@@ -10535,7 +10542,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1880
     },
     "electron_configuration": {
@@ -10623,10 +10630,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 157.25
+        "value": 157.249
       },
       "atomic_radius": {
         "note": null,
@@ -10733,7 +10740,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1843
     },
     "electron_configuration": {
@@ -10816,10 +10823,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 158.92535
+        "value": 158.925354
       },
       "atomic_radius": {
         "note": null,
@@ -10926,7 +10933,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1886
     },
     "electron_configuration": {
@@ -11009,7 +11016,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 162.5
@@ -11119,7 +11126,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1878
     },
     "electron_configuration": {
@@ -11202,10 +11209,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 164.93033
+        "value": 164.930329
       },
       "atomic_radius": {
         "note": null,
@@ -11312,7 +11319,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1843
     },
     "electron_configuration": {
@@ -11395,7 +11402,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 167.259
@@ -11505,7 +11512,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1879
     },
     "electron_configuration": {
@@ -11588,10 +11595,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 168.93422
+        "value": 168.934219
       },
       "atomic_radius": {
         "note": null,
@@ -11698,7 +11705,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1878
     },
     "electron_configuration": {
@@ -11781,7 +11788,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 173.045
@@ -11891,7 +11898,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1907
     },
     "electron_configuration": {
@@ -11979,10 +11986,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 174.9668
+        "value": 174.96669
       },
       "atomic_radius": {
         "note": null,
@@ -12027,11 +12034,11 @@
         "value": 6.455
       },
       "en_pauling": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": null,
-        "value": 1.0
+        "value": null
       },
       "ionization_energy_1": {
         "note": null,
@@ -12089,7 +12096,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1923
     },
     "electron_configuration": {
@@ -12177,10 +12184,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 178.49
+        "value": 178.486
       },
       "atomic_radius": {
         "note": null,
@@ -12211,11 +12218,11 @@
         "value": 13.3
       },
       "electron_affinity": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 0.014
+        "value": null
       },
       "en_allen": {
         "note": null,
@@ -12287,7 +12294,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1802
     },
     "electron_configuration": {
@@ -12375,7 +12382,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 180.94788
@@ -12485,7 +12492,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1783
     },
     "electron_configuration": {
@@ -12573,7 +12580,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 183.84
@@ -12683,7 +12690,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1925
     },
     "electron_configuration": {
@@ -12771,7 +12778,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 186.207
@@ -12881,8 +12888,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1803
+      "source": "mendeleev",
+      "year": 1804
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d6 6s2",
@@ -12969,7 +12976,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 190.23
@@ -13079,8 +13086,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1803
+      "source": "mendeleev",
+      "year": 1804
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d7 6s2",
@@ -13167,7 +13174,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 192.217
@@ -13277,7 +13284,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1735
     },
     "electron_configuration": {
@@ -13365,7 +13372,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 195.084
@@ -13475,7 +13482,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -13563,10 +13570,10 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
-        "value": 196.966569
+        "value": 196.96657
       },
       "atomic_radius": {
         "note": null,
@@ -13673,7 +13680,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -13761,7 +13768,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 200.592
@@ -13795,7 +13802,7 @@
         "value": 13.5336
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
@@ -13871,7 +13878,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1861
     },
     "electron_configuration": {
@@ -13964,7 +13971,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 204.38
@@ -14074,7 +14081,7 @@
     },
     "discovery": {
       "ancient": true,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": null
     },
     "electron_configuration": {
@@ -14167,7 +14174,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 207.2
@@ -14276,9 +14283,9 @@
       "source": "pubchem"
     },
     "discovery": {
-      "ancient": false,
-      "source": "pubchem",
-      "year": 1753
+      "ancient": true,
+      "source": "mendeleev",
+      "year": null
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 6s2 6p3",
@@ -14370,7 +14377,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 208.9804
@@ -14483,7 +14490,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1898
     },
     "electron_configuration": {
@@ -14610,18 +14617,18 @@
         "value": 9.32
       },
       "electron_affinity": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 1.9
+        "value": null
       },
       "en_allen": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 13.0
+        "value": null
       },
       "en_pauling": {
         "note": "unknown",
@@ -14653,9 +14660,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        209
+      ],
       "mass_number": 209,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -14690,7 +14700,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1940
     },
     "electron_configuration": {
@@ -14817,18 +14827,18 @@
         "value": 7.0
       },
       "electron_affinity": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 2.8
+        "value": null
       },
       "en_allen": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 14.1
+        "value": null
       },
       "en_pauling": {
         "note": "unknown",
@@ -14860,9 +14870,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        210
+      ],
       "mass_number": 210,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -14897,8 +14910,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1900
+      "source": "mendeleev",
+      "year": 1898
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 6s2 6p6",
@@ -15024,18 +15037,18 @@
         "value": 0.00973
       },
       "electron_affinity": {
-        "note": "not_measured",
+        "note": "undefined",
         "source": "mendeleev",
         "status": "absent",
         "unit": "eV",
         "value": null
       },
       "en_allen": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "eV",
-        "value": 15.4
+        "value": null
       },
       "en_pauling": {
         "note": "not_measured",
@@ -15067,9 +15080,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        222
+      ],
       "mass_number": 222,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -15104,7 +15120,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1939
     },
     "electron_configuration": {
@@ -15279,9 +15295,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        223
+      ],
       "mass_number": 223,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -15316,7 +15335,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1898
     },
     "electron_configuration": {
@@ -15491,9 +15510,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        226
+      ],
       "mass_number": 226,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -15528,7 +15550,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1899
     },
     "electron_configuration": {
@@ -15644,11 +15666,11 @@
         "value": 293.0
       },
       "boiling_point": {
-        "note": null,
+        "note": "unknown",
         "source": "mendeleev",
-        "status": "measured",
+        "status": "absent",
         "unit": "K",
-        "value": 3473.15
+        "value": null
       },
       "covalent_radius": {
         "note": "unknown",
@@ -15708,9 +15730,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        227
+      ],
       "mass_number": 227,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -15745,7 +15770,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1828
     },
     "electron_configuration": {
@@ -15848,7 +15873,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 232.0377
@@ -15958,8 +15983,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1913
+      "source": "mendeleev",
+      "year": 1917
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f2 6s2 6p6 6d1 7s2",
@@ -16066,7 +16091,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 231.03588
@@ -16176,7 +16201,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1789
     },
     "electron_configuration": {
@@ -16284,7 +16309,7 @@
     "properties": {
       "atomic_mass": {
         "note": null,
-        "source": "mendeleev",
+        "source": "ciaaw",
         "status": "measured",
         "unit": null,
         "value": 238.02891
@@ -16394,7 +16419,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1940
     },
     "electron_configuration": {
@@ -16579,9 +16604,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        237
+      ],
       "mass_number": 237,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -16616,7 +16644,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1940
     },
     "electron_configuration": {
@@ -16796,9 +16824,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        244
+      ],
       "mass_number": 244,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -16833,8 +16864,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1944
+      "source": "mendeleev",
+      "year": 1945
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f7 6s2 6p6 7s2",
@@ -17013,9 +17044,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        243
+      ],
       "mass_number": 243,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -17050,7 +17084,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1944
     },
     "electron_configuration": {
@@ -17235,9 +17269,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        247
+      ],
       "mass_number": 247,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -17272,7 +17309,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1949
     },
     "electron_configuration": {
@@ -17452,9 +17489,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        247
+      ],
       "mass_number": 247,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -17489,7 +17529,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1950
     },
     "electron_configuration": {
@@ -17669,9 +17709,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        251
+      ],
       "mass_number": 251,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -17706,7 +17749,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1952
     },
     "electron_configuration": {
@@ -17886,9 +17929,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        252
+      ],
       "mass_number": 252,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -17923,8 +17969,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1952
+      "source": "mendeleev",
+      "year": 1953
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f12 6s2 6p6 7s2",
@@ -18103,9 +18149,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        257
+      ],
       "mass_number": 257,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -18140,7 +18189,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1955
     },
     "electron_configuration": {
@@ -18320,9 +18369,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        258
+      ],
       "mass_number": 258,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -18357,7 +18409,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1957
     },
     "electron_configuration": {
@@ -18537,9 +18589,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        259
+      ],
       "mass_number": 259,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -18574,14 +18629,14 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1961
     },
     "electron_configuration": {
-      "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d1 7s2",
+      "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 7s2 7p1",
       "note": null,
-      "shorthand": "[Rn] 5f14 6d1 7s2",
-      "source": "pubchem",
+      "shorthand": "[Rn] 5f14 7s2 7p1",
+      "source": "mendeleev",
       "status": "measured",
       "subshells": [
         {
@@ -18665,13 +18720,13 @@
           "n": 6
         },
         {
-          "electrons": 1,
-          "l": 2,
-          "n": 6
-        },
-        {
           "electrons": 2,
           "l": 0,
+          "n": 7
+        },
+        {
+          "electrons": 1,
+          "l": 1,
           "n": 7
         }
       ]
@@ -18759,9 +18814,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        262,
+        264,
+        266
+      ],
       "mass_number": 266,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -18796,8 +18856,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1964
+      "source": "mendeleev",
+      "year": 1969
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d2 7s2",
@@ -18981,9 +19041,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        267
+      ],
       "mass_number": 267,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -19017,8 +19080,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 1967
+      "source": "mendeleev",
+      "year": 1970
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d3 7s2",
@@ -19202,9 +19265,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        268
+      ],
       "mass_number": 268,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -19239,7 +19305,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1974
     },
     "electron_configuration": {
@@ -19424,9 +19490,13 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        267,
+        269
+      ],
       "mass_number": 269,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -19461,7 +19531,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1976
     },
     "electron_configuration": {
@@ -19646,9 +19716,13 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        270,
+        274
+      ],
       "mass_number": 270,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -19683,7 +19757,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1984
     },
     "electron_configuration": {
@@ -19868,9 +19942,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
-      "mass_number": 269,
-      "source": "mendeleev"
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        269,
+        270,
+        271
+      ],
+      "mass_number": 271,
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -19905,7 +19984,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1982
     },
     "electron_configuration": {
@@ -20090,9 +20169,13 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
-      "mass_number": 277,
-      "source": "mendeleev"
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        276,
+        278
+      ],
+      "mass_number": 276,
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -20127,7 +20210,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1994
     },
     "electron_configuration": {
@@ -20312,9 +20395,13 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        281,
+        282
+      ],
       "mass_number": 282,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -20349,7 +20436,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1994
     },
     "electron_configuration": {
@@ -20534,9 +20621,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        282
+      ],
       "mass_number": 282,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -20571,7 +20661,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1996
     },
     "electron_configuration": {
@@ -20756,9 +20846,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
-      "mass_number": 285,
-      "source": "mendeleev"
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        285,
+        286,
+        287
+      ],
+      "mass_number": 286,
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -20793,8 +20888,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 2004
+      "source": "mendeleev",
+      "year": 2015
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d10 7s2 7p1",
@@ -20983,9 +21078,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        285,
+        286,
+        290
+      ],
       "mass_number": 286,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -21019,7 +21119,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 1998
     },
     "electron_configuration": {
@@ -21209,9 +21309,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
-      "mass_number": 290,
-      "source": "mendeleev"
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        289,
+        290,
+        291
+      ],
+      "mass_number": 291,
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -21245,7 +21350,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 2003
     },
     "electron_configuration": {
@@ -21435,9 +21540,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
-      "mass_number": 290,
-      "source": "mendeleev"
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        286
+      ],
+      "mass_number": 286,
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -21471,7 +21579,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 2000
     },
     "electron_configuration": {
@@ -21661,9 +21769,14 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        291,
+        292,
+        293
+      ],
       "mass_number": 293,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -21697,7 +21810,7 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
+      "source": "mendeleev",
       "year": 2010
     },
     "electron_configuration": {
@@ -21887,9 +22000,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        294
+      ],
       "mass_number": 294,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",
@@ -21924,8 +22040,8 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "pubchem",
-      "year": 2006
+      "source": "mendeleev",
+      "year": 2002
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d10 7s2 7p6",
@@ -22114,9 +22230,12 @@
       }
     },
     "reference_isotope": {
-      "basis": "longest_half_life",
+      "basis": "ciaaw_radioactive_elements_2026",
+      "candidates": [
+        295
+      ],
       "mass_number": 295,
-      "source": "mendeleev"
+      "source": "ciaaw"
     },
     "sources": {
       "block": "derived:madelung",

@@ -14,7 +14,7 @@ from mercek_pipeline.paths import DATA_DIR
 from mercek_pipeline.properties import PROPERTIES
 
 CROSS_CHECK = {
-    "atomic_mass": "pubchem",
+    "atomic_mass": "mendeleev",
     "covalent_radius": "mendeleev",  # Pyykkö 2009 (covalent_radius_pyykko)
     "en_pauling": "pubchem",
     "ionization_energy_1": "pubchem",
