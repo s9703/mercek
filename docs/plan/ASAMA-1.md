@@ -250,7 +250,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - `pipeline/curated/sources.json` (lisans ve atıf bilgileri); `iupac_group3.json`.
   - `KAYNAKLAR.md`: CIAAW satırı eklenir; "Doğrulandı" sütunu doldurulur.
   - Lisansı belirsiz kaynak çıkarsa durulur ve kullanıcıya sorulur.
-- [ ] **G1b: Ortak modül ve kaynak kaydı.**
+- [x] **G1b: Ortak modül ve kaynak kaydı.** (2026-12-03)
   - Ortak modül `pipeline/mercek_pipeline/` (JSON yazımı, değer şeması, doğrulayıcı).
   - `build_00_sources.py` → `src/data/sources.json`. mendeleev için paket sürümü ve `elements.db`'nin sha256'sı.
   - Test: sha256 eşleşiyor; her kaynakta lisans, URL ve sürüm veya tarih var; "kontrol edilecek" diye bırakılmış lisans yok.

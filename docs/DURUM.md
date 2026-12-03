@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0 ve G1a tamam (2026-12-03). **Sıradaki görev: G1b** (ortak modül `pipeline/mercek_pipeline/`, `build_00_sources.py` → `src/data/sources.json`). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0, G1a ve G1b tamam (2026-12-03). **Sıradaki görev: G2** (Türkçe element adları; iki yayımlanmış kaynak gerekir, erişilemezse kullanıcıdan istenir). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -63,7 +63,7 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - **impeccable sadeleştirmesi (2026-12-03):** Tarayıcı köprüsü kayıtları (`NativeMessagingHosts/style.impeccable.browser.json`; Chromium, Chrome, Edge, Brave) silindi; `~/.impeccable/` yerinde bırakıldı. `.claude/agents/` altından `impeccable-documenter`, `impeccable-asset-producer` ve `impeccable-manual-edit-applier` alt ajanları silindi: `DESIGN.md` dosyasını yeniden yazabiliyor, raster görsel üretiyor ve canlı tarayıcı düzenlemesine dayanıyorlardı; bu projede kullanılmıyorlar. `impeccable-finish-reviewer` ve `impeccable-motion-reviewer` kaldı. Kancanın çalıştığı aynı gün doğrulandı (oturum başında ve düzenleme sonrasında yanıt veriyor).
 - **impeccable `init` / `document` komutları çalıştırılmamalı:** bu komutlar `PRODUCT.md` ve `DESIGN.md` yazar; bizim belgelerimiz zaten var ve bağlayıcıdır.
 - `npm run check:slop` kaynak dosyaları yalnızca kalıp kurallarıyla tarar; kontrast ve küçük yazı gibi kurallar için çalışan sayfa taranmalıdır: `npx impeccable detect http://localhost:5173`.
-- `npm run data` şimdilik yalnızca `pipeline/build_*.py` betiklerini arar; henüz betik yok (Aşama 1).
+- `npm run data` `pipeline/build_*.py` betiklerini ad sırasıyla çalıştırır; şu an `build_00_sources.py` var. Betikler ortak modülü (`pipeline/mercek_pipeline/`: yollar, deterministik JSON, §4.2 değer şeması, sha256 doğrulamalı kaynak okuma) kullanır. Ham dosya okunmadan önce sha256'sı manifestle karşılaştırılır; uymazsa veri hattı durur.
 - Git kimliği yalnızca bu depo için ayarlandı (genel ayar değiştirilmedi).
 - **Kaynak anlık görüntüleri (G1a):** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları.
 - **G7 ve R2 için not:** `magpie.csv` bazı boşlukları doldurulmuş değerlerle içeriyor gibi görünüyor (ör. helyum için elektronegatiflik 1,63 ve erime sıcaklığı 1211,4). Bu dosya yalnızca benzerlik haritası için kullanılır, ekranda değer olarak gösterilmez; yine de Yöntem sayfasında ve R2'de değerlendirilmeli.

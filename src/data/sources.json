@@ -1,0 +1,166 @@
+[
+  {
+    "attribution_required": true,
+    "citation": "IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW), Standard Atomic Weights, www.ciaaw.org.",
+    "files": [
+      {
+        "name": "atomic-weights.htm",
+        "sha256": "b48282594b1fb01eee3cbc9d469ce5e3483b628157ea1b09ede33e3476895cf2",
+        "stored": true,
+        "url": "https://www.ciaaw.org/atomic-weights.htm"
+      }
+    ],
+    "id": "ciaaw",
+    "license": "Açık lisans yok (© CIAAW); olgusal veri",
+    "license_note": "Yalnızca hangi elementlerin standart atom kütlesi olduğunu belirlemek için kullanılır. Kullanıcı kararı (2026-12-03): atıfla kullanılır.",
+    "license_url": "https://www.ciaaw.org/atomic-weights.htm",
+    "name": "CIAAW Standard Atomic Weights (2024 tablosu)",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://www.ciaaw.org/atomic-weights.htm",
+    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_on": "2026-12-03",
+    "version": "2024 (\"Atomic Weights 2021\" raporuna dayanır; Gd, Lu ve Zr 2024'te güncellendi)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Onwuli, A. ve ark. (2023), Digital Discovery — ElementEmbeddings.",
+    "files": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "0228f086b504e2f12b8e6ba4bab8216f09f747cdb84a3f6b9dbbcabb937a51ba",
+        "stored": true,
+        "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/LICENSE.md"
+      },
+      {
+        "name": "README.md",
+        "sha256": "e79bc1e5aefb36ce9957203a8b99b16c5d5c7e4c0f1cf2b54579880ddf28496a",
+        "stored": true,
+        "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/README.md"
+      },
+      {
+        "name": "magpie.csv",
+        "sha256": "402782379c950c10865b07c4e3044fe6a20c841aef6ffe81bcb912e0bf8de41d",
+        "stored": true,
+        "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/magpie.csv"
+      },
+      {
+        "name": "mat2vec.csv",
+        "sha256": "5dcde1a0fe13040af99dbcb7b3d73eb022ffd085e7f598dce70844d0af83b137",
+        "stored": true,
+        "url": "https://raw.githubusercontent.com/WMD-group/ElementEmbeddings/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/src/elementembeddings/data/element_representations/mat2vec.csv"
+      }
+    ],
+    "id": "elementembeddings",
+    "license": "MIT",
+    "license_note": "Dosyalar ElementEmbeddings'in MIT lisansıyla kullanılır (kullanıcı kararı, 2026-12-03). Her iki dosya ara depo olarak Kaaiian/CBFV'den alınmıştır; CBFV deposunda lisans dosyası yoktur. Magpie'nin özgün deposu (bitbucket.org/wolverton/magpie) artık erişilebilir değildir. Mat2Vec'in özgün deposu (materialsintelligence/mat2vec) MIT'dir. Bu durum Yöntem sayfasında belirtilir.",
+    "license_url": "https://github.com/WMD-group/ElementEmbeddings/blob/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7/LICENSE.md",
+    "name": "ElementEmbeddings (WMD-group): magpie.csv ve mat2vec.csv",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [
+      {
+        "citation": "Ward, L., Agrawal, A., Choudhary, A., Wolverton, C. (2016). A general-purpose machine learning framework for predicting properties of inorganic materials. npj Computational Materials 2, 16028.",
+        "license": null,
+        "name": "Magpie",
+        "note": "Özgün depo erişilemez.",
+        "url": "https://www.nature.com/articles/npjcompumats201628"
+      },
+      {
+        "citation": "Tshitoyan, V. ve ark. (2019). Unsupervised word embeddings capture latent knowledge from materials science literature. Nature 571, 95–98.",
+        "license": "MIT",
+        "name": "Mat2Vec",
+        "url": "https://github.com/materialsintelligence/mat2vec"
+      },
+      {
+        "license": null,
+        "name": "CBFV",
+        "note": "Ara depo; lisans dosyası yok (2026-12-03'te kontrol edildi).",
+        "url": "https://github.com/Kaaiian/CBFV"
+      }
+    ],
+    "url": "https://github.com/WMD-group/ElementEmbeddings/tree/5ebc15430ef1ed013b82046bf96ef5e7a133dcd7",
+    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_on": "2026-12-03",
+    "version": "commit 5ebc15430ef1ed013b82046bf96ef5e7a133dcd7 (2026-11-03)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "IUPAC Periodic Table of the Elements, sürüm 4 Mayıs 2022.",
+    "files": [
+      {
+        "name": "IUPAC_Periodic_Table-04May22_CRA.pdf",
+        "sha256": "ef6ca2f6d46554f96e30ad3a60693d6630fe45ad81ce83cb14e508c6cbb7d3b3",
+        "stored": false,
+        "url": "https://iupac.org/wp-content/uploads/2022/07/IUPAC_Periodic_Table-04May22_CRA.pdf"
+      }
+    ],
+    "id": "iupac-pt",
+    "license": "Açık lisans yok (© IUPAC); sayfada 'yours to use' ifadesi",
+    "license_note": "PDF depoya alınmaz; yalnızca URL, sha256 ve 3. grup gösterimi kaydedilir (kullanıcı kararı, 2026-12-03). Bkz. pipeline/curated/iupac_group3.json.",
+    "license_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "name": "IUPAC Periodic Table of the Elements",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_on": "2026-12-03",
+    "version": "2022-05-04"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Mentel, Ł. mendeleev — A Python resource for properties of chemical elements, ions and isotopes. Sürüm 1.4.0.",
+    "files": [
+      {
+        "name": "elements.db",
+        "sha256": "8a6312b57603e22c58ab28005bb8cacfbff721bc859eea8ddc2b784c17ffd717",
+        "stored": true,
+        "url": "https://pypi.org/project/mendeleev/1.4.0/"
+      }
+    ],
+    "id": "mendeleev",
+    "license": "MIT",
+    "license_note": "Paket ve veri deposu (lmmentel/mendeleev-data) MIT. Tek tek değerlerin özgün kaynakları elements.db içindeki propertymetadata tablosunda atıflanır.",
+    "license_url": "https://github.com/lmmentel/mendeleev/blob/master/LICENSE",
+    "name": "mendeleev Python paketi (elements.db)",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [
+      {
+        "license": "MIT",
+        "name": "mendeleev-data",
+        "url": "https://github.com/lmmentel/mendeleev-data"
+      }
+    ],
+    "url": "https://pypi.org/project/mendeleev/1.4.0/",
+    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_on": "2026-12-03",
+    "version": "1.4.0"
+  },
+  {
+    "attribution_required": true,
+    "citation": "PubChem Periodic Table, National Library of Medicine (NLM), National Center for Biotechnology Information.",
+    "files": [
+      {
+        "name": "periodictable.json",
+        "sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+        "stored": true,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON"
+      }
+    ],
+    "id": "pubchem",
+    "license": "NLM kamu malı (ABD hükümeti eseri); açık lisans metni yok",
+    "license_note": "PubChem öğe sayfaları (PUG-View) bu tablonun kaynağını 'PubChem Elements' olarak verip NLM telif sayfasına bağlıyor. NCBI politikası: hükümet tarafından üretilen bilgi kamu malıdır, NLM'ye atıf istenir. Kullanıcı kararı (2026-12-03): atıfla kullanılır.",
+    "license_url": "https://www.nlm.nih.gov/copyright.html",
+    "name": "PubChem Periodic Table (PubChem Elements)",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+    "verified_by": "Claude Code (Opus 5.5), G1a",
+    "verified_on": "2026-12-03",
+    "version": null
+  }
+]
