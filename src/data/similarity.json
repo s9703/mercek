@@ -1,0 +1,1493 @@
+{
+  "magpie": {
+    "box": 0.04,
+    "count": 97,
+    "dimensions": 22,
+    "file": "magpie.csv",
+    "metric": "euclidean",
+    "points": [
+      {
+        "status": "present",
+        "x": 0.5616,
+        "y": 0.5074,
+        "z": 1
+      },
+      {
+        "status": "present",
+        "x": 0.8458,
+        "y": 0.3838,
+        "z": 2
+      },
+      {
+        "status": "present",
+        "x": 0.4821,
+        "y": 0.5391,
+        "z": 3
+      },
+      {
+        "status": "present",
+        "x": 0.6532,
+        "y": 0.5556,
+        "z": 4
+      },
+      {
+        "status": "present",
+        "x": 0.7973,
+        "y": 0.4856,
+        "z": 5
+      },
+      {
+        "status": "present",
+        "x": 0.8375,
+        "y": 0.477,
+        "z": 6
+      },
+      {
+        "status": "present",
+        "x": 0.8996,
+        "y": 0.424,
+        "z": 7
+      },
+      {
+        "status": "present",
+        "x": 0.9578,
+        "y": 0.3438,
+        "z": 8
+      },
+      {
+        "status": "present",
+        "x": 0.9372,
+        "y": 0.3036,
+        "z": 9
+      },
+      {
+        "status": "present",
+        "x": 0.8742,
+        "y": 0.3432,
+        "z": 10
+      },
+      {
+        "status": "present",
+        "x": 0.4212,
+        "y": 0.5589,
+        "z": 11
+      },
+      {
+        "status": "present",
+        "x": 0.5853,
+        "y": 0.5775,
+        "z": 12
+      },
+      {
+        "status": "present",
+        "x": 0.8199,
+        "y": 0.4368,
+        "z": 13
+      },
+      {
+        "status": "present",
+        "x": 0.7797,
+        "y": 0.4454,
+        "z": 14
+      },
+      {
+        "status": "present",
+        "x": 0.8996,
+        "y": 0.3838,
+        "z": 15
+      },
+      {
+        "status": "present",
+        "x": 0.9398,
+        "y": 0.398,
+        "z": 16
+      },
+      {
+        "status": "present",
+        "x": 0.98,
+        "y": 0.384,
+        "z": 17
+      },
+      {
+        "status": "present",
+        "x": 0.897,
+        "y": 0.303,
+        "z": 18
+      },
+      {
+        "status": "present",
+        "x": 0.3855,
+        "y": 0.6042,
+        "z": 19
+      },
+      {
+        "status": "present",
+        "x": 0.4503,
+        "y": 0.6497,
+        "z": 20
+      },
+      {
+        "status": "present",
+        "x": 0.5295,
+        "y": 0.7113,
+        "z": 21
+      },
+      {
+        "status": "present",
+        "x": 0.5781,
+        "y": 0.6739,
+        "z": 22
+      },
+      {
+        "status": "present",
+        "x": 0.6285,
+        "y": 0.7017,
+        "z": 23
+      },
+      {
+        "status": "present",
+        "x": 0.4661,
+        "y": 0.4789,
+        "z": 24
+      },
+      {
+        "status": "present",
+        "x": 0.6759,
+        "y": 0.6475,
+        "z": 25
+      },
+      {
+        "status": "present",
+        "x": 0.6303,
+        "y": 0.636,
+        "z": 26
+      },
+      {
+        "status": "present",
+        "x": 0.6467,
+        "y": 0.5958,
+        "z": 27
+      },
+      {
+        "status": "present",
+        "x": 0.6934,
+        "y": 0.5787,
+        "z": 28
+      },
+      {
+        "status": "present",
+        "x": 0.4732,
+        "y": 0.3985,
+        "z": 29
+      },
+      {
+        "status": "present",
+        "x": 0.6839,
+        "y": 0.4753,
+        "z": 30
+      },
+      {
+        "status": "present",
+        "x": 0.7396,
+        "y": 0.3368,
+        "z": 31
+      },
+      {
+        "status": "present",
+        "x": 0.7304,
+        "y": 0.377,
+        "z": 32
+      },
+      {
+        "status": "present",
+        "x": 0.7798,
+        "y": 0.3458,
+        "z": 33
+      },
+      {
+        "status": "present",
+        "x": 0.8186,
+        "y": 0.2285,
+        "z": 34
+      },
+      {
+        "status": "present",
+        "x": 0.8588,
+        "y": 0.2212,
+        "z": 35
+      },
+      {
+        "status": "present",
+        "x": 0.854,
+        "y": 0.2687,
+        "z": 36
+      },
+      {
+        "status": "present",
+        "x": 0.3453,
+        "y": 0.6286,
+        "z": 37
+      },
+      {
+        "status": "present",
+        "x": 0.2995,
+        "y": 0.6549,
+        "z": 38
+      },
+      {
+        "status": "present",
+        "x": 0.4888,
+        "y": 0.7348,
+        "z": 39
+      },
+      {
+        "status": "present",
+        "x": 0.5697,
+        "y": 0.7329,
+        "z": 40
+      },
+      {
+        "status": "present",
+        "x": 0.4259,
+        "y": 0.4736,
+        "z": 41
+      },
+      {
+        "status": "present",
+        "x": 0.3857,
+        "y": 0.4857,
+        "z": 42
+      },
+      {
+        "status": "present",
+        "x": 0.6687,
+        "y": 0.691,
+        "z": 43
+      },
+      {
+        "status": "present",
+        "x": 0.4796,
+        "y": 0.4387,
+        "z": 44
+      },
+      {
+        "status": "present",
+        "x": 0.3928,
+        "y": 0.4093,
+        "z": 45
+      },
+      {
+        "status": "present",
+        "x": 0.4356,
+        "y": 0.3583,
+        "z": 46
+      },
+      {
+        "status": "present",
+        "x": 0.433,
+        "y": 0.4011,
+        "z": 47
+      },
+      {
+        "status": "present",
+        "x": 0.662,
+        "y": 0.4281,
+        "z": 48
+      },
+      {
+        "status": "present",
+        "x": 0.6994,
+        "y": 0.3273,
+        "z": 49
+      },
+      {
+        "status": "present",
+        "x": 0.7398,
+        "y": 0.2966,
+        "z": 50
+      },
+      {
+        "status": "present",
+        "x": 0.698,
+        "y": 0.2694,
+        "z": 51
+      },
+      {
+        "status": "present",
+        "x": 0.7382,
+        "y": 0.2449,
+        "z": 52
+      },
+      {
+        "status": "present",
+        "x": 0.7839,
+        "y": 0.1883,
+        "z": 53
+      },
+      {
+        "status": "present",
+        "x": 0.7784,
+        "y": 0.2365,
+        "z": 54
+      },
+      {
+        "status": "present",
+        "x": 0.3051,
+        "y": 0.6147,
+        "z": 55
+      },
+      {
+        "status": "present",
+        "x": 0.2557,
+        "y": 0.6563,
+        "z": 56
+      },
+      {
+        "status": "present",
+        "x": 0.36,
+        "y": 0.7563,
+        "z": 57
+      },
+      {
+        "status": "present",
+        "x": 0.1404,
+        "y": 0.8667,
+        "z": 58
+      },
+      {
+        "status": "present",
+        "x": 0.0511,
+        "y": 0.7717,
+        "z": 59
+      },
+      {
+        "status": "present",
+        "x": 0.0913,
+        "y": 0.7585,
+        "z": 60
+      },
+      {
+        "status": "present",
+        "x": 0.1036,
+        "y": 0.7116,
+        "z": 61
+      },
+      {
+        "status": "present",
+        "x": 0.0516,
+        "y": 0.6781,
+        "z": 62
+      },
+      {
+        "status": "present",
+        "x": 0.1438,
+        "y": 0.7078,
+        "z": 63
+      },
+      {
+        "status": "present",
+        "x": 0.1452,
+        "y": 0.8054,
+        "z": 64
+      },
+      {
+        "status": "present",
+        "x": 0.0886,
+        "y": 0.626,
+        "z": 65
+      },
+      {
+        "status": "present",
+        "x": 0.1288,
+        "y": 0.6415,
+        "z": 66
+      },
+      {
+        "status": "present",
+        "x": 0.1482,
+        "y": 0.6013,
+        "z": 67
+      },
+      {
+        "status": "present",
+        "x": 0.1363,
+        "y": 0.5611,
+        "z": 68
+      },
+      {
+        "status": "present",
+        "x": 0.0875,
+        "y": 0.5234,
+        "z": 69
+      },
+      {
+        "status": "present",
+        "x": 0.0961,
+        "y": 0.5636,
+        "z": 70
+      },
+      {
+        "status": "present",
+        "x": 0.1474,
+        "y": 0.4912,
+        "z": 71
+      },
+      {
+        "status": "present",
+        "x": 0.1264,
+        "y": 0.4502,
+        "z": 72
+      },
+      {
+        "status": "present",
+        "x": 0.127,
+        "y": 0.4032,
+        "z": 73
+      },
+      {
+        "status": "present",
+        "x": 0.1672,
+        "y": 0.4184,
+        "z": 74
+      },
+      {
+        "status": "present",
+        "x": 0.1831,
+        "y": 0.3782,
+        "z": 75
+      },
+      {
+        "status": "present",
+        "x": 0.1975,
+        "y": 0.338,
+        "z": 76
+      },
+      {
+        "status": "present",
+        "x": 0.2379,
+        "y": 0.3821,
+        "z": 77
+      },
+      {
+        "status": "present",
+        "x": 0.3374,
+        "y": 0.3675,
+        "z": 78
+      },
+      {
+        "status": "present",
+        "x": 0.372,
+        "y": 0.3243,
+        "z": 79
+      },
+      {
+        "status": "present",
+        "x": 0.5465,
+        "y": 0.1977,
+        "z": 80
+      },
+      {
+        "status": "present",
+        "x": 0.6172,
+        "y": 0.2401,
+        "z": 81
+      },
+      {
+        "status": "present",
+        "x": 0.6228,
+        "y": 0.1999,
+        "z": 82
+      },
+      {
+        "status": "present",
+        "x": 0.5972,
+        "y": 0.1195,
+        "z": 83
+      },
+      {
+        "status": "present",
+        "x": 0.5993,
+        "y": 0.1597,
+        "z": 84
+      },
+      {
+        "status": "present",
+        "x": 0.6395,
+        "y": 0.1413,
+        "z": 85
+      },
+      {
+        "status": "present",
+        "x": 0.6855,
+        "y": 0.1582,
+        "z": 86
+      },
+      {
+        "status": "present",
+        "x": 0.2593,
+        "y": 0.6161,
+        "z": 87
+      },
+      {
+        "status": "present",
+        "x": 0.2155,
+        "y": 0.6635,
+        "z": 88
+      },
+      {
+        "status": "present",
+        "x": 0.2717,
+        "y": 0.732,
+        "z": 89
+      },
+      {
+        "status": "present",
+        "x": 0.2518,
+        "y": 0.7722,
+        "z": 90
+      },
+      {
+        "status": "present",
+        "x": 0.0971,
+        "y": 0.8791,
+        "z": 91
+      },
+      {
+        "status": "present",
+        "x": 0.0569,
+        "y": 0.8606,
+        "z": 92
+      },
+      {
+        "status": "present",
+        "x": 0.1029,
+        "y": 0.7987,
+        "z": 93
+      },
+      {
+        "status": "present",
+        "x": 0.02,
+        "y": 0.7315,
+        "z": 94
+      },
+      {
+        "status": "present",
+        "x": 0.0627,
+        "y": 0.7183,
+        "z": 95
+      },
+      {
+        "status": "present",
+        "x": 0.1002,
+        "y": 0.8389,
+        "z": 96
+      },
+      {
+        "status": "present",
+        "x": 0.0484,
+        "y": 0.6379,
+        "z": 97
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 98
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 99
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 100
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 101
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 102
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 103
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 104
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 105
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 106
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 107
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 108
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 109
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 110
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 111
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 112
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 113
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 114
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 115
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 116
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 117
+      },
+      {
+        "reason": "not_in_source",
+        "status": "absent",
+        "x": null,
+        "y": null,
+        "z": 118
+      }
+    ],
+    "preprocessing": "z-score (her özellik, vektörü olan elementler üzerinden)",
+    "resolution": {
+      "max_displacement": 0.0375,
+      "mean_displacement": 0.0069,
+      "rounds": 77
+    },
+    "source": "elementembeddings",
+    "umap": {
+      "init": "spectral",
+      "metric": "euclidean",
+      "min_dist": 0.3,
+      "n_components": 2,
+      "n_epochs": 500,
+      "n_neighbors": 15,
+      "random_state": 42,
+      "transform_seed": 42,
+      "umap_learn": "0.6.0"
+    }
+  },
+  "mat2vec": {
+    "box": 0.04,
+    "count": 118,
+    "dimensions": 200,
+    "file": "mat2vec.csv",
+    "metric": "cosine",
+    "points": [
+      {
+        "status": "present",
+        "x": 0.6031,
+        "y": 0.0689,
+        "z": 1
+      },
+      {
+        "status": "present",
+        "x": 0.73,
+        "y": 0.02,
+        "z": 2
+      },
+      {
+        "status": "present",
+        "x": 0.4364,
+        "y": 0.4833,
+        "z": 3
+      },
+      {
+        "status": "present",
+        "x": 0.2893,
+        "y": 0.3893,
+        "z": 4
+      },
+      {
+        "status": "present",
+        "x": 0.4304,
+        "y": 0.2617,
+        "z": 5
+      },
+      {
+        "status": "present",
+        "x": 0.5266,
+        "y": 0.186,
+        "z": 6
+      },
+      {
+        "status": "present",
+        "x": 0.5408,
+        "y": 0.0699,
+        "z": 7
+      },
+      {
+        "status": "present",
+        "x": 0.5395,
+        "y": 0.0297,
+        "z": 8
+      },
+      {
+        "status": "present",
+        "x": 0.4621,
+        "y": 0.0699,
+        "z": 9
+      },
+      {
+        "status": "present",
+        "x": 0.8236,
+        "y": 0.0463,
+        "z": 10
+      },
+      {
+        "status": "present",
+        "x": 0.4873,
+        "y": 0.43,
+        "z": 11
+      },
+      {
+        "status": "present",
+        "x": 0.3303,
+        "y": 0.4071,
+        "z": 12
+      },
+      {
+        "status": "present",
+        "x": 0.2416,
+        "y": 0.3784,
+        "z": 13
+      },
+      {
+        "status": "present",
+        "x": 0.2626,
+        "y": 0.3256,
+        "z": 14
+      },
+      {
+        "status": "present",
+        "x": 0.4632,
+        "y": 0.3019,
+        "z": 15
+      },
+      {
+        "status": "present",
+        "x": 0.484,
+        "y": 0.1136,
+        "z": 16
+      },
+      {
+        "status": "present",
+        "x": 0.4131,
+        "y": 0.0632,
+        "z": 17
+      },
+      {
+        "status": "present",
+        "x": 0.6796,
+        "y": 0.0407,
+        "z": 18
+      },
+      {
+        "status": "present",
+        "x": 0.591,
+        "y": 0.2512,
+        "z": 19
+      },
+      {
+        "status": "present",
+        "x": 0.4471,
+        "y": 0.4245,
+        "z": 20
+      },
+      {
+        "status": "present",
+        "x": 0.4845,
+        "y": 0.6754,
+        "z": 21
+      },
+      {
+        "status": "present",
+        "x": 0.3237,
+        "y": 0.5308,
+        "z": 22
+      },
+      {
+        "status": "present",
+        "x": 0.4572,
+        "y": 0.2215,
+        "z": 23
+      },
+      {
+        "status": "present",
+        "x": 0.2391,
+        "y": 0.5186,
+        "z": 24
+      },
+      {
+        "status": "present",
+        "x": 0.1676,
+        "y": 0.4044,
+        "z": 25
+      },
+      {
+        "status": "present",
+        "x": 0.2119,
+        "y": 0.4609,
+        "z": 26
+      },
+      {
+        "status": "present",
+        "x": 0.1614,
+        "y": 0.5329,
+        "z": 27
+      },
+      {
+        "status": "present",
+        "x": 0.1409,
+        "y": 0.4927,
+        "z": 28
+      },
+      {
+        "status": "present",
+        "x": 0.111,
+        "y": 0.4181,
+        "z": 29
+      },
+      {
+        "status": "present",
+        "x": 0.1411,
+        "y": 0.3531,
+        "z": 30
+      },
+      {
+        "status": "present",
+        "x": 0.1908,
+        "y": 0.2974,
+        "z": 31
+      },
+      {
+        "status": "present",
+        "x": 0.2022,
+        "y": 0.2409,
+        "z": 32
+      },
+      {
+        "status": "present",
+        "x": 0.2689,
+        "y": 0.219,
+        "z": 33
+      },
+      {
+        "status": "present",
+        "x": 0.1794,
+        "y": 0.1696,
+        "z": 34
+      },
+      {
+        "status": "present",
+        "x": 0.314,
+        "y": 0.0954,
+        "z": 35
+      },
+      {
+        "status": "present",
+        "x": 0.8282,
+        "y": 0.0865,
+        "z": 36
+      },
+      {
+        "status": "present",
+        "x": 0.555,
+        "y": 0.4386,
+        "z": 37
+      },
+      {
+        "status": "present",
+        "x": 0.5061,
+        "y": 0.539,
+        "z": 38
+      },
+      {
+        "status": "present",
+        "x": 0.4912,
+        "y": 0.7837,
+        "z": 39
+      },
+      {
+        "status": "present",
+        "x": 0.4206,
+        "y": 0.6031,
+        "z": 40
+      },
+      {
+        "status": "present",
+        "x": 0.3582,
+        "y": 0.5914,
+        "z": 41
+      },
+      {
+        "status": "present",
+        "x": 0.2628,
+        "y": 0.5937,
+        "z": 42
+      },
+      {
+        "status": "present",
+        "x": 0.6184,
+        "y": 0.3019,
+        "z": 43
+      },
+      {
+        "status": "present",
+        "x": 0.1402,
+        "y": 0.6755,
+        "z": 44
+      },
+      {
+        "status": "present",
+        "x": 0.1239,
+        "y": 0.7237,
+        "z": 45
+      },
+      {
+        "status": "present",
+        "x": 0.0803,
+        "y": 0.6421,
+        "z": 46
+      },
+      {
+        "status": "present",
+        "x": 0.0538,
+        "y": 0.4962,
+        "z": 47
+      },
+      {
+        "status": "present",
+        "x": 0.0763,
+        "y": 0.2472,
+        "z": 48
+      },
+      {
+        "status": "present",
+        "x": 0.3344,
+        "y": 0.2262,
+        "z": 49
+      },
+      {
+        "status": "present",
+        "x": 0.1046,
+        "y": 0.3054,
+        "z": 50
+      },
+      {
+        "status": "present",
+        "x": 0.162,
+        "y": 0.2223,
+        "z": 51
+      },
+      {
+        "status": "present",
+        "x": 0.1545,
+        "y": 0.1294,
+        "z": 52
+      },
+      {
+        "status": "present",
+        "x": 0.409,
+        "y": 0.1495,
+        "z": 53
+      },
+      {
+        "status": "present",
+        "x": 0.7834,
+        "y": 0.034,
+        "z": 54
+      },
+      {
+        "status": "present",
+        "x": 0.5292,
+        "y": 0.3794,
+        "z": 55
+      },
+      {
+        "status": "present",
+        "x": 0.4766,
+        "y": 0.4702,
+        "z": 56
+      },
+      {
+        "status": "present",
+        "x": 0.5502,
+        "y": 0.7729,
+        "z": 57
+      },
+      {
+        "status": "present",
+        "x": 0.5904,
+        "y": 0.8024,
+        "z": 58
+      },
+      {
+        "status": "present",
+        "x": 0.6306,
+        "y": 0.7994,
+        "z": 59
+      },
+      {
+        "status": "present",
+        "x": 0.5701,
+        "y": 0.8718,
+        "z": 60
+      },
+      {
+        "status": "present",
+        "x": 0.7173,
+        "y": 0.7448,
+        "z": 61
+      },
+      {
+        "status": "present",
+        "x": 0.5299,
+        "y": 0.8601,
+        "z": 62
+      },
+      {
+        "status": "present",
+        "x": 0.635,
+        "y": 0.8674,
+        "z": 63
+      },
+      {
+        "status": "present",
+        "x": 0.5444,
+        "y": 0.8199,
+        "z": 64
+      },
+      {
+        "status": "present",
+        "x": 0.6017,
+        "y": 0.9207,
+        "z": 65
+      },
+      {
+        "status": "present",
+        "x": 0.5213,
+        "y": 0.9154,
+        "z": 66
+      },
+      {
+        "status": "present",
+        "x": 0.5615,
+        "y": 0.9432,
+        "z": 67
+      },
+      {
+        "status": "present",
+        "x": 0.6048,
+        "y": 0.9609,
+        "z": 68
+      },
+      {
+        "status": "present",
+        "x": 0.6452,
+        "y": 0.98,
+        "z": 69
+      },
+      {
+        "status": "present",
+        "x": 0.6419,
+        "y": 0.9181,
+        "z": 70
+      },
+      {
+        "status": "present",
+        "x": 0.4643,
+        "y": 0.8554,
+        "z": 71
+      },
+      {
+        "status": "present",
+        "x": 0.4026,
+        "y": 0.6761,
+        "z": 72
+      },
+      {
+        "status": "present",
+        "x": 0.3294,
+        "y": 0.632,
+        "z": 73
+      },
+      {
+        "status": "present",
+        "x": 0.3144,
+        "y": 0.571,
+        "z": 74
+      },
+      {
+        "status": "present",
+        "x": 0.2949,
+        "y": 0.6998,
+        "z": 75
+      },
+      {
+        "status": "present",
+        "x": 0.2368,
+        "y": 0.7204,
+        "z": 76
+      },
+      {
+        "status": "present",
+        "x": 0.1641,
+        "y": 0.7157,
+        "z": 77
+      },
+      {
+        "status": "present",
+        "x": 0.0931,
+        "y": 0.6823,
+        "z": 78
+      },
+      {
+        "status": "present",
+        "x": 0.0751,
+        "y": 0.5791,
+        "z": 79
+      },
+      {
+        "status": "present",
+        "x": 0.0696,
+        "y": 0.1814,
+        "z": 80
+      },
+      {
+        "status": "present",
+        "x": 0.1274,
+        "y": 0.1778,
+        "z": 81
+      },
+      {
+        "status": "present",
+        "x": 0.0644,
+        "y": 0.2874,
+        "z": 82
+      },
+      {
+        "status": "present",
+        "x": 0.1218,
+        "y": 0.2368,
+        "z": 83
+      },
+      {
+        "status": "present",
+        "x": 0.6866,
+        "y": 0.395,
+        "z": 84
+      },
+      {
+        "status": "present",
+        "x": 0.5668,
+        "y": 0.1978,
+        "z": 85
+      },
+      {
+        "status": "present",
+        "x": 0.7588,
+        "y": 0.2099,
+        "z": 86
+      },
+      {
+        "status": "present",
+        "x": 0.8416,
+        "y": 0.2034,
+        "z": 87
+      },
+      {
+        "status": "present",
+        "x": 0.7747,
+        "y": 0.1697,
+        "z": 88
+      },
+      {
+        "status": "present",
+        "x": 0.6918,
+        "y": 0.7002,
+        "z": 89
+      },
+      {
+        "status": "present",
+        "x": 0.6409,
+        "y": 0.5256,
+        "z": 90
+      },
+      {
+        "status": "present",
+        "x": 0.6462,
+        "y": 0.134,
+        "z": 91
+      },
+      {
+        "status": "present",
+        "x": 0.6811,
+        "y": 0.5494,
+        "z": 92
+      },
+      {
+        "status": "present",
+        "x": 0.7174,
+        "y": 0.63,
+        "z": 93
+      },
+      {
+        "status": "present",
+        "x": 0.7174,
+        "y": 0.5898,
+        "z": 94
+      },
+      {
+        "status": "present",
+        "x": 0.7576,
+        "y": 0.6525,
+        "z": 95
+      },
+      {
+        "status": "present",
+        "x": 0.7978,
+        "y": 0.6732,
+        "z": 96
+      },
+      {
+        "status": "present",
+        "x": 0.8268,
+        "y": 0.4888,
+        "z": 97
+      },
+      {
+        "status": "present",
+        "x": 0.838,
+        "y": 0.6794,
+        "z": 98
+      },
+      {
+        "status": "present",
+        "x": 0.796,
+        "y": 0.2501,
+        "z": 99
+      },
+      {
+        "status": "present",
+        "x": 0.7736,
+        "y": 0.5403,
+        "z": 100
+      },
+      {
+        "status": "present",
+        "x": 0.7981,
+        "y": 0.4403,
+        "z": 101
+      },
+      {
+        "status": "present",
+        "x": 0.5508,
+        "y": 0.262,
+        "z": 102
+      },
+      {
+        "status": "present",
+        "x": 0.8777,
+        "y": 0.1348,
+        "z": 103
+      },
+      {
+        "status": "present",
+        "x": 0.7339,
+        "y": 0.1378,
+        "z": 104
+      },
+      {
+        "status": "present",
+        "x": 0.765,
+        "y": 0.351,
+        "z": 105
+      },
+      {
+        "status": "present",
+        "x": 0.5242,
+        "y": 0.1332,
+        "z": 106
+      },
+      {
+        "status": "present",
+        "x": 0.7579,
+        "y": 0.4464,
+        "z": 107
+      },
+      {
+        "status": "present",
+        "x": 0.7057,
+        "y": 0.2039,
+        "z": 108
+      },
+      {
+        "status": "present",
+        "x": 0.6762,
+        "y": 0.4739,
+        "z": 109
+      },
+      {
+        "status": "present",
+        "x": 0.7298,
+        "y": 0.3108,
+        "z": 110
+      },
+      {
+        "status": "present",
+        "x": 0.8336,
+        "y": 0.1267,
+        "z": 111
+      },
+      {
+        "status": "present",
+        "x": 0.9462,
+        "y": 0.207,
+        "z": 112
+      },
+      {
+        "status": "present",
+        "x": 0.8958,
+        "y": 0.175,
+        "z": 113
+      },
+      {
+        "status": "present",
+        "x": 0.924,
+        "y": 0.2882,
+        "z": 114
+      },
+      {
+        "status": "present",
+        "x": 0.8517,
+        "y": 0.3174,
+        "z": 115
+      },
+      {
+        "status": "present",
+        "x": 0.8818,
+        "y": 0.2258,
+        "z": 116
+      },
+      {
+        "status": "present",
+        "x": 0.6335,
+        "y": 0.2114,
+        "z": 117
+      },
+      {
+        "status": "present",
+        "x": 0.2827,
+        "y": 0.4914,
+        "z": 118
+      }
+    ],
+    "preprocessing": "ham vektörler",
+    "resolution": {
+      "max_displacement": 0.0181,
+      "mean_displacement": 0.0037,
+      "rounds": 24
+    },
+    "source": "elementembeddings",
+    "umap": {
+      "init": "spectral",
+      "metric": "cosine",
+      "min_dist": 0.3,
+      "n_components": 2,
+      "n_epochs": 500,
+      "n_neighbors": 15,
+      "random_state": 42,
+      "transform_seed": 42,
+      "umap_learn": "0.6.0"
+    }
+  }
+}

@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0–G6 tamam (2026-12-03). **Sıradaki görev: G7** (benzerlik haritası). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0–G7 tamam (2026-12-03). **Sıradaki görev: G8** (komşuluklar). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -70,3 +70,4 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - **Kaynak anlık görüntüleri (G1a):** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları.
 - **G7 ve R2 için not:** `magpie.csv` bazı boşlukları doldurulmuş değerlerle içeriyor gibi görünüyor (ör. helyum için elektronegatiflik 1,63 ve erime sıcaklığı 1211,4). Bu dosya yalnızca benzerlik haritası için kullanılır, ekranda değer olarak gösterilmez; yine de Yöntem sayfasında ve R2'de değerlendirilmeli.
 - **R2 için açık noktalar (G4):** Helyumun erime noktası "tanımsız" yerine "ölçülmemiş" (açık kaynak yok). Kriptonun Pauling değeri birincil kaynakta yok. Astatinin elektron ilgisi (2,8 eV, CRC 2014) varsayılanla "ölçüm" görünüyor; 2020'de ölçülen değerle karşılaştırılmalı. Bastırılan değerler kaynak bulunursa geri alınabilir: `pipeline/curated/absent_reasons.csv`.
+- **Benzerlik haritası:** `npm run data` UMAP nedeniyle yaklaşık 30 saniye sürer; `npm run test:data` belirlenimcilik için haritayı ayrı bir süreçte bir kez daha üretir.
