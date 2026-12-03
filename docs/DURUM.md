@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 0 — Kurulum (tamamlandı, 2026-12-03). Sıradaki: Aşama 1 — Veri hattı (`prompts/01-veri-hatti.md`).
+Aşama 1 — Veri hattı: plan yazıldı (`docs/plan/ASAMA-1.md`, 2026-12-03), R1 plan denetimi bekleniyor (`prompts/R1-plan-elestirisi.md`, rapor `docs/review/ASAMA-1-plan.md`). Sonra B adımı (uygulama, Sonnet 5.5) G0'dan başlar.
 
 ## Tamamlanan aşamalar
 
@@ -19,6 +19,10 @@ Aşama 0 — Kurulum (tamamlandı, 2026-12-03). Sıradaki: Aşama 1 — Veri hat
 - [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — Aşama 2
 - [ ] Font — Aşama 2
 - [ ] Türkçe element adlarındaki kaynak farkları — Aşama 1
+- [ ] `TERIMLER.md`'ye eklenecek yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — Aşama 1, G5
+- [ ] "Reaktif ametaller" teriminin korunması veya "ametaller" yapılması (halojenler ayrı sınıf olduğu için) — Aşama 1
+- [x] Yarı metal sınırı: altı element (B, Si, Ge, As, Sb, Te); Po geçiş sonrası metal — verildi, 2026-12-03
+- [x] 32 sütunlu Klasik düzen yalnızca La–Ac ve Lu–Lr seçenekleriyle — verildi, 2026-12-03
 
 ## Ortam (Aşama 0'da doğrulandı)
 
