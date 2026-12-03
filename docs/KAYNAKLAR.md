@@ -11,6 +11,7 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 | `elementembeddings` | ElementEmbeddings (WMD-group), commit `5ebc154` — Magpie, Mat2Vec vektörleri | Benzerlik haritası | MIT; dosyalar lisanssız ara depo CBFV'den gelir, Magpie'nin özgün deposu erişilemez, Mat2Vec özgün deposu MIT. ElementEmbeddings MIT'iyle ve atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
 | `iupac-pt` | IUPAC Periodic Table of the Elements, 4 Mayıs 2022 sürümü (hâlâ güncel) | 3. grup varsayılan gösterimi | Açık lisans yok (© IUPAC, "yours to use"); PDF depoya alınmaz, yalnızca sha256 ve gözlem kaydı tutulur (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
 | `ciaaw` | CIAAW standart atom kütleleri tablosu, 2024 ("Atomic Weights 2021" raporuna dayanır) | Hangi elementlerin standart atom kütlesi olduğu; başvuru izotopu kuralı | Açık lisans yok (© CIAAW), olgusal veri; atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
+| `iupac-redbook-2005` | IUPAC Nomenclature of Inorganic Chemistry 2005 (Red Book), IR-3.5 | Aktinit tanımı (Ac–Lr); süper ağır bayrağı Z ≥ 104 bundan türetilir (Red Book'ta transaktinit tanımı yok) | Açık lisans yok (© IUPAC); yalnızca atıf, PDF depoya alınmaz | 2026-12-03, Claude Code (G3) |
 
 ## v1 — Görelilik vaka kartları
 

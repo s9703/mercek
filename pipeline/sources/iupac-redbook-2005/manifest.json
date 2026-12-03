@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 4335962,
+      "name": "Red_Book_2005.pdf",
+      "sha256": "3595c86a1b288b82be6d74061315592b89fe3eb17ffa80bb3df3e970e622890f",
+      "stored": false,
+      "url": "https://iupac.org/wp-content/uploads/2016/07/Red_Book_2005.pdf"
+    }
+  ],
+  "id": "iupac-redbook-2005",
+  "retrieved": "2026-12-03",
+  "version": "2005"
+}

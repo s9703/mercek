@@ -259,7 +259,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - Bütün farklar `docs/plan/ASAMA-1-ad-farklari.md` dosyasına tablo olarak yazılır. Kararı bekleyen satırlarda `ad_tr` geçici olarak boş kalır; G3–G10 bu hâlde ilerleyebilir, ama **Aşama 1 kapanışı (C adımı) 118 elementin tamamında `name_tr` dolu olmadan yapılmaz.**
   - Ajan ad üretmez ve çevirmez. Kaynaklara erişemezse kullanıcıdan ister.
   - Test: 118 satır; Z benzersiz; her satırda kaynak var; 104 kararı verilmişse `ad_tr == "Rutherfordiyum"` (`TERIMLER.md` §1), boşsa test kapanış kontrolünde başarısız olur; 113, 115, 117 ve 118 `TERIMLER.md` ile aynı.
-- [ ] **G3: Element kimliği.**
+- [x] **G3: Element kimliği.** (2026-12-03; Po istisnasının dayanağı kullanıcı kararı, Vernon 2013 metni doğrulanamadı; süper ağır bayrağı Red Book IR-3.5 aktinit tanımından türetildi)
   - `build_10_elements.py` (kimlik kısmı) ve `madelung.py` (Madelung sırası, blok).
   - Alanlar: Z, sembol, `name_tr` (kararı bekleyenlerde `null`), periyot, grup, blok, elektron dizilimi (K1 şeması), kategori (`category_overrides.csv` ile Po), `superheavy`, `discovery`, `reference_isotope` (CIAAW anlık görüntüsünden).
   - Test: 118 element, Z 1–118 benzersiz; PubChem ile mendeleev sembolleri aynı; kategori sayıları; Po `post_transition_metal`; antik elementlerde `year: null` ve `ancient: true`; elektron diziliminde "predicted" veya başka İngilizce metin kalmamış; `full` ile `subshells` tutarlı; Z ≥ 104 dizilimi `measured` değil; standart atom kütlesi olan elementler CIAAW listesiyle birebir aynı.

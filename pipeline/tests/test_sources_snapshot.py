@@ -15,7 +15,7 @@ CURATED_DIR = PIPELINE_DIR / "curated"
 
 EXPECTED_SOURCES = {
     "pubchem", "mendeleev", "elementembeddings", "iupac-pt", "ciaaw",
-    "tubitak-bt-poster", "meb-kimya10", "tdk-gts",
+    "tubitak-bt-poster", "meb-kimya10", "tdk-gts", "iupac-redbook-2005",
 }
 
 

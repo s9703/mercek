@@ -111,6 +111,30 @@
   },
   {
     "attribution_required": true,
+    "citation": "IUPAC (2005). Nomenclature of Inorganic Chemistry — IUPAC Recommendations 2005, IR-3.5, s. 51. RSC Publishing.",
+    "files": [
+      {
+        "name": "Red_Book_2005.pdf",
+        "sha256": "3595c86a1b288b82be6d74061315592b89fe3eb17ffa80bb3df3e970e622890f",
+        "stored": false,
+        "url": "https://iupac.org/wp-content/uploads/2016/07/Red_Book_2005.pdf"
+      }
+    ],
+    "id": "iupac-redbook-2005",
+    "license": "Açık lisans yok (© IUPAC)",
+    "license_note": "Yalnızca IR-3.5'teki grup adları ve aktinit tanımı (Ac–Lr) atıflanır; PDF depoya alınmaz. Red Book'ta 'transaktinit' veya 'süper ağır' tanımı yok; 'superheavy' bayrağı (Z ≥ 104) aktinitlerden sonraki elementler olarak bu tanımdan türetilir.",
+    "license_url": "https://iupac.org/",
+    "name": "IUPAC Nomenclature of Inorganic Chemistry — Recommendations 2005 (Red Book)",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://iupac.org/wp-content/uploads/2016/07/Red_Book_2005.pdf",
+    "verified_by": "Claude Code (Opus 5.5), G3",
+    "verified_on": "2026-12-03",
+    "version": "2005"
+  },
+  {
+    "attribution_required": true,
     "citation": "T.C. Millî Eğitim Bakanlığı, Kimya 10. Sınıf Ders Kitabı, s. 288.",
     "files": [
       {

@@ -86,6 +86,17 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         ),
         {"version": "2022-05-04"},
     ),
+    Source(
+        "iupac-redbook-2005",
+        (
+            RemoteFile(
+                "Red_Book_2005.pdf",
+                "https://iupac.org/wp-content/uploads/2016/07/Red_Book_2005.pdf",
+                store=False,
+            ),
+        ),
+        {"version": "2005"},
+    ),
     # Türkçe element adları (G2). Telifli yayınlar: yalnızca adlar alınır, dosyalar depoya girmez.
     Source(
         "tubitak-bt-poster",
