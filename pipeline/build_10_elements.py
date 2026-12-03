@@ -1,6 +1,8 @@
-"""Element kimliği: src/data/elements.json (docs/plan/ASAMA-1.md, K1 kimlik alanları, K3).
+"""Elementler: src/data/elements.json (docs/plan/ASAMA-1.md, K1, K1b, K1c, K3).
 
-Özellik değerleri (§4.2 şeması) G5'te bu dosyaya eklenir.
+Kimlik alanları ve 11 özellik değeri (§4.2 şeması). Bir özellik için tek birincil
+kaynak vardır; birincilde değer yoksa ikincilden doldurulmaz. İstisnalar yalnızca
+pipeline/curated/ altındaki dosyalardan gelir.
 """
 
 from __future__ import annotations
@@ -19,6 +21,8 @@ from mercek_pipeline.inputs import (
 from mercek_pipeline.jsonio import write_json
 from mercek_pipeline.madelung import block
 from mercek_pipeline.paths import DATA_DIR
+from mercek_pipeline.properties import BY_ID, PROPERTIES, PROPERTY_IDS
+from mercek_pipeline.schema import Value, absent, present, validate_value
 
 SUPERHEAVY_MIN_Z = 104  # aktinitlerden (Ac–Lr; IUPAC Red Book 2005, IR-3.5) sonraki elementler
 
@@ -112,12 +116,158 @@ def reference_isotope(z: int) -> dict[str, Any]:
     return {"mass_number": best["mass_number"], "basis": "longest_half_life", "source": "mendeleev"}
 
 
+# ---------------------------------------------------------------- özellik değerleri
+
+NO_BULK = {85, 87} | set(range(100, 119))  # dökme hâlde elde edilmemiş (K1b.6)
+BULK_PROPERTIES = {"density", "melting_point", "boiling_point"}
+
+
+def clean_float(x: float) -> float:
+    """İkili kayan nokta kalıntısını siler (ör. 317.29999999999995 → 317.3).
+
+    Yalnızca en fazla 64 ulp (≈10⁻¹⁴ göreli) uzaklıktaki en kısa ondalık gösterim seçilir; kaynaktaki
+    anlamlı basamaklara dokunulmaz (13.598434599702 olduğu gibi kalır).
+    """
+    import math
+
+    tolerance = 64 * math.ulp(x)
+    for digits in range(0, 16):
+        candidate = round(x, digits)
+        if abs(candidate - x) <= tolerance:
+            return float(candidate)
+    return x
+
+
+def pubchem_number(text: str) -> float | None:
+    text = text.strip()
+    return clean_float(float(text)) if text else None
+
+
+def phase_rows() -> dict[int, Any]:
+    """Her element için seçilmiş tek phasetransitions satırı (K1c)."""
+    rows: dict[int, list[Any]] = {}
+    for r in mendeleev_query("SELECT * FROM phasetransitions ORDER BY atomic_number, id"):
+        rows.setdefault(r["atomic_number"], []).append(r)
+    choices = {int(c["z"]): int(c["row_id"]) for c in read_curated_csv("phase_choices.csv")}
+    chosen = {}
+    for z, rs in rows.items():
+        if len(rs) == 1:
+            chosen[z] = rs[0]
+        elif z in choices:
+            chosen[z] = next(r for r in rs if r["id"] == choices[z])
+        else:
+            raise ValueError(f"Z={z}: birden fazla faz satırı var ama phase_choices.csv'de seçim yok.")
+    return chosen
+
+
+def first_ionization() -> dict[int, Any]:
+    return {r["atomic_number"]: r for r in mendeleev_query("SELECT * FROM ionizationenergies WHERE ion_charge = 0")}
+
+
+def raw_value(prop: str, z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any) -> tuple[float | None, str]:
+    """Birincil kaynaktaki ham değer ve varsayılan durum (K1b.3–4)."""
+    if prop == "atomic_mass":
+        return md["atomic_weight"], "measured"
+    if prop == "atomic_radius":
+        return md["atomic_radius_rahm"], "calculated"  # K2: hesaplanmış serbest atom yarıçapı
+    if prop == "covalent_radius":
+        return md["covalent_radius_cordero"], "measured"
+    if prop in ("en_pauling", "en_allen", "electron_affinity"):
+        return md[prop], "measured"
+    if prop == "mendeleev_number":
+        return md["mendeleev_number"], "calculated"
+    if prop == "ionization_energy_1":
+        if ie is None:
+            return None, "measured"
+        if ie["is_theoretical"]:
+            return ie["ionization_energy"], "calculated"
+        if ie["is_semi_empirical"]:
+            return ie["ionization_energy"], "estimated"
+        return ie["ionization_energy"], "measured"
+    if prop == "density":
+        return pubchem_number(pc["Density"]), "measured"
+    if prop in ("melting_point", "boiling_point"):
+        return (phase[prop] if phase is not None else None), "measured"
+    raise KeyError(prop)
+
+
+def property_values(
+    z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any, has_standard_weight: bool,
+    overrides: dict[tuple[int, str], dict[str, str]], reasons: dict[tuple[int, str], dict[str, str]],
+) -> tuple[dict[str, Value], list[dict[str, Any]]]:
+    values: dict[str, Value] = {}
+    suppressed: list[dict[str, Any]] = []
+    for p in PROPERTIES:
+        raw, status = raw_value(p.id, z, md, pc, phase, ie)
+        if isinstance(raw, float):
+            raw = clean_float(raw)
+        source = p.primary
+        if p.id == "atomic_mass" and not has_standard_weight:
+            # Standart atom kütlesi yok (CIAAW); başvuru izotopu ayrı alanda (K1).
+            values[p.id] = absent("ciaaw", "undefined", p.unit)
+            if raw is not None:
+                suppressed.append({"z": z, "property": p.id, "raw": raw, "basis": "ciaaw"})
+            continue
+        if (z, p.id) in reasons:
+            r = reasons[(z, p.id)]
+            values[p.id] = absent(source, r["note"], p.unit)
+            if raw is not None:
+                suppressed.append({"z": z, "property": p.id, "raw": raw, "basis": r["basis"]})
+            continue
+        if raw is None:
+            values[p.id] = absent(source, "not_measured", p.unit)
+            continue
+        if (z, p.id) in overrides:
+            status = overrides[(z, p.id)]["status"]
+        values[p.id] = present(raw, p.unit, status, source)
+    check_hard_rules(z, values)
+    return values, suppressed
+
+
+def check_hard_rules(z: int, values: dict[str, Value]) -> None:
+    """K1b.6: kaynaklı istisnası olmayan bir ihlal veri hattını durdurur."""
+    for prop, v in values.items():
+        if v["status"] == "absent":
+            if v["value"] is not None:
+                raise ValueError(f"Z={z} {prop}: absent değer dolu.")
+            continue
+        if z in (112, 118) and v["status"] == "measured":
+            raise ValueError(f"Z={z} {prop}: Og ve Cn'de ölçüm olamaz.")
+        if z in NO_BULK and prop in BULK_PROPERTIES and v["status"] == "measured":
+            raise ValueError(f"Z={z} {prop}: dökme hâlde elde edilmemiş elementte ölçüm olamaz.")
+        if z >= 104 and prop == "electron_affinity" and v["status"] == "measured":
+            raise ValueError(f"Z={z}: elektron ilgisi ölçüm olamaz.")
+
+
+def sublimes(phase: Any) -> dict[str, Any]:
+    flag = bool(phase is not None and phase["is_sublimation_point"])
+    return {"value": flag, "source": "mendeleev", "locator": f"phasetransitions id={phase['id']}" if phase is not None else None}
+
+
+def load_curated_index(name: str) -> dict[tuple[int, str], dict[str, str]]:
+    out = {}
+    for r in read_curated_csv(name):
+        key = (int(r["z"]), r["property"])
+        if r["property"] not in PROPERTY_IDS or key in out:
+            raise ValueError(f"{name}: geçersiz veya yinelenen satır {key}")
+        out[key] = r
+    return out
+
+
+SUPPRESSED: list[dict[str, Any]] = []
+
+
 def build() -> list[dict[str, Any]]:
     pubchem = pubchem_rows()
     mendeleev = mendeleev_elements()
     ciaaw = ciaaw_standard_weights()
     names = {int(r["z"]): r for r in read_curated_csv("names_tr.csv")}
     overrides = {int(r["z"]): r for r in read_curated_csv("category_overrides.csv")}
+    status_overrides = load_curated_index("status_overrides.csv")
+    absent_reasons = load_curated_index("absent_reasons.csv")
+    phases = phase_rows()
+    ies = first_ionization()
+    SUPPRESSED.clear()
 
     elements = []
     for z in range(1, 119):
@@ -126,6 +276,10 @@ def build() -> list[dict[str, Any]]:
             raise ValueError(f"Z={z}: semboller eşleşmiyor ({pc['Symbol']}, {md['symbol']}, {names[z]['sembol']}).")
         name = names[z]["ad_tr"].strip() or None
         has_standard_weight = ciaaw[z] is not None
+        values, suppressed = property_values(
+            z, md, pc, phases.get(z), ies.get(z), has_standard_weight, status_overrides, absent_reasons
+        )
+        SUPPRESSED.extend(suppressed)
         elements.append(
             {
                 "z": z,
@@ -137,6 +291,7 @@ def build() -> list[dict[str, Any]]:
                 "electron_configuration": electron_configuration(z, pc["ElectronConfiguration"]),
                 "category": category(z, pc["GroupBlock"], overrides),
                 "superheavy": z >= SUPERHEAVY_MIN_Z,
+                "sublimes": sublimes(phases.get(z)),
                 "discovery": discovery(pc["YearDiscovered"]),
                 "standard_atomic_weight": {"exists": has_standard_weight, "source": "ciaaw"},
                 "reference_isotope": None if has_standard_weight else reference_isotope(z),
@@ -148,7 +303,7 @@ def build() -> list[dict[str, Any]]:
                     "block": "derived:madelung",
                     "superheavy": "iupac-redbook-2005",
                 },
-                "properties": {},
+                "properties": values,
             }
         )
     return elements

@@ -273,7 +273,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - `status_overrides.csv`, `absent_reasons.csv`, `phase_choices.csv`; yeni kaynaklar `KAYNAKLAR.md` ve `curated/sources.json`'a eklenir.
   - Her satır için kaynakta bulunan yer (sayfa, tablo, bölüm) yazılır.
   - Test: her satırın `source_id`'si kayıtlı; `status` ve `note` değerleri geçerli.
-- [ ] **G5: Özellik değerleri ve katalog.**
+- [x] **G5: Özellik değerleri ve katalog.** (2026-12-03; beş yeni terim kullanıcı tarafından onaylandı ve `tr.ts`'e girdi; `run_all.py`'nin ilk betikten sonra durması hatası düzeltildi)
   - `build_10_elements.py`'ye 11 özellik eklenir; K1, K1b ve K1c uygulanır.
   - `properties.json` üretilir.
   - `TERIMLER.md`'de olmayan terimler (kovalent yarıçap, Pauling elektronegatifliği, Allen elektronegatifliği, Mendeleev numarası, keşif yılı) kaynaklarıyla birlikte sözlüğe **öneri** olarak eklenir ve kullanıcı onayı beklenir. `tr.ts`'e yalnızca sözlükte onaylı terimlerin anahtarları (kategoriler ve onaylı özellik adları) eklenir; beş yeni terimin anahtarları onaydan sonra, Aşama 1 kapanışından önce eklenir.

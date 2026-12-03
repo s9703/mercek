@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0–G4 tamam (2026-12-03). **Sıradaki görev: G5** (özellik değerleri ve katalog). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0–G5 tamam (2026-12-03). **Sıradaki görev: G6** (düzenler). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -19,7 +19,7 @@ Aşama 1 — Veri hattı, B adımı (uygulama). G0–G4 tamam (2026-12-03). **S�
 - [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — Aşama 2
 - [ ] Font — Aşama 2
 - [x] Türkçe element adlarındaki kaynak farkları — verildi, 2026-12-03 (`docs/plan/ASAMA-1-ad-farklari.md`; 117 Tennesin, 104 Rutherfordiyum)
-- [ ] `TERIMLER.md`'ye eklenecek yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — Aşama 1, G5
+- [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
 - [ ] Açık erişimli metni olmayan görelilik kartları için alternatif kaynak — Aşama 1, G9 (gerekirse)
@@ -69,4 +69,4 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - Git kimliği yalnızca bu depo için ayarlandı (genel ayar değiştirilmedi).
 - **Kaynak anlık görüntüleri (G1a):** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları.
 - **G7 ve R2 için not:** `magpie.csv` bazı boşlukları doldurulmuş değerlerle içeriyor gibi görünüyor (ör. helyum için elektronegatiflik 1,63 ve erime sıcaklığı 1211,4). Bu dosya yalnızca benzerlik haritası için kullanılır, ekranda değer olarak gösterilmez; yine de Yöntem sayfasında ve R2'de değerlendirilmeli.
-- **R2 için açık noktalar (G4):** Helyumun erime noktası "tanımsız" yerine "ölçülmemiş" (açık kaynak yok). Kriptonun Pauling değeri birincil kaynakta yok. Bastırılan değerler kaynak bulunursa geri alınabilir: `pipeline/curated/absent_reasons.csv`.
+- **R2 için açık noktalar (G4):** Helyumun erime noktası "tanımsız" yerine "ölçülmemiş" (açık kaynak yok). Kriptonun Pauling değeri birincil kaynakta yok. Astatinin elektron ilgisi (2,8 eV, CRC 2014) varsayılanla "ölçüm" görünüyor; 2020'de ölçülen değerle karşılaştırılmalı. Bastırılan değerler kaynak bulunursa geri alınabilir: `pipeline/curated/absent_reasons.csv`.

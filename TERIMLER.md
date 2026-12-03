@@ -32,6 +32,11 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | birinci iyonlaşma enerjisi | | iyonizasyon enerjisi |
 | elektron ilgisi | | elektron afinitesi |
 | atom yarıçapı | | |
+| kovalent yarıçap | Aynı iki atom arasındaki tek kovalent bağın uzunluğunun yarısı. Kaynak: MEB OGM kimya ders materyalleri | |
+| Pauling elektronegatifliği | Pauling'in bağ enerjilerine dayanan ölçeği. Kaynak: MEB Kimya 9 (2026), s. 84'te Pauling ölçeği anlatılır | |
+| Allen elektronegatifliği | Allen'ın değerlik elektronlarının ortalama iyonlaşma enerjisine dayanan ölçeği (eV). Kişi adı + terim kalıbı; yayımlanmış Türkçe karşılık bulunamadı | |
+| Mendeleev numarası | Elementleri benzerliklerine göre tek bir sıraya dizen sayı (Pettifor, Villars). Kişi adı + terim kalıbı | |
+| keşif yılı | Elementin keşfedildiği yıl; antik çağdan bilinenler ayrı işaretlenir | |
 | yoğunluk | | |
 | erime noktası, kaynama noktası | | |
 | izotop, kararlı izotop, radyoaktif izotop | | |
@@ -92,3 +97,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 |---|---|---|
 | 2026-12-03 | Kategori sınıfları PubChem'in 10 sınıfıdır; "halojenler" ayrı sınıf, "bilinmeyen" sınıfı yok. "Reaktif ametaller" terimi halojenler hariç ametaller (H, C, N, O, P, S, Se) için korunur. | Kullanıcı |
 | 2026-12-03 | Element adları: TÜBİTAK posteri ve MEB 10. sınıf kitabı arasındaki 10 farkta TÜBİTAK/TDK yazımı (Neon, Niyobyum, Teknetyum, Neodim, Disprosyum, Lütesyum, Siborgiyum, Metneryum, Flerovyum, Livermoryum); 104 Rutherfordiyum korunur; 117 "Tenesin" yerine iki kaynağın ortak yazımı "Tennesin". | Kullanıcı |
+| 2026-12-03 | Yeni terimler: kovalent yarıçap, Pauling elektronegatifliği, Allen elektronegatifliği, Mendeleev numarası, keşif yılı. | Kullanıcı |

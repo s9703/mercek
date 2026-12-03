@@ -20,7 +20,12 @@ def main() -> int:
         return 0
     for script in scripts:
         print(f"Çalıştırılıyor: {script.name}")
-        runpy.run_path(str(script), run_name="__main__")
+        try:
+            runpy.run_path(str(script), run_name="__main__")
+        except SystemExit as exc:  # betikler sys.exit(main()) ile biter
+            if exc.code not in (0, None):
+                print(f"Hata: {script.name} {exc.code} koduyla durdu.")
+                return 1
     return 0
 
 

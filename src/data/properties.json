@@ -1,0 +1,112 @@
+[
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "atomic_mass",
+    "label_key": "properties.atomic_mass",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": null
+  },
+  {
+    "axis": true,
+    "cross_check_source": null,
+    "id": "atomic_radius",
+    "label_key": "properties.atomic_radius",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "pm"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "mendeleev",
+    "id": "covalent_radius",
+    "label_key": "properties.covalent_radius",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "pm"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "en_pauling",
+    "label_key": "properties.en_pauling",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": null
+  },
+  {
+    "axis": true,
+    "cross_check_source": null,
+    "id": "en_allen",
+    "label_key": "properties.en_allen",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "eV"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "ionization_energy_1",
+    "label_key": "properties.ionization_energy_1",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "eV"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "electron_affinity",
+    "label_key": "properties.electron_affinity",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "eV"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "mendeleev",
+    "id": "density",
+    "label_key": "properties.density",
+    "log_allowed": true,
+    "primary_source": "pubchem",
+    "scale": "linear",
+    "unit": "g/cm³"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "melting_point",
+    "label_key": "properties.melting_point",
+    "log_allowed": true,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "K"
+  },
+  {
+    "axis": true,
+    "cross_check_source": "pubchem",
+    "id": "boiling_point",
+    "label_key": "properties.boiling_point",
+    "log_allowed": true,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": "K"
+  },
+  {
+    "axis": true,
+    "cross_check_source": null,
+    "id": "mendeleev_number",
+    "label_key": "properties.mendeleev_number",
+    "log_allowed": false,
+    "primary_source": "mendeleev",
+    "scale": "linear",
+    "unit": null
+  }
+]
