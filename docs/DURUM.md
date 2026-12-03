@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0–G9 tamam (2026-12-03). **Sıradaki görev: G10** (veri raporu). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0–G10 tamam (2026-12-03). **Sıradaki görev: G11** (bütünlük kontrolü). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 

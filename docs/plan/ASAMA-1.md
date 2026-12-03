@@ -304,7 +304,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - `build_60_relativity.py` yalnızca doğrulanmış kartları çıkarır. Doğrulanamayanların nedeni veri raporuna yazılır.
   - Açık erişimli metni olmayan bir kaynak için ajan açık erişimli bir alternatif (PMC, arXiv veya CC BY yayın) arar ve kullanıcıya önerir; kullanıcı kararını vermeden kaynak değiştirilmez. Bekleyen karar `docs/DURUM.md` karar listesine yazılır.
   - Test: her sayının DOI'si ve yeri var; Og ve Cn'de `measured` yok.
-- [ ] **G10: Veri raporu.**
+- [x] **G10: Veri raporu.** (2026-12-03; `build_90_report.py` `npm run data` ile çalışır)
   - `build_90_report.py` → `docs/veri-raporu.md` (deterministik). İçerik:
     - Özellik başına durum sayıları.
     - Kaynaklar arası farklar. Eşik: |a − b| > max(mutlak tolerans, %1 × |a|). Mutlak toleranslar: pm 1; eV 0,01; K 1; g/cm³ 0,0001 (gaz yoğunlukları 10⁻⁴–10⁻² aralığında olduğu için); elektronegatiflik 0,02; atom kütlesi 0,001; yıl 0.
