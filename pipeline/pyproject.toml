@@ -1,0 +1,14 @@
+[project]
+name = "mercek-pipeline"
+version = "0.0.0"
+description = "Mercek veri hattı: kaynaklardan src/data/ JSON dosyalarını üretir."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

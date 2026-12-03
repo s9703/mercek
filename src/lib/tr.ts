@@ -1,0 +1,41 @@
+/**
+ * Türkçe metin ve sayı yardımcıları (AGENTS.md §5).
+ * `toUpperCase()` / `toLowerCase()` Türkçede "i" ve "ı" harflerini bozar;
+ * bunların yerine yalnızca bu dosyadaki yardımcılar kullanılır.
+ */
+
+const LOCALE = 'tr-TR'
+
+/** Bölünmez boşluk: sayı ile birim arasında (ör. "146 pm"). */
+export const NBSP = ' '
+
+/** Türkçe kurallarla büyük harf: "istanbul" → "İSTANBUL". */
+export function trUpper(text: string): string {
+  return text.toLocaleUpperCase(LOCALE)
+}
+
+/** Türkçe kurallarla küçük harf: "IŞIK" → "ışık". */
+export function trLower(text: string): string {
+  return text.toLocaleLowerCase(LOCALE)
+}
+
+const collator = new Intl.Collator('tr')
+
+/** Türkçe alfabe sırasıyla karşılaştırma; `Array.prototype.sort` ile kullanılır. */
+export function trCompare(a: string, b: string): number {
+  return collator.compare(a, b)
+}
+
+/** Sayıyı Türkçe biçimler: 2.54 → "2,54", 1064 → "1.064". */
+export function formatNumber(value: number, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(LOCALE, options).format(value)
+}
+
+/** Sayı + bölünmez boşluk + birim: (1064, "°C") → "1.064 °C". */
+export function formatQuantity(
+  value: number,
+  unit: string,
+  options?: Intl.NumberFormatOptions,
+): string {
+  return `${formatNumber(value, options)}${NBSP}${unit}`
+}

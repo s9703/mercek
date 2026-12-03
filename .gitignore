@@ -1,0 +1,45 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Günlükler
+logs/
+*.log
+npm-debug.log*
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Ortam değişkenleri ve gizli bilgiler
+.env
+.env.*
+
+# Düzenleyici ve işletim sistemi
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.sw?
+.claude/settings.local.json
+
+# impeccable (geçici çıktı ve çalışma durumu; paylaşılan ayarlar izlenir)
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/

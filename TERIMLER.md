@@ -1,0 +1,92 @@
+# TERIMLER.md — Mercek Türkçe sözlüğü
+
+Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz metinleri (`src/i18n/tr.ts`) ve belgeler buradan beslenir. Sözlükte olmayan bir terim gerekiyorsa önce buraya eklenir; kaynağı yazılır ve kullanıcı onaylar.
+
+---
+
+## 1. Element adları
+
+- 118 elementin Türkçe adı `pipeline/curated/names_tr.csv` dosyasında tutulur: `Z, sembol, ad_tr, kaynak, not`.
+- **Yapay zekâ adları kendisi üretmez veya çevirmez.** Liste en az iki yayımlanmış Türkçe kaynaktan derlenir (ör. TÜBİTAK Bilim ve Teknik'in periyodik tablo posteri ve MEB ders kitabı ya da başka bir resmî kaynak). İki kaynak arasındaki her fark ayrı satırda işaretlenir ve kararı kullanıcı verir.
+- **Bilinen tuzak:** TÜBİTAK Bilim ve Teknik posterinde 104 numaralı element "Kurçatovyum" olarak geçiyor. Bu ad IUPAC tarafından kabul edilmemiştir; doğrusu **Rutherfordiyum**dur. Resmî kaynaklar bile denetlenmelidir.
+- Son eklenen dört elementin Türkçe adları: **Nihonyum (113), Moskovyum (115), Tenesin (117), Oganesson (118).**
+- Element adları cümle içinde küçük harfle başlar ("altın", "demir"); başlıkta ve kutu etiketinde büyük harfle başlar.
+- **Sembole ek getirilmez** ("Au'nun" değil, "altının").
+
+## 2. Temel kavramlar
+
+| Terim | Kullanım | Kullanılmaz |
+|---|---|---|
+| periyodik tablo | Tablonun kendisi | periyodik cetvel (eski kullanım) |
+| periyodik sistem | Elementler arası sıra ve benzerlik ilişkilerinin bütünü | |
+| element | | eleman |
+| atom numarası | | atomik numara |
+| atom kütlesi | | atomik ağırlık |
+| periyot | Yatay sıra | |
+| grup | Dikey sütun | kolon |
+| blok | s-bloğu, p-bloğu, d-bloğu, f-bloğu | |
+| elektron dizilimi | | elektron konfigürasyonu |
+| değerlik elektronu | | valans elektronu |
+| elektronegatiflik | | |
+| birinci iyonlaşma enerjisi | | iyonizasyon enerjisi |
+| elektron ilgisi | | elektron afinitesi |
+| atom yarıçapı | | |
+| yoğunluk | | |
+| erime noktası, kaynama noktası | | |
+| izotop, kararlı izotop, radyoaktif izotop | | |
+| yarılanma süresi | Ders kitaplarındaki yaygın biçim | yarı ömür (Teknik modda parantez içinde verilebilir) |
+| orbital | | yörünge (atom bağlamında yanlış) |
+| kabuk | Arayüzdeki "Katman" ayarıyla karışmaması için | katman. Ders kitapları "katman" (K, L, M…) da kullandığından, Öğrenci modunda ilk geçtiği yerde "kabuk (katman)" yazılır. |
+| görelilik etkisi | | rölativistik etki (Teknik modda parantez içinde verilebilir) |
+
+## 3. Element grupları
+
+| Terim | Not |
+|---|---|
+| alkali metaller | |
+| toprak alkali metaller | |
+| geçiş metalleri | |
+| geçiş sonrası metaller | |
+| yarı metaller | |
+| reaktif ametaller | |
+| soy gazlar | "asal gazlar" kullanılmaz |
+| halojenler | |
+| lantanitler | |
+| aktinitler | |
+| süper ağır elementler | |
+
+## 4. Arayüz terimleri
+
+| Terim | Anlamı |
+|---|---|
+| Mercek | Elementlerin dizilme biçimi (Klasik, Janet, Özellik uzayı, Benzerlik haritası) |
+| Katman | Rengin veya vurgunun neyi gösterdiği (Renk, Zaman, Görelilik) |
+| Derinlik | Öğrenci ↔ Teknik |
+| Klasik | 1. mercek |
+| Janet | 2. mercek; açıklamada "sol basamak tablosu" |
+| Özellik uzayı | 3. mercek |
+| Benzerlik haritası | 4. mercek |
+| Komşular | Seçili elemente o mercekte en yakın elementler |
+| kalıcı / kopan / yeni | Komşuluk durumları |
+| Veri yok | Değeri olmayan elementlerin şeridi |
+| ölçüm / hesap / tahmini / veri yok | Değer durumları |
+| İnceleme paneli | Sağdan açılan çekmece |
+| Yöntem ve kaynaklar | Yöntem sayfası |
+| Tahminleri göster | Tahmini değer anahtarı |
+
+## 5. Yazım ve biçim
+
+- Ondalık ayırıcı virgül, binlik ayırıcı nokta: `2,54`, `1.064`.
+- Yüzde: `%45`.
+- Sayı ile birim arasında bölünmez boşluk: `146 pm`, `1.064 °C`, `7,87 g/cm³`.
+- Sıcaklık: Öğrenci modunda °C; Teknik modda K, yanında °C.
+- Sıra sayıları: `26. element` (nokta ile).
+- Başlıklar Türkçenin olağan yazımıyla yazılır, her kelime büyük harfle başlamaz: "Yöntem ve kaynaklar", "Yöntem Ve Kaynaklar" değil.
+- Ünlem, emoji, "Hadi", "Keşfet!" gibi ifadeler kullanılmaz.
+- Kullanıcıya doğrudan seslenilmez; nötr ve kısa yazılır: "Bir element seçin" yerine panel boşken "Element seçilmedi."
+
+## 6. Onay kaydı
+
+| Tarih | Değişiklik | Onaylayan |
+|---|---|---|
+| | | |

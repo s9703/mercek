@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest'
+import {
+  NBSP,
+  formatNumber,
+  formatQuantity,
+  trCompare,
+  trLower,
+  trUpper,
+} from '../../src/lib/tr.ts'
+
+describe('trUpper', () => {
+  it('noktalı i harfini İ yapar', () => {
+    expect(trUpper('istanbul')).toBe('İSTANBUL')
+  })
+  it('ı harfini I yapar', () => {
+    expect(trUpper('ışık')).toBe('IŞIK')
+  })
+})
+
+describe('trLower', () => {
+  it('I harfini ı yapar', () => {
+    expect(trLower('IŞIK')).toBe('ışık')
+  })
+  it('İ harfini i yapar', () => {
+    expect(trLower('İZMİR')).toBe('izmir')
+  })
+})
+
+describe('trCompare', () => {
+  it('Türkçe alfabe sırasını izler', () => {
+    const words = ['zeytin', 'çam', 'ırmak', 'ısı', 'inci', 'cam', 'şeker', 'sabun', 'öğle', 'ok', 'üzüm', 'uzun']
+    expect([...words].sort(trCompare)).toEqual([
+      'cam', 'çam', 'ırmak', 'ısı', 'inci', 'ok', 'öğle', 'sabun', 'şeker', 'uzun', 'üzüm', 'zeytin',
+    ])
+  })
+})
+
+describe('formatNumber', () => {
+  it('ondalık ayırıcı virgüldür', () => {
+    expect(formatNumber(2.54)).toBe('2,54')
+  })
+  it('binlik ayırıcı noktadır', () => {
+    expect(formatNumber(1064)).toBe('1.064')
+    expect(formatNumber(1234.5)).toBe('1.234,5')
+  })
+})
+
+describe('formatQuantity', () => {
+  it('sayı ile birim arasına bölünmez boşluk koyar', () => {
+    expect(formatQuantity(146, 'pm')).toBe(`146${NBSP}pm`)
+    expect(formatQuantity(1064, '°C')).toBe(`1.064${NBSP}°C`)
+  })
+  it('biçim seçeneklerini geçirir', () => {
+    expect(formatQuantity(2.5, 'eV', { minimumFractionDigits: 2 })).toBe(`2,50${NBSP}eV`)
+  })
+})

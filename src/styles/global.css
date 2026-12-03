@@ -1,0 +1,17 @@
+/* Temel sıfırlama. Değerler yalnızca tokens.css'ten gelir. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--zemin);
+  color: var(--metin);
+}

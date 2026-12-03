@@ -1,0 +1,27 @@
+/*
+ * Mercek tasarım değerleri — DESIGN.md ile birebir eşleşir.
+ * Koda doğrudan renk, font, gölge, yarıçap veya süre yazılmaz (AGENTS.md §2, kural 4).
+ *
+ * DESIGN.md §2: iki aday yön. Varsayılan yön henüz YOK; Aşama 2'de seçilecek.
+ * Seçimden sonra kaybeden yönün bloğu bu dosyadan silinir.
+ */
+
+/* Yön C — "Spektrometre odası" (koyu) */
+[data-yon="c"] {
+  --zemin: #17191c;
+  --yuzey: #1f2226;
+  --cizgi: #30343a;
+  --metin: #e7e6e3;
+  --metin-ikincil: #a7acb2;
+  --odak: #e7e6e3;
+}
+
+/* Yön A′ — "Laboratuvar el kitabı" (açık) */
+[data-yon="a"] {
+  --zemin: #eceef0;
+  --yuzey: #fafbfb;
+  --cizgi: #c8cdd2;
+  --metin: #1b1f24;
+  --metin-ikincil: #535a62;
+  --odak: #1b1f24;
+}
