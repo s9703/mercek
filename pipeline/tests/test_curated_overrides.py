@@ -1,0 +1,75 @@
+"""G4: durum istisnaları, veri yok nedenleri ve faz satırı seçimleri."""
+
+from __future__ import annotations
+
+import collections
+
+from mercek_pipeline.inputs import mendeleev_query, pubchem_rows, read_curated_csv
+from mercek_pipeline.jsonio import load_json
+from mercek_pipeline.paths import CURATED_DIR
+from mercek_pipeline.properties import BASIS_PREFIXES, PROPERTY_IDS
+from mercek_pipeline.schema import ABSENT_NOTES, STATUSES
+
+REGISTERED = {s["id"] for s in load_json(CURATED_DIR / "sources.json")}
+SYMBOLS = {z: r["Symbol"] for z, r in pubchem_rows().items()}
+
+
+def check_basis(basis: str) -> None:
+    assert basis in REGISTERED or basis.startswith(BASIS_PREFIXES), basis
+
+
+def check_common(row: dict[str, str]) -> None:
+    z = int(row["z"])
+    assert SYMBOLS[z] == row["sembol"], row
+    assert row["reason"].strip()
+    check_basis(row["basis"])
+
+
+def test_status_overrides_are_valid() -> None:
+    rows = read_curated_csv("status_overrides.csv")
+    for row in rows:
+        check_common(row)
+        assert row["property"] in PROPERTY_IDS
+        assert row["status"] in STATUSES - {"absent"}
+        assert row["locator"].strip()
+
+
+def test_absent_reasons_are_valid() -> None:
+    rows = read_curated_csv("absent_reasons.csv")
+    for row in rows:
+        check_common(row)
+        assert row["property"] in PROPERTY_IDS
+        assert row["note"] in ABSENT_NOTES
+    keys = [(r["z"], r["property"]) for r in rows]
+    assert len(keys) == len(set(keys))
+
+
+def test_no_value_has_both_override_and_absent_reason() -> None:
+    a = {(r["z"], r["property"]) for r in read_curated_csv("absent_reasons.csv")}
+    s = {(r["z"], r["property"]) for r in read_curated_csv("status_overrides.csv")}
+    assert not a & s
+
+
+def test_undefined_requires_registered_source_or_project_rule() -> None:
+    for row in read_curated_csv("absent_reasons.csv"):
+        if row["note"] == "undefined":
+            assert row["basis"] in REGISTERED or row["basis"].startswith("rule:")
+
+
+def test_noble_gas_pauling_and_negative_affinities() -> None:
+    rows = {(int(r["z"]), r["property"]): r["note"] for r in read_curated_csv("absent_reasons.csv")}
+    for z in (2, 10, 18):
+        assert rows[(z, "en_pauling")] == "undefined"
+    for z in (2, 4, 7, 18, 54, 70):
+        assert rows[(z, "electron_affinity")] == "undefined"
+
+
+def test_phase_choices_cover_exactly_multi_row_elements() -> None:
+    counts = collections.Counter(r["atomic_number"] for r in mendeleev_query("SELECT atomic_number FROM phasetransitions"))
+    multi = {z for z, n in counts.items() if n > 1}
+    choices = read_curated_csv("phase_choices.csv")
+    assert {int(r["z"]) for r in choices} == multi
+    for r in choices:
+        check_basis(r["basis"])
+        (row,) = mendeleev_query("SELECT atomic_number, allotrope FROM phasetransitions WHERE id = ?", (int(r["row_id"]),))
+        assert row["atomic_number"] == int(r["z"]) and row["allotrope"] == r["allotrope"]

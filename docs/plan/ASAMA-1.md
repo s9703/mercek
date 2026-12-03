@@ -70,7 +70,7 @@ R1 plan denetimine (`docs/review/ASAMA-1-plan.md`) verilen yanıtlar bu plana i�
 
 1. **Kaynakta değer yoksa:** `absent`, `note: "not_measured"`.
 2. **`undefined` ve `unknown`** yalnızca `pipeline/curated/absent_reasons.csv` içinde, kaynağı belirtilerek atanır. Örneğin He, Ne ve Ar için Pauling elektronegatifliği `undefined` olur, asla 0 olmaz. Kararlı anyonu olmayan elementlerin elektron ilgisi de bu dosyada `undefined` olarak işaretlenir.
-   - **Soy gazların Pauling değerleri:** He, Ne, Ar → `absent/undefined` (kararlı bileşikleri yok). Kr ve Xe → kaynak değeri korunur (bileşikleri bilinir; mendeleev/CRC 3,00 ve 2,60). Rn → kaynakta değer varsa korunur, yoksa `absent/not_measured`. Og → `absent/not_measured`. Bu ayrım `absent_reasons.csv` satırlarının kaynağıyla belgelenir.
+   - **Soy gazların Pauling değerleri:** He, Ne, Ar → `absent/undefined` (kararlı bileşikleri yok). Kr ve Xe → kaynak değeri korunur (bileşikleri bilinir). **G4 düzeltmesi:** mendeleev'de yalnızca Xe (2,60) var; Kr'de değer yok, PubChem'in 3,00'ü otomatik doldurulmaz (K1), Kr `absent/not_measured` olur ve raporda listelenir. Rn → kaynakta değer varsa korunur, yoksa `absent/not_measured`. Og → `absent/not_measured`. Bu ayrım `absent_reasons.csv` satırlarının kaynağıyla belgelenir.
    - **Birincil kaynağı bastırma:** Birincil kaynakta değer olduğu hâlde kullanılmayacaksa (ör. metastabil anyonlardan gelen negatif elektron ilgisi: He, Be, N, Ar, Xe), `absent_reasons.csv` satırı değeri bastırır ve `absent/undefined` atar. Bastırılan ham değer veri raporunda listelenir; çıktıya yazılmaz.
 3. **Kaynağın kendi bayrağı varsa o kullanılır.** İyonlaşma enerjisinde `is_theoretical` → `calculated`, `is_semi_empirical` → `estimated` (NIST ASD'de köşeli parantezli yarı ampirik değerler enterpolasyon veya ekstrapolasyondur; §4.2'deki tanıma birebir uyar, R1 #12 ile onaylandı). Pr ve Pa'nın neden bu sınıfta olduğu Yöntem sayfasında açıklanır. Elektron diziliminde "(predicted)" → `calculated`.
 4. **Diğer bütün değerler varsayılan olarak `measured` kabul edilir.** Bu bir politika varsayımıdır; derlenmiş tablolar (CRC, PubChem) değer bazında durum bildirmez. Yöntem sayfasında "bilinen sınırlamalar" altında açıkça yazılır.
@@ -263,7 +263,12 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - `build_10_elements.py` (kimlik kısmı) ve `madelung.py` (Madelung sırası, blok).
   - Alanlar: Z, sembol, `name_tr` (kararı bekleyenlerde `null`), periyot, grup, blok, elektron dizilimi (K1 şeması), kategori (`category_overrides.csv` ile Po), `superheavy`, `discovery`, `reference_isotope` (CIAAW anlık görüntüsünden).
   - Test: 118 element, Z 1–118 benzersiz; PubChem ile mendeleev sembolleri aynı; kategori sayıları; Po `post_transition_metal`; antik elementlerde `year: null` ve `ancient: true`; elektron diziliminde "predicted" veya başka İngilizce metin kalmamış; `full` ile `subshells` tutarlı; Z ≥ 104 dizilimi `measured` değil; standart atom kütlesi olan elementler CIAAW listesiyle birebir aynı.
-- [ ] **G4: Ham değer taraması ve durum istisnaları.**
+- [x] **G4: Ham değer taraması ve durum istisnaları.** (2026-12-03) Sonuçlar:
+  - `absent_reasons.csv` dayanağı kayıtlı kaynak, `rule:` (proje kuralı) veya kullanıcı kararı olabilir; değerin kendisindeki `source` her zaman birincil kaynaktır.
+  - Kullanıcı kararı (2026-12-03): durumu kaynakta belirtilmeyen ve doğrulanamayan şüpheli değerler bastırılır (`unknown`): soy gazlar, Pm, Po, At, Fr, Ra, Ac–Cm kovalent yarıçapı; Po, At, Fr, Ra, Ac–Pu Pauling; Fr, Ra, Ac elektron ilgisi.
+  - K1b.6 sert kuralına takılan ve kaynaklı istisnası olmayan değerler bastırıldı (`not_measured`): At, Fr, Fm–Lr erime noktası; Og elektron ilgisi. At yoğunluğu mendeleev açıklamasına göre `estimated`.
+  - Yb'nin negatif elektron ilgisi (−0,02 eV) de K1b.2 uyarınca `undefined`.
+  - Helyumun 1 atm'de katılaşmadığını belirten açık bir kaynak bulunamadı; erime noktası `not_measured` kalır (R2'ye not).
   - Önce `pipeline/tools/scan_raw.py` ham kaynak değerlerini döker (Z ≥ 100, At, Fr; Cordero kovalent yarıçapı; ağır elementlerde Pauling; negatif elektron ilgileri; birden fazla `phasetransitions` satırı olan elementler; süblimleşme bayrakları). Çıktı `docs/plan/ASAMA-1-tarama.md` dosyasına yazılır ve istisna araştırması bu dökümden yürür.
   - `status_overrides.csv`, `absent_reasons.csv`, `phase_choices.csv`; yeni kaynaklar `KAYNAKLAR.md` ve `curated/sources.json`'a eklenir.
   - Her satır için kaynakta bulunan yer (sayfa, tablo, bölüm) yazılır.
@@ -275,9 +280,9 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
   - Test:
     - Her değer şemaya uyuyor; `absent` dışındaki her değerin birimi tanımlı (birimsiz olanlar açıkça `null`); `source` kimlikleri `sources.json`'da var.
     - `properties.json` birimleri, mendeleev `propertymetadata` birimleriyle (PubChem birincilse PubChem başlıklarıyla) eşleşiyor.
-    - He, Ne ve Ar Pauling değerleri `absent/undefined`, 0 değil; Kr ve Xe kaynak değerinde.
+    - He, Ne ve Ar Pauling değerleri `absent/undefined`, 0 değil; Xe kaynak değerinde; Kr `absent/not_measured` (mendeleev'de yok).
     - Og ve Cn'de hiç `measured` yok; K1b.6'daki bütün sert kurallar.
-    - He, C, As erime noktası `absent/undefined`; süblimleşen elementlerde `boiling_point` süblimleşme sıcaklığı değil.
+    - C ve As erime noktası `absent/undefined` (He: tanımsızlığını belirten açık kaynak bulunamadı, `not_measured`); süblimleşen elementlerde `boiling_point` süblimleşme sıcaklığı değil.
     - İyonlaşma enerjisi bayrak eşlemesi doğru.
     - `npm run lint`, `npm run test` ve `npm run check:slop` geçiyor (`tr.ts` değiştiği için).
 - [ ] **G6: Düzenler.**
@@ -323,7 +328,7 @@ Görevlerden biri tek commit'e sığmayacak kadar büyürse uygulayıcı durur v
 1. `npm run data` ağ bağlantısı olmadan sıfırdan çalışıyor; `src/data/` ve `docs/veri-raporu.md` yeniden üretiliyor ve `git diff` boş.
 2. `npm run test:data`, `npm run test`, `npm run lint`, `npm run build` ve `npm run check:slop` geçiyor.
 3. `elements.json`'da tam 118 element var. Her bilimsel değer §4.2 şemasına uyuyor ve `source` kimliği `sources.json`'da kayıtlı. `src/data/` altında elle yazılmış değer yok: her dosyayı bir `build_*.py` üretiyor.
-4. Og ve Cn için `measured` etiketli hiçbir değer yok; K1b.6'daki bütün sert kurallar testle sağlanıyor. He, Ne ve Ar'ın Pauling değerleri `absent/undefined`; Kr ve Xe kaynak değerinde; hiçbir tanımsız değer 0 değil.
+4. Og ve Cn için `measured` etiketli hiçbir değer yok; K1b.6'daki bütün sert kurallar testle sağlanıyor. He, Ne ve Ar'ın Pauling değerleri `absent/undefined`; Xe kaynak değerinde, Kr `not_measured`; hiçbir tanımsız değer 0 değil.
 5. Janet ve Klasik kontrol noktaları testle doğrulanmış. Her düzende 118 element tam bir hücrede.
 6. Benzerlik koordinatları iki çalıştırmada aynı; çakışma yok; en büyük yer değiştirme ≤ 0,1.
 7. Benzerlik komşularının çok boyutlu uzayda hesaplandığı testle kanıtlanmış.
