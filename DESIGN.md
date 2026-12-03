@@ -26,10 +26,14 @@ Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir.
 |---|---|---|
 | `--zemin` | `#17191C` | Mat kömür. Saf siyah, Tailwind zinc tonları (`#09090B`) ve lacivert değil. |
 | `--yuzey` | `#1F2226` | Panel ve çekmece zemini |
+| `--yuzey-etkin` | `#2A2E34` | Etkin sekme, hover yüzeyi |
 | `--cizgi` | `#30343A` | Ayırıcı ve kılavuz çizgileri |
+| `--cizgi-guclu` | `#555C66` | Kontrollerde belirgin kenarlık (kontrast ≥ 3:1) |
 | `--metin` | `#E7E6E3` | Ana metin |
-| `--metin-ikincil` | `#A7ACB2` | Kontrast ≥ 4,5:1 (`--zemin` üzerinde) |
+| `--metin-ikincil` | `#B5BAC1` | Kontrast ≥ 4,5:1 (taramalı ve hover kategori yüzeyleri dahil) |
 | `--odak` | `#E7E6E3` | Seçim ve odak çerçevesi. Renk değil, parlaklık farkı. |
+| `--tarama` | `rgba(231, 230, 227, 0.11)` | Süper ağır elementlerde diyagonal tarama çizgisi |
+| `--secim-zemin` | `#3A414A` | Metin seçimi arka planı |
 
 ### Yön A′ — "Laboratuvar el kitabı" (açık)
 
@@ -39,10 +43,14 @@ Bir ölçüm cihazının kullanım kılavuzu: serin, temiz, kesin.
 |---|---|---|
 | `--zemin` | `#ECEEF0` | Serin taş grisi. Krem veya sıcak kâğıt tonu değil. |
 | `--yuzey` | `#FAFBFB` | Saf beyaz değil |
+| `--yuzey-etkin` | `#DFE3E8` | Etkin sekme, hover yüzeyi |
 | `--cizgi` | `#C8CDD2` | |
+| `--cizgi-guclu` | `#7E8690` | Kontrollerde belirgin kenarlık (kontrast ≥ 3:1) |
 | `--metin` | `#1B1F24` | Saf siyah değil |
-| `--metin-ikincil` | `#535A62` | Kontrast ≥ 4,5:1 (`--zemin` üzerinde) |
+| `--metin-ikincil` | `#495058` | Kontrast ≥ 4,5:1 (taramalı ve hover kategori yüzeyleri dahil) |
 | `--odak` | `#1B1F24` | |
+| `--tarama` | `rgba(27, 31, 36, 0.09)` | Süper ağır elementlerde diyagonal tarama çizgisi |
+| `--secim-zemin` | `#CBD2DA` | Metin seçimi arka planı |
 
 **Seçim yöntemi:** Aşama 2'de Klasik mercek, iki yönde ve iki derinlikte çizilir (toplam dört ekran görüntüsü). Kullanıcı seçer. Seçilen yön varsayılan olur. İkinci tema v1'de **yapılmaz**; iki temayı birden yarım yapmaktansa birini kusursuz yapmak tercih edilir.
 
@@ -63,6 +71,20 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
   - Renk körlüğü simülasyonunda (protanopi, döteranopi, tritanopi) ayırt edilebilirlik test edilir. Okabe–Ito paleti başlangıç noktası olarak alınabilir; seçilen zemine göre ayarlanır.
   - Renk tek başına bilgi taşımaz. Kategori, inceleme panelinde ve erişilebilir adlarda yazıyla da belirtilir.
   - **Süper ağır elementler** (Z ≥ 104, `superheavy` bayrağı) kendi kategori renginde, üzerine taramayla (hatch) gösterilir: kategorileri deneysel değil, gruptan çıkarımdır. Tarama ayrı bir renk sınıfı değildir.
+  - **Kategori renk token'ları (Aşama 2 adayları; her kategoride ana metin ≥ 11:1, ikincil metin ≥ 4,7:1, çerçeve ≥ 3,1:1 kontrastlı):**
+
+| Kategori kodu | Yön C (zemin / çerçeve / hover) | Yön A′ (zemin / çerçeve / hover) |
+|---|---|---|
+| `alkali_metal` | `#36211D` / `#9B6054` / `#432A25` | `#F4DFDA` / `#A85E50` / `#ECD0C9` |
+| `alkaline_earth_metal` | `#332B19` / `#947B43` / `#403620` | `#F2E8D0` / `#917636` / `#E8DBBB` |
+| `transition_metal` | `#22262C` / `#5E6875` / `#2B3038` | `#E1E5EA` / `#6C7682` / `#D5DBE2` |
+| `post_transition_metal` | `#1D2B2F` / `#4E7884` / `#25363B` | `#D8E8EC` / `#4B7A87` / `#C8DEE4` |
+| `metalloid` | `#2C291C` / `#847849` / `#383424` | `#EBE7D5` / `#7E7240` / `#E0DAC3` |
+| `reactive_nonmetal` | `#1C2736` / `#5477A3` / `#243245` | `#D9E5F4` / `#4E73A3` / `#C8D9EE` |
+| `halogen` | `#1B2D26` / `#4B826D` / `#233A31` | `#D7EAE2` / `#427D66` / `#C6E0D5` |
+| `noble_gas` | `#2F2329` / `#8E6478` / `#3B2C34` | `#EFE0E7` / `#945D77` / `#E5D0DA` |
+| `lanthanide` | `#2D261C` / `#8A714F` / `#393024` | `#EFE4D5` / `#8B6E47` / `#E4D5C1` |
+| `actinide` | `#272130` / `#766392` / `#322A3D` | `#E5E0EE` / `#6F5B8E` / `#D8D1E6` |
 - **Sıralı palet (özellik değerleri):** Algısal olarak düzgün ve renk körlüğüne uygun bir ölçek (cividis veya viridis ailesinden ya da eşdeğeri). Gökkuşağı (jet) paleti yasaktır.
 - **Ayrışan palet:** Yalnızca işaretli büyüklükler için (ör. bir referansa göre fark).
 - **Emisyon çizgisi renkleri:** Kategori paleti olarak **kullanılmaz.** Yalnızca v2'deki spektrum katmanında, gerçek dalga boylarından üretilir.
@@ -77,7 +99,8 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
   - Açık lisans (OFL), kendi sunucumuzdan servis
 - **Test edilecek adaylar:** Atkinson Hyperlegible Next, Fira Sans, Source Sans 3, Libre Franklin. Aşama 2'de en az iki aday çizilir; "Iğdır, İş, Şişli, ağ, Ğ" gibi örnek metinler ve sayı sütunlarıyla karşılaştırılır.
 - **Yasak:** Inter, Roboto, Arial, Open Sans, Space Grotesk, Geist, Instrument Serif/Sans; veri etiketlerinde monospace.
-- **Ölçek:** Modüler bir ölçek (ör. 1,2 oranı) kullanılır; 12/14/16/18/24/30/36… gibi hazır Tailwind ölçeği kullanılmaz. Değerler `tokens.css` içinde tanımlanır.
+- **Ölçek:** Modüler bir ölçek (1,2 oranı) kullanılır; 12/14/16/18/24/30/36… gibi hazır Tailwind ölçeği kullanılmaz. Değerler `tokens.css` içinde tanımlanır: `--yazi-2xs: 0.694rem`, `--yazi-xs: 0.833rem`, `--yazi-md: 1rem`, `--yazi-lg: 1.2rem`, `--yazi-xl: 1.44rem` (bütün işlevsel metinler ≥ 11 px okunaklılık eşiğinin üstündedir).
+- **Köşe yarıçapı ve boşluk token'ları (`tokens.css`):** `--yaricap-kutu: 3px`, `--yaricap-ic: 3px`, `--yaricap-panel: 6px` (3 px iç boşlukla eş merkezli); `--bosluk-1: 3px`, `--bosluk-2: 6px`, `--bosluk-3: 10px`, `--bosluk-4: 16px`, `--bosluk-5: 24px`; `--opaklik-sonuk: 0.34`.
 - **Satır uzunluğu:** Paneldeki açıklamalarda en fazla ~70 karakter.
 
 ## 5. Yerleşim ve biçim

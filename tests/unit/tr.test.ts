@@ -3,6 +3,7 @@ import {
   NBSP,
   formatNumber,
   formatQuantity,
+  formatScientific,
   trCompare,
   trLower,
   trUpper,
@@ -52,5 +53,12 @@ describe('formatQuantity', () => {
   })
   it('biçim seçeneklerini geçirir', () => {
     expect(formatQuantity(2.5, 'eV', { minimumFractionDigits: 2 })).toBe(`2,50${NBSP}eV`)
+  })
+})
+
+describe('formatScientific', () => {
+  it('bilimsel gösterimi Türkçe ondalık virgül ve üst simgeyle biçimler', () => {
+    expect(formatScientific(6.02e23, 2)).toBe(`6,02${NBSP}×${NBSP}10²³`)
+    expect(formatScientific(0.00008988, 2)).toBe(`8,99${NBSP}×${NBSP}10⁻⁵`)
   })
 })

@@ -39,3 +39,36 @@ export function formatQuantity(
 ): string {
   return `${formatNumber(value, options)}${NBSP}${unit}`
 }
+
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '-': '⁻',
+}
+
+function toSuperscript(exp: number): string {
+  return String(exp)
+    .split('')
+    .map((ch) => SUPERSCRIPT_DIGITS[ch] ?? ch)
+    .join('')
+}
+
+/** Bilimsel gösterim (AGENTS.md §5): 6.02e23 → "6,02 × 10²³", 8.988e-5 → "8,99 × 10⁻⁵". */
+export function formatScientific(value: number, fractionDigits = 2): string {
+  if (value === 0) return formatNumber(0)
+  const exp = Math.floor(Math.log10(Math.abs(value)))
+  const mantissa = value / 10 ** exp
+  const mantissaStr = formatNumber(mantissa, {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })
+  return `${mantissaStr}${NBSP}×${NBSP}10${toSuperscript(exp)}`
+}
