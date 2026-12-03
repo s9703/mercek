@@ -285,7 +285,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
     - C ve As erime noktası `absent/undefined` (He: tanımsızlığını belirten açık kaynak bulunamadı, `not_measured`); süblimleşen elementlerde `boiling_point` süblimleşme sıcaklığı değil.
     - İyonlaşma enerjisi bayrak eşlemesi doğru.
     - `npm run lint`, `npm run test` ve `npm run check:slop` geçiyor (`tr.ts` değiştiği için).
-- [ ] **G6: Düzenler.**
+- [x] **G6: Düzenler.** (2026-12-03)
   - `build_30_layouts.py` → `layouts.json` (K4, K5).
   - Test: her düzende 118 element, çakışma yok, `x` ve `y` (0, 1) içinde; Janet kontrol noktaları, satır uzunlukları ve blok sırası; Klasik 18 kontrol noktaları `(col, row)`: Fe (7, 3), He (17, 0); her seçenekte La, Lu, Ac ve Lr'nin yeri; IUPAC yer tutucuları.
 - [ ] **G7: Benzerlik haritası.**
