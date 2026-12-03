@@ -6,9 +6,11 @@ Bütün ortak kurallar yukarıda içe aktarılan `AGENTS.md` dosyasındadır. Bu
 
 ## Model kullanımı (Claude Pro planı)
 
-- **Opus 5.5:** Aşama planı (plan modunda), mimari kararlar, aynı hatada iki kez takılınan sorunlar ve aşama kapanışı.
-- **Sonnet 5.5:** Planı yazılmış görevlerin uygulanması. Varsayılan uygulayıcıdır, haftalık kotayı Opus'tan daha yavaş tüketir.
-- Model `/model` ile değiştirilir. Kullanıcı açıkça istemedikçe Fable modelleri kullanılmaz (Pro planında ayrıca ücretlendirilir).
+Bu projede yalnızca Opus 5.5 kullanılır; Sonnet kullanılmaz. İşe göre değişen yalnızca düşünme seviyesidir (effort):
+
+- **Opus 5.5 High:** Aşama planı (plan modunda), mimari kararlar, aynı hatada iki kez takılınan sorunlar ve aşama kapanışı.
+- **Opus 5.5 Medium:** Planı yazılmış görevlerin uygulanması ve denetim sonrası düzeltmeler. Varsayılan uygulayıcıdır.
+- Model ve düşünme seviyesi `/model` menüsünden değiştirilir. Kullanıcı açıkça istemedikçe Fable modelleri kullanılmaz (Pro planında ayrıca ücretlendirilir).
 
 ## Oturum düzeni
 

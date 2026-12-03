@@ -29,29 +29,29 @@ Bu klasör, Mercek'i Claude Code ve Google Antigravity ile kurman için gereken 
 ## 3. Her aşamanın döngüsü
 
 ```
-A. Plan        Claude Code, Opus 5.5, plan modu   → docs/plan/ASAMA-N.md
+A. Plan        Claude Code, Opus 5.5 High, plan modu → docs/plan/ASAMA-N.md
 B. Eleştiri    Antigravity, Neon High, R1          → docs/review/ASAMA-N-plan.md
-C. Uygulama    Claude Code, Sonnet 5.5              → kod, testler, commit'ler
+C. Uygulama    Claude Code, Opus 5.5 Medium        → kod, testler, commit'ler
 D. Kontrol     Antigravity, Neon High, R3 (+ R2 ya da R4 gerekiyorsa)
-E. Düzeltme    Claude Code, Sonnet 5.5 (zorsa Opus)
-F. Kapanış     Claude Code, Opus 5.5                → docs/DURUM.md
+E. Düzeltme    Claude Code, Opus 5.5 Medium (iki kez takılırsa High)
+F. Kapanış     Claude Code, Opus 5.5 High           → docs/DURUM.md
 ```
 
 **Somut olarak:**
 
-- **A:** Claude Code'da `/model` ile Opus 5.5'i seç, plan moduna geç ve şunu yaz: *"prompts/0N-....md dosyasını oku. A. Plan adımını uygula."*
+- **A:** Claude Code'da `/model` ile Opus 5.5'i ve High düşünme seviyesini seç, plan moduna geç ve şunu yaz: *"prompts/0N-....md dosyasını oku. A. Plan adımını uygula."*
 - **B:** Antigravity'de şunu yaz: *"prompts/R1-plan-elestirisi.md dosyasını oku ve Aşama N için uygula."*
-- **C:** Claude Code'da `/clear` ile yeni oturum aç, `/model` ile Sonnet 5.5'i seç ve şunu yaz: *"prompts/0N-....md dosyasını oku. B. Uygulama adımını uygula. Önce docs/review/ASAMA-N-plan.md raporuna yanıt yaz."*
+- **C:** Claude Code'da `/clear` ile yeni oturum aç, `/model` ile Opus 5.5'i ve Medium düşünme seviyesini seç ve şunu yaz: *"prompts/0N-....md dosyasını oku. B. Uygulama adımını uygula. Önce docs/review/ASAMA-N-plan.md raporuna yanıt yaz."*
 - **D:** Antigravity'de R3 (ve gerekiyorsa R2 veya R4).
 - **E:** Claude Code'da: *"docs/review/ASAMA-N-gorsel.md raporunu oku, maddelere yanıt yaz ve kritikleri düzelt."*
-- **F:** Claude Code'da Opus ile: *"Aşama N'nin C. Kapanış adımını uygula."*
+- **F:** Claude Code'da Opus 5.5 High ile: *"Aşama N'nin C. Kapanış adımını uygula."*
 
 ## 4. Hangi model, ne zaman?
 
 | İş | Araç ve model | Neden |
 |---|---|---|
-| Aşama planı, mimari, zor hatalar, kapanış | Claude Code, Opus 5.5 | En güçlü Claude modeli; arayüz kodlamada önde |
-| Günlük uygulama | Claude Code, Sonnet 5.5 | Güçlü ve haftalık kotayı Opus'tan daha yavaş tüketir |
+| Aşama planı, mimari, iki kez takılınan hatalar, kapanış | Claude Code, Opus 5.5 **High** | En güçlü Claude modeli, derin düşünme gereken işler için |
+| Günlük uygulama ve düzeltmeler | Claude Code, Opus 5.5 **Medium** | Aynı model; daha kısa düşündüğü için kotayı daha yavaş tüketir |
 | Plan eleştirisi, görsel kontrol, Türkçe, ikinci görüş | Antigravity, Neon **High** | Farklı model, farklı bakış; görsel muhakemede güçlü |
 | Bilimsel denetim (Aşama 1 ve 5'te iki kez) | Antigravity, Neon **Extra (xhigh)** | Bilim testlerinde önde; kotayı çok harcar, o yüzden yalnızca burada |
 | Fable 5.2 | Kullanma (Pro'da ayrıca ücretli) | İstersen yalnızca Aşama 2'deki yön seçiminde, tek bir ücretli eleştiri oturumu |
@@ -60,7 +60,7 @@ F. Kapanış     Claude Code, Opus 5.5                → docs/DURUM.md
 
 - **Tek oturum, tek görev.** Görev bitince Claude Code'da `/clear`. Uzun oturumlar bağlamı şişirir ve kotayı hızlı yer.
 - Kalan kullanımı Claude Code'da `/usage` ile kontrol et.
-- **Opus'u yalnızca plan ve kapanışta kullan;** asıl yükü Sonnet taşısın.
+- **High düşünme seviyesini yalnızca plan, kapanış ve iki kez takılınan hatalarda kullan;** asıl yükü Opus 5.5 Medium taşısın.
 - **Antigravity'de Neon'u High'da tut.** xhigh, High'dan çok az daha iyi ama çok daha uzun düşünüyor ve kotayı hızla eritiyor.
 - **Antigravity kilitlenirse süreç durmasın:** R prompt'larını Claude Code'da yeni bir oturumda Opus'a ver. Prompt'lar buna göre yazıldı.
 - **Claude Code'un haftalık limiti dolarsa:** O gün denetimleri ve kendi gözle kontrollerini yap; uygulamaya limit yenilenince dön.
