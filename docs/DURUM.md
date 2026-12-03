@@ -4,15 +4,16 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı: **B adımı (uygulama) tamam** (G0–G11, 2026-12-03). Sırada **R2 bilimsel denetimi** (Antigravity, `prompts/R2-bilimsel-denetim.md`, rapor `docs/review/ASAMA-1-bilim.md`), ardından C adımı (kapanış, Opus 5.5 High). Kabul kontrolü: `docs/plan/ASAMA-1.md` sonu. Veri raporu: `docs/veri-raporu.md`.
+**Aşama 1 — Veri hattı tamamlandı ve kapatıldı** (2026-12-03). R1 plan denetimi, G0–G11 uygulaması, R2 bilimsel denetimi (`docs/review/ASAMA-1-bilim.md`), R2 düzeltmeleri ve C. Kapanış adımı bitti. Sırada **Aşama 2 — İskelet, Klasik düzen ve yön seçimi** (`prompts/02-iskelet-klasik-yon-secimi.md`, A. Plan adımı — Claude Code, Opus 5.5 High, plan modu).
 
 ## Tamamlanan aşamalar
 
 - **Aşama 0 — Kurulum** (2026-12-03): Vite + React + TypeScript (strict) iskeleti, `tokens.css` (C ve A′ adayları), Türkçe yardımcılar ve testleri, ESLint kuralları, Vitest, Playwright, `shots` betiği, `pipeline/` (uv + pytest), tasarım skill'leri.
+- **Aşama 1 — Veri hattı** (2026-12-03): 12 doğrulanmış kaynak anlık görüntüsü (`ciaaw` 2024 standart/kısaltılmış + 2026-12-02 Nubase2026 radyoaktif elementler dahil), 118 element (`src/data/elements.json`), özellik kataloğu (`properties.json`), Klasik 18/32 + Janet düzenleri (`layouts.json`), deterministik Magpie/Mat2Vec UMAP haritaları (`similarity.json`), ızgara + çok boyutlu benzerlik komşulukları (`neighbors.json`), 3 doğrulanmış görelilik kartı (`relativity_cards.json`), veri raporu (`docs/veri-raporu.md`), 160 pytest + 12 Vitest testi. R1 ve R2 bulgularının tamamı yanıtlandı ve uygulandı.
 
 ## Açık denetim maddeleri
 
-*(yok — R1 plan denetiminin bütün maddeleri yanıtlandı: `docs/review/ASAMA-1-plan.md`)*
+*(yok — R1 (`docs/review/ASAMA-1-plan.md`) ve R2 (`docs/review/ASAMA-1-bilim.md`) maddelerinin tamamı yanıtlandı ve uygulandı; Aşama 5–6 Yöntem sayfası notları `docs/veri-raporu.md` §9'da kayıtlı.)*
 
 ## Kullanıcının vereceği kararlar
 
@@ -23,6 +24,7 @@ Aşama 1 — Veri hattı: **B adımı (uygulama) tamam** (G0–G11, 2026-12-03).
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
 - [ ] Görelilik kartları: 5 karttan 3'ü doğrulandı (Og ×2, Cn). **Au** (Pyykkö 1988) ve **Hg** (Calvo 2013) kaynakları açık erişimli değil, açık alternatif bulunamadı; arayüze girmiyorlar. Seçenekler: makale PDF'lerini sağlamak, başka kaynak önermek veya v1'de 3 kartla devam etmek — Aşama 5'ten önce
+- [ ] İsteğe bağlı (R2 #2): Astatinin elektron ilgisi CRC 2014'teki eski `2,8 eV` tahmini bastırıldığı için şu an `absent/unknown`. İstenirse açık erişimli Leimbach ve ark. (2020, *Nat. Commun.* 11, 3824, CC BY 4.0, `2,41578 eV`) kaynağı eklenebilir — Aşama 5'ten önce
 - [x] Yarı metal sınırı: altı element (B, Si, Ge, As, Sb, Te); Po geçiş sonrası metal — verildi, 2026-12-03
 - [x] Durumu doğrulanamayan şüpheli değerler bastırılır ("veri yok") — verildi, 2026-12-03 (liste: `pipeline/curated/absent_reasons.csv`)
 - [x] Po istisnasının dayanağı: kullanıcı kararı (Vernon 2013 ücretli, metni doğrulanamadı; yalnızca okuma önerisi) — verildi, 2026-12-03
@@ -67,7 +69,6 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - `npm run check:slop` kaynak dosyaları yalnızca kalıp kurallarıyla tarar; kontrast ve küçük yazı gibi kurallar için çalışan sayfa taranmalıdır: `npx impeccable detect http://localhost:5173`.
 - `npm run data` `pipeline/build_*.py` betiklerini ad sırasıyla çalıştırır; şu an `build_00_sources.py` var. Betikler ortak modülü (`pipeline/mercek_pipeline/`: yollar, deterministik JSON, §4.2 değer şeması, sha256 doğrulamalı kaynak okuma) kullanır. Ham dosya okunmadan önce sha256'sı manifestle karşılaştırılır; uymazsa veri hattı durur.
 - Git kimliği yalnızca bu depo için ayarlandı (genel ayar değiştirilmedi).
-- **Kaynak anlık görüntüleri (G1a):** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları.
-- **G7 ve R2 için not:** `magpie.csv` bazı boşlukları doldurulmuş değerlerle içeriyor gibi görünüyor (ör. helyum için elektronegatiflik 1,63 ve erime sıcaklığı 1211,4). Bu dosya yalnızca benzerlik haritası için kullanılır, ekranda değer olarak gösterilmez; yine de Yöntem sayfasında ve R2'de değerlendirilmeli.
-- **R2 için açık noktalar (G4):** Helyumun erime noktası "tanımsız" yerine "ölçülmemiş" (açık kaynak yok). Kriptonun Pauling değeri birincil kaynakta yok. Astatinin elektron ilgisi (2,8 eV, CRC 2014) varsayılanla "ölçüm" görünüyor; 2020'de ölçülen değerle karşılaştırılmalı. Bastırılan değerler kaynak bulunursa geri alınabilir: `pipeline/curated/absent_reasons.csv`.
-- **Benzerlik haritası:** `npm run data` UMAP nedeniyle yaklaşık 30 saniye sürer; `npm run test:data` belirlenimcilik için haritayı ayrı bir süreçte bir kez daha üretir.
+- **Kaynak anlık görüntüleri:** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları. CIAAW 2024 standart/kısaltılmış atom kütleleri ve 2 Aralık 2026 (Nubase2026) radyoaktif elementler tablosu depoda.
+- **Aşama 6 Yöntem sayfasına aktarılacak bilimsel notlar (R2):** `magpie.csv` medyan doldurmaları (He/Fr `1211,4 K`, He/Ne/Ar/Rn `1,63`) ve `mat2vec.csv` metin/seyreklik gürültüsü (`In, As, At, I, C, K, Og`); yoğunluk sıcaklık farkı (gazlar 0 °C STP, katı/sıvılar ~20–25 °C); Pauling 1960 vs Allred 1961 (W, Au, Pb, Tl); H `calculated` ve yarı ampirik → `estimated`; Cordero C/Mn/Fe/Co ortalamaları; 6 yarı metal ve 12. grup sınıflandırması; `derived:` kaynak öneki. Tam liste `docs/veri-raporu.md` §9'da.
+- **Benzerlik haritası:** `npm run data` UMAP nedeniyle yaklaşık 15–30 saniye sürer; `npm run test:data` belirlenimcilik için haritayı ayrı bir süreçte bir kez daha üretir.

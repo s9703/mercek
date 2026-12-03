@@ -31,7 +31,7 @@ R1 plan denetimine (`docs/review/ASAMA-1-plan.md`) verilen yanıtlar bu plana i�
 
 | Özellik (`id`) | Birim | Birincil | Çapraz kontrol | Gerekçe |
 |---|---|---|---|---|
-| Atom kütlesi (`atomic_mass`) | yok (boyutsuz) | mendeleev `atomic_weight` | PubChem | Yöntemi ve belirsizliği belgelenmiş; CIAAW standart değerlerine dayanır. Hangi elementlerin standart değeri olduğu CIAAW anlık görüntüsünden belirlenir (bkz. başvuru izotopu). |
+| Atom kütlesi (`atomic_mass`) | yok (boyutsuz) | CIAAW 2024 (`atomic-weights.htm` + `abridged-atomic-weights.htm`) | mendeleev | Standart atom kütleleri doğrudan CIAAW 2024 anlık görüntüsünden alınır (tekil değerler tam hassasiyette, aralık biçimli 14 element CIAAW 2024 kısaltılmış değeriyle). R2 #8 ile mendeleev 2016'dan güncellendi. |
 | Atom yarıçapı (`atomic_radius`) | pm | mendeleev `atomic_radius_rahm` | yok | Bkz. K2. |
 | Kovalent yarıçap (`covalent_radius`) | pm | mendeleev `covalent_radius_cordero` (Cordero 2008) | mendeleev `covalent_radius_pyykko` (Pyykkö ve Atsumi 2009) | Cordero, kristal yapı veritabanındaki deneysel bağ uzunluklarından türetilmiştir (Z 1–96). Pyykkö 118 elementi kapsar ama ağır elementlerde hesaba dayanır. |
 | Pauling elektronegatifliği (`en_pauling`) | yok | mendeleev (CRC 2014) | PubChem | PubChem aktinitlerde (Am–No için 1,3) işaretsiz tahminler içeriyor; mendeleev Pu'da duruyor. |
@@ -46,7 +46,7 @@ R1 plan denetimine (`docs/review/ASAMA-1-plan.md`) verilen yanıtlar bu plana i�
 **Kimlik alanları (§4.2 şemasına girmez, ama her birinin `source` alanı vardır):**
 
 - **Z, sembol:** PubChem ile mendeleev birebir eşleşmeli; eşleşmezse veri hattı durur.
-- **Elektron dizilimi:** PubChem birincil. "(predicted)" işaretli olanlar `calculated`, diğerleri `measured`; Z ≥ 104 işaretten bağımsız olarak hiçbir zaman `measured` olmaz (K1b.6). mendeleev ile alt kabuk dolulukları üzerinden karşılaştırılır; farklar raporda yer alır. Şema:
+- **Elektron dizilimi:** PubChem birincil; `pipeline/curated/econf_overrides.csv` ile lavrensiyum (Z = 103) `mendeleev`/NIST ASD görelilikli temel durumuna (`[Rn] 5f14 7s2 7p1`) çekilir (R2 #1). "(predicted)" işaretli olanlar `calculated`, diğerleri `measured`; Z ≥ 104 işaretten bağımsız olarak hiçbir zaman `measured` olmaz (K1b.6). mendeleev ile alt kabuk dolulukları üzerinden karşılaştırılır; farklar raporda yer alır. Şema:
   ```json
   "electron_configuration": {
     "shorthand": "[Ar] 3d6 4s2",
@@ -59,10 +59,10 @@ R1 plan denetimine (`docs/review/ASAMA-1-plan.md`) verilen yanıtlar bu plana i�
   `shorthand` ve `full` düz ASCII'dir (üst simge arayüzde yapılır). Ham dizedeki "(predicted)" ve diğer İngilizce ekler temizlenir; `full`, `subshells`'ten üretilir. Teknik mod iki biçimi birlikte gösterir (Aşama 5).
 - **Periyot:** mendeleev.
 - **Grup:** mendeleev `group_id`. Ancak 57–71 ve 89–103 için `null`, çünkü 3. grup üyeliği düzen seçeneğine bağlıdır (K5).
-- **Blok:** Madelung (n+l) algoritmasıyla hesaplanır; Janet ile aynı fonksiyon kullanılır (K4). mendeleev `block` ile karşılaştırılır; farklar (beklenenler La, Lu, Ac, Lr) raporda yer alır.
+- **Blok:** Madelung (n+l) algoritmasıyla hesaplanır; Janet ile aynı fonksiyon kullanılır (K4). Kimlik alanındaki `sources.block: "derived:madelung"` değeri, dış kaynak yerine deterministik algoritmadan türetilen alanlar için `derived:` ön ek kuralını kullanır (R2 #16). mendeleev `block` ile karşılaştırılır; farklar (beklenenler La, Lu, Ac, Lr) raporda yer alır.
 - **Kategori:** Bkz. K3.
-- **Keşif:** `discovery: {year, ancient, source}`. PubChem birincil: 118 elementin hepsi dolu ve antik çağ açıkça "Ancient" diye işaretli. mendeleev çapraz kontrol (13 antik elementi boş bırakıyor). Keşif yılı tarihsel bir kayıttır, ölçüm değildir; bu yüzden §4.2 değer şemasına konmaz ve Özellik uzayında eksen olmaz. Tanım farkları (ör. helyum: 1868'de tayfta gözlem, 1895'te yalıtım) raporda listelenir.
-- **Başvuru izotopu:** CIAAW'ın standart atom kütlesi vermediği elementlerde (Tc, Pm ve 84 ile sonrası; Th, Pa ve U hariç) `atomic_mass` değeri `absent/undefined` olur. Bunun yerine en kararlı izotopun kütle numarası `reference_isotope: {mass_number, source}` alanına yazılır; arayüz bunu köşeli parantezle gösterir (ör. [294]). Böylece Og ve Cn için "ölçüm" etiketli bir atom kütlesi oluşmaz. Hangi elementlerin standart değeri olmadığı listeden değil, **CIAAW standart atom kütleleri tablosunun anlık görüntüsünden** (`pipeline/sources/ciaaw/`, G1a) belirlenir. Aralık biçiminde verilen 14 element (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) standart değeri olan elementlerdir; `atomic_weight_uncertainty is None` koşulu tek başına kullanılmaz. mendeleev yalnızca çapraz kontroldür; CIAAW ile çelişirse veri hattı durur.
+- **Keşif:** `discovery: {year, ancient, source}`. mendeleev birincil (`AGENTS.md` §4.3, R2 #5): elementin yalıtım yılını esas alır (`discovery_year is None` → `ancient: true`, 13 klasik element). PubChem çapraz kontrol (alüminyum ile kalsiyumu antik çağ, floru 1670 verdiği için R2 #5 ile ikincile alındı). Keşif yılı tarihsel bir kayıttır, ölçüm değildir; bu yüzden §4.2 değer şemasına konmaz ve Özellik uzayında eksen olmaz.
+- **Başvuru izotopu:** CIAAW'ın standart atom kütlesi vermediği 34 elementte (Tc, Pm ve 84 ile sonrası; Th, Pa ve U hariç) `atomic_mass` değeri `absent/undefined` olur. Bunun yerine CIAAW radyoaktif elementler tablosunun anlık görüntüsünden (`pipeline/sources/ciaaw/radioactive-elements.htm`, 2 Aralık 2026 / Nubase2026, R2 #3) en uzun yarılanma süreli izotop ve CIAAW'ın ayırt edilemez saydığı adaylar `reference_isotope: {mass_number, candidates, basis, source}` alanına yazılır; arayüz bunu köşeli parantezle gösterir. Böylece Og ve Cn için "ölçüm" etiketli bir atom kütlesi oluşmaz. Hangi elementlerin standart değeri olmadığı CIAAW 2024 tablosundan (`atomic-weights.htm`) belirlenir. Aralık biçiminde verilen 14 element (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) standart değeri olan elementlerdir ve CIAAW 2024 kısaltılmış (`abridged-atomic-weights.htm`) değerini kullanır.
 - **Süper ağır bayrağı:** `superheavy: true` (Z ≥ 104). Kategori değil, ayrı bir bayraktır; arayüzde kategori renginin üzerine tarama olarak çizilir (`DESIGN.md` §3.2). Tanımın kaynağı `KAYNAKLAR.md`'ye yazılır.
 - **Süblimleşme bayrağı:** `sublimes: {value: true, source, locator}`. Standart basınçta erimeden süblimleşen elementler için (K1c). Yalnızca kaynağın bayrağından türetilir.
 
@@ -360,18 +360,18 @@ Görevlerden biri tek commit'e sığmayacak kadar büyürse uygulayıcı durur v
 - Glawe ve Pettifor numaraları; Magpie ve Mat2Vec dışındaki gömmeler.
 - 32 sütunlu IUPAC düzeni (kullanıcı kararı).
 
-## Uygulama sonu kabul kontrolü (B adımı, 2026-12-03)
+## Kapanış kabul kontrolü (R2 düzeltmeleri sonrası, C adımı, 2026-12-03)
 
 | # | Kriter | Durum |
 |---|---|---|
-| 1 | `npm run data` ağsız, sıfırdan, `git diff` boş | Sağlandı (G11) |
-| 2 | `test:data` (156), `test` (12), `lint`, `build`, `check:slop` | Sağlandı |
+| 1 | `npm run data` ağsız, sıfırdan, `git diff` boş | Sağlandı (R2 sonrası yeniden doğrulandı) |
+| 2 | `test:data` (160), `test` (12), `lint`, `build`, `check:slop` | Sağlandı |
 | 3 | 118 element, §4.2 şeması, kayıtlı kaynaklar, elle yazılmış değer yok | Sağlandı (`test_element_values.py`, `test_integrity.py`) |
-| 4 | Og/Cn'de ölçüm yok, sert kurallar, soy gaz Pauling | Sağlandı; Kr kaynakta yok (`not_measured`) |
+| 4 | Og/Cn'de ölçüm yok, sert kurallar, soy gaz Pauling, He erime `undefined`, R2 bastırmaları | Sağlandı; Kr Pauling `not_measured`; Hf/Po/At EA, Po/At/Rn Allen, Ac kaynama, Lu Pauling bastırıldı |
 | 5 | Janet ve Klasik kontrol noktaları | Sağlandı (`test_layouts.py`) |
 | 6 | Benzerlik: belirlenimci, çakışmasız, yer değiştirme ≤ 0,1 | Sağlandı (en büyük 0,0375) |
 | 7 | Komşular çok boyutlu uzayda | Sağlandı (`test_neighbors.py`) |
-| 8 | Yalnızca doğrulanmış kartlar; dışlananların gerekçesi | 3 kart; Au ve Hg dışarıda, gerekçe raporda ve `DURUM.md`'de |
-| 9 | Veri raporu; 118 ad dolu, farklar karara bağlı | Sağlandı |
-| 10 | Her kaynakta doğrulama tarihi ve lisans | Sağlandı; açık lisansı olmayanlar kullanıcı kararıyla atıfla |
+| 8 | Yalnızca doğrulanmış kartlar; dışlananların gerekçesi | 3 kart (`og_semiconductor` `±0,6 eV` dahil); Au ve Hg dışarıda, gerekçe raporda ve `DURUM.md`'de |
+| 9 | Veri raporu; 118 ad dolu, farklar karara bağlı | Sağlandı (`phase_choices.csv` ve kayan nokta artığı düzeltildi) |
+| 10 | Her kaynakta doğrulama tarihi ve lisans | Sağlandı (`ciaaw` 2024/2026 ve `mendeleev` alt kaynakları güncel) |
 | 11 | Yeni terimler onaylı, `tr.ts`'te | Sağlandı |
