@@ -1,0 +1,96 @@
+import { forwardRef, type KeyboardEvent } from 'react'
+import {
+  absentReasonLabel,
+  accessibleElementName,
+  formatPropertyShort,
+  type DepthMode,
+  type ElementRecord,
+  type PropertyId,
+} from '../lib/data.ts'
+import { tr } from '../i18n/tr.ts'
+import styles from './ElementTile.module.css'
+
+interface ElementTileProps {
+  element: ElementRecord
+  x: number
+  y: number
+  depth: DepthMode
+  metricProperty: PropertyId
+  compact: boolean
+  selected: boolean
+  dimmed: boolean
+  tabIndex: number
+  onSelect: (z: number) => void
+  onFocusElement: (z: number) => void
+  onKeyDown: (z: number, event: KeyboardEvent<HTMLButtonElement>) => void
+}
+
+export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(function ElementTile(
+  {
+    element,
+    x,
+    y,
+    depth,
+    metricProperty,
+    compact,
+    selected,
+    dimmed,
+    tabIndex,
+    onSelect,
+    onFocusElement,
+    onKeyDown,
+  },
+  ref,
+) {
+  const propValue = element.properties[metricProperty]
+  const isTechnical = depth === 'technical'
+  const isEstimated = isTechnical && propValue.status === 'estimated'
+  const isAbsent = isTechnical && propValue.status === 'absent'
+  const metricText = isTechnical ? formatPropertyShort(propValue) : null
+
+  const tooltip = isTechnical
+    ? `${element.name_tr} (${tr.properties[metricProperty]}: ${
+        isAbsent ? absentReasonLabel(propValue) : metricText
+      })`
+    : element.superheavy
+      ? `${element.name_tr} (${tr.element.superheavyNote})`
+      : element.name_tr
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={compact ? `${styles.tile} ${styles.compact}` : styles.tile}
+      style={{ transform: `translate3d(${x}px, ${y}px, 0)` }}
+      data-z={element.z}
+      data-symbol={element.symbol}
+      data-kategori={element.category.code}
+      data-superheavy={element.superheavy ? 'true' : undefined}
+      data-sonuk={dimmed ? 'true' : undefined}
+      data-tahmini={isEstimated ? 'true' : undefined}
+      data-veri-yok={isAbsent ? 'true' : undefined}
+      aria-label={accessibleElementName(element)}
+      aria-pressed={selected}
+      title={tooltip}
+      tabIndex={tabIndex}
+      onClick={() => onSelect(element.z)}
+      onFocus={() => onFocusElement(element.z)}
+      onKeyDown={(event) => onKeyDown(element.z, event)}
+    >
+      <span className={styles.topRow}>
+        <span className={styles.z}>{element.z}</span>
+        {isTechnical && !compact && <span className={styles.metric}>{metricText}</span>}
+      </span>
+      <span className={styles.symbol} translate="no">
+        {element.symbol}
+      </span>
+      {compact ? (
+        isTechnical ? (
+          <span className={styles.compactMetric}>{metricText}</span>
+        ) : null
+      ) : (
+        <span className={styles.name}>{element.name_tr}</span>
+      )}
+    </button>
+  )
+})

@@ -1,0 +1,73 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+  background-color: var(--zemin);
+}
+
+.svgLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.tilesLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.axisLabel {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.seriesLabel {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+}
+
+.placeholderBox {
+  fill: transparent;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.placeholderText {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.placeholderTextCompact {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.guideLine {
+  stroke: var(--cizgi);
+  stroke-width: 1;
+}
+
+.technicalBadge {
+  position: fixed;
+  top: var(--bosluk-3);
+  left: var(--bosluk-4);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+  pointer-events: none;
+  z-index: 5;
+}

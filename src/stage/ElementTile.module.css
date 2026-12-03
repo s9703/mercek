@@ -1,0 +1,205 @@
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--kutu-genislik);
+  height: var(--kutu-yukseklik);
+  padding: var(--bosluk-1) 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: center;
+  border-radius: var(--yaricap-kutu);
+  border: 1px solid var(--tile-border, var(--cizgi));
+  background-color: var(--tile-bg, var(--yuzey));
+  color: var(--metin);
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  transition:
+    background-color var(--hareket-durum) var(--egri-yavaslayan),
+    border-color var(--hareket-durum) var(--egri-yavaslayan),
+    opacity var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.tile:hover {
+  background-color: var(--tile-hover, var(--yuzey-etkin));
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 1px;
+  z-index: 3;
+}
+
+.tile[aria-pressed='true'] {
+  border-color: var(--odak);
+  box-shadow: inset 0 0 0 1px var(--odak);
+  z-index: 2;
+}
+
+/* Süper ağır elementler (Z ≥ 104): gruptan çıkarım uyarısı olarak diyagonal tarama */
+.tile[data-superheavy='true'] {
+  background-image: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent 45%,
+    var(--tarama) 45%,
+    var(--tarama) 55%,
+    transparent 55%,
+    transparent 100%
+  );
+  background-size: 7px 7px;
+}
+
+/* Tahmini değer (DESIGN.md §6.1): kesikli çerçeve */
+.tile[data-tahmini='true'] {
+  border-style: dashed;
+}
+
+/* Sönük durum (arama dışı): yalnızca dış çizgi, düşük opaklık, DOM'da kalır */
+.tile[data-sonuk='true'] {
+  background-color: transparent;
+  background-image: none;
+  border-color: var(--cizgi-guclu);
+  opacity: var(--opaklik-sonuk);
+}
+
+.tile[data-sonuk='true']:hover {
+  background-color: var(--yuzey);
+  opacity: 0.72;
+}
+
+/* 10 mat mineral pigment kategorisi (DESIGN.md §3.2) */
+.tile[data-kategori='alkali_metal'] {
+  --tile-bg: var(--kat-alkali_metal-zemin);
+  --tile-border: var(--kat-alkali_metal-cizgi);
+  --tile-hover: var(--kat-alkali_metal-hover);
+}
+
+.tile[data-kategori='alkaline_earth_metal'] {
+  --tile-bg: var(--kat-alkaline_earth_metal-zemin);
+  --tile-border: var(--kat-alkaline_earth_metal-cizgi);
+  --tile-hover: var(--kat-alkaline_earth_metal-hover);
+}
+
+.tile[data-kategori='transition_metal'] {
+  --tile-bg: var(--kat-transition_metal-zemin);
+  --tile-border: var(--kat-transition_metal-cizgi);
+  --tile-hover: var(--kat-transition_metal-hover);
+}
+
+.tile[data-kategori='post_transition_metal'] {
+  --tile-bg: var(--kat-post_transition_metal-zemin);
+  --tile-border: var(--kat-post_transition_metal-cizgi);
+  --tile-hover: var(--kat-post_transition_metal-hover);
+}
+
+.tile[data-kategori='metalloid'] {
+  --tile-bg: var(--kat-metalloid-zemin);
+  --tile-border: var(--kat-metalloid-cizgi);
+  --tile-hover: var(--kat-metalloid-hover);
+}
+
+.tile[data-kategori='reactive_nonmetal'] {
+  --tile-bg: var(--kat-reactive_nonmetal-zemin);
+  --tile-border: var(--kat-reactive_nonmetal-cizgi);
+  --tile-hover: var(--kat-reactive_nonmetal-hover);
+}
+
+.tile[data-kategori='halogen'] {
+  --tile-bg: var(--kat-halogen-zemin);
+  --tile-border: var(--kat-halogen-cizgi);
+  --tile-hover: var(--kat-halogen-hover);
+}
+
+.tile[data-kategori='noble_gas'] {
+  --tile-bg: var(--kat-noble_gas-zemin);
+  --tile-border: var(--kat-noble_gas-cizgi);
+  --tile-hover: var(--kat-noble_gas-hover);
+}
+
+.tile[data-kategori='lanthanide'] {
+  --tile-bg: var(--kat-lanthanide-zemin);
+  --tile-border: var(--kat-lanthanide-cizgi);
+  --tile-hover: var(--kat-lanthanide-hover);
+}
+
+.tile[data-kategori='actinide'] {
+  --tile-bg: var(--kat-actinide-zemin);
+  --tile-border: var(--kat-actinide-cizgi);
+  --tile-hover: var(--kat-actinide-hover);
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1;
+}
+
+.z {
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.metric {
+  font-size: var(--yazi-2xs);
+  font-weight: 500;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.symbol {
+  font-size: var(--yazi-lg);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--metin);
+}
+
+.name {
+  font-size: var(--yazi-2xs);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--metin-ikincil);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 32 sütun / dar kutu görünümü */
+.compact {
+  padding: 3px 2px;
+}
+
+.compact .topRow {
+  justify-content: center;
+}
+
+.compact .symbol {
+  font-size: var(--yazi-md);
+}
+
+.compact .name {
+  display: none;
+}
+
+.compactMetric {
+  font-size: var(--yazi-2xs);
+  line-height: 1;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}

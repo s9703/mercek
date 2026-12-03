@@ -1,0 +1,135 @@
+import rawElements from '../data/elements.json'
+import rawLayouts from '../data/layouts.json'
+import rawProperties from '../data/properties.json'
+import { tr } from '../i18n/tr.ts'
+import { NBSP, formatNumber, formatQuantity, formatScientific } from './tr.ts'
+
+export type CategoryCode = keyof typeof tr.categories
+export type PropertyId = keyof typeof tr.properties
+export type ValueStatus = keyof typeof tr.status
+export type AbsentNote = keyof typeof tr.absentNote
+export type DepthMode = 'student' | 'technical'
+export type ClassicColumns = 18 | 32
+export type Group3Option = 'iupac' | 'la_ac' | 'lu_lr'
+
+export interface ScientificValue {
+  value: number | null
+  unit: string | null
+  status: ValueStatus
+  source: string
+  note: AbsentNote | string | null
+}
+
+export interface ElementRecord {
+  z: number
+  symbol: string
+  name_tr: string
+  period: number
+  group: number | null
+  block: 's' | 'p' | 'd' | 'f'
+  category: {
+    code: CategoryCode
+    source: string
+    override: { from: string; basis: string } | null
+  }
+  superheavy: boolean
+  sublimes: {
+    value: boolean
+    source: string
+    locator: string | null
+  }
+  discovery: {
+    year: number | null
+    ancient: boolean
+    source: string
+  }
+  standard_atomic_weight: {
+    exists: boolean
+    source: string
+  }
+  reference_isotope: {
+    mass_number: number
+    candidates: number[]
+    basis: string
+    source: string
+  } | null
+  electron_configuration: {
+    shorthand: string
+    full: string
+    subshells: Array<{ n: number; l: number; electrons: number }>
+    status: string
+    note: string | null
+    source: string
+  }
+  properties: Record<PropertyId, ScientificValue>
+}
+
+export interface LayoutPosition {
+  z: number
+  col: number
+  row: number
+  x: number
+  y: number
+  n_plus_l?: number
+}
+
+export interface LayoutPlaceholder {
+  label: string
+  z_from: number
+  z_to: number
+  col: number
+  row: number
+  x: number
+  y: number
+}
+
+export interface LayoutData {
+  cols: number
+  rows: number
+  positions: LayoutPosition[]
+  placeholders: LayoutPlaceholder[]
+}
+
+export interface PropertyMeta {
+  id: PropertyId
+  label_key: string
+  unit: string | null
+  scale: 'linear' | 'log'
+  log_allowed: boolean
+  axis: boolean
+  primary_source: string
+  cross_check_source: string | null
+}
+
+export const ELEMENTS = rawElements as unknown as readonly ElementRecord[]
+export const ELEMENTS_BY_Z: ReadonlyMap<number, ElementRecord> = new Map(ELEMENTS.map((e) => [e.z, e]))
+export const LAYOUTS = rawLayouts as unknown as Record<string, LayoutData>
+export const PROPERTIES = rawProperties as unknown as readonly PropertyMeta[]
+
+/** Erişilebilir element adı: "Demir, atom numarası 26, geçiş metali" (DESIGN.md §8). */
+export function accessibleElementName(element: ElementRecord): string {
+  return `${element.name_tr}, ${tr.element.atomicNumberPrefix} ${element.z}, ${tr.categorySingular[element.category.code]}`
+}
+
+/** Seçili bilimsel özelliği Türkçe kurallarla biçimler; veri yoksa "—" döner. */
+export function formatPropertyShort(val: ScientificValue): string {
+  if (val.status === 'absent' || val.value === null) {
+    return tr.element.noDataDash
+  }
+  const abs = Math.abs(val.value)
+  if (abs > 0 && abs < 0.01) {
+    const sci = formatScientific(val.value, 2)
+    return val.unit ? `${sci}${NBSP}${val.unit}` : sci
+  }
+  const opts: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }
+  return val.unit ? formatQuantity(val.value, val.unit, opts) : formatNumber(val.value, opts)
+}
+
+/** Veri yok nedenini Türkçe döndürür (Teknik mod ipucu için). */
+export function absentReasonLabel(val: ScientificValue): string {
+  if (val.status !== 'absent') return tr.status[val.status]
+  if (val.note && val.note in tr.absentNote) {
+    return tr.absentNote[val.note as AbsentNote]
+  }
+  return tr.status.absent
+}
