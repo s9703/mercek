@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 71145,
+      "name": "PMC6790653.xml",
+      "sha256": "41acdeed4ce1991361a49a89f946a28257007b10b52912fc830bea9e0dfaf937",
+      "stored": true,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6790653/fullTextXML"
+    }
+  ],
+  "id": "mewes2019-og",
+  "pmcid": "PMC6790653",
+  "retrieved": "2026-12-03"
+}

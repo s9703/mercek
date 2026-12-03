@@ -97,6 +97,22 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         ),
         {"version": "2005"},
     ),
+    # Görelilik kartları (G9): açık erişimli (CC BY) tam metinler, Europe PMC.
+    Source(
+        "smits2020-og",
+        (RemoteFile("PMC7814676.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7814676/fullTextXML"),),
+        {"pmcid": "PMC7814676"},
+    ),
+    Source(
+        "mewes2019-og",
+        (RemoteFile("PMC6790653.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6790653/fullTextXML"),),
+        {"pmcid": "PMC6790653"},
+    ),
+    Source(
+        "mewes2019-cn",
+        (RemoteFile("PMC6916354.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6916354/fullTextXML"),),
+        {"pmcid": "PMC6916354"},
+    ),
     # Türkçe element adları (G2). Telifli yayınlar: yalnızca adlar alınır, dosyalar depoya girmez.
     Source(
         "tubitak-bt-poster",

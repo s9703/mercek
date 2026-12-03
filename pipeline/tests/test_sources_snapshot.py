@@ -16,6 +16,7 @@ CURATED_DIR = PIPELINE_DIR / "curated"
 EXPECTED_SOURCES = {
     "pubchem", "mendeleev", "elementembeddings", "iupac-pt", "ciaaw",
     "tubitak-bt-poster", "meb-kimya10", "tdk-gts", "iupac-redbook-2005",
+    "smits2020-og", "mewes2019-og", "mewes2019-cn",
 }
 
 
@@ -79,6 +80,6 @@ def test_iupac_group3_record_matches_manifest() -> None:
 def test_kaynaklar_md_marks_every_source_verified() -> None:
     text = (PIPELINE_DIR.parent / "docs" / "KAYNAKLAR.md").read_text(encoding="utf-8")
     for source_id in EXPECTED_SOURCES:
-        row = next(line for line in text.splitlines() if line.startswith(f"| `{source_id}`"))
+        row = next(line for line in text.splitlines() if line.startswith("|") and f"`{source_id}`" in line)
         assert "Kontrol edilecek" not in row
         assert re.search(r"\d{4}-\d{2}-\d{2}", row), f"{source_id}: doğrulama tarihi yok"

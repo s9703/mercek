@@ -189,6 +189,54 @@
   },
   {
     "attribution_required": true,
+    "citation": "Mewes, J.-M., Smits, O. R., Kresse, G., Schwerdtfeger, P. (2019). Copernicium: A Relativistic Noble Liquid. Angew. Chem. Int. Ed. 58, 17964–17968. doi:10.1002/anie.201906966",
+    "files": [
+      {
+        "name": "PMC6916354.xml",
+        "sha256": "4870842ef1be0a3818460316f170eadd98313b8b56ad48998b78742f00cfe6d0",
+        "stored": true,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6916354/fullTextXML"
+      }
+    ],
+    "id": "mewes2019-cn",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; DOI 2026-12-03'te çözüldü.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Mewes, Smits, Kresse, Schwerdtfeger (2019) — Copernicium: A Relativistic Noble Liquid",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1002/anie.201906966",
+    "verified_by": "Claude Code (Opus 5.5), G9",
+    "verified_on": "2026-12-03",
+    "version": "Angew. Chem. Int. Ed. 58, 17964–17968 (2019); PMC6916354"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Mewes, J.-M., Jerabek, P., Smits, O. R., Schwerdtfeger, P. (2019). Oganesson Is a Semiconductor: On the Relativistic Band-Gap Narrowing in the Heaviest Noble-Gas Solids. Angew. Chem. Int. Ed. 58, 14260–14264. doi:10.1002/anie.201908327",
+    "files": [
+      {
+        "name": "PMC6790653.xml",
+        "sha256": "41acdeed4ce1991361a49a89f946a28257007b10b52912fc830bea9e0dfaf937",
+        "stored": true,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6790653/fullTextXML"
+      }
+    ],
+    "id": "mewes2019-og",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; DOI 2026-12-03'te çözüldü.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Mewes, Jerabek, Smits, Schwerdtfeger (2019) — Oganesson Is a Semiconductor",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1002/anie.201908327",
+    "verified_by": "Claude Code (Opus 5.5), G9",
+    "verified_on": "2026-12-03",
+    "version": "Angew. Chem. Int. Ed. 58, 14260–14264 (2019); PMC6790653"
+  },
+  {
+    "attribution_required": true,
     "citation": "PubChem Periodic Table, National Library of Medicine (NLM), National Center for Biotechnology Information.",
     "files": [
       {
@@ -210,6 +258,30 @@
     "verified_by": "Claude Code (Opus 5.5), G1a",
     "verified_on": "2026-12-03",
     "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "Smits, O. R., Mewes, J.-M., Jerabek, P., Schwerdtfeger, P. (2020). Oganesson: A Noble Gas Element That Is Neither Noble Nor a Gas. Angew. Chem. Int. Ed. 59, 23636–23640. doi:10.1002/anie.202011976",
+    "files": [
+      {
+        "name": "PMC7814676.xml",
+        "sha256": "899425c90068dee9d6cb8ae3350181faade25619d2d9129fbb277dc2cbc77fc1",
+        "stored": true,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7814676/fullTextXML"
+      }
+    ],
+    "id": "smits2020-og",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; DOI 2026-12-03'te çözüldü.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Smits, Mewes, Jerabek, Schwerdtfeger (2020) — Oganesson: A Noble Gas Element That Is Neither Noble Nor a Gas",
+    "retrieved": "2026-12-03",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1002/anie.202011976",
+    "verified_by": "Claude Code (Opus 5.5), G9",
+    "verified_on": "2026-12-03",
+    "version": "Angew. Chem. Int. Ed. 59, 23636–23640 (2020); PMC7814676"
   },
   {
     "attribution_required": true,

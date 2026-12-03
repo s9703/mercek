@@ -1,0 +1,763 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="brief-report" xml:lang="en" dtd-version="1.4"><?da-xref-anchor-style autodetect?><front><journal-meta><journal-id journal-id-type="nlm-ta">Angew Chem Int Ed Engl</journal-id><journal-id journal-id-type="iso-abbrev">Angew Chem Int Ed Engl</journal-id><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-id journal-id-type="nlm-id">0370543</journal-id><journal-id journal-id-type="publisher-id">ANIE</journal-id><journal-title-group><journal-title>Angewandte Chemie (International Ed. in English)</journal-title></journal-title-group><issn pub-type="ppub">1433-7851</issn><issn pub-type="epub">1521-3773</issn><?publisher_abbrev blackwell?><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>Wiley Open Access Collection</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC7814676</article-id><article-id pub-id-type="pmcid-ver">PMC7814676.1</article-id><article-id pub-id-type="pmcaid">7814676</article-id><article-id pub-id-type="pmcaiid">7814676</article-id><article-id pub-id-type="pmid">32959952</article-id><article-id pub-id-type="doi">10.1002/anie.202011976</article-id><article-id pub-id-type="publisher-id">ANIE202011976</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Communication</subject></subj-group><subj-group subj-group-type="heading"><subject>Communications</subject><subj-group subj-group-type="heading"><subject>Oganesson</subject></subj-group></subj-group></article-categories><title-group><article-title>Oganesson: A Noble Gas Element That Is Neither Noble Nor a Gas</article-title></title-group><contrib-group><contrib id="anie202011976-cr-0001" contrib-type="author" corresp="yes"><name name-style="western"><surname>Smits</surname><given-names initials="OR">Odile R.</given-names><prefix>Dr.</prefix></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0003-1259-147X</contrib-id><xref ref-type="aff" rid="anie202011976-aff-0001">
+<sup>1</sup>
+</xref><address><email>smits.odile.rosette@gmail.com</email></address></contrib><contrib id="anie202011976-cr-0002" contrib-type="author" corresp="yes"><name name-style="western"><surname>Mewes</surname><given-names initials="JM">Jan‐Michael</given-names><prefix>Dr.</prefix></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0002-4669-8091</contrib-id><xref ref-type="aff" rid="anie202011976-aff-0002">
+<sup>2</sup>
+</xref><address><email>janmewes@janmewes.de</email></address></contrib><contrib id="anie202011976-cr-0003" contrib-type="author" corresp="yes"><name name-style="western"><surname>Jerabek</surname><given-names initials="P">Paul</given-names><prefix>Dr.</prefix></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0002-2995-9755</contrib-id><xref ref-type="aff" rid="anie202011976-aff-0003">
+<sup>3</sup>
+</xref><address><email>paul.jerabek@hzg.de</email></address></contrib><contrib id="anie202011976-cr-0004" contrib-type="author" corresp="yes"><name name-style="western"><surname>Schwerdtfeger</surname><given-names initials="P">Peter</given-names><prefix>Prof. Dr.</prefix></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0003-4845-686X</contrib-id><xref ref-type="aff" rid="anie202011976-aff-0001">
+<sup>1</sup>
+</xref><address><email>p.a.schwerdtfeger@massey.ac.nz</email></address></contrib></contrib-group><aff id="anie202011976-aff-0001">
+<label><sup>1</sup></label>
+<named-content content-type="organisation-division">The New Zealand Institute for Advanced Study and the Institute for Natural and Mathematical Science</named-content>
+<institution>Massey University (Albany)</institution>
+<postal-code>0632</postal-code>
+<city>Auckland</city>
+<country country="NZ">New Zealand</country>
+</aff><aff id="anie202011976-aff-0002">
+<label><sup>2</sup></label>
+<named-content content-type="organisation-division">Mulliken Center for Theoretical Chemistry</named-content>
+<institution>University of Bonn</institution>
+<named-content content-type="street">Beringstr. 4</named-content>
+<postal-code>53115</postal-code>
+<city>Bonn</city>
+<country country="DE">Germany</country>
+</aff><aff id="anie202011976-aff-0003">
+<label><sup>3</sup></label>
+<named-content content-type="organisation-division">Nanotechnology Department</named-content>
+<institution>Helmholtz-Zentrum Geesthacht</institution>
+<named-content content-type="street">Max-Planck-Straße 1</named-content>
+<postal-code>21502</postal-code>
+<city>Geesthacht</city>
+<country country="DE">Germany</country>
+</aff><pub-date pub-type="epub"><day>22</day><month>10</month><year>2020</year></pub-date><pub-date pub-type="ppub"><day>21</day><month>12</month><year>2020</year></pub-date><volume>59</volume><issue>52</issue><issue-id pub-id-type="pmc-issue-id">373320</issue-id><issue-id pub-id-type="doi">10.1002/anie.v59.52</issue-id><fpage>23636</fpage><lpage>23640</lpage><history><date date-type="received"><day>03</day><month>9</month><year>2020</year></date></history><pub-history><event event-type="pmc-release"><date><day>19</day><month>01</month><year>2021</year></date></event><event event-type="pmc-live"><date><day>27</day><month>01</month><year>2021</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2024-03-29 21:25:30.387"><day>29</day><month>03</month><year>2024</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2020 The Authors. Published by Wiley-VCH GmbH</copyright-statement><license license-type="creativeCommonsBy"><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="ANIE-59-23636.pdf"><?pdf-name ANIE-59-23636.pdf?><?pdf-size 831968?><?pdf-md5 5c2061590c1e94a95a0ce49f166a5d4f?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:263c/7814676/5c2061590c1e/ANIE-59-23636.pdf?></self-uri><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:ANIE-59-23636.pdf"/><abstract><title>Abstract</title><p>Oganesson (Og) is the last entry into the Periodic Table completing the seventh period of elements and group 18 of the noble gases. Only five atoms of Og have been successfully produced in nuclear collision experiments, with an estimate half‐life for <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-1"><mml:mfrac linethickness="0pt"><mml:mrow><mml:mspace width="2.84526pt"/><mml:mn>294</mml:mn></mml:mrow><mml:mrow><mml:mspace width="2.84526pt"/><mml:mn>118</mml:mn></mml:mrow></mml:mfrac></mml:math>
+Og of 0.<mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-2"><mml:mrow><mml:mn>69</mml:mn><mml:mfrac linethickness="0pt"><mml:mrow><mml:mo>+</mml:mo><mml:mn>0</mml:mn><mml:mo>.</mml:mo><mml:mn>64</mml:mn><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mo>-</mml:mo><mml:mn>0</mml:mn><mml:mo>.</mml:mo><mml:mn>22</mml:mn><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math>
+ ms.<sup>[1]</sup> With such a short lifetime, chemical and physical properties inevitably have to come from accurate relativistic quantum theory. Here, we employ two complementary computational approaches, namely parallel tempering Monte‐Carlo (PTMC) simulations and first‐principles thermodynamic integration (TI), both calibrated against a highly accurate coupled‐cluster reference to pin‐down the melting and boiling points of this super‐heavy element. In excellent agreement, these approaches show Og to be a solid at ambient conditions with a melting point of ≈325 K. In contrast, calculations in the nonrelativistic limit reveal a melting point for Og of 220 K, suggesting a gaseous state as expected for a typical noble gas element. Accordingly, relativistic effects shift the solid‐to‐liquid phase transition by about 100 K.</p></abstract><abstract abstract-type="graphical"><p>Is the latest addition to the periodic table an actual or a formal noble gas? Two complementary state‐of‐the‐art approaches reveal in unison that Og is a solid at ambient conditions. And with predicted melting and boiling points of 325±15 K and 450±10 K, not even particularly volatile.<boxed-text position="anchor" content-type="graphic" orientation="portrait"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="nlm-graphic-1" orientation="portrait" xlink:href="ANIE-59-23636-g004.jpg"><?image-name ANIE-59-23636-g004.jpg?><?image-size 21724?><?image-md5 4245b59ca8dcd37ee8f4801ca685f218?><?image-image-server-status NEVER_LOAD?><?image-original-height 110?><?image-original-width 216?><?image-scaled-height 110?><?image-scaled-width 216?><?image-cloudpmc-urn urn:cdn:blobs/263c/7814676/4245b59ca8dc/ANIE-59-23636-g004.jpg?></graphic></boxed-text>
+</p></abstract><kwd-group kwd-group-type="author-generated"><kwd id="anie202011976-kwd-0001">density functional theory</kwd><kwd id="anie202011976-kwd-0002">free energy calculations</kwd><kwd id="anie202011976-kwd-0003">melting and boiling processes</kwd><kwd id="anie202011976-kwd-0004">Monte Carlo simulations</kwd><kwd id="anie202011976-kwd-0005">oganesson</kwd></kwd-group><funding-group><award-group id="funding-0001"><funding-source><institution-wrap><institution>Alexander von Humboldt-Stiftung </institution><institution-id institution-id-type="open-funder-registry">10.13039/100005156</institution-id></institution-wrap></funding-source></award-group><award-group id="funding-0002"><funding-source><institution-wrap><institution>Marsden Fund </institution><institution-id institution-id-type="open-funder-registry">10.13039/501100009193</institution-id></institution-wrap></funding-source><award-id>17-MAU-021</award-id></award-group></funding-group><counts><fig-count count="4"/><table-count count="1"/><ref-count count="33"/><page-count count="5"/><word-count count="0"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>December 21, 2020</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:5.9.6 mode:remove_FC converted:19.01.2021</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="self-citation" id="anie202011976-self">O. R. Smits, J.-M. Mewes, P. Jerabek, P. Schwerdtfeger, <italic toggle="yes">Angew. Chem. Int. Ed.</italic>
+<bold>2020</bold>, <italic toggle="yes">59</italic>, 23636.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.202011976</pub-id><pub-id pub-id-type="pmcid">PMC7814676</pub-id><pub-id pub-id-type="pmid">32959952</pub-id></mixed-citation>
+</p></notes></front><body><p>Six new elements (Nh, Fl, Mc, Lv, Ts and Og) have been added into the Periodic Table of Elements over the past 20 years, completing the 7p shell and the 7th period.<xref rid="anie202011976-bib-0002" ref-type="ref">
+<sup>[2]</sup>
+</xref> These exotic short‐lived superheavy elements can only be created at a one‐atom‐at‐a‐time scale with production rates of one atom per week or even less. Experiments to explore their chemistry is thus very limited,[<xref rid="anie202011976-bib-0003" ref-type="ref">
+<sup>3</sup>
+</xref>, <xref rid="anie202011976-bib-0004" ref-type="ref">
+<sup>4</sup>
+</xref>, <xref rid="anie202011976-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref>, <xref rid="anie202011976-bib-0006" ref-type="ref">
+<sup>6</sup>
+</xref>, <xref rid="anie202011976-bib-0007" ref-type="ref">
+<sup>7</sup>
+</xref>] and only accurate computational approaches based on either wavefunction or density functional theory can give a detailed glimpse into their physical and chemical properties. These superheavy elements show very unusual behavior compared to their lighter congeners due to strong relativistic effects.[<xref rid="anie202011976-bib-0008" ref-type="ref">
+<sup>8</sup>
+</xref>, <xref rid="anie202011976-bib-0009" ref-type="ref">
+<sup>9</sup>
+</xref>, <xref rid="anie202011976-bib-0010" ref-type="ref">
+<sup>10</sup>
+</xref>] For example Cn and Fl are predicted to be chemically inert[<xref rid="anie202011976-bib-0007" ref-type="ref">
+<sup>7</sup>
+</xref>, <xref rid="anie202011976-bib-0011" ref-type="ref">
+<sup>11</sup>
+</xref>, <xref rid="anie202011976-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref>] due to the relativistic 7s shell contraction for Cn and the large spin‐orbit splitting of the 7p shell, resulting in a closed 7p<sub>1/2</sub> shell for Fl.</p><p>In contrast to all other noble‐gas solids, Og was recently predicted to be a semiconductor.<xref rid="anie202011976-bib-0013" ref-type="ref">
+<sup>[13]</sup>
+</xref> Further, the electron localization function for the Og atom shows a uniform electron‐gas‐like behavior in the valence region, accompanied by a large dipole polarizability.<xref rid="anie202011976-bib-0008" ref-type="ref">
+<sup>[8]</sup>
+</xref> These findings indicate that for the interaction between Og atoms, 3‐body effects might become more important than for the lighter noble gases. Indeed, this was recently confirmed by calculations, which also revealed a stark increase in the many‐body interaction due to relativistic effects.<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> Based on such a many body expansions derived rigorously from relativistic coupled cluster theory, the melting temperature of the noble gases from Ne to Rn were obtained through parallel tempering Monte Carlo (PTMC), resulting in deviations of not more than a few Kelvin compared to experimental results.[<xref rid="anie202011976-bib-0015" ref-type="ref">
+<sup>15</sup>
+</xref>, <xref rid="anie202011976-bib-0016" ref-type="ref">
+<sup>16</sup>
+</xref>, <xref rid="anie202011976-bib-0017" ref-type="ref">
+<sup>17</sup>
+</xref>] For a general review on rare gas solids we refer to ref. <xref rid="anie202011976-bib-0018" ref-type="ref">[18]</xref>.</p><p>Considering the unusually strong attractive interaction in the Og dimer,<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> one might speculate that Og is a solid at room temperature, although different extrapolations lead to contradictory results.[<xref rid="anie202011976-bib-0019" ref-type="ref">
+<sup>19</sup>
+</xref>, <xref rid="anie202011976-bib-0020" ref-type="ref">
+<sup>20</sup>
+</xref>, <xref rid="anie202011976-bib-0021" ref-type="ref">
+<sup>21</sup>
+</xref>] In order to resolve this long‐standing controversy, we employ two complementary approaches to calculate the melting temperature of Og. Firstly, we use PTMC simulations with direct sampling of the bulk using periodic boundary conditions, as well as magic number icosahedral clusters where the melting temperature is obtained from extrapolation to the bulk limit.[<xref rid="anie202011976-bib-0015" ref-type="ref">
+<sup>15</sup>
+</xref>, <xref rid="anie202011976-bib-0016" ref-type="ref">
+<sup>16</sup>
+</xref>, <xref rid="anie202011976-bib-0017" ref-type="ref">
+<sup>17</sup>
+</xref>] These PTMC calculations employ 2‐and 3‐body potentials derived from relativistic coupled‐cluster (CC) calculations.<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> Secondly, to verify these results and moreover to determine the boiling point, we use thermodynamic integration (TI) based on relativistic dispersion‐corrected density‐functional theory to calculate absolute Gibbs energies of solid and liquid Og, while gaseous Og is modeled as non‐interacting (ideal) gas.[<xref rid="anie202011976-bib-0007" ref-type="ref">
+<sup>7</sup>
+</xref>, <xref rid="anie202011976-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref>] Subsequently, linear extrapolation to the intersections between the solid, liquid and gaseous Gibbs energies eventually provides the melting and boiling points. A detailed description of the methods used can be found in the supplementary material.</p><p>We start with the discussion on the PTMC results for finite clusters in the canonical ensemble. Melting simulations were performed for Mackay icosahedral magic clusters of size N=13, 55, 147, 309, 561, 923 and 1415 atoms considering 2‐body interactions only, with additional simulations including 3‐body interactions up to a cluster size of <italic toggle="yes">N</italic>=923. Heat capacities of the icosahedral clusters as a function of the simulated temperature are shown in Figure <xref rid="anie202011976-fig-0001" ref-type="fig">1</xref>. Here, the highest peak for a specific cluster size corresponds to the solid‐to‐liquid phase transition of the entire cluster, whereas smaller peaks are associated with structural transitions (so‐called pre‐melting).<xref rid="anie202011976-bib-0022" ref-type="ref">
+<sup>[22]</sup>
+</xref> The bulk melting temperatures were determined by extrapolation of the finite cluster results to the bulk value with inverse cluster radius, equivalent to <italic toggle="yes">N</italic>
+<sup>−1/3</sup>. 2‐body melting temperatures were obtained by extrapolation of the clusters <italic toggle="yes">N</italic>=147–1415 and 3‐body corrections were taken as the difference in melting temperature when extrapolating clusters of size <italic toggle="yes">N</italic>=147–923 including 2‐ versus 2+3‐body interactions, see Figure <xref rid="anie202011976-fig-0001" ref-type="fig">1</xref> for the extrapolation and Table <xref rid="anie202011976-tbl-0001" ref-type="table">1</xref> for a summary of the results.
+</p><fig fig-type="Figure" xml:lang="en" id="anie202011976-fig-0001" orientation="portrait" position="float"><label>Figure 1</label><caption><p>(a) Heat capacities for the finite icosahedral clusters, simulated with the RX2C 2‐body potential. (b) Extrapolation from the finite cluster to the bulk melting temperature. In maroon, the extrapolation to the bulk 2‐body melting temperature. The 3‐body correction is estimated as the difference between the extrapolated melting temperature of the 2‐body (in yellow) and the 3‐body corrected melting temperatures for the <italic toggle="yes">N</italic>=147–923 clusters (in green). The final 3‐body corrected melting temperature is indicated with the vertical grey line.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-3" position="float" orientation="portrait" xlink:href="ANIE-59-23636-g001.jpg"><?image-name ANIE-59-23636-g001.jpg?><?image-size 38981?><?image-md5 3379fe670232201bebd2d79936264d4b?><?image-image-server-status NEVER_LOAD?><?image-original-height 238?><?image-original-width 309?><?image-scaled-height 238?><?image-scaled-width 309?><?image-cloudpmc-urn urn:cdn:blobs/263c/7814676/3379fe670232/ANIE-59-23636-g001.jpg?><?thumb-name ANIE-59-23636-g001.gif?><?thumb-size 11251?><?thumb-md5 4c441596bfabd7d685564c723706dc4c?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 79?><?thumb-scaled-width 103?><?thumb-cloudpmc-urn urn:cdn:blobs/263c/7814676/4c441596bfab/ANIE-59-23636-g001.gif?></graphic></fig><table-wrap id="anie202011976-tbl-0001" xml:lang="en" content-type="Table" orientation="portrait" position="float"><label>Table 1</label><caption><p>Melting temperatures (in Kelvin) for the cluster and bulk simulations at the non‐relativistic (NR), scalar relativistic (SR) and fully relativistic (RX2C) level of theory using the 2‐ and 3‐body potentials from ref. <xref rid="anie202011976-bib-0014" ref-type="ref">[14]</xref>
+</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th valign="top" align="left" rowspan="1" colspan="1">
+<p> </p>
+</th><th valign="top" align="left" rowspan="1" colspan="1">
+<p> </p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<bold>NR</bold>
+</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<bold>SR</bold>
+</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<bold>RX2C</bold>
+</p>
+</th></tr></thead><tbody valign="top"><tr><td rowspan="3" valign="top" align="left" colspan="1">
+<p>finite</p>
+<p>cluster</p>
+</td><td valign="top" align="left" rowspan="1" colspan="1">
+<p>
+<italic toggle="yes">T</italic>
+<sub>m</sub> (2‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>244.7</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>332.8</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>544.4</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Δ<italic toggle="yes">T</italic>
+<sub>m</sub> (3‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−15.5</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−63.0</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−224.8</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>
+<italic toggle="yes">T</italic>
+<sub>m</sub> (2+3‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>229.1</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>269.8</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>319.7</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" align="left" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p> </p>
+</td></tr><tr><td rowspan="3" valign="top" align="left" colspan="1">
+<p>periodic</p>
+<p>bulk</p>
+</td><td valign="top" align="left" rowspan="1" colspan="1">
+<p>
+<italic toggle="yes">T</italic>
+<sub>m</sub> (2‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>238.8</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>330.4</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>554.4</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Δ<italic toggle="yes">T</italic>
+<sub>m</sub> (3‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−18.2</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−62.0</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−230.5</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>
+<italic toggle="yes">T</italic>
+<sub>m</sub> (2+3‐body)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>220.7</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>268.3</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>324.0</p>
+</td></tr></tbody></table><permissions><copyright-holder>Wiley‐VCH GmbH</copyright-holder></permissions></table-wrap><p>Let us now move to the results obtained for bulk cells with periodic boundary conditions, which are simulated in the isobaric‐isothermal ensemble at 1 atm pressure. Since the solid‐to‐liquid phase transition temperature is known to converge to the superheated melting temperature <italic toggle="yes">T</italic>
+<sub>SH</sub> with increasing cell size, the melting temperatures extracted from the bulk simulations are corrected using the expression <italic toggle="yes">T</italic>
+<sub>m</sub>=<italic toggle="yes">T</italic>
+<sub>SH</sub>/1.231.[<xref rid="anie202011976-bib-0017" ref-type="ref">
+<sup>17</sup>
+</xref>, <xref rid="anie202011976-bib-0023" ref-type="ref">
+<sup>23</sup>
+</xref>] Due to the high computational cost of the 3‐body corrections, this is accomplished in two steps: Firstly, for the largest cell (<italic toggle="yes">N</italic>=864) using the 2‐body potential, and secondly including the influence of 3‐body effects for a smaller (<italic toggle="yes">N</italic>=256) cell. The results of the periodic bulk and finite cluster calculations are collected in Table <xref rid="anie202011976-tbl-0001" ref-type="table">1</xref>.</p><p>Inspection of Table <xref rid="anie202011976-tbl-0001" ref-type="table">1</xref> reveals excellent agreement between the periodic and cluster simulations at all levels. For the relativistic MP at the 3‐body level, they provide 324 K and 320 K, respectively. Relativistic effects significantly increase the cohesion between the atoms, which is due to strong increase of the attractive 2‐body interactions overcompensating a weaker increase of the repulsive 3‐body interactions compared to the non‐relativistic potential.</p><p>Accordingly, we find the relativistic contributions to the interaction potential to have a large influence on the melting transition. While calculations in the non‐relativistic limit show that Og would be a liquid or a gas at room temperature with a melting temperature of ≈220 K, as expected for a typical noble gas element, relativistic effects shift the solid‐to‐liquid phase transition by about 100 K, which is in equal parts due to scalar‐relativistic effects (48 K) and spin‐orbit coupling (56 K).</p><p>Concerning the many‐body decomposition, we find 3‐body contributions to be much larger compared to all other noble gases (Δ<italic toggle="yes">T</italic>
+<sub>m</sub>
+<sup>3−body</sup> for Xe ≈20 K, for Rn ≈50 K).[<xref rid="anie202011976-bib-0016" ref-type="ref">
+<sup>16</sup>
+</xref>, <xref rid="anie202011976-bib-0017" ref-type="ref">
+<sup>17</sup>
+</xref>] However, we do not expect 4‐body contributions to exert a significant influence since their contributions merely increase the cohesive energy by 1.4 percent. This is in contrast to the 3‐body contributions, which lowers the cohesive energy by 30 percent.<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> Nonetheless, the 4‐body contributions are of attractive type and therefore the calculated melting temperature should be interpreted as a lower bound to the true melting temperature.</p><p>Having discussed the results of the PTMC calculations, let us now move to the free‐energy calculations employing TI. For this, we use spin‐orbit relativistic DFT with projector‐augmented wave (PAW) pseudo‐potentials as well as parameters for the DFT‐D3 dispersion correction introduced in previous work.[<xref rid="anie202011976-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref>, <xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>14</sup>
+</xref>] To establish the relation between the different functionals and resulting potentials, Figure <xref rid="anie202011976-fig-0002" ref-type="fig">2</xref> compares the potential energy curves of solid Og obtained with the 4‐body potential derived from relativistic coupled‐cluster theory (CC) to that obtained with spin‐orbit relativistic DFT with the PBE‐D3, PBEsol and SCAN functionals.
+</p><fig fig-type="Figure" xml:lang="en" id="anie202011976-fig-0002" orientation="portrait" position="float"><label>Figure 2</label><caption><p>Comparison of the potential energy curves obtained with the 2+3+4 body CC potential and various density functionals along the stretching coordinate of fcc bulk Og. DFT curves scaled (λ) to the same potential depth as the 2+3+4‐body potential at equilibrium distance are also shown (dashed lines).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-5" position="float" orientation="portrait" xlink:href="ANIE-59-23636-g002.jpg"><?image-name ANIE-59-23636-g002.jpg?><?image-size 19371?><?image-md5 b2306929df07914366b64bed1ddd1fc6?><?image-image-server-status NEVER_LOAD?><?image-original-height 199?><?image-original-width 316?><?image-scaled-height 199?><?image-scaled-width 316?><?image-cloudpmc-urn urn:cdn:blobs/263c/7814676/b2306929df07/ANIE-59-23636-g002.jpg?><?thumb-name ANIE-59-23636-g002.gif?><?thumb-size 3692?><?thumb-md5 403e254b2346562135d5b455516ac941?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 127?><?thumb-cloudpmc-urn urn:cdn:blobs/263c/7814676/403e254b2346/ANIE-59-23636-g002.gif?></graphic></fig><p>Since the melting point is very sensitive to the shape and depth of the potential energy surface for the bulk material, various density functionals can give quite different results.<xref rid="anie202011976-bib-0024" ref-type="ref">
+<sup>[24]</sup>
+</xref> Hence, although at first glance SCAN provides the closest match to the CC cohesive energy, the functional with the best agreement concerning for the general shape of the potential curve is the dispersion‐corrected PBE‐D3. This becomes evident when the relative depth of the potential is corrected by linear scaling of the Hamiltonian (that is, interaction strength, all energies and forces) with a factor of <italic toggle="yes">λ</italic>=0.776. This can be seen as a showcase for the importance of using a dispersion correction with DFT, and we have thus selected PBE‐D3 for our study (a detailed description and discussion of this scaling is provided in ref. <xref rid="anie202011976-bib-0025" ref-type="ref">[25]</xref>).</p><p>After determining the equilibrium volume of the condensed phases at a simulation temperature of <italic toggle="yes">T</italic>=500 K, which corresponds to an effective temperature of <italic toggle="yes">λ</italic>T=388 K, we calculate their Gibbs energies via TI.<xref rid="anie202011976-bib-0025" ref-type="ref">
+<sup>[25]</sup>
+</xref> For the liquid, represented by a 61 atom configuration, we begin from the non‐interacting atoms at the liquid equilibrium volume and integrate to the fully interacting liquid at the scalar‐relativistic DFT/PBE‐D3 level of theory. Subsequently, thermodynamic perturbation theory (TPT) is employed to include explicit spin‐orbit coupling and converge the numerical accuracy (details can be found in the supplementary). For the <italic toggle="yes">fcc</italic> solid represented by a 36 atom configuration, we start from the crystal at 0 K, calculate the Gibbs energy in the harmonic approximation, and eventually integrate to the scalar‐relativistic anharmonic solid. Similar to the liquid, spin‐orbit coupling and numerical convergence are included using TPT. Linear extrapolation of the liquid and solid Gibbs energies to their intersection provides a melting point of <italic toggle="yes">T</italic>
+<sub>m</sub>=425±14 K, which appears far too high compared to the PTMC results at first glance. However, this is due to the afore‐mentioned over‐binding of the PBE‐D3 functional, which can be corrected by means of <italic toggle="yes">λ</italic>‐scaling. This provides a value of <italic toggle="yes">λT</italic>
+<sub>m</sub>=330±11 K, and thus is in excellent agreement with the results of the PTMC method.</p><p>Since TI provides absolute Gibbs energies of the liquid, we can in addition to the melting temperature also determine the normal boiling point (NBP). To locate the intersection with the gas phase, gaseous Og is modeled as an ideal gas at normal pressure. This is a good approximation even at low temperatures, as evident from the negligible 2‐body virial correction ranging from 0.2 to 1 meV/atom from 500 to 200 K, which affects the NBP by less than 1 K. This approach predicts a NBP of Og is located at 453 K (562 K without <italic toggle="yes">λ</italic>‐scaling), meaning Og has an atypical large liquid range of 125 K for a noble gas.</p><p>Note that it was unfortunately not possible to obtain a detailed breakdown of the impact of relativistic effects in the DFT calculations due to technical issues. Specifically, while any consistent scalar‐relativistic treatment would require a time‐consuming scalar‐relativistic re‐parametrization of the DFT‐D3 correction, calculations in the non‐relativistic limit were prevented by convergence issues during the generation of the respective PAW pseudo‐potential.</p><p>Let us now discuss the calculated transition temperatures in the background of the previous literature. Grosse estimated the melting point by extrapolation of the critical temperature with the period number. On the basis that <italic toggle="yes">T</italic>
+<sub>m</sub>/<italic toggle="yes">T</italic>
+<sub>c</sub>=0.55 approximately holds for the noble gases up to Xe, the melting temperature of Og was estimated as 258 K.[<xref rid="anie202011976-bib-0019" ref-type="ref">
+<sup>19</sup>
+</xref>, <xref rid="anie202011976-bib-0026" ref-type="ref">
+<sup>26</sup>
+</xref>] An extrapolation of the critical temperature with atom number <italic toggle="yes">Z</italic> would have perhaps been a better choice and leads to a melting temperature of 360 K. However, there is no theoretical justification for such linear relations. To see whether the melting temperature for Og follows the noble gas melting trend or not, one must first understand which quantity correlates with the melting temperature based on theoretical foundations rather than empirical observations.</p><p>Recently, we have shown that for a system with interaction strength scaled by a factor of <italic toggle="yes">λ</italic>, also the melting temperature increases by a factor <italic toggle="yes">λ</italic>, which has already been applied to correct the results of the TI above. Thus, the melting point directly correlates with the interaction energy, i.e. [Eq. <xref rid="anie202011976-disp-0001" ref-type="disp-formula">1</xref>]<disp-formula id="anie202011976-disp-0001"><label>(1)</label><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-3"><mml:mstyle displaystyle="true"><mml:mrow><mml:msub><mml:mi>k</mml:mi><mml:mi mathvariant="normal">B</mml:mi></mml:msub><mml:msub><mml:mi>T</mml:mi><mml:mi mathvariant="normal">m</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>f</mml:mi><mml:mi mathvariant="normal">m</mml:mi></mml:msub><mml:msub><mml:mi>D</mml:mi><mml:mi mathvariant="normal">e</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>f</mml:mi><mml:mi mathvariant="normal">m</mml:mi></mml:msub><mml:msub><mml:mi>f</mml:mi><mml:mrow><mml:mi mathvariant="normal">L</mml:mi><mml:mi mathvariant="normal">J</mml:mi></mml:mrow></mml:msub><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi mathvariant="normal">c</mml:mi><mml:mi mathvariant="normal">o</mml:mi><mml:mi mathvariant="normal">h</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>γ</mml:mi><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi mathvariant="normal">c</mml:mi><mml:mi mathvariant="normal">o</mml:mi><mml:mi mathvariant="normal">h</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mstyle></mml:math></disp-formula>
+</p><p>For example for a Lennard‐Jones system <italic toggle="yes">γ</italic>=12.16, as obtained from our PTMC simulations of an ideal LJ system in good agreement with previous results,[<xref rid="anie202011976-bib-0027" ref-type="ref">
+<sup>27</sup>
+</xref>, <xref rid="anie202011976-bib-0028" ref-type="ref">
+<sup>28</sup>
+</xref>, <xref rid="anie202011976-bib-0029" ref-type="ref">
+<sup>29</sup>
+</xref>, <xref rid="anie202011976-bib-0030" ref-type="ref">
+<sup>30</sup>
+</xref>, <xref rid="anie202011976-bib-0031" ref-type="ref">
+<sup>31</sup>
+</xref>, <xref rid="anie202011976-bib-0032" ref-type="ref">
+<sup>32</sup>
+</xref>] and <italic toggle="yes">f</italic>
+<sub>LJ</sub>=0.116 obtained from Lennard‐Jones‐Ingham coefficients for the <italic toggle="yes">fcc</italic> crystal.<xref rid="anie202011976-bib-0033" ref-type="ref">
+<sup>[33]</sup>
+</xref>
+</p><p>Upon scaling of the 2‐body potentials (or equivalently the 2‐body cohesive energy curve) of the noble gases, these are all of near identical shape.<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> The 2‐body melting point of Og is therefore expected to follow the linear scaling trend between melting point and cohesive energy, as set by the lighter congeners. Indeed, the noble gas melting temperatures obtained by simulation with the 2‐body potentials follow the predicted linear trend and, irrespective of the level of relativistic treatment, the 2‐body melting temperatures of Og fall on this line, as shown in Figure <xref rid="anie202011976-fig-0003" ref-type="fig">3</xref>. For the lighter noble gas elements, the 3‐body and higher‐order contributions to the potential are small, such that the experimental melting temperatures as a function of cohesive energy also fall on the interpolated line obtained from the 2‐body scaling. However, the potential energy surface is altered significantly as 3‐body contributions in the heavier noble gases are enhanced by relativistic effects in the heavier noble gases, changing the pre‐factor γ in the equation above. As a consequence, the 3‐body corrected melting temperatures (and consequently the experimental melting temperatures) deviate substantially from the interpolated line for Og at a relativistic level of theory.
+</p><fig fig-type="Figure" xml:lang="en" id="anie202011976-fig-0003" orientation="portrait" position="float"><label>Figure 3</label><caption><p>Melting points of the noble gases obtained with the PTMC periodic simulations plotted against their respective cohesive energy. In yellow squares the 2‐body melting temperatures plotted against their cohesive energies, with the black line showing the linear fit. The grey line shows the LJ potential scaled line. In green triangles the 3‐body corrected values and in maroon circles the experimental values.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-7" position="float" orientation="portrait" xlink:href="ANIE-59-23636-g003.jpg"><?image-name ANIE-59-23636-g003.jpg?><?image-size 15081?><?image-md5 b1ad1a9aee3a9452c0e2d7635bcaa242?><?image-image-server-status NEVER_LOAD?><?image-original-height 202?><?image-original-width 325?><?image-scaled-height 202?><?image-scaled-width 325?><?image-cloudpmc-urn urn:cdn:blobs/263c/7814676/b1ad1a9aee3a/ANIE-59-23636-g003.jpg?><?thumb-name ANIE-59-23636-g003.gif?><?thumb-size 2944?><?thumb-md5 06e08e0c7a9031563d08a2e1af887766?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 128?><?thumb-cloudpmc-urn urn:cdn:blobs/263c/7814676/06e08e0c7a90/ANIE-59-23636-g003.gif?></graphic></fig><p>Regarding the boiling point, Nash gave an estimation from extrapolation between the NBPs of the noble gases and their atomic polarizabilities to lie between 320–380 K (according to the same principle the NBP of Rn was estimated at 178–221 K,<xref rid="anie202011976-bib-0021" ref-type="ref">
+<sup>[21]</sup>
+</xref> in agreement with the experimental value of 211 K<xref rid="anie202011976-bib-0016" ref-type="ref">
+<sup>[16]</sup>
+</xref>). Rescaling this estimate based on the latest high‐level value for the polarizability of <italic toggle="yes">α</italic>=58±6 a.u.<xref rid="anie202011976-bib-0014" ref-type="ref">
+<sup>[14]</sup>
+</xref> leads to a NBP between 360–420 K. This is in contrast to our TI‐based result of 450±2 K, which moreover translates into an atypical large liquid range of almost 125 K (cf. Rn 9.5 K). Although this result might appear surprising and can not be confirmed by the PTMC approach, it should be pointed out that the employed Gibbs energy based approach has recently been tested for a representative set of elements of the periodic table, for which it provided boiling points in excellent agreement with experimental references with &lt;2 % mean absolute deviation, and &lt;1 % deviation for Xe.<xref rid="anie202011976-bib-0025" ref-type="ref">
+<sup>[25]</sup>
+</xref> Based on the deviation in this comprehensive test, we provide a final estimate of 450±10 K for the NBP. In fact, the large liquid range can be rationalized by the unusual large 3‐body effect for Og compared to other noble gases, and moreover by the fact that Og was recently predicted to be a semiconductor.<xref rid="anie202011976-bib-0013" ref-type="ref">
+<sup>[13]</sup>
+</xref> Semiconductors are known to have a larger temperature range for the liquid phase compared to the noble gases. Nevertheless, future work should include more accurate ab‐initio potential energy surfaces for the 3‐ and 4‐body contributions to confirm our predictions from DFT, which will be computationally challenging.</p><p>Finally, having discussed the phase transitions, let us move to the density of Og. From the periodic 3‐body corrected PTMC simulation, we obtain before melting starts a solid density of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-4"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi>s</mml:mi></mml:mrow><mml:mrow><mml:mn>319</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=7.2 g cm<sup>−3</sup>, which decreases to <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-5"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">l</mml:mi></mml:mrow><mml:mrow><mml:mn>327</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=6.6 g cm<sup>−3</sup> for the liquid phase. The spin‐orbit relativistic PBE‐D3 calculations provide densities of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-6"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">s</mml:mi></mml:mrow><mml:mrow><mml:mn>390</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=7.38 g cm<sup>−3</sup> and <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-7"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">l</mml:mi></mml:mrow><mml:mrow><mml:mn>390</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=7.10 g cm<sup>−3</sup> for solid and liquid Og, respectively. Applying the many‐body potentials including lattice vibrations to the <italic toggle="yes">fcc</italic> lattice, we obtain a nearest neighbor distance of <italic toggle="yes">r</italic>
+<sub>nn</sub>=4.396 Å, giving a density for <sup>294</sup>Og of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-8"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">s</mml:mi></mml:mrow><mml:mrow><mml:mn>0</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=8.126 g cm<sup>−3</sup> using the recommended isotopic mass of M<sub>a</sub>=294.214 amu. Grosse et al. estimated the density of Og by linear extrapolation of the atomic volume of the lighter noble gases as a function of period number using an atomic mass of 314 u. This resulted in a bulk density of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-9"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">s</mml:mi></mml:mrow><mml:mrow><mml:mn>0</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=6.29 g cm<sup>−3</sup> and a density of the liquid at the melting point of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-10"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">l</mml:mi></mml:mrow><mml:mrow><mml:mn>256</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=4.92 g cm<sup>−3</sup>.[<xref rid="anie202011976-bib-0019" ref-type="ref">
+<sup>19</sup>
+</xref>, <xref rid="anie202011976-bib-0026" ref-type="ref">
+<sup>26</sup>
+</xref>] Rescaling to an atomic mass of 294.214 u and extrapolating with the Z value instead, provides densities of <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-11"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">s</mml:mi></mml:mrow><mml:mrow><mml:mn>0</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=5.89 g cm<sup>−3</sup> and <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="nlm-math-12"><mml:msubsup><mml:mi>ρ</mml:mi><mml:mrow><mml:mi mathvariant="normal">l</mml:mi></mml:mrow><mml:mrow><mml:mn>256</mml:mn><mml:mi mathvariant="normal">K</mml:mi></mml:mrow></mml:msubsup></mml:math>
+=4.61 g cm<sup>−3</sup> for the solid and liquid phase, respectively, and thus much lower than our predictions, as expected for such empirical estimates.</p><p>In summary, we have calculated the melting temperature of Og by means of parallel‐tempering Monte Carlo (PTMC) simulations based on an ab‐initio potential derived from high‐level relativistic coupled‐cluster theory, and through thermodynamic integration (TI) based on relativistic density‐functional theory. In excellent agreement with each other, these complementary approaches predict melting points of 324 K (Periodic PTMC), 320 K (Cluster PTMC) and 330 K (TI), which we combine to a final estimate of 325±15 K. Accordingly, we conclude that Og is a solid at ambient conditions. Moreover, based on the absolute Gibbs energy obtained via TI, we predict a NBP of 450±10 K, meaning that Og exhibits a large liquid range of 125 K. Although the large liquid range as well as the solid aggregate state are rather unusual for a noble gas element, they fall into place beside a series of further atypical properties. Altogether, this raises the question if Og should still be seen as a noble gas element, or if that title should be handed to the Group 12 element copernicium.<xref rid="anie202011976-bib-0012" ref-type="ref">
+<sup>[12]</sup>
+</xref> Concerning periodic trends, we observe that the results obtained for the melting point of Og with the PTMC method using a hypothetical 2‐body potential limited to 2‐body interactions are in line with the lighter congeners. Only through inclusion of 3‐body effects, which are mostly of relativistic nature and thus larger for Og than for the lighter noble gases, a breakdown of periodic trends and relations can be observed.</p><sec disp-level="2" id="anie202011976-sec-0003" sec-type="COI-statement"><title>Conflict of interest</title><p>The authors declare no conflict of interest.</p></sec><sec sec-type="supplementary-material"><title>Supporting information</title><supplementary-material content-type="local-data" position="float" orientation="portrait"><p>As a service to our authors and readers, this journal provides supporting information supplied by the authors. Such materials are peer reviewed and may be re‐organized for online delivery, but are not copy‐edited or typeset. Technical support issues arising from supporting information (other than missing files) should be addressed to the authors.</p></supplementary-material><supplementary-material content-type="local-data" position="float" orientation="portrait"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-59-23636-s001.pdf" position="float" orientation="portrait"><?suppdata-name ANIE-59-23636-s001.pdf?><?suppdata-size 882576?><?suppdata-md5 71a021e8c6a71175c1c12e580c2f554e?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type pdf?><?suppdata-cloudpmc-urn urn:app:263c/7814676/71a021e8c6a7/ANIE-59-23636-s001.pdf?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec></body><back><ack id="anie202011976-sec-0002"><title>Acknowledgements</title><p>We acknowledge financial support by the Alexander‐von‐Humboldt Foundation (Bonn) and the Marsden Fund (17‐MAU‐021) of the Royal Society of New Zealand (Wellington). We thank W. Nazarewicz (Michigan State) and E. Pahl (Auckland University) for interesting and stimulating discussions. Open access funding enabled and organized by Projekt DEAL.</p></ack><ref-list><ref id="anie202011976-bib-0001"><label>1</label><mixed-citation publication-type="journal" id="anie202011976-cit-0001">
+<string-name name-style="western">
+<given-names>N. T.</given-names>
+<surname>Brewer</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. K.</given-names>
+<surname>Utyonkov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>K. P.</given-names>
+<surname>Rykaczewski</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Yu. Ts.</given-names>
+<surname>Oganessian</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F. Sh.</given-names>
+<surname>Abdullin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R. A.</given-names>
+<surname>Boll</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. J.</given-names>
+<surname>Dean</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S. N.</given-names>
+<surname>Dmitriev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J. G.</given-names>
+<surname>Ezold</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L. K.</given-names>
+<surname>Felker</surname>
+</string-name>, et al., <source xml:lang="en">Phys. Rev. C</source>
+<year>2018</year>, <volume>98</volume>, <elocation-id>024317</elocation-id>.</mixed-citation></ref><ref id="anie202011976-bib-0002"><label>2</label><mixed-citation publication-type="journal" id="anie202011976-cit-0002">
+<string-name name-style="western">
+<given-names>V.</given-names>
+<surname>Utyonkov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Oganessian</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Dmitriev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M. G.</given-names>
+<surname>Itkis</surname>
+</string-name>, <string-name name-style="western">
+<given-names>K.</given-names>
+<surname>Moody</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Stoyer</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Shaughnessy</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Roberto</surname>
+</string-name>, <string-name name-style="western">
+<given-names>K.</given-names>
+<surname>Rykaczewski</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Hamilton</surname>
+</string-name>, <source xml:lang="en">Eurasian J. Phys. Funct. Mater.</source>
+<year>2017</year>, <volume>1</volume>, <fpage>05</fpage>–<lpage>11</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0003"><label>3</label><mixed-citation publication-type="journal" id="anie202011976-cit-0003">
+<string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Türler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V.</given-names>
+<surname>Pershina</surname>
+</string-name>, <source xml:lang="en">Chem. Rev.</source>
+<year>2013</year>, <volume>113</volume>, <fpage>1237</fpage>–<lpage>1312</lpage>.<pub-id pub-id-type="pmid">23402305</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/cr3002438</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0004"><label>4</label><mixed-citation publication-type="journal" id="anie202011976-cit-0004">
+<string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Eichler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N. V.</given-names>
+<surname>Aksenov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y. V.</given-names>
+<surname>Albin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Belozerov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G. A.</given-names>
+<surname>Bozhikov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. I.</given-names>
+<surname>Chepigin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S. N.</given-names>
+<surname>Dmitriev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Dressler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H. W.</given-names>
+<surname>Gäggeler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. A.</given-names>
+<surname>Gorshkov</surname>
+</string-name>, <source xml:lang="en">Radiochim. Acta</source>
+<year>2010</year>, <volume>98</volume>, <fpage>133</fpage>–<lpage>139</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0005"><label>5</label><mixed-citation publication-type="journal" id="anie202011976-cit-0005">
+<string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Eichler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N. V.</given-names>
+<surname>Aksenov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Belozerov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G. A.</given-names>
+<surname>Bozhikov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. I.</given-names>
+<surname>Chepigin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S. N.</given-names>
+<surname>Dmitriev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Dressler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H. W.</given-names>
+<surname>Gäggeler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. A.</given-names>
+<surname>Gorshkov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Haenssler</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M. G.</given-names>
+<surname>Itkis</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Laube</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V. Y.</given-names>
+<surname>Lebedev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. N.</given-names>
+<surname>Malyshev</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y. T.</given-names>
+<surname>Oganessian</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. V.</given-names>
+<surname>Petrushkin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Piguet</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Rasmussen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S. V.</given-names>
+<surname>Shishkin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Shutov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. I.</given-names>
+<surname>Svirikhin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E. E.</given-names>
+<surname>Tereshatov</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G. K.</given-names>
+<surname>Vostokin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Wegrzecki</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Yeremin</surname>
+</string-name>, <source xml:lang="en">Nature</source>
+<year>2007</year>, <volume>447</volume>, <fpage>72</fpage>–<lpage>75</lpage>.<pub-id pub-id-type="pmid">17476264</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nature05761</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0006"><label>6</label><mixed-citation publication-type="journal" id="anie202011976-cit-0006">
+<string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Schädel</surname>
+</string-name>, <source xml:lang="en">Angew. Chem. Int. Ed.</source>
+<year>2006</year>, <volume>45</volume>, <fpage>368</fpage>–<lpage>401</lpage>;<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.200461072</pub-id><pub-id pub-id-type="pmid">16365916</pub-id></mixed-citation><mixed-citation publication-type="journal" id="anie202011976-cit-0007">
+<source xml:lang="en">Angew. Chem.</source>
+<year>2006</year>, <volume>118</volume>, <fpage>378</fpage>–<lpage>414</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0007"><label>7</label><mixed-citation publication-type="journal" id="anie202011976-cit-0008">
+<string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Trombach</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Ehlert</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Grimme</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.-M.</given-names>
+<surname>Mewes</surname>
+</string-name>, <source xml:lang="en">Phys. Chem. Chem. Phys.</source>
+<year>2019</year>, <volume>21</volume>, <fpage>18048</fpage>–<lpage>18058</lpage>.<pub-id pub-id-type="pmid">31219481</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1039/c9cp02455g</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0008"><label>8</label><mixed-citation publication-type="journal" id="anie202011976-cit-0009">
+<string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Jerabek</surname>
+</string-name>, <string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Schuetrumpf</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Nazarewicz</surname>
+</string-name>, <source xml:lang="en">Phys. Rev. Lett.</source>
+<year>2018</year>, <volume>120</volume>, <fpage>53001</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1103/PhysRevLett.120.053001</pub-id><pub-id pub-id-type="pmid">29481184</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0009"><label>9</label><mixed-citation publication-type="journal" id="anie202011976-cit-0010">
+<string-name name-style="western">
+<given-names>S. A.</given-names>
+<surname>Giuliani</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Matheson</surname>
+</string-name>, <string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Nazarewicz</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E.</given-names>
+<surname>Olsen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P. G.</given-names>
+<surname>Reinhard</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Sadhukhan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Schuetrumpf</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Schunck</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Rev. Mod. Phys.</source>
+<year>2019</year>, <volume>91</volume>, <fpage>11001</fpage>.</mixed-citation></ref><ref id="anie202011976-bib-0010"><label>10</label><mixed-citation publication-type="journal" id="anie202011976-cit-0011">
+<string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Pyykkö</surname>
+</string-name>, <source xml:lang="en">Nat. Rev. Chem.</source>
+<year>2020</year>, <volume>4</volume>, <fpage>359</fpage>–<lpage>380</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41570-020-0195-y</pub-id><pub-id pub-id-type="pmid">37127952</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0011"><label>11</label><mixed-citation publication-type="journal" id="anie202011976-cit-0012">
+<string-name name-style="western">
+<given-names>K. S.</given-names>
+<surname>Pitzer</surname>
+</string-name>, <source xml:lang="en">J. Chem. Phys.</source>
+<year>1975</year>, <volume>63</volume>, <fpage>1032</fpage>–<lpage>1033</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0012"><label>12</label><mixed-citation publication-type="journal" id="anie202011976-cit-0013">
+<string-name name-style="western">
+<given-names>J.-M.</given-names>
+<surname>Mewes</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Kresse</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Angew. Chem. Int. Ed.</source>
+<year>2019</year>, <volume>58</volume>, <fpage>17964</fpage>–<lpage>17968</lpage>;<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.201906966</pub-id><pub-id pub-id-type="pmcid">PMC6916354</pub-id><pub-id pub-id-type="pmid">31596013</pub-id></mixed-citation><mixed-citation publication-type="journal" id="anie202011976-cit-0014">
+<source xml:lang="en">Angew. Chem.</source>
+<year>2019</year>, <volume>131</volume>, <fpage>18132</fpage>–<lpage>18136</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0013"><label>13</label><mixed-citation publication-type="journal" id="anie202011976-cit-0015">
+<string-name name-style="western">
+<given-names>J.-M.</given-names>
+<surname>Mewes</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Jerabek</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Angew. Chem. Int. Ed.</source>
+<year>2019</year>, <volume>58</volume>, <fpage>14260</fpage>–<lpage>14264</lpage>;<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.201908327</pub-id><pub-id pub-id-type="pmcid">PMC6790653</pub-id><pub-id pub-id-type="pmid">31343819</pub-id></mixed-citation><mixed-citation publication-type="journal" id="anie202011976-cit-0016">
+<source xml:lang="en">Angew. Chem.</source>
+<year>2019</year>, <volume>131</volume>, <fpage>14398</fpage>–<lpage>14402</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0014"><label>14</label><mixed-citation publication-type="journal" id="anie202011976-cit-0017">
+<string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Jerabek</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Mewes</surname>
+</string-name>, <string-name name-style="western">
+<given-names>K. A.</given-names>
+<surname>Peterson</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">J. Phys. Chem. A</source>
+<year>2019</year>, <volume>123</volume>, <fpage>4201</fpage>–<lpage>4211</lpage>.<pub-id pub-id-type="pmid">31017443</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/acs.jpca.9b01947</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0015"><label>15</label><mixed-citation publication-type="journal" id="anie202011976-cit-0018">
+<string-name name-style="western">
+<given-names>E.</given-names>
+<surname>Pahl</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Calvo</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Koči</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Angew. Chem. Int. Ed.</source>
+<year>2008</year>, <volume>47</volume>, <fpage>8207</fpage>–<lpage>8210</lpage>;<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.200802743</pub-id><pub-id pub-id-type="pmid">18821535</pub-id></mixed-citation><mixed-citation publication-type="journal" id="anie202011976-cit-0019">
+<source xml:lang="en">Angew. Chem.</source>
+<year>2008</year>, <volume>120</volume>, <fpage>8329</fpage>–<lpage>8333</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0016"><label>16</label><mixed-citation publication-type="journal" id="anie202011976-cit-0020">
+<string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Jerabek</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E.</given-names>
+<surname>Pahl</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Angew. Chem. Int. Ed.</source>
+<year>2018</year>, <volume>57</volume>, <fpage>9961</fpage>–<lpage>9964</lpage>;<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/anie.201803353</pub-id><pub-id pub-id-type="pmid">29896841</pub-id></mixed-citation><mixed-citation publication-type="journal" id="anie202011976-cit-0021">
+<source xml:lang="en">Angew. Chem.</source>
+<year>2018</year>, <volume>130</volume>, <fpage>10109</fpage>–<lpage>10113</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0017"><label>17</label><mixed-citation publication-type="journal" id="anie202011976-cit-0022">
+<string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Jerabek</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E.</given-names>
+<surname>Pahl</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <source xml:lang="en">Phys. Rev. B</source>
+<year>2020</year>, <volume>101</volume>, <elocation-id>104103</elocation-id>.</mixed-citation></ref><ref id="anie202011976-bib-0018"><label>18</label><mixed-citation publication-type="journal" id="anie202011976-cit-0023">
+<string-name name-style="western">
+<given-names>G. L.</given-names>
+<surname>Pollack</surname>
+</string-name>, <source xml:lang="en">Rev. Mod. Phys.</source>
+<year>1964</year>, <volume>36</volume>, <fpage>748</fpage>–<lpage>791</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0019"><label>19</label><mixed-citation publication-type="journal" id="anie202011976-cit-0024">
+<string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Grosse</surname>
+</string-name>, <source xml:lang="en">J. Inorg. Nucl. Chem.</source>
+<year>1965</year>, <volume>27</volume>, <fpage>509</fpage>–<lpage>519</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0020"><label>20</label><mixed-citation publication-type="journal" id="anie202011976-cit-0025">
+<string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Takahashi</surname>
+</string-name>, <source xml:lang="en">J. Radioanal. Nucl. Chem.</source>
+<year>2002</year>, <volume>251</volume>, <fpage>299</fpage>–<lpage>301</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0021"><label>21</label><mixed-citation publication-type="journal" id="anie202011976-cit-0026">
+<string-name name-style="western">
+<given-names>C. S.</given-names>
+<surname>Nash</surname>
+</string-name>, <source xml:lang="en">J. Phys. Chem. A</source>
+<year>2005</year>, <volume>109</volume>, <fpage>3493</fpage>–<lpage>3500</lpage>.<pub-id pub-id-type="pmid">16833687</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/jp050736o</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0022"><label>22</label><mixed-citation publication-type="journal" id="anie202011976-cit-0027">
+<string-name name-style="western">
+<given-names>J. P. K.</given-names>
+<surname>Doye</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. J.</given-names>
+<surname>Wales</surname>
+</string-name>, <source xml:lang="en">Z. Phys. D</source>
+<year>1997</year>, <volume>40</volume>, <fpage>466</fpage>–<lpage>468</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0023"><label>23</label><mixed-citation publication-type="journal" id="anie202011976-cit-0028">
+<string-name name-style="western">
+<given-names>A. B.</given-names>
+<surname>Belonoshko</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N. V.</given-names>
+<surname>Skorodumova</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Rosengren</surname>
+</string-name>, <string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Johansson</surname>
+</string-name>, <source xml:lang="en">Phys. Rev. B</source>
+<year>2006</year>, <volume>73</volume>, <fpage>12201</fpage>–<lpage>12203</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0024"><label>24</label><mixed-citation publication-type="journal" id="anie202011976-cit-0029">
+<string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Dorner</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Sukurma</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Dellago</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Kresse</surname>
+</string-name>, <source xml:lang="en">Phys. Rev. Lett.</source>
+<year>2018</year>, <volume>121</volume>, <elocation-id>195701</elocation-id>.<pub-id pub-id-type="pmid">30468598</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1103/PhysRevLett.121.195701</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0025"><label>25</label><mixed-citation publication-type="journal" id="anie202011976-cit-0030">
+<string-name name-style="western">
+<given-names>J.-M.</given-names>
+<surname>Mewes</surname>
+</string-name>, <string-name name-style="western">
+<given-names>O. R.</given-names>
+<surname>Smits</surname>
+</string-name>, <source xml:lang="en">Phys. Chem. Chem. Phys.</source>
+<year>2020</year>, <pub-id pub-id-type="doi">10.1039/DOCP02884C</pub-id>.</mixed-citation></ref><ref id="anie202011976-bib-0026"><label>26</label><mixed-citation publication-type="journal" id="anie202011976-cit-0031">
+<string-name name-style="western">
+<given-names>A. V.</given-names>
+<surname>Grosse</surname>
+</string-name>, <source xml:lang="en">J. Inorg. Nucl. Chem.</source>
+<year>1964</year>, <volume>26</volume>, <fpage>1801</fpage>–<lpage>1809</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0027"><label>27</label><mixed-citation publication-type="journal" id="anie202011976-cit-0032">
+<string-name name-style="western">
+<given-names>J. P.</given-names>
+<surname>Hansen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Verlet</surname>
+</string-name>, <source xml:lang="en">Phys. Rev.</source>
+<year>1969</year>, <volume>184</volume>, <fpage>151</fpage>–<lpage>161</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0028"><label>28</label><mixed-citation publication-type="journal" id="anie202011976-cit-0033">
+<string-name name-style="western">
+<given-names>A. J. C.</given-names>
+<surname>Ladd</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L. V.</given-names>
+<surname>Woodcock</surname>
+</string-name>, <source xml:lang="en">Mol. Phys.</source>
+<year>1978</year>, <volume>36</volume>, <fpage>611</fpage>–<lpage>619</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0029"><label>29</label><mixed-citation publication-type="journal" id="anie202011976-cit-0034">
+<string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Agrawal</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. A.</given-names>
+<surname>Kofke</surname>
+</string-name>, <source xml:lang="en">Mol. Phys.</source>
+<year>1995</year>, <volume>85</volume>, <fpage>23</fpage>–<lpage>42</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0030"><label>30</label><mixed-citation publication-type="journal" id="anie202011976-cit-0035">
+<string-name name-style="western">
+<given-names>M. A.</given-names>
+<surname>Barroso</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. L.</given-names>
+<surname>Ferreira</surname>
+</string-name>, <source xml:lang="en">J. Chem. Phys.</source>
+<year>2002</year>, <volume>116</volume>, <fpage>7145</fpage>–<lpage>7150</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0031"><label>31</label><mixed-citation publication-type="journal" id="anie202011976-cit-0036">
+<string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Ahmed</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R. J.</given-names>
+<surname>Sadus</surname>
+</string-name>, <source xml:lang="en">J. Chem. Phys.</source>
+<year>2009</year>, <volume>131</volume>, <elocation-id>174504</elocation-id>.<pub-id pub-id-type="pmid">19895022</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1063/1.3253686</pub-id></mixed-citation></ref><ref id="anie202011976-bib-0032"><label>32</label><mixed-citation publication-type="journal" id="anie202011976-cit-0037">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Kataoka</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Yamada</surname>
+</string-name>, <source xml:lang="en">J. Comput. Chem. Jpn.</source>
+<year>2014</year>, <volume>13</volume>, <fpage>257</fpage>–<lpage>262</lpage>.</mixed-citation></ref><ref id="anie202011976-bib-0033"><label>33</label><mixed-citation publication-type="journal" id="anie202011976-cit-0038">
+<string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schwerdtfeger</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Gaston</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R. P.</given-names>
+<surname>Krawczyk</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Tonner</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G. E.</given-names>
+<surname>Moyano</surname>
+</string-name>, <source xml:lang="en">Phys. Rev. B</source>
+<year>2006</year>, <volume>73</volume>, <fpage>64112</fpage>.</mixed-citation></ref></ref-list></back></article>

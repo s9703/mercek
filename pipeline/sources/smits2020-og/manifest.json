@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 78019,
+      "name": "PMC7814676.xml",
+      "sha256": "899425c90068dee9d6cb8ae3350181faade25619d2d9129fbb277dc2cbc77fc1",
+      "stored": true,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7814676/fullTextXML"
+    }
+  ],
+  "id": "smits2020-og",
+  "pmcid": "PMC7814676",
+  "retrieved": "2026-12-03"
+}

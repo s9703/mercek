@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-Aşama 1 — Veri hattı, B adımı (uygulama). G0–G8 tamam (2026-12-03). **Sıradaki görev: G9** (görelilik kartları). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
+Aşama 1 — Veri hattı, B adımı (uygulama). G0–G9 tamam (2026-12-03). **Sıradaki görev: G10** (veri raporu). Görev listesi `docs/plan/ASAMA-1.md` içindedir.
 
 ## Tamamlanan aşamalar
 
@@ -22,7 +22,7 @@ Aşama 1 — Veri hattı, B adımı (uygulama). G0–G8 tamam (2026-12-03). **S�
 - [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
-- [ ] Açık erişimli metni olmayan görelilik kartları için alternatif kaynak — Aşama 1, G9 (gerekirse)
+- [ ] Görelilik kartları: 5 karttan 3'ü doğrulandı (Og ×2, Cn). **Au** (Pyykkö 1988) ve **Hg** (Calvo 2013) kaynakları açık erişimli değil, açık alternatif bulunamadı; arayüze girmiyorlar. Seçenekler: makale PDF'lerini sağlamak, başka kaynak önermek veya v1'de 3 kartla devam etmek — Aşama 5'ten önce
 - [x] Yarı metal sınırı: altı element (B, Si, Ge, As, Sb, Te); Po geçiş sonrası metal — verildi, 2026-12-03
 - [x] Durumu doğrulanamayan şüpheli değerler bastırılır ("veri yok") — verildi, 2026-12-03 (liste: `pipeline/curated/absent_reasons.csv`)
 - [x] Po istisnasının dayanağı: kullanıcı kararı (Vernon 2013 ücretli, metni doğrulanamadı; yalnızca okuma önerisi) — verildi, 2026-12-03

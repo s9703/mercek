@@ -17,11 +17,11 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 
 | Kart | İddia | Kaynak (doğrulanacak) | Durum etiketi |
 |---|---|---|---|
-| Au | Görelilik etkileri olmadan altın gümüş renginde olurdu (5d–6s aralığı) | Pyykkö, P. *Chem. Rev.* 1988, 88, 563 | hesap |
-| Hg | Göreliliksiz hesaplanan erime noktası ≈355 K, görelilikli ≈250 K; ölçülen 234 K | Calvo, Pahl, Wormit, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2013, DOI 10.1002/anie.201302742 | hesap (ölçüm: 234 K) |
-| Og | Oda koşullarında katı olduğu, erime noktasının ≈325 K olduğu hesaplanıyor; görelilik katı–sıvı geçişini ≈100 K kaydırıyor | Smits, Mewes, Jerabek, Schwerdtfeger, *Angew. Chem.* 2020 (açık erişim, CC BY 4.0) | hesap |
-| Og | Katı Og'nin yarı iletken olacağı öngörülüyor (bant aralığı ≈1,5 eV) | Mewes, Jerabek, Smits, Schwerdtfeger, 2019 — PMC6790653 | hesap |
-| Cn | Oda sıcaklığına yakın sıcaklıklarda eriyip kaynayan uçucu bir sıvı olduğu ("soy sıvı") hesaplanıyor | Mewes, Smits ve ark., 2019 (DOI doğrulanacak) | hesap |
+| Au | Görelilik etkileri olmadan altın gümüş renginde olurdu (5d–6s aralığı) | Pyykkö, P. *Chem. Rev.* 1988, 88, 563, DOI 10.1021/cr00085a006 (çözülüyor). **Doğrulanamadı** (2026-12-03): açık erişimli değil, açık alternatif bulunamadı; arayüze girmez | hesap |
+| Hg | Göreliliksiz hesaplanan erime noktası ≈355 K, görelilikli ≈250 K; ölçülen 234 K | Calvo, Pahl, Wormit, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2013, 52, 7583, DOI 10.1002/anie.201302742 (çözülüyor). **Doğrulanamadı** (2026-12-03): açık erişimli değil; arayüze girmez | hesap (ölçüm: 234 K) |
+| Og | Oda koşullarında katı olduğu, erime noktasının ≈325 K olduğu hesaplanıyor; görelilik katı–sıvı geçişini ≈100 K kaydırıyor (göreliliksiz 220 K) | `smits2020-og` — Smits, Mewes, Jerabek, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2020, 59, 23636, DOI 10.1002/anie.202011976, PMC7814676 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
+| Og | Katı Og'nin yarı iletken olacağı öngörülüyor (bant aralığı ≈1,5 eV) | `mewes2019-og` — Mewes, Jerabek, Smits, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2019, 58, 14260, DOI 10.1002/anie.201908327, PMC6790653 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
+| Cn | Oda sıcaklığına yakın sıcaklıklarda eriyip kaynayan uçucu bir sıvı olduğu ("soy sıvı") hesaplanıyor (erime 283±11 K, kaynama 340±10 K) | `mewes2019-cn` — Mewes, Smits, Kresse, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2019, 58, 17964, DOI 10.1002/anie.201906966, PMC6916354 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
 
 **Kural:** Hiçbir Og veya Cn değeri "ölçüm" olarak etiketlenemez; bu elementlerin dökme hâli hiç ölçülmedi.
 

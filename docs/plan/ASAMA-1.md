@@ -298,7 +298,7 @@ Konumlar grup, periyot ve Z'den hesaplanır; elle yazılmaz. Her element her dü
     - He'nin Klasik 18 komşuları yalnızca [Ne].
     - Benzerlik komşuları, ham vektörlerden yeniden hesaplanan k-NN ile birebir aynı.
     - En az bir elementte 2B koordinatlardan hesaplanan k-NN farklı çıkıyor; bu, komşuların 2B haritadan hesaplanmadığını kanıtlar.
-- [ ] **G9: Görelilik kartları.**
+- [x] **G9: Görelilik kartları.** (2026-12-03; 3 kart doğrulandı: Og erime, Og yarı iletken, Cn soy sıvı. Au ve Hg kaynakları açık erişimli değil ve açık alternatif bulunamadı; dışarıda, kullanıcı kararı bekliyor)
   - `KAYNAKLAR.md`'deki her kart için: açık erişimli metin açılır, karttaki her sayı metinde bulunur, yeri kaydedilir, DOI'nin çözüldüğü doğrulanır.
   - `pipeline/curated/relativity_cards.json`: yalnızca yapılandırılmış veri (iddia kimliği, sayılar, birim, durum, DOI, yer, doğrulama tarihi). Düzyazı yoktur; kart metni Aşama 5'te `tr.ts`'e girer.
   - `build_60_relativity.py` yalnızca doğrulanmış kartları çıkarır. Doğrulanamayanların nedeni veri raporuna yazılır.
