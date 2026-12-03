@@ -1,9 +1,9 @@
 # Aşama 1 — Veri hattı
 
 **Kim:**
-- **A. Plan:** Claude Code, Opus 5.5, plan modu → `docs/plan/ASAMA-1.md`
-- **B. Uygulama:** Claude Code, Sonnet 5.5
-- **C. Kapanış:** Claude Code, Opus 5.5
+- **A. Plan:** Claude Code, Opus 5.5 High, plan modu → `docs/plan/ASAMA-1.md`
+- **B. Uygulama:** Claude Code, Opus 5.5 Medium
+- **C. Kapanış:** Claude Code, Opus 5.5 High
 
 **Önce oku:** `AGENTS.md` (özellikle §2 ve §4), `PRODUCT.md`, `TERIMLER.md`, `docs/KAYNAKLAR.md`, `docs/DURUM.md`
 
@@ -30,7 +30,7 @@ Kod yazma. `AGENTS.md` §7.1 şablonuyla `docs/plan/ASAMA-1.md` dosyasını yaz.
 
 Planı bitirince kullanıcıya "Plan hazır. Antigravity'de R1 denetimini çalıştırabilirsiniz." de ve dur.
 
-## B. Uygulama adımı (Sonnet)
+## B. Uygulama adımı (Opus 5.5 Medium)
 
 Önce `docs/plan/ASAMA-1.md` ve `docs/review/ASAMA-1-plan.md` dosyalarını oku; denetim maddelerine yanıt yaz. Sonra görevleri sırayla, her biri tek commit olacak şekilde uygula.
 

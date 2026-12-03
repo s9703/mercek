@@ -1,9 +1,9 @@
 # Aşama 4 — Özellik uzayı ve benzerlik haritası
 
 **Kim:**
-- **A. Plan:** Opus 5.5 (plan modu)
-- **B. Uygulama:** Sonnet 5.5
-- **C. Kapanış:** Opus 5.5
+- **A. Plan:** Opus 5.5 High (plan modu)
+- **B. Uygulama:** Opus 5.5 Medium
+- **C. Kapanış:** Opus 5.5 High
 
 **Önce oku:** `AGENTS.md` (§2.1, §2.3, §4), `PRODUCT.md`, `DESIGN.md` (§6.4), `TERIMLER.md`, `docs/DURUM.md`
 **Denetim:** Planın ardından R1; uygulamanın ardından R3.

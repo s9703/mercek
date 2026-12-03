@@ -1,9 +1,9 @@
 # Aşama 2 — Sahne, Klasik mercek ve görsel yön seçimi
 
 **Kim:**
-- **A. Plan:** Opus 5.5 (plan modu)
-- **B. Uygulama:** Sonnet 5.5
-- **C. Kapanış:** Opus 5.5
+- **A. Plan:** Opus 5.5 High (plan modu)
+- **B. Uygulama:** Opus 5.5 Medium
+- **C. Kapanış:** Opus 5.5 High
 
 **Önce oku:** `AGENTS.md`, `PRODUCT.md`, `DESIGN.md` (tamamı), `TERIMLER.md`, `docs/DURUM.md`
 **Denetim:** Planın ardından R1. Ekran görüntüleri çıktıktan sonra isteğe bağlı R3.

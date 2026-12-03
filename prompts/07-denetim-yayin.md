@@ -2,8 +2,8 @@
 
 **Kim:**
 - **Denetimler:** Claude Code (Opus 5.5) ve Antigravity (Neon, High)
-- **Düzeltmeler:** Claude Code (Sonnet 5.5)
-- **Yayın ve kapanış:** Claude Code (Opus 5.5)
+- **Düzeltmeler:** Claude Code (Opus 5.5 Medium)
+- **Yayın ve kapanış:** Claude Code (Opus 5.5 High)
 
 **Önce oku:** `AGENTS.md`, `DESIGN.md` (tamamı), `docs/DURUM.md`, `docs/review/` altındaki açık maddeler
 
@@ -31,11 +31,11 @@ Kullanıcı şu adımları Antigravity'de yapar (bu metni kullanıcıya ver):
 - Çıktıyı `docs/review/ASAMA-7-unslop.md` dosyasına yaz.
 - Ardından R3 görsel kontrolünü bütün mercekler, iki derinlik ve dört ekran boyutu için çalıştır.
 
-## 3. Düzeltmeler (Sonnet 5.5)
+## 3. Düzeltmeler (Opus 5.5 Medium)
 
 Bütün raporlardaki maddeleri önem sırasıyla uygula; her rapora yanıt yaz. `DESIGN.md` ile çelişen bir öneri gelirse `DESIGN.md` kazanır; gerekçeyi yaz.
 
-## 4. Yayın (Opus 5.5)
+## 4. Yayın (Opus 5.5 High)
 
 - Yayın yöntemi: GitHub Pages ve GitHub Actions. GitHub'da depo oluşturmak ve göndermek (push) için önce kullanıcıdan onay al; her adımı sade dille anlat.
 - Yayından sonra canlı adreste `npm run shots` eşdeğerini çalıştır ve ekran görüntülerini `docs/shots/v1/` altına koy.

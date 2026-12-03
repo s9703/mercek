@@ -1,9 +1,9 @@
 # Aşama 5 — Komşuluk kalıcılığı, inceleme paneli ve görelilik kartları
 
 **Kim:**
-- **A. Plan:** Opus 5.5 (plan modu)
-- **B. Uygulama:** Sonnet 5.5 (orbital çizimi ve komşuluk mantığında takılırsa Opus 5.5)
-- **C. Kapanış:** Opus 5.5
+- **A. Plan:** Opus 5.5 High (plan modu)
+- **B. Uygulama:** Opus 5.5 Medium (orbital çizimi ve komşuluk mantığında iki kez takılırsa High)
+- **C. Kapanış:** Opus 5.5 High
 
 **Önce oku:** `AGENTS.md`, `PRODUCT.md` (İmza özellik ve İnceleme paneli bölümleri), `DESIGN.md` (§6.3), `TERIMLER.md`, `docs/KAYNAKLAR.md`, `docs/DURUM.md`
 **Denetim:** Planın ardından R1; uygulamanın ardından R2 (bilimsel denetim, yalnızca panel içeriği ve görelilik kartları) ve R3.

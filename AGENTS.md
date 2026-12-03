@@ -198,8 +198,8 @@ Her aşamanın sonunda `npx impeccable detect src/` çalıştırılır; bulgular
 
 | Rol | Araç ve model | Yazma yetkisi |
 |---|---|---|
-| **Planlayıcı ve aşama kapanışı** | Claude Code, Opus 5.5 (plan modu) | `docs/plan/`, `docs/DURUM.md` |
-| **İnşa** | Claude Code, Sonnet 5.5 (zor işte Opus 5.5) | Bütün kod, testler, `pipeline/`, belgeler |
+| **Planlayıcı ve aşama kapanışı** | Claude Code, Opus 5.5 High (plan modu) | `docs/plan/`, `docs/DURUM.md` |
+| **İnşa** | Claude Code, Opus 5.5 Medium (iki kez takılınan hatada High) | Bütün kod, testler, `pipeline/`, belgeler |
 | **Denetçi** | Antigravity, Gemini 4 Neon (High) | **Yalnızca** `docs/review/` |
 
 - İki ajan aynı anda çalışmaz. Aralarındaki iletişim yalnızca dosyalar ve git commit'leri üzerinden olur.

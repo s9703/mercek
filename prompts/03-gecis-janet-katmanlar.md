@@ -1,9 +1,9 @@
 # Aşama 3 — Geçiş motoru, Janet merceği, renk ve zaman katmanları
 
 **Kim:**
-- **A. Plan:** Opus 5.5 (plan modu)
-- **B. Uygulama:** Sonnet 5.5 (geçiş motorunda takılırsa Opus 5.5)
-- **C. Kapanış:** Opus 5.5
+- **A. Plan:** Opus 5.5 High (plan modu)
+- **B. Uygulama:** Opus 5.5 Medium (geçiş motorunda iki kez takılırsa High)
+- **C. Kapanış:** Opus 5.5 High
 
 **Önce oku:** `AGENTS.md` (§3.3–3.5), `PRODUCT.md`, `DESIGN.md` (§3, §7), `TERIMLER.md`, `docs/DURUM.md`
 **Denetim:** Planın ardından R1; uygulamanın ardından R3 (görsel kontrol).

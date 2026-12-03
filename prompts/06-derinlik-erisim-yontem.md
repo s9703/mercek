@@ -1,9 +1,9 @@
 # Aşama 6 — Derinlik, erişilebilirlik, Yöntem sayfası, performans ve Türkçe
 
 **Kim:**
-- **A. Plan:** Opus 5.5 (plan modu)
-- **B. Uygulama:** Sonnet 5.5
-- **C. Kapanış:** Opus 5.5
+- **A. Plan:** Opus 5.5 High (plan modu)
+- **B. Uygulama:** Opus 5.5 Medium
+- **C. Kapanış:** Opus 5.5 High
 
 **Önce oku:** `AGENTS.md`, `PRODUCT.md`, `DESIGN.md` (§8), `TERIMLER.md`, `docs/KAYNAKLAR.md`, `docs/DURUM.md`
 **Denetim:** Planın ardından R1; uygulamanın ardından R4 (Türkçe) ve R3.

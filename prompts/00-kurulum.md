@@ -1,6 +1,6 @@
 # Aşama 0 — Kurulum
 
-**Kim:** Claude Code, Sonnet 5.5
+**Kim:** Claude Code, Opus 5.5 Medium
 **Önce oku:** `AGENTS.md`, `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `TERIMLER.md`, `docs/DURUM.md`
 
 ---
