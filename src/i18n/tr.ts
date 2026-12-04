@@ -69,8 +69,26 @@ export const tr = {
   },
   lenses: {
     groupLabel: 'Mercek seçimi',
+    tower: 'Kuantum kulesi',
+    towerKey: '1',
     classic: 'Klasik',
-    classicKey: '1',
+    classicKey: '4',
+  },
+  /** Kuantum kulesi (TERIMLER.md §2, §4; DESIGN.md §6.4) */
+  tower: {
+    viewLabel: 'Bakış',
+    front: 'Önden',
+    oblique: 'Eğik',
+    side: 'Yandan',
+    blockSuffix: '-bloğu',
+    lPrefix: 'ℓ = ',
+    rowPrefix: 'n + ℓ = ',
+    caption: 'Elementler elektron yapısına göre dizilir; her blok ayrı bir düzlemdedir.',
+    captionTechnical:
+      'Satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra; konumlar ideal (Madelung) dolum sırasına göredir.',
+    anomalyNote: 'gerçek dizilimi ideal dolum sırasından sapar',
+    anomalyLegend: 'Altı noktalı sembol: dizilimi ideal dolum sırasından sapan element.',
+    dragHint: 'Sürüklenerek döndürülebilir.',
   },
   classic: {
     columnsLabel: 'Sütun sayısı',
@@ -106,6 +124,9 @@ export const tr = {
     matchCountSuffix: 'element eşleşti',
   },
   announce: {
+    lensTower: 'Mercek: Kuantum kulesi',
+    lensClassic: 'Mercek: Klasik',
+    viewPrefix: 'Bakış:',
     classic18: 'Klasik mercek, 18 sütun',
     classic32: 'Klasik mercek, 32 sütun',
     depthStudent: 'Derinlik: Öğrenci',

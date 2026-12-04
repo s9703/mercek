@@ -3,6 +3,8 @@ import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import { tr } from './i18n/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
+import { TOWER_CAMERAS, getTowerScene, madelungAnomalies, type TowerView } from './lenses/tower.ts'
+import { LensCaption } from './controls/LensCaption.tsx'
 import {
   ELEMENTS,
   ELEMENTS_BY_Z,
@@ -12,9 +14,14 @@ import {
   type PropertyId,
 } from './lib/data.ts'
 import { searchElements } from './lib/search.ts'
+import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
 
+export type LensId = 'tower' | 'classic'
+
 interface InitialParams {
+  lens: LensId
+  view: TowerView
   depth: DepthMode
   columns: ClassicColumns
   group3: Group3Option
@@ -23,6 +30,8 @@ interface InitialParams {
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
+      lens: 'tower',
+      view: 'oblique',
       depth: 'student',
       columns: 18,
       group3: 'iupac',
@@ -32,7 +41,10 @@ function readInitialParams(): InitialParams {
   const derinlik = params.get('derinlik')
   const sutun = params.get('sutun')
   const grup3 = params.get('grup3')
+  const bakis = params.get('bakis')
   return {
+    lens: params.get('mercek') === 'klasik' ? 'classic' : 'tower',
+    view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
     depth: derinlik === 'teknik' ? 'technical' : 'student',
     columns: sutun === '32' ? 32 : 18,
     group3: grup3 === 'la_ac' || grup3 === 'lu_lr' ? grup3 : 'iupac',
@@ -40,11 +52,20 @@ function readInitialParams(): InitialParams {
 }
 
 const TECHNICAL_SAMPLE_PROPERTY: PropertyId = 'en_pauling'
+const TOWER_LABELS = {
+  blockSuffix: tr.tower.blockSuffix,
+  lPrefix: tr.tower.lPrefix,
+  rowPrefix: tr.tower.rowPrefix,
+}
+const ANOMALIES = madelungAnomalies()
 const LETTER_RE = /^\p{L}$/u
 
 export function App() {
   const initial = useMemo(() => readInitialParams(), [])
 
+  const [lens, setLens] = useState<LensId>(initial.lens)
+  const [towerView, setTowerView] = useState<TowerView | null>(initial.view)
+  const [towerCamera, setTowerCamera] = useState<Camera>(TOWER_CAMERAS[initial.view])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
   const [depth, setDepth] = useState<DepthMode>(initial.depth)
@@ -54,7 +75,29 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [announcement, setAnnouncement] = useState<string>('')
 
-  const scene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
+  const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
+  const towerScene = useMemo(
+    () => getTowerScene(towerCamera, depth === 'technical', TOWER_LABELS),
+    [towerCamera, depth],
+  )
+  const scene = lens === 'tower' ? towerScene : classicScene
+
+  const handleLensChange = useCallback((next: LensId) => {
+    setLens(next)
+    setAnnouncement(next === 'tower' ? tr.announce.lensTower : tr.announce.lensClassic)
+  }, [])
+
+  const handleViewChange = useCallback((next: TowerView) => {
+    setLens('tower')
+    setTowerView(next)
+    setTowerCamera(TOWER_CAMERAS[next])
+    setAnnouncement(`${tr.announce.viewPrefix} ${tr.tower[next]}`)
+  }, [])
+
+  const handleUserRotate = useCallback((camera: Camera) => {
+    setTowerView(null)
+    setTowerCamera(camera)
+  }, [])
   const searchResult = useMemo(
     () => (searchOpen ? searchElements(ELEMENTS, searchQuery) : null),
     [searchOpen, searchQuery],
@@ -128,6 +171,18 @@ export function App() {
 
       if (inInput) return
 
+      // Rakamlar arama kapalıyken mercek değiştirir (AGENTS.md §3.5).
+      if (event.key === '1') {
+        event.preventDefault()
+        handleLensChange('tower')
+        return
+      }
+      if (event.key === '4') {
+        event.preventDefault()
+        handleLensChange('classic')
+        return
+      }
+
       if (event.key === '/') {
         event.preventDefault()
         setSearchOpen(true)
@@ -155,7 +210,7 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [searchOpen, selectedZ, handleCloseSearch])
+  }, [searchOpen, selectedZ, handleCloseSearch, handleLensChange])
 
   return (
     <main aria-label={tr.app.title}>
@@ -176,7 +231,8 @@ export function App() {
       <Stage
         elements={ELEMENTS}
         scene={scene}
-        markedIds={null}
+        markedIds={lens === 'tower' ? ANOMALIES : null}
+        onUserRotate={handleUserRotate}
         depth={depth}
         metricProperty={TECHNICAL_SAMPLE_PROPERTY}
         selectedZ={selectedZ}
@@ -186,10 +242,16 @@ export function App() {
         onFocusZ={setFocusedZ}
       />
 
+      <LensCaption lens={lens} depth={depth} />
+
       <CornerControl
+        lens={lens}
+        towerView={towerView}
+        onLensChange={handleLensChange}
+        onViewChange={handleViewChange}
         columns={columns}
         group3={group3}
-        iupacFallbackToLuLr={scene.iupacFallbackToLuLr}
+        iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
         depth={depth}
         onColumnsChange={handleColumnsChange}
         onGroup3Change={handleGroup3Change}

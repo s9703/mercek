@@ -1,5 +1,6 @@
 import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
-import type { WorldPoint } from '../stage/projection.ts'
+import type { Camera, WorldPoint } from '../stage/projection.ts'
+import type { Guide, SceneSpec } from '../stage/scene.ts'
 
 export type { WorldPoint }
 
@@ -167,4 +168,73 @@ export function madelungAnomalies(elements: readonly ElementRecord[] = ELEMENTS)
     }
   }
   return out
+}
+
+// ---------------------------------------------------------------- sahne
+
+export type TowerView = 'front' | 'oblique' | 'side'
+
+/** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
+export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
+  front: { yaw: 0, pitch: 0, distance: 48 },
+  oblique: { yaw: 0.38, pitch: 0.5, distance: 40 },
+  // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
+  side: { yaw: 0.72, pitch: 0.2, distance: 80 },
+}
+
+export interface TowerLabels {
+  blockSuffix: string
+  lPrefix: string
+  rowPrefix: string
+}
+
+let cachedPositions: ReadonlyMap<number, TowerPoint> | null = null
+
+/**
+ * Kuantum kulesi → sahne. Konumlar her çağrıda aynı nesnedir (sahne yalnızca kamera
+ * veya kılavuz değişince geçiş başlatmaz).
+ */
+export function getTowerScene(camera: Camera, technical: boolean, labels: TowerLabels): SceneSpec {
+  cachedPositions ??= getTowerPositions('janet')
+  const positions = cachedPositions
+  const guides: Guide[] = []
+  for (const ext of getTowerBlockExtents(positions)) {
+    const top = rowToY(ext.firstRow) - 0.5
+    const bottom = rowToY(ext.lastRow) + 0.5
+    guides.push({
+      kind: 'shape',
+      key: `plane-${ext.block}`,
+      tone: 'plane',
+      points: [
+        { x: ext.xMin, y: top, depth: ext.depth },
+        { x: ext.xMax, y: top, depth: ext.depth },
+        { x: ext.xMax, y: bottom, depth: ext.depth },
+        { x: ext.xMin, y: bottom, depth: ext.depth },
+      ],
+    })
+    guides.push({
+      kind: 'text',
+      key: `block-${ext.block}`,
+      at: { x: ext.xMin, y: top - 0.55, depth: ext.depth },
+      text: `${ext.block}${labels.blockSuffix}${technical ? ` (${labels.lPrefix}${ext.l})` : ''}`,
+      anchor: 'start',
+      tone: 'blockLabel',
+    })
+  }
+  for (let row = 1; row <= 8; row += 1) {
+    let right: TowerPoint | null = null
+    for (const p of positions.values()) {
+      if (p.row === row && (right === null || p.x > right.x)) right = p
+    }
+    if (!right) continue
+    guides.push({
+      kind: 'text',
+      key: `row-${row}`,
+      at: { x: right.x + 0.62, y: rowToY(row), depth: right.depth },
+      text: technical ? `${labels.rowPrefix}${row}` : String(row),
+      anchor: 'start',
+      tone: 'axis',
+    })
+  }
+  return { id: 'tower', positions, camera, cellAspect: 1, rotatable: true, guides }
 }

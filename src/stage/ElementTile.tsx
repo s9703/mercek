@@ -47,13 +47,14 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
   const isAbsent = isTechnical && propValue.status === 'absent'
   const metricText = isTechnical ? formatPropertyShort(propValue) : null
 
-  const tooltip = isTechnical
+  const baseTooltip = isTechnical
     ? `${element.name_tr} (${tr.properties[metricProperty]}: ${
         isAbsent ? absentReasonLabel(propValue) : metricText
       })`
     : element.superheavy
       ? `${element.name_tr} (${tr.element.superheavyNote})`
       : element.name_tr
+  const tooltip = marked ? `${baseTooltip}; ${tr.tower.anomalyNote}` : baseTooltip
 
   return (
     <button

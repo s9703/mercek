@@ -1,8 +1,17 @@
+import type { LensId } from '../App.tsx'
 import type { ClassicColumns, DepthMode, Group3Option } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
+import type { TowerView } from '../lenses/tower.ts'
 import styles from './CornerControl.module.css'
 
+const TOWER_VIEWS: readonly TowerView[] = ['front', 'oblique', 'side']
+
 interface CornerControlProps {
+  lens: LensId
+  /** Seçili hazır bakış; kullanıcı serbestçe döndürdüyse null */
+  towerView: TowerView | null
+  onLensChange: (lens: LensId) => void
+  onViewChange: (view: TowerView) => void
   columns: ClassicColumns
   group3: Group3Option
   iupacFallbackToLuLr: boolean
@@ -15,8 +24,13 @@ interface CornerControlProps {
 /**
  * Sol alt köşe kontrolü (DESIGN.md §6.2).
  * Yalnızca nötr token'lar kullanılır; yapılmamış mercekler gösterilmez.
+ * Seçenekler etkin merceğe göre değişir: kulede bakış, Klasik'te sütun ve 3. grup.
  */
 export function CornerControl({
+  lens,
+  towerView,
+  onLensChange,
+  onViewChange,
   columns,
   group3,
   iupacFallbackToLuLr,
@@ -34,9 +48,22 @@ export function CornerControl({
       )}
 
       <div className={styles.bar}>
-        {/* Mercek bölmeli seçicisi (Aşama 2'de yalnızca Klasik etkin) */}
         <div className={styles.group} role="group" aria-label={tr.lenses.groupLabel}>
-          <button type="button" className={styles.segment} aria-pressed="true">
+          <button
+            type="button"
+            className={styles.segment}
+            aria-pressed={lens === 'tower'}
+            onClick={() => onLensChange('tower')}
+          >
+            <span className={styles.keyNum}>{tr.lenses.towerKey}</span>
+            <span>{tr.lenses.tower}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.segment}
+            aria-pressed={lens === 'classic'}
+            onClick={() => onLensChange('classic')}
+          >
             <span className={styles.keyNum}>{tr.lenses.classicKey}</span>
             <span>{tr.lenses.classic}</span>
           </button>
@@ -44,57 +71,79 @@ export function CornerControl({
 
         <span className={styles.divider} aria-hidden="true" />
 
-        {/* Sütun sayısı: 18 / 32 */}
-        <div className={styles.group} role="group" aria-label={tr.classic.columnsLabel}>
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={columns === 18}
-            onClick={() => onColumnsChange(18)}
-          >
-            {tr.classic.columns18}
-          </button>
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={columns === 32}
-            onClick={() => onColumnsChange(32)}
-          >
-            {tr.classic.columns32}
-          </button>
-        </div>
+        {lens === 'tower' ? (
+          <>
+            {/* Bakış: Önden / Eğik / Yandan (DESIGN.md §6.4) */}
+            <div className={styles.group} role="group" aria-label={tr.tower.viewLabel}>
+              {TOWER_VIEWS.map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  className={styles.segment}
+                  aria-pressed={towerView === view}
+                  onClick={() => onViewChange(view)}
+                >
+                  {tr.tower[view]}
+                </button>
+              ))}
+            </div>
+            <span className={styles.divider} aria-hidden="true" />
+          </>
+        ) : (
+          <>
+            {/* Sütun sayısı: 18 / 32 */}
+            <div className={styles.group} role="group" aria-label={tr.classic.columnsLabel}>
+              <button
+                type="button"
+                className={styles.segment}
+                aria-pressed={columns === 18}
+                onClick={() => onColumnsChange(18)}
+              >
+                {tr.classic.columns18}
+              </button>
+              <button
+                type="button"
+                className={styles.segment}
+                aria-pressed={columns === 32}
+                onClick={() => onColumnsChange(32)}
+              >
+                {tr.classic.columns32}
+              </button>
+            </div>
 
-        <span className={styles.divider} aria-hidden="true" />
+            <span className={styles.divider} aria-hidden="true" />
 
-        {/* 3. grup seçeneği: IUPAC / La–Ac / Lu–Lr */}
-        <div className={styles.group} role="group" aria-label={tr.classic.group3Label}>
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={group3 === 'iupac'}
-            onClick={() => onGroup3Change('iupac')}
-          >
-            {tr.classic.group3Iupac}
-          </button>
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={group3 === 'la_ac'}
-            onClick={() => onGroup3Change('la_ac')}
-          >
-            {tr.classic.group3LaAc}
-          </button>
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={group3 === 'lu_lr'}
-            onClick={() => onGroup3Change('lu_lr')}
-          >
-            {tr.classic.group3LuLr}
-          </button>
-        </div>
+            {/* 3. grup seçeneği: IUPAC / La–Ac / Lu–Lr */}
+            <div className={styles.group} role="group" aria-label={tr.classic.group3Label}>
+              <button
+                type="button"
+                className={styles.segment}
+                aria-pressed={group3 === 'iupac'}
+                onClick={() => onGroup3Change('iupac')}
+              >
+                {tr.classic.group3Iupac}
+              </button>
+              <button
+                type="button"
+                className={styles.segment}
+                aria-pressed={group3 === 'la_ac'}
+                onClick={() => onGroup3Change('la_ac')}
+              >
+                {tr.classic.group3LaAc}
+              </button>
+              <button
+                type="button"
+                className={styles.segment}
+                aria-pressed={group3 === 'lu_lr'}
+                onClick={() => onGroup3Change('lu_lr')}
+              >
+                {tr.classic.group3LuLr}
+              </button>
+            </div>
 
-        <span className={styles.divider} aria-hidden="true" />
+            <span className={styles.divider} aria-hidden="true" />
+          </>
+        )}
 
         {/* Derinlik: Öğrenci ↔ Teknik */}
         <div className={styles.group} role="group" aria-label={tr.depth.label}>
@@ -116,6 +165,7 @@ export function CornerControl({
           </button>
         </div>
       </div>
+      {lens === 'tower' && <p className={styles.hint}>{tr.tower.dragHint}</p>}
     </nav>
   )
 }

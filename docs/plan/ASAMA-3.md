@@ -20,7 +20,7 @@
 ## Görevler (her biri tek commit)
 
 - [x] **G1: 3B sahne ana uygulamada.** `src/stage/Stage.tsx` (yeniden yazım), `ElementTile.tsx` (konum prop'suz), `src/stage/neighbors.ts` (ekran gezintisi), `src/lenses/classic.ts` (dünya koordinatları + kılavuzlar), `App.tsx`. Klasik eskisi gibi çalışır. | Test: mevcut Vitest + e2e
-- [ ] **G2: Kuantum kulesi merceği.** `src/lenses/tower.ts` (SceneSpec + kılavuzlar), bakış seçicisi, sürükleyerek döndürme, sapma işareti, mercek seçicisi (1 Kule, 4 Klasik), varsayılan açılış kule. | Test: Vitest + e2e (`tower.spec.ts`)
+- [x] **G2: Kuantum kulesi merceği.** `src/lenses/tower.ts` (SceneSpec + kılavuzlar), bakış seçicisi, sürükleyerek döndürme, sapma işareti, mercek seçicisi (1 Kule, 4 Klasik), varsayılan açılış kule. | Test: Vitest + e2e (`tower.spec.ts`)
 - [ ] **G3: Renk katmanı.** `src/controls/LayerControl.tsx`, `src/lib/palette.ts`, `Legend.tsx`, token'lar. | Test: palet birim testi, e2e
 - [ ] **G4: Zaman katmanı.** Kaydırıcı, antik çağ dilimi, dış çizgi durumu. | Test: e2e
 - [ ] **G5: Denemenin kaldırılması, performans ölçümü, ekran görüntüleri, DURUM.** | Test: tümü + `shots`

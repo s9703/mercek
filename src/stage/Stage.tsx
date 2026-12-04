@@ -33,6 +33,15 @@ interface StageProps {
 
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
 const TILE_FRACTION = 0.9
+
+/**
+ * Kutular izleyiciye dönük olduğundan, kamera döndükçe komşu kutular arasındaki ekran
+ * aralığı cos(açı) oranında daralır; kutu da aynı oranda küçültülür ki semboller
+ * birbirini kapatmasın (DESIGN.md §6.4).
+ */
+function tileFraction(cam: Camera): number {
+  return TILE_FRACTION * Math.min(1, Math.cos(cam.yaw) / 0.97, Math.cos(cam.pitch) / 0.97)
+}
 /** Bu genişliğin altında kutu sıkışık düzene geçer. */
 const COMPACT_BELOW = 52
 const MAX_STAGGER_MS = 120
@@ -143,7 +152,7 @@ export function Stage({
     const s = anim.current
     const layer = layerRef.current
     if (!s || !layer) return
-    const tilePx = Math.max(20, Math.round(s.fitTo.unit * TILE_FRACTION))
+    const tilePx = Math.max(20, Math.round(s.fitTo.unit * tileFraction(s.camTo)))
     layer.style.setProperty('--kutu-genislik', `${tilePx}px`)
     layer.style.setProperty('--kutu-yukseklik', `${Math.round(tilePx * s.aspect)}px`)
     s.tilePx = tilePx
@@ -165,7 +174,7 @@ export function Stage({
         depth: q.viewDepth,
       }
     }
-    const fitScale = (s.fit.unit * TILE_FRACTION) / s.tilePx
+    const fitScale = (s.fit.unit * tileFraction(s.cam)) / s.tilePx
     const halfW = s.tilePx / 2
     const halfH = (s.tilePx * s.aspect) / 2
 
@@ -265,13 +274,22 @@ export function Stage({
     [applyTileSize, renderFrame],
   )
 
-  // Mercek, seçenek veya bakış değişince geçiş.
-  useEffect(() => {
+  // Mercek, seçenek veya bakış değişince geçiş. Yalnızca kılavuz metni değiştiyse (ör. derinlik)
+  // geçiş başlamaz. Yeni kılavuzlar ilk boyamadan önce konumlansın diye layout effect.
+  useLayoutEffect(() => {
     const prev = sceneRef.current
     sceneRef.current = scene
     if (prev === scene) return
-    startTransition(scene, scene.camera, prev.guides !== scene.guides)
-  }, [scene, startTransition])
+    const samePositions = prev.positions === scene.positions && prev.cellAspect === scene.cellAspect
+    const c0 = prev.camera
+    const c1 = scene.camera
+    const sameCamera = c0.yaw === c1.yaw && c0.pitch === c1.pitch && c0.distance === c1.distance
+    if (samePositions && sameCamera) {
+      renderFrame()
+      return
+    }
+    startTransition(scene, scene.camera, !samePositions)
+  }, [scene, startTransition, renderFrame])
 
   // Boyut değişince geçişsiz yeniden sığdır.
   useLayoutEffect(() => {
@@ -372,8 +390,6 @@ export function Stage({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
-      {depth === 'technical' && <div className={styles.technicalBadge}>{tr.depth.technicalSampleLabel}</div>}
-
       <svg className={styles.svgLayer} aria-hidden="true">
         <g ref={guideGroupRef}>
           {scene.guides.map((g) => (

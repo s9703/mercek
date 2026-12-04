@@ -1,20 +1,31 @@
 import { test } from '@playwright/test'
 
-// Standart ekran boyutları (AGENTS.md §8).
+// Standart ekran görüntüleri (AGENTS.md §8): varsayılan mercek (Kuantum kulesi) ve Klasik.
 const VIEWPORTS = [
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
 ] as const
 
+const PAGES = [
+  { name: 'ana', url: '/' },
+  { name: 'ana-teknik', url: '/?derinlik=teknik' },
+  { name: 'kule-onden', url: '/?bakis=onden' },
+  { name: 'kule-yandan', url: '/?bakis=yandan' },
+  { name: 'klasik', url: '/?mercek=klasik' },
+] as const
+
 for (const viewport of VIEWPORTS) {
-  test(`ana sayfa ${viewport.width}x${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-    await page.evaluate(() => document.fonts.ready)
-    await page.screenshot({
-      path: `docs/shots/ana-${viewport.width}x${viewport.height}.png`,
-      fullPage: false,
+  for (const p of PAGES) {
+    test(`${p.name} ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto(p.url)
+      await page.waitForLoadState('networkidle')
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(100)
+      await page.screenshot({
+        path: `docs/shots/${p.name}-${viewport.width}x${viewport.height}.png`,
+        fullPage: false,
+      })
     })
-  })
+  }
 }

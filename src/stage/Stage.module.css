@@ -83,16 +83,3 @@
   stroke: var(--cizgi);
   stroke-width: 1;
 }
-
-.technicalBadge {
-  position: fixed;
-  top: var(--bosluk-3);
-  left: var(--bosluk-4);
-  height: 32px;
-  display: flex;
-  align-items: center;
-  font-size: var(--yazi-xs);
-  color: var(--metin-ikincil);
-  pointer-events: none;
-  z-index: 5;
-}

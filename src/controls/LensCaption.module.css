@@ -1,0 +1,15 @@
+.caption {
+  position: fixed;
+  top: var(--bosluk-3);
+  left: var(--bosluk-4);
+  z-index: 40000;
+  max-width: min(46rem, calc(100vw - 16rem));
+  pointer-events: none;
+}
+
+.line {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  line-height: 1.45;
+}

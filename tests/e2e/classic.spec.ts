@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
+test.describe('Klasik mercek (4), arama ve klavye', () => {
   test('118 kalıcı element, erişilebilir ad ve sıfır konsol hatası', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (err) => errors.push(err.message))
@@ -9,7 +9,7 @@ test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
     })
 
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await page.goto('/?mercek=klasik')
     await page.evaluate(() => document.fonts.ready)
 
     await expect(page.locator('button[data-z]')).toHaveCount(118)
@@ -23,7 +23,7 @@ test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await page.goto('/?mercek=klasik')
 
     await expect(page.getByText('57–71')).toBeVisible()
     await page.getByRole('button', { name: 'La–Ac' }).click()
@@ -42,7 +42,7 @@ test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await page.goto('/?mercek=klasik')
 
     const fe = page.locator('button[data-z="26"]')
     await expect(fe).not.toContainText('1,83')
@@ -59,7 +59,7 @@ test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await page.goto('/?mercek=klasik')
     await expect(page.locator('button[data-z="1"]')).toBeVisible()
 
     await page.keyboard.press('/')
@@ -91,7 +91,7 @@ test.describe('Aşama 2 — Klasik mercek, arama ve klavye', () => {
       { width: 1280, height: 720 },
     ]) {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await page.goto('/?mercek=klasik')
       await page.evaluate(() => document.fonts.ready)
 
       const dockBox = await page.getByRole('navigation', { name: 'Sahne kontrolleri' }).boundingBox()
