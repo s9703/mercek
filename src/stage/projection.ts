@@ -1,5 +1,3 @@
-import type { WorldPoint } from '../lenses/tower.ts'
-
 /**
  * Küçük perspektif izdüşümü (3B deneme). WebGL kullanılmaz: 118 element HTML kutusu
  * olarak kalır ve her zaman izleyiciye dönüktür; yalnızca konumu, ölçeği ve derinlik
@@ -7,6 +5,13 @@ import type { WorldPoint } from '../lenses/tower.ts'
  *
  * Dünya ekseni: x sağa, y aşağı (satır), depth izleyiciden uzağa.
  */
+
+/** Dünya koordinatı (1 birim = bir kutu adımı). Atom numarası `z` ile karışmaması için derinlik `depth`. */
+export interface WorldPoint {
+  x: number
+  y: number
+  depth: number
+}
 
 export interface Camera {
   /** Dikey eksen etrafında dönüş (radyan); pozitif değer sahneyi sola döndürür. */
@@ -49,8 +54,8 @@ export interface ScreenBox {
   maxY: number
 }
 
-/** İzdüşümün kapladığı alan; kutu yarı genişliği (`half`) ölçekle birlikte eklenir. */
-export function projectedBounds(points: Iterable<WorldPoint>, cam: Camera, half = 0.5): ScreenBox {
+/** İzdüşümün kapladığı alan; kutu yarı genişliği (`half`) ve yarı yüksekliği (`halfY`) ölçekle birlikte eklenir. */
+export function projectedBounds(points: Iterable<WorldPoint>, cam: Camera, half = 0.5, halfY = half): ScreenBox {
   let minX = Infinity
   let maxX = -Infinity
   let minY = Infinity
@@ -58,10 +63,11 @@ export function projectedBounds(points: Iterable<WorldPoint>, cam: Camera, half 
   for (const p of points) {
     const q = projectPoint(p, cam)
     const h = half * q.scale
+    const hy = halfY * q.scale
     minX = Math.min(minX, q.x - h)
     maxX = Math.max(maxX, q.x + h)
-    minY = Math.min(minY, q.y - h)
-    maxY = Math.max(maxY, q.y + h)
+    minY = Math.min(minY, q.y - hy)
+    maxY = Math.max(maxY, q.y + hy)
   }
   return { minX, maxX, minY, maxY }
 }

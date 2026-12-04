@@ -1,5 +1,6 @@
 .stage {
   position: relative;
+  touch-action: manipulation;
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -8,9 +9,20 @@
   background-color: var(--zemin);
 }
 
+.stage[data-dondurulebilir='true'] {
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage[data-dondurulebilir='true']:active {
+  cursor: grabbing;
+}
+
 .svgLayer {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   display: block;
 }
@@ -52,6 +64,19 @@
   font-size: var(--yazi-2xs);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+
+.plane {
+  fill: var(--yuzey);
+  fill-opacity: var(--opaklik-duzlem);
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+}
+
+.blockLabel {
+  fill: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 600;
 }
 
 .guideLine {

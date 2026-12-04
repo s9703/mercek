@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import { tr } from './i18n/tr.ts'
-import { getClassicLayout } from './lenses/classic.ts'
+import { getClassicScene } from './lenses/classic.ts'
 import {
   ELEMENTS,
   ELEMENTS_BY_Z,
@@ -54,7 +54,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [announcement, setAnnouncement] = useState<string>('')
 
-  const spec = useMemo(() => getClassicLayout(columns, group3), [columns, group3])
+  const scene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
   const searchResult = useMemo(
     () => (searchOpen ? searchElements(ELEMENTS, searchQuery) : null),
     [searchOpen, searchQuery],
@@ -175,7 +175,8 @@ export function App() {
 
       <Stage
         elements={ELEMENTS}
-        spec={spec}
+        scene={scene}
+        markedIds={null}
         depth={depth}
         metricProperty={TECHNICAL_SAMPLE_PROPERTY}
         selectedZ={selectedZ}
@@ -188,7 +189,7 @@ export function App() {
       <CornerControl
         columns={columns}
         group3={group3}
-        iupacFallbackToLuLr={spec.iupacFallbackToLuLr}
+        iupacFallbackToLuLr={scene.iupacFallbackToLuLr}
         depth={depth}
         onColumnsChange={handleColumnsChange}
         onGroup3Change={handleGroup3Change}

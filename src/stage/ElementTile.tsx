@@ -12,13 +12,13 @@ import styles from './ElementTile.module.css'
 
 interface ElementTileProps {
   element: ElementRecord
-  x: number
-  y: number
   depth: DepthMode
   metricProperty: PropertyId
   compact: boolean
   selected: boolean
   dimmed: boolean
+  /** Sembolün altı noktalı (ör. ideal dolum sırasından sapan element) */
+  marked: boolean
   tabIndex: number
   onSelect: (z: number) => void
   onFocusElement: (z: number) => void
@@ -28,13 +28,12 @@ interface ElementTileProps {
 export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(function ElementTile(
   {
     element,
-    x,
-    y,
     depth,
     metricProperty,
     compact,
     selected,
     dimmed,
+    marked,
     tabIndex,
     onSelect,
     onFocusElement,
@@ -61,7 +60,6 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
       ref={ref}
       type="button"
       className={compact ? `${styles.tile} ${styles.compact}` : styles.tile}
-      style={{ transform: `translate3d(${x}px, ${y}px, 0)` }}
       data-z={element.z}
       data-symbol={element.symbol}
       data-kategori={element.category.code}
@@ -81,7 +79,7 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
         <span className={styles.z}>{element.z}</span>
         {isTechnical && !compact && <span className={styles.metric}>{metricText}</span>}
       </span>
-      <span className={styles.symbol} translate="no">
+      <span className={marked ? `${styles.symbol} ${styles.marked}` : styles.symbol} translate="no">
         {element.symbol}
       </span>
       {compact ? (

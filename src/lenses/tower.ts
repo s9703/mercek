@@ -1,4 +1,7 @@
 import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
+import type { WorldPoint } from '../stage/projection.ts'
+
+export type { WorldPoint }
 
 /**
  * Kuantum kulesi (3B deneme, docs/plan/DENEME-3B.md).
@@ -24,12 +27,6 @@ const JANET_BLOCK_START: Readonly<Record<BlockLetter, number>> = { f: 0, d: 14, 
 export const TOWER_LAYER_GAP = 3
 /** Bloklar arasındaki yatay aralık (dünya birimi). */
 export const TOWER_BLOCK_SPACING = 0.6
-
-export interface WorldPoint {
-  x: number
-  y: number
-  depth: number
-}
 
 export interface TowerPoint extends WorldPoint {
   z: number

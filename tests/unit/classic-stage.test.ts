@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getClassicLayout } from '../../src/lenses/classic.ts'
+import { getClassicLayout, getClassicScene } from '../../src/lenses/classic.ts'
 import {
   ELEMENTS,
   ELEMENTS_BY_Z,
@@ -8,8 +8,19 @@ import {
 } from '../../src/lib/data.ts'
 import { NBSP } from '../../src/lib/tr.ts'
 import { searchElements } from '../../src/lib/search.ts'
-import { computeStageGeometry } from '../../src/stage/geometry.ts'
-import { findGridNeighbor } from '../../src/stage/navigation.ts'
+import { fitToViewport, projectPoint, projectedBounds } from '../../src/stage/projection.ts'
+import { screenNeighbor } from '../../src/stage/scene.ts'
+
+/** Sahnenin ekran izdüşümü (Stage ile aynı formül; birim 60 px). */
+function screenOf(cols: 18 | 32) {
+  const scene = getClassicScene(cols, 'iupac')
+  const out = new Map<number, { x: number; y: number }>()
+  for (const [z, p] of scene.positions) {
+    const q = projectPoint(p, scene.camera)
+    out.set(z, { x: q.x * 60, y: q.y * 60 })
+  }
+  return out
+}
 
 describe('Klasik mercek düzenleri', () => {
   it('18 sütunda üç 3. grup seçeneğini de 118 elementle üretir', () => {
@@ -84,33 +95,30 @@ describe('Türkçe duyarlı element araması', () => {
   })
 })
 
-describe('ızgara klavye gezintisi ve sahne geometrisi', () => {
-  it('boş sütunları ve f-bloğu aralığını atlayarak komşu bulur', () => {
-    const spec = getClassicLayout(18, 'iupac')
-    expect(findGridNeighbor(1, 'ArrowRight', spec.positions)).toBe(2) // H → He
-    expect(findGridNeighbor(2, 'ArrowLeft', spec.positions)).toBe(1) // He → H
-    expect(findGridNeighbor(2, 'ArrowDown', spec.positions)).toBe(10) // He → Ne
-    expect(findGridNeighbor(26, 'ArrowRight', spec.positions)).toBe(27) // Fe → Co
-    expect(findGridNeighbor(26, 'ArrowDown', spec.positions)).toBe(44) // Fe → Ru
-    expect(findGridNeighbor(104, 'ArrowDown', spec.positions)).toBe(58) // Rf → Ce (f-bloğu)
+describe('ekran izdüşümüne göre klavye gezintisi ve sığdırma', () => {
+  it('Klasik 18 sütunda ızgara komşularını bulur (boş sütunları ve f-bloğu aralığını atlar)', () => {
+    const screen = screenOf(18)
+    const n = (z: number, k: 'ArrowRight' | 'ArrowLeft' | 'ArrowDown') => screenNeighbor(z, k, screen, 60 * 0.35)
+    expect(n(1, 'ArrowRight')).toBe(2) // H → He
+    expect(n(2, 'ArrowLeft')).toBe(1) // He → H
+    expect(n(2, 'ArrowDown')).toBe(10) // He → Ne
+    expect(n(26, 'ArrowRight')).toBe(27) // Fe → Co
+    expect(n(26, 'ArrowDown')).toBe(44) // Fe → Ru
+    expect(n(104, 'ArrowDown')).toBe(58) // Rf → Ce (f-bloğu)
   })
 
-  it('1440x900 ve 1280x720 boyutlarında bütün kutular sahne sınırında kalır', () => {
+  it('sığdırma bütün kutuları verilen alanın içinde tutar (18 ve 32 sütun)', () => {
     for (const [w, h] of [
-      [1440, 900],
-      [1280, 720],
+      [1440 - 116, 900 - 156],
+      [1280 - 116, 720 - 156],
     ] as const) {
       for (const cols of [18, 32] as const) {
-        const spec = getClassicLayout(cols, 'iupac')
-        const geom = computeStageGeometry(w, h, spec)
-        for (const pos of spec.positions.values()) {
-          const x = geom.colX(pos.col)
-          const y = geom.rowY(pos.row)
-          expect(x).toBeGreaterThanOrEqual(0)
-          expect(x + geom.cellW).toBeLessThanOrEqual(w)
-          expect(y).toBeGreaterThanOrEqual(0)
-          expect(y + geom.cellH).toBeLessThanOrEqual(h - 60)
-        }
+        const scene = getClassicScene(cols, 'iupac')
+        const bounds = projectedBounds(scene.positions.values(), scene.camera, 0.5, 0.5 * scene.cellAspect)
+        const fit = fitToViewport(bounds, w, h)
+        expect((bounds.maxX - bounds.minX) * fit.unit).toBeLessThanOrEqual(w + 0.01)
+        expect((bounds.maxY - bounds.minY) * fit.unit).toBeLessThanOrEqual(h + 0.01)
+        expect(fit.unit * 0.9).toBeGreaterThan(cols === 18 ? 52 : 30)
       }
     }
   })

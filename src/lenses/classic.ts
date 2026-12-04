@@ -6,6 +6,8 @@ import {
   type LayoutPosition,
 } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
+import type { Camera, WorldPoint } from '../stage/projection.ts'
+import type { Guide, SceneSpec } from '../stage/scene.ts'
 
 export interface GridLabel {
   col?: number
@@ -86,5 +88,96 @@ export function getClassicLayout(columns: ClassicColumns, group3: Group3Option):
     rowLabels,
     effectiveGroup3,
     iupacFallbackToLuLr,
+  }
+}
+
+/** Klasik kamera: önden ve uzaktan (neredeyse dik izdüşüm). */
+export const CLASSIC_CAMERA: Camera = { yaw: 0, pitch: 0, distance: 400 }
+
+/** 18 sütunda boş ara satırın (7) dünya yüksekliği */
+const SPACER_HEIGHT = 0.45
+/** 32 sütunda kutu yüksekliği / genişliği */
+const CLASSIC32_ASPECT = 1.4
+
+export interface ClassicScene extends SceneSpec {
+  iupacFallbackToLuLr: boolean
+}
+
+/**
+ * Klasik mercek → sahne (docs/plan/ASAMA-3.md M3). Konumlar layouts.json sütun/satırından
+ * türetilir; eksen etiketleri ve 3. grup yer tutucuları kılavuz olarak verilir.
+ */
+export function getClassicScene(columns: ClassicColumns, group3: Group3Option): ClassicScene {
+  const spec = getClassicLayout(columns, group3)
+  const aspect = columns === 32 ? CLASSIC32_ASPECT : 1
+  const rowWorld = (row: number) =>
+    spec.spacerRow !== null && row > spec.spacerRow ? (row - 1 + SPACER_HEIGHT) * aspect : row * aspect
+  const maxRow = Math.max(...[...spec.positions.values()].map((p) => p.row))
+  const cx = (spec.cols - 1) / 2
+  const cy = rowWorld(maxRow) / 2
+  const at = (col: number, row: number): WorldPoint => ({ x: col - cx, y: rowWorld(row) - cy, depth: 0 })
+
+  const positions = new Map<number, WorldPoint>()
+  for (const [z, p] of spec.positions) positions.set(z, at(p.col, p.row))
+
+  const guides: Guide[] = []
+  for (const lbl of spec.colLabels) {
+    if (lbl.col === undefined) continue
+    const top = at(lbl.col, lbl.topRow ?? 0)
+    guides.push({ kind: 'text', key: `col-${lbl.col}`, at: { ...top, y: top.y - 0.5 * aspect - 0.25 }, text: lbl.text, anchor: 'middle', tone: 'axis' })
+  }
+  const fStartCol = spec.effectiveGroup3 === 'iupac' ? 2 : 3
+  for (const lbl of spec.rowLabels) {
+    if (lbl.row === undefined) continue
+    const series = lbl.row >= 8
+    const p = at(series ? fStartCol : 0, lbl.row)
+    guides.push({
+      kind: 'text',
+      key: `row-${lbl.row}`,
+      at: { ...p, x: p.x - 0.62 },
+      text: lbl.text,
+      anchor: 'end',
+      tone: series ? 'series' : 'axis',
+    })
+  }
+  for (const ph of spec.placeholders) {
+    const c = at(ph.col, ph.row)
+    const hw = 0.45
+    const hh = 0.45 * aspect
+    guides.push({
+      kind: 'shape',
+      key: `ph-${ph.label}`,
+      tone: 'placeholder',
+      points: [
+        { x: c.x - hw, y: c.y - hh, depth: 0 },
+        { x: c.x + hw, y: c.y - hh, depth: 0 },
+        { x: c.x + hw, y: c.y + hh, depth: 0 },
+        { x: c.x - hw, y: c.y + hh, depth: 0 },
+      ],
+    })
+    guides.push({ kind: 'text', key: `pht-${ph.label}`, at: c, text: ph.label, anchor: 'middle', tone: 'placeholderText' })
+  }
+  if (spec.spacerRow !== null) {
+    const from = at(2, 6)
+    const to = at(2, 8)
+    guides.push({
+      kind: 'shape',
+      key: 'f-guide',
+      tone: 'line',
+      points: [
+        { ...from, y: from.y + 0.5 },
+        { ...to, y: to.y - 0.5 },
+      ],
+    })
+  }
+
+  return {
+    id: spec.id,
+    positions,
+    camera: CLASSIC_CAMERA,
+    cellAspect: aspect,
+    rotatable: false,
+    guides,
+    iupacFallbackToLuLr: spec.iupacFallbackToLuLr,
   }
 }

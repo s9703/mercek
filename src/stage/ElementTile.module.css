@@ -17,6 +17,9 @@
   cursor: pointer;
   user-select: none;
   appearance: none;
+  /* Derinlik sırası sahne tarafından --sira ile yazılır (3B'de uzak olan altta). */
+  z-index: var(--sira, 1);
+  will-change: transform;
   transition:
     background-color var(--hareket-durum) var(--egri-yavaslayan),
     border-color var(--hareket-durum) var(--egri-yavaslayan),
@@ -30,13 +33,13 @@
 .tile:focus-visible {
   outline: 2px solid var(--odak);
   outline-offset: 1px;
-  z-index: 3;
+  z-index: 30000;
 }
 
 .tile[aria-pressed='true'] {
   border-color: var(--odak);
   box-shadow: inset 0 0 0 1px var(--odak);
-  z-index: 2;
+  z-index: 29000;
 }
 
 /* Süper ağır elementler (Z ≥ 104): gruptan çıkarım uyarısı olarak diyagonal tarama */
@@ -202,4 +205,12 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
+}
+
+/* İdeal dolum sırasından sapan element: sembolün altı noktalı (renk kullanmaz; DESIGN.md §6.4) */
+.marked {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
