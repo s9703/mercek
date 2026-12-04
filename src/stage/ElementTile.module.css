@@ -286,6 +286,7 @@
 }
 
 .mini .symbol {
-  font-size: var(--yazi-md);
+  /* Küçük kutuda sembol kutudan taşmasın: yazı kutu yüksekliğiyle sınırlanır. */
+  font-size: min(var(--yazi-md), calc(var(--kutu-yukseklik) * 0.62));
   line-height: 1;
 }

@@ -32,6 +32,8 @@ interface StageProps {
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
   undiscoveredIds: ReadonlySet<number> | null
+  tileNotes: ReadonlyMap<number, string> | null
+  dashedIds: ReadonlySet<number> | null
   onSelect: (z: number) => void
   onFocusZ: (z: number) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
@@ -93,9 +95,21 @@ function availableSize(size: { w: number; h: number; bottom: number }) {
   return { w: Math.max(size.w - PAD.left - PAD.right, 240), h: Math.max(size.h - PAD.top - size.bottom, 200) }
 }
 
-function computeFit(targets: ReadonlyMap<number, WorldPoint>, cam: Camera, aspect: number, size: { w: number; h: number; bottom: number }): Fit {
+/** Sığdırmaya kılavuzlar da (eksen yazıları, şerit etiketi, blok düzlemleri) katılır; paneller altında kalmasın. */
+function guidePoints(guides: readonly Guide[]): WorldPoint[] {
+  return guides.flatMap((g) => (g.kind === 'text' ? [g.at] : g.points))
+}
+
+function computeFit(
+  targets: ReadonlyMap<number, WorldPoint>,
+  cam: Camera,
+  aspect: number,
+  size: { w: number; h: number; bottom: number },
+  guides: readonly Guide[] = [],
+): Fit {
   const avail = availableSize(size)
-  return fitToViewport(projectedBounds(targets.values(), cam, 0.5, 0.5 * aspect), avail.w, avail.h)
+  const points = [...targets.values(), ...guidePoints(guides)]
+  return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * aspect), avail.w, avail.h)
 }
 
 function prefersReducedMotion(): boolean {
@@ -121,6 +135,8 @@ export function Stage({
   fills,
   bottomInset,
   undiscoveredIds,
+  tileNotes,
+  dashedIds,
   onSelect,
   onFocusZ,
   onUserRotate,
@@ -278,7 +294,7 @@ export function Stage({
       s.camTo = camera
       s.fitFrom = s.fit
       s.aspect = next.cellAspect
-      s.fitTo = computeFit(next.positions, camera, next.cellAspect, s.size)
+      s.fitTo = computeFit(next.positions, camera, next.cellAspect, s.size, next.guides)
       if (guidesChanged) s.guideAlpha = 0
       s.start = performance.now()
       applyTileSize()
@@ -322,7 +338,7 @@ export function Stage({
       const rect = el.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
       s.size = { ...s.size, w: rect.width, h: rect.height }
-      const fit = computeFit(s.to, s.camTo, s.aspect, s.size)
+      const fit = computeFit(s.to, s.camTo, s.aspect, s.size, sceneRef.current.guides)
       s.fit = fit
       s.fitFrom = fit
       s.fitTo = fit
@@ -346,7 +362,7 @@ export function Stage({
     const bottom = Math.max(PAD.bottom, bottomInset + 12)
     if (s.size.bottom === bottom) return
     s.size = { ...s.size, bottom }
-    const fit = computeFit(s.to, s.camTo, s.aspect, s.size)
+    const fit = computeFit(s.to, s.camTo, s.aspect, s.size, sceneRef.current.guides)
     s.fit = fit
     s.fitFrom = fit
     s.fitTo = fit
@@ -458,6 +474,8 @@ export function Stage({
             colorMode={colorMode}
             fill={fills?.get(element.z) ?? null}
             undiscovered={undiscoveredIds?.has(element.z) ?? false}
+            note={tileNotes?.get(element.z) ?? null}
+            estimated={dashedIds?.has(element.z) ?? false}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}

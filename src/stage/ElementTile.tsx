@@ -27,6 +27,10 @@ interface ElementTileProps {
   fill: string | null
   /** Zaman katmanında seçilen yılda henüz keşfedilmemiş */
   undiscovered: boolean
+  /** Merceğe özgü ek ipucu (ör. Özellik uzayında eksen başına "veri yok" nedeni) */
+  note: string | null
+  /** Konumu tahmini değere dayanıyor (kesikli çerçeve) */
+  estimated: boolean
   tabIndex: number
   onSelect: (z: number) => void
   onFocusElement: (z: number) => void
@@ -48,6 +52,8 @@ export const ElementTile = memo(
     colorMode,
     fill,
     undiscovered,
+    note,
+    estimated,
     tabIndex,
     onSelect,
     onFocusElement,
@@ -68,7 +74,7 @@ export const ElementTile = memo(
     : element.superheavy
       ? `${element.name_tr} (${tr.element.superheavyNote})`
       : element.name_tr
-  const tooltip = marked ? `${baseTooltip}; ${tr.tower.anomalyNote}` : baseTooltip
+  const tooltip = [baseTooltip, marked ? tr.tower.anomalyNote : null, note].filter(Boolean).join('; ')
 
   return (
     <button
@@ -84,7 +90,7 @@ export const ElementTile = memo(
       data-superheavy={element.superheavy ? 'true' : undefined}
       data-sonuk={dimmed ? 'true' : undefined}
       data-kesfedilmemis={undiscovered ? 'true' : undefined}
-      data-tahmini={isEstimated ? 'true' : undefined}
+      data-tahmini={isEstimated || estimated ? 'true' : undefined}
       data-veri-yok={isAbsent ? 'true' : undefined}
       aria-label={accessibleElementName(element)}
       aria-pressed={selected}

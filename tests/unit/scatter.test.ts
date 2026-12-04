@@ -60,8 +60,12 @@ describe('dağılım motoru', () => {
     const scene = buildScatterScene({ id: 't', points, stripLabel: 'Veri yok' })
     expect(scene.positions.size).toBe(118)
     const strip = [...scene.positions].filter(([z]) => z > 100).sort((a, b) => a[0] - b[0])
-    for (let i = 1; i < strip.length; i += 1) expect(strip[i]![1].x).toBeGreaterThan(strip[i - 1]![1].x)
-    expect(Math.min(...strip.map(([, p]) => p.y))).toBeGreaterThan(PLOT_H / 2)
+    // Şerit çizim alanının sağında; sütun içinde atom numarası sırasıyla yukarıdan aşağı
+    for (let i = 1; i < strip.length; i += 1) {
+      const [a, b] = [strip[i - 1]![1], strip[i]![1]]
+      expect(b.x > a.x || (b.x === a.x && b.y > a.y)).toBe(true)
+    }
+    expect(Math.min(...strip.map(([, p]) => p.x))).toBeGreaterThan(PLOT_W / 2)
     expect(scene.guides.some((g) => g.key === 'strip-label')).toBe(true)
   })
 })

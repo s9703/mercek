@@ -71,6 +71,10 @@ export const tr = {
     groupLabel: 'Mercek seçimi',
     tower: 'Kuantum kulesi',
     towerKey: '1',
+    property: 'Özellik uzayı',
+    propertyKey: '2',
+    similarity: 'Benzerlik haritası',
+    similarityKey: '3',
     classic: 'Klasik',
     classicKey: '4',
   },
@@ -110,6 +114,30 @@ export const tr = {
     technical: 'Teknik',
     technicalValuePrefix: 'Gösterilen değer:',
   },
+  /** Özellik uzayı (2. mercek; prompts/04) */
+  propertySpace: {
+    xLabel: 'X ekseni',
+    yLabel: 'Y ekseni',
+    logShort: 'log',
+    logSuffix: 'logaritmik',
+    showEstimates: 'Tahminleri göster',
+    strip: 'Veri yok',
+    hiddenEstimate: 'tahmini (gizli)',
+    caption: 'Her element seçilen iki özelliğin değerine göre yerleşir; değeri olmayanlar alttaki şeritte.',
+  },
+  /** Benzerlik haritası (3. mercek; prompts/04) */
+  similarity: {
+    vectorLabel: 'Vektör',
+    magpie: 'Magpie',
+    mat2vec: 'Mat2Vec',
+    caption: 'Bu bir izdüşümdür; mesafeler yaklaşıktır.',
+    captionTechnical:
+      'Element vektörleri UMAP ile iki boyuta indirgendi; komşuluklar özgün çok boyutlu uzayda hesaplanır.',
+    notInSource: 'vektör yok (kaynakta bulunmuyor)',
+    /** Yöntem sayfası (Aşama 6) için açıklama */
+    method:
+      'Benzerlik haritası, her elementi özelliklerinden oluşan bir sayı dizisiyle (vektör) temsil eder. Magpie vektörleri ölçülmüş fiziksel ve kimyasal özelliklerden, Mat2Vec vektörleri bilimsel makalelerdeki kelime kullanımından türetilmiştir. Bu çok boyutlu vektörler UMAP yöntemiyle iki boyuta indirgenir; indirgeme sırasında mesafeler bozulur, bu yüzden haritadaki uzaklıklar yaklaşıktır. Rastgelelik tohumu sabittir; her çalıştırmada aynı harita çıkar. Magpie\'de vektörü olmayan elementler "Veri yok" şeridinde gösterilir.',
+  },
   /** Renk ve zaman katmanları (TERIMLER.md §4: "Katman") */
   layers: {
     colorLabel: 'Renk',
@@ -141,6 +169,8 @@ export const tr = {
   announce: {
     lensTower: 'Mercek: Kuantum kulesi',
     lensClassic: 'Mercek: Klasik',
+    lensProperty: 'Mercek: Özellik uzayı',
+    lensSimilarity: 'Mercek: Benzerlik haritası',
     viewPrefix: 'Bakış:',
     classic18: 'Klasik mercek, 18 sütun',
     classic32: 'Klasik mercek, 32 sütun',

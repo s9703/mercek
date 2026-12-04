@@ -20,8 +20,20 @@ import { ColorPanel } from './controls/ColorPanel.tsx'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
+import { getPropertyScene } from './lenses/property.ts'
+import { getSimilarityScene, similarityNotes, type VectorSet } from './lenses/similarity.ts'
+import { PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
 
-export type LensId = 'tower' | 'classic'
+export type LensId = 'tower' | 'property' | 'similarity' | 'classic'
+
+const LENS_BY_KEY: Readonly<Record<string, LensId>> = { '1': 'tower', '2': 'property', '3': 'similarity', '4': 'classic' }
+const LENS_PARAM: Readonly<Record<string, LensId>> = { kule: 'tower', ozellik: 'property', benzerlik: 'similarity', klasik: 'classic' }
+const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
+  tower: tr.announce.lensTower,
+  property: tr.announce.lensProperty,
+  similarity: tr.announce.lensSimilarity,
+  classic: tr.announce.lensClassic,
+}
 
 interface InitialParams {
   year: number | null
@@ -55,7 +67,7 @@ function readInitialParams(): InitialParams {
   return {
     year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : 'category',
-    lens: params.get('mercek') === 'klasik' ? 'classic' : 'tower',
+    lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
     view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
     depth: derinlik === 'teknik' ? 'technical' : 'student',
     columns: sutun === '32' ? 32 : 18,
@@ -101,7 +113,38 @@ export function App() {
     () => getTowerScene(towerCamera, depth === 'technical', TOWER_LABELS),
     [towerCamera, depth],
   )
-  const scene = lens === 'tower' ? towerScene : classicScene
+  // Özellik uzayı (2) ve Benzerlik haritası (3)
+  const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
+  const [axisY, setAxisY] = useState<PropertyId>('ionization_energy_1')
+  const [axisXLog, setAxisXLog] = useState(false)
+  const [axisYLog, setAxisYLog] = useState(false)
+  const [showEstimates, setShowEstimates] = useState(false)
+  const [vectors, setVectors] = useState<VectorSet>('magpie')
+  const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed ?? false
+  const propertyScene = useMemo(
+    () =>
+      getPropertyScene({
+        x: axisX,
+        y: axisY,
+        xLog: axisXLog && logOk(axisX),
+        yLog: axisYLog && logOk(axisY),
+        showEstimates,
+        depth,
+      }),
+    [axisX, axisY, axisXLog, axisYLog, showEstimates, depth],
+  )
+  const similarityScene = useMemo(() => getSimilarityScene(vectors), [vectors])
+
+  const scene =
+    lens === 'tower'
+      ? towerScene
+      : lens === 'property'
+        ? propertyScene.scene
+        : lens === 'similarity'
+          ? similarityScene
+          : classicScene
+  const tileNotes =
+    depth !== 'technical' ? null : lens === 'property' ? propertyScene.notes : lens === 'similarity' ? similarityNotes(vectors) : null
 
   // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
   const dockRef = useRef<HTMLElement | null>(null)
@@ -154,7 +197,7 @@ export function App() {
 
   const handleLensChange = useCallback((next: LensId) => {
     setLens(next)
-    setAnnouncement(next === 'tower' ? tr.announce.lensTower : tr.announce.lensClassic)
+    setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
 
   const handleViewChange = useCallback((next: TowerView) => {
@@ -242,14 +285,10 @@ export function App() {
       if (inInput) return
 
       // Rakamlar arama kapalıyken mercek değiştirir (AGENTS.md §3.5).
-      if (event.key === '1') {
+      const lensForKey = LENS_BY_KEY[event.key]
+      if (lensForKey) {
         event.preventDefault()
-        handleLensChange('tower')
-        return
-      }
-      if (event.key === '4') {
-        event.preventDefault()
-        handleLensChange('classic')
+        handleLensChange(lensForKey)
         return
       }
 
@@ -309,6 +348,8 @@ export function App() {
         fills={fills}
         bottomInset={bottomInset}
         undiscoveredIds={undiscovered}
+        tileNotes={tileNotes}
+        dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
         matchedIds={searchResult ? searchResult.matchedIds : null}
@@ -339,6 +380,24 @@ export function App() {
         lens={lens}
         towerView={towerView}
         onLensChange={handleLensChange}
+        lensOptions={
+          lens === 'property' ? (
+            <PropertyOptions
+              x={axisX}
+              y={axisY}
+              xLog={axisXLog && logOk(axisX)}
+              yLog={axisYLog && logOk(axisY)}
+              showEstimates={showEstimates}
+              onX={setAxisX}
+              onY={setAxisY}
+              onXLog={setAxisXLog}
+              onYLog={setAxisYLog}
+              onShowEstimates={setShowEstimates}
+            />
+          ) : lens === 'similarity' ? (
+            <SimilarityOptions value={vectors} onChange={setVectors} />
+          ) : undefined
+        }
         onViewChange={handleViewChange}
         ref={dockRef}
         columns={columns}

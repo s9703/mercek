@@ -14,9 +14,14 @@ export const PLOT_H = 17.5
 export const SCATTER_ASPECT = 0.7
 /** Normalleştirilmiş uzayda kutu payı (similarity.json → box ile aynı) */
 export const SCATTER_BOX = 0.04
-/** Çizim alanı ile "Veri yok" şeridi arasındaki boşluk */
-const STRIP_GAP = 2.4
-const STRIP_STEP = 1.1
+/**
+ * "Veri yok" şeridi çizim alanının sağında dikey sütunlardır: ekranlar yükseklikten çok
+ * genişlikte boş yer bıraktığı için kutular böylece daha büyük çizilir.
+ */
+const STRIP_LINE = 2.0
+const STRIP_COL_GAP = 1.1
+const STRIP_COL_STEP = 1.15
+const STRIP_ROW_STEP = SCATTER_ASPECT * 1.15
 
 export interface ScatterAxis {
   /** Eksen başlığı (birimiyle) */
@@ -46,13 +51,14 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
     else missing.push(z)
   }
 
-  // "Veri yok" şeridi: çizim alanının altında, atom numarası sırasıyla, gerekirse çok satırlı.
-  const perRow = Math.floor(PLOT_W / STRIP_STEP) + 1
-  const stripTop = PLOT_H / 2 + STRIP_GAP
+  // "Veri yok" şeridi: çizim alanının sağında, atom numarası sırasıyla yukarıdan aşağı, gerekirse çok sütunlu.
+  const perCol = Math.floor(PLOT_H / STRIP_ROW_STEP) + 1
+  const stripLineX = PLOT_W / 2 + STRIP_LINE
+  const stripLeft = stripLineX + STRIP_COL_GAP
   missing.forEach((z, i) => {
-    const row = Math.floor(i / perRow)
-    const col = i % perRow
-    positions.set(z, { x: -PLOT_W / 2 + col * STRIP_STEP, y: stripTop + row * SCATTER_ASPECT * 1.15, depth: 0 })
+    const col = Math.floor(i / perCol)
+    const row = i % perCol
+    positions.set(z, { x: stripLeft + col * STRIP_COL_STEP, y: -PLOT_H / 2 + row * STRIP_ROW_STEP, depth: 0 })
   })
 
   const guides: Guide[] = []
@@ -66,7 +72,7 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
       const p = plotToWorld(t.at, 0)
       guides.push({ kind: 'text', key: `xt-${t.label}`, at: { x: p.x, y: bottom + 0.55, depth: 0 }, text: t.label, anchor: 'middle', tone: 'axis' })
     }
-    guides.push({ kind: 'text', key: 'x-title', at: { x: right, y: bottom + 1.25, depth: 0 }, text: input.xAxis.title, anchor: 'end', tone: 'series' })
+    guides.push({ kind: 'text', key: 'x-title', at: { x: right, y: bottom + 1.3, depth: 0 }, text: input.xAxis.title, anchor: 'end', tone: 'series' })
   }
   if (input.yAxis) {
     guides.push({ kind: 'shape', key: 'y-axis', tone: 'line', points: [{ x: left, y: top, depth: 0 }, { x: left, y: bottom, depth: 0 }] })
@@ -77,9 +83,9 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
     guides.push({ kind: 'text', key: 'y-title', at: { x: left, y: top - 0.6, depth: 0 }, text: input.yAxis.title, anchor: 'start', tone: 'series' })
   }
   if (missing.length > 0) {
-    const y = stripTop - 0.75
-    guides.push({ kind: 'shape', key: 'strip', tone: 'placeholder', points: [{ x: left, y, depth: 0 }, { x: right, y, depth: 0 }] })
-    guides.push({ kind: 'text', key: 'strip-label', at: { x: left, y: y - 0.45, depth: 0 }, text: input.stripLabel, anchor: 'start', tone: 'series' })
+    const x = stripLineX
+    guides.push({ kind: 'shape', key: 'strip', tone: 'placeholder', points: [{ x, y: top, depth: 0 }, { x, y: bottom, depth: 0 }] })
+    guides.push({ kind: 'text', key: 'strip-label', at: { x: stripLeft - 0.5, y: top - 0.6, depth: 0 }, text: input.stripLabel, anchor: 'start', tone: 'series' })
   }
 
   return { id: input.id, positions, camera: CLASSIC_CAMERA, cellAspect: SCATTER_ASPECT, rotatable: false, guides, tileContent: 'symbol' }
@@ -119,6 +125,11 @@ export function niceTicks(min: number, max: number, log: boolean, target = 6): n
  * Hafif, deterministik çakışma önleme (M3): kutular normalleştirilmiş uzayda `box` payıyla
  * çakışıyorsa az giren eksende yarı yarıya itilir. Atom numarası sırası sabittir.
  */
+/** İtme çizim alanının dışına taşırmasın (şeride veya eksenlere binmesin). */
+function clamp01(v: number): number {
+  return Math.min(1, Math.max(0, v))
+}
+
 export function resolveCollisions(
   points: ReadonlyMap<number, { nx: number; ny: number }>,
   box = SCATTER_BOX,
@@ -140,12 +151,12 @@ export function resolveCollisions(
         moved = true
         if (px < py) {
           const s = (dx >= 0 ? 1 : -1) * (px / 2 + 1e-6)
-          a.nx -= s
-          b.nx += s
+          a.nx = clamp01(a.nx - s)
+          b.nx = clamp01(b.nx + s)
         } else {
           const s = (dy >= 0 ? 1 : -1) * (py / 2 + 1e-6)
-          a.ny -= s
-          b.ny += s
+          a.ny = clamp01(a.ny - s)
+          b.ny = clamp01(b.ny + s)
         }
       }
     }

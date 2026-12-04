@@ -21,8 +21,8 @@ Dört merceği tamamlamak: kullanıcının seçtiği iki özelliğe göre dağı
 ## Görevler (her biri tek commit)
 
 - [x] **G1: Dağılım motoru.** `src/lenses/scatter.ts` (sahne, şerit, eksen kılavuzları, tikler, çakışma önleme), mini kutu. | Test: Vitest (tikler, şerit, çakışma, 118 öğe)
-- [ ] **G2: Özellik uzayı merceği.** `src/lenses/property.ts`, köşe kontrolünde X/Y seçimi, log, tahminleri göster; 2 kısayolu. | Test: Vitest + e2e
-- [ ] **G3: Benzerlik haritası merceği.** `src/lenses/similarity.ts`, Magpie/Mat2Vec, not; 3 kısayolu. | Test: Vitest + e2e
+- [x] **G2: Özellik uzayı merceği.** `src/lenses/property.ts`, köşe kontrolünde X/Y seçimi, log, tahminleri göster; 2 kısayolu. | Test: Vitest + e2e
+- [x] **G3: Benzerlik haritası merceği.** `src/lenses/similarity.ts`, Magpie/Mat2Vec, not; 3 kısayolu. | Test: Vitest + e2e
 - [ ] **G4: Ekran görüntüleri, canlı tarama, DURUM.**
 
 ## Kabul kriterleri
