@@ -451,6 +451,7 @@ export function Stage({
             depth={depth}
             metricProperty={metricProperty}
             compact={compact}
+            mini={scene.tileContent === 'symbol'}
             selected={selectedZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
             marked={markedIds?.has(element.z) ?? false}

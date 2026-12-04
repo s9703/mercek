@@ -36,6 +36,8 @@ export interface SceneSpec {
   /** Kullanıcı sürükleyerek döndürebilir mi */
   rotatable: boolean
   guides: readonly Guide[]
+  /** 'symbol': mini kutu, yalnızca sembol (dağılım mercekleri); varsayılan 'full' */
+  tileContent?: 'full' | 'symbol'
 }
 
 export type ArrowKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight'

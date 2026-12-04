@@ -272,3 +272,20 @@
 .tile[data-kesfedilmemis='true'] .symbol {
   color: var(--metin-ikincil);
 }
+
+/* Dağılım merceklerinde mini kutu: yalnızca sembol (ad ve atom numarası erişilebilir addadır) */
+.mini {
+  padding: 0;
+  justify-content: center;
+}
+
+.mini .topRow,
+.mini .name,
+.mini .compactMetric {
+  display: none;
+}
+
+.mini .symbol {
+  font-size: var(--yazi-md);
+  line-height: 1;
+}

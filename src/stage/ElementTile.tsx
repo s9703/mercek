@@ -16,6 +16,8 @@ interface ElementTileProps {
   depth: DepthMode
   metricProperty: PropertyId
   compact: boolean
+  /** Yalnızca sembol (dağılım mercekleri) */
+  mini: boolean
   selected: boolean
   dimmed: boolean
   /** Sembolün altı noktalı (ör. ideal dolum sırasından sapan element) */
@@ -39,6 +41,7 @@ export const ElementTile = memo(
     depth,
     metricProperty,
     compact,
+    mini,
     selected,
     dimmed,
     marked,
@@ -71,7 +74,7 @@ export const ElementTile = memo(
     <button
       ref={ref}
       type="button"
-      className={compact ? `${styles.tile} ${styles.compact}` : styles.tile}
+      className={mini ? `${styles.tile} ${styles.mini}` : compact ? `${styles.tile} ${styles.compact}` : styles.tile}
       data-z={element.z}
       data-symbol={element.symbol}
       data-kategori={element.category.code}
