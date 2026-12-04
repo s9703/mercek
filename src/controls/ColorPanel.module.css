@@ -115,3 +115,22 @@
 .scale {
   padding-left: var(--bosluk-2);
 }
+
+.range {
+  flex: 1;
+  min-width: 8rem;
+  accent-color: var(--metin-ikincil);
+}
+
+.year {
+  min-width: 5.5rem;
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.note {
+  margin: 0;
+  padding-left: var(--bosluk-2);
+}

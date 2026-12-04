@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 test('renk katmanı: blok ve özellik kipleri, veri yok ve lejant', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  const panel = page.getByRole('region', { name: 'Renk açıklaması' })
+  const panel = page.getByRole('region', { name: 'Katmanlar' })
   await expect(panel.getByText('soy gazlar')).toBeVisible()
 
   await panel.getByRole('button', { name: 'Blok' }).click()

@@ -17,12 +17,14 @@ import {
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
 import { ColorPanel } from './controls/ColorPanel.tsx'
+import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
 
 export type LensId = 'tower' | 'classic'
 
 interface InitialParams {
+  year: number | null
   color: ColorMode
   lens: LensId
   view: TowerView
@@ -34,6 +36,7 @@ interface InitialParams {
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
+      year: null,
       color: 'category',
       lens: 'tower',
       view: 'oblique',
@@ -48,7 +51,9 @@ function readInitialParams(): InitialParams {
   const grup3 = params.get('grup3')
   const bakis = params.get('bakis')
   const renk = params.get('renk')
+  const zaman = Number(params.get('zaman'))
   return {
+    year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : 'category',
     lens: params.get('mercek') === 'klasik' ? 'classic' : 'tower',
     view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
@@ -65,6 +70,9 @@ const TOWER_LABELS = {
   rowPrefix: tr.tower.rowPrefix,
 }
 const ANOMALIES = madelungAnomalies()
+const TIME_RANGE = timeRange(ELEMENTS)
+/** Zaman katmanı açılınca başlangıç yılı: Mendeleev'in tablosu (1869) */
+const TIME_START = 1869
 const LETTER_RE = /^\p{L}$/u
 
 export function App() {
@@ -76,6 +84,9 @@ export function App() {
   const [colorMode, setColorMode] = useState<ColorMode>(initial.color)
   const [colorProperty, setColorProperty] = useState<PropertyId>('ionization_energy_1')
   const [colorLog, setColorLog] = useState<boolean>(false)
+  const [timeOn, setTimeOn] = useState<boolean>(initial.year !== null)
+  const [year, setYear] = useState<number>(initial.year ?? TIME_START)
+  const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
   const [depth, setDepth] = useState<DepthMode>(initial.depth)
@@ -289,6 +300,7 @@ export function App() {
         colorMode={colorMode}
         fills={fills}
         bottomInset={bottomInset}
+        undiscoveredIds={undiscovered}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
         matchedIds={searchResult ? searchResult.matchedIds : null}
@@ -307,6 +319,11 @@ export function App() {
         onModeChange={setColorMode}
         onPropertyChange={setColorProperty}
         onLogChange={setColorLog}
+        timeOn={timeOn}
+        year={year}
+        range={TIME_RANGE}
+        onTimeOnChange={setTimeOn}
+        onYearChange={setYear}
       />
 
       <CornerControl

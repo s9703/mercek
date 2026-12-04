@@ -264,3 +264,14 @@
   );
   background-size: 7px 7px;
 }
+
+/* Zaman katmanı: seçilen yılda henüz keşfedilmemiş — silinmez, yalnızca dış çizgi (PRODUCT.md) */
+.tile[data-kesfedilmemis='true'] {
+  --tile-bg: transparent;
+  --tile-hover: var(--yuzey);
+  background-image: none;
+}
+
+.tile[data-kesfedilmemis='true'] .symbol {
+  color: var(--metin-ikincil);
+}

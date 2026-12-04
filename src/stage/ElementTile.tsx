@@ -23,6 +23,8 @@ interface ElementTileProps {
   /** Renk katmanı; 'property' kipinde `fill` sıralı palet rengidir, null = veri yok */
   colorMode: ColorMode
   fill: string | null
+  /** Zaman katmanında seçilen yılda henüz keşfedilmemiş */
+  undiscovered: boolean
   tabIndex: number
   onSelect: (z: number) => void
   onFocusElement: (z: number) => void
@@ -40,6 +42,7 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
     marked,
     colorMode,
     fill,
+    undiscovered,
     tabIndex,
     onSelect,
     onFocusElement,
@@ -75,6 +78,7 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
       style={colorMode === 'property' && fill ? ({ '--deger-renk': fill } as CSSProperties) : undefined}
       data-superheavy={element.superheavy ? 'true' : undefined}
       data-sonuk={dimmed ? 'true' : undefined}
+      data-kesfedilmemis={undiscovered ? 'true' : undefined}
       data-tahmini={isEstimated ? 'true' : undefined}
       data-veri-yok={isAbsent ? 'true' : undefined}
       aria-label={accessibleElementName(element)}

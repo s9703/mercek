@@ -31,6 +31,7 @@ interface StageProps {
   fills: ReadonlyMap<number, string | null> | null
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
+  undiscoveredIds: ReadonlySet<number> | null
   onSelect: (z: number) => void
   onFocusZ: (z: number) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
@@ -119,6 +120,7 @@ export function Stage({
   colorMode,
   fills,
   bottomInset,
+  undiscoveredIds,
   onSelect,
   onFocusZ,
   onUserRotate,
@@ -444,6 +446,7 @@ export function Stage({
             marked={markedIds?.has(element.z) ?? false}
             colorMode={colorMode}
             fill={fills?.get(element.z) ?? null}
+            undiscovered={undiscoveredIds?.has(element.z) ?? false}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}

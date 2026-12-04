@@ -118,7 +118,11 @@ export const tr = {
     property: 'Özellik',
     propertySelect: 'Renklendirilen özellik',
     log: 'Logaritmik',
-    legendLabel: 'Renk açıklaması',
+    legendLabel: 'Katmanlar',
+    timeLabel: 'Zaman',
+    timeSlider: 'Keşif yılı',
+    ancient: 'Antik çağ',
+    timeNote: 'Bu yıldan sonra keşfedilenler yalnızca dış çizgiyle gösterilir.',
     noData: 'veri yok',
   },
   controls: {

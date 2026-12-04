@@ -14,6 +14,7 @@ const PAGES = [
   { name: 'klasik', url: '/?mercek=klasik' },
   { name: 'renk-ozellik', url: '/?renk=ozellik&derinlik=teknik' },
   { name: 'renk-blok-klasik', url: '/?renk=blok&mercek=klasik' },
+  { name: 'zaman-1869', url: '/?zaman=1869' },
 ] as const
 
 for (const viewport of VIEWPORTS) {

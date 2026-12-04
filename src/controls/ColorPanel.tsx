@@ -2,6 +2,7 @@ import type { Ref } from 'react'
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, type CategoryCode, type DepthMode, type PropertyId } from '../lib/data.ts'
 import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.ts'
+import type { TimeRange } from '../lib/time.ts'
 import dock from './CornerControl.module.css'
 import { NBSP, formatNumber, formatQuantity, trLower } from '../lib/tr.ts'
 import styles from './ColorPanel.module.css'
@@ -28,13 +29,34 @@ interface ColorPanelProps {
   onModeChange: (mode: ColorMode) => void
   onPropertyChange: (prop: PropertyId) => void
   onLogChange: (log: boolean) => void
+  timeOn: boolean
+  year: number
+  range: TimeRange
+  onTimeOnChange: (on: boolean) => void
+  onYearChange: (year: number) => void
 }
 
 /**
  * Renk katmanı: seçici ve açıklaması tek panelde, sağ altta
  * (DESIGN.md §3.2: renk tek başına bilgi taşımaz; birimli ve tr-TR biçimli).
  */
-export function ColorPanel({ ref, mode, property, log, domain, depth, onModeChange, onPropertyChange, onLogChange }: ColorPanelProps) {
+export function ColorPanel({
+  ref,
+  mode,
+  property,
+  log,
+  domain,
+  depth,
+  onModeChange,
+  onPropertyChange,
+  onLogChange,
+  timeOn,
+  year,
+  range,
+  onTimeOnChange,
+  onYearChange,
+}: ColorPanelProps) {
+  const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
   const meta = PROPERTIES.find((p) => p.id === property)
   return (
     <section ref={ref} className={styles.legend} aria-label={tr.layers.legendLabel}>
@@ -109,6 +131,28 @@ export function ColorPanel({ ref, mode, property, log, domain, depth, onModeChan
           </p>
         </div>
       )}
+      <div className={styles.head}>
+        <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
+          {tr.layers.timeLabel}
+        </button>
+        {timeOn && (
+          <>
+            <input
+              type="range"
+              className={styles.range}
+              aria-label={tr.layers.timeSlider}
+              aria-valuetext={yearText}
+              min={range.ancient}
+              max={range.max}
+              step={1}
+              value={year}
+              onChange={(event) => onYearChange(Number(event.target.value))}
+            />
+            <span className={styles.year}>{yearText}</span>
+          </>
+        )}
+      </div>
+      {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
     </section>
   )
 }
