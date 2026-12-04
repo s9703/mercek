@@ -98,3 +98,16 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-03 | Kategori sınıfları PubChem'in 10 sınıfıdır; "halojenler" ayrı sınıf, "bilinmeyen" sınıfı yok. "Reaktif ametaller" terimi halojenler hariç ametaller (H, C, N, O, P, S, Se) için korunur. | Kullanıcı |
 | 2026-12-03 | Element adları: TÜBİTAK posteri ve MEB 10. sınıf kitabı arasındaki 10 farkta TÜBİTAK/TDK yazımı (Neon, Niyobyum, Teknetyum, Neodim, Disprosyum, Lütesyum, Siborgiyum, Metneryum, Flerovyum, Livermoryum); 104 Rutherfordiyum korunur; 117 "Tenesin" yerine iki kaynağın ortak yazımı "Tennesin". | Kullanıcı |
 | 2026-12-03 | Yeni terimler: kovalent yarıçap, Pauling elektronegatifliği, Allen elektronegatifliği, Mendeleev numarası, keşif yılı. | Kullanıcı |
+
+## 7. 3B deneme terimleri (onay bekliyor)
+
+Yalnızca `docs/plan/DENEME-3B.md` denemesinde kullanılır. Deneme onaylanırsa §2 ve §4'e taşınır.
+
+| Terim | Kullanım | Kullanılmaz |
+|---|---|---|
+| Kuantum kulesi | 3B düzenin adı (Janet sol basamak düzeninin blokları ayrı düzlemlere ayrılmış hâli) | |
+| alt kabuk | s, p, d, f alt kabukları; bloğun genişliği alt kabuğa sığan elektron sayısıdır | alt seviye, orbital grubu |
+| açısal momentum kuantum sayısı (ℓ) | Teknik modda kısaca "ℓ"; blokları ayırır (s = 0, p = 1, d = 2, f = 3) | yan kuantum sayısı |
+| ideal dolum sırası | Madelung (n + ℓ) kuralına göre alt kabukların dolma sırası; Teknik modda "ideal (Madelung) dolum sırası" | Aufbau sırası (Teknik modda parantez içinde verilebilir) |
+| düzen | Arayüzde mercek seçicisinin geçici adı ("Düzen: Kuantum kulesi / Klasik tablo") | |
+| bakış | Kamera açısı seçicisi (Önden, Eğik, Yandan) | kamera, perspektif |

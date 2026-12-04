@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Yön değişikliği — 3B deneme (Kuantum kulesi)** (2026-12-04). Aşama 2'nin G1–G4 işleri (sahne, Klasik mercek, köşe kontrolü, arama, klavye, font adayları, yön seçim matrisi) tamamlandı ve commit'lendi; G5 (yön/font kesinleştirme) bekletiliyor. Kullanıcı yönü değiştirdi: Klasik tablo **varsayılan değil**, yalnızca isteğe bağlı görünüm; ana düzenler 3B ve özgün olacak. İlk 3B düzen **Kuantum kulesi**. Sırada atılabilir 3B deneme var: `docs/plan/DENEME-3B.md`. Deneme bitip kullanıcı onaylayınca `PRODUCT.md`, `AGENTS.md`, `DESIGN.md` ve `prompts/03–07` yeniden yazılır. O zamana kadar bu belgelerdeki "3B yok" ve "Klasik varsayılan" kuralları bilinçli olarak eskidir; kullanıcı talimatı önceliklidir.
+**Yön değişikliği — 3B deneme (Kuantum kulesi)** (2026-12-04). Aşama 2'nin G1–G4 işleri (sahne, Klasik mercek, köşe kontrolü, arama, klavye, font adayları, yön seçim matrisi) tamamlandı ve commit'lendi; G5 (yön/font kesinleştirme) bekletiliyor. Kullanıcı yönü değiştirdi: Klasik tablo **varsayılan değil**, yalnızca isteğe bağlı görünüm; ana düzenler 3B ve özgün olacak. İlk 3B düzen **Kuantum kulesi**. 3B deneme yapıldı (`docs/plan/DENEME-3B.md` → Sonuç; sayfa `deneme-3b.html`, görüntüler `docs/shots/deneme-3b/`); kullanıcının değerlendirmesi bekleniyor. Deneme bitip kullanıcı onaylayınca `PRODUCT.md`, `AGENTS.md`, `DESIGN.md` ve `prompts/03–07` yeniden yazılır. O zamana kadar bu belgelerdeki "3B yok" ve "Klasik varsayılan" kuralları bilinçli olarak eskidir; kullanıcı talimatı önceliklidir.
 
 ## Tamamlanan aşamalar
 
@@ -23,6 +23,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - [x] İlk 3B düzen yalnızca Kuantum kulesi; Sarmal, Özellik arazisi ve Veri uzayları sonraya — verildi, 2026-12-04
 - [ ] Varsayılan açılış düzeni: şimdilik Kuantum kulesi; kullanıcı Sarmal ile arasında kararsız — denemeden sonra yeniden bakılacak
 - [x] Sıra: önce atılabilir 3B deneme, sonra belgeler — verildi, 2026-12-04
+- [ ] 3B deneme değerlendirmesi: Janet yerleşimi mi, ortalanmış (ADOMAH benzeri) yerleşim mi; "Kuantum kulesi" adı; `TERIMLER.md` §7 deneme terimleri
 - [x] Türkçe element adlarındaki kaynak farkları — verildi, 2026-12-03 (`docs/plan/ASAMA-1-ad-farklari.md`; 117 Tennesin, 104 Rutherfordiyum)
 - [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03

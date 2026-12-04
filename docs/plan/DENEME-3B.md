@@ -24,9 +24,12 @@ Temel: Janet'in sol basamak düzeni (1928) ve onun blokları ayrı katmanlara ay
 |---|---|---|
 | Dikey | Satır, n+l | 1–8 (Janet'te periyotlar çift çift) |
 | Derinlik | Blok, açısal kuantum sayısı l | s = 0 (önde), p = 1, d = 2, f = 3 (arkada) |
-| Yatay | Alt kabuktaki sıra (k) | 1 … 2(2l+1): s 2, p 6, d 10, f 14; bloklar ortalanır |
+| Yatay | Alt kabuktaki sıra (k) | 1 … 2(2l+1): s 2, p 6, d 10, f 14 |
 
-Önden bakınca s en dar, f en geniş katman olduğundan basamaklı bir kule görünür; döndürünce katmanlar ayrışır. Blok genişliklerinin neden 2, 6, 10, 14 olduğu doğrudan görülür.
+İki yatay yerleşim denendi (URL: `?kule=ortali`):
+
+- **Janet yerleşimi (varsayılan):** Bloklar Janet sütunlarında yan yana (soldan f, d, p, s). Önden bakınca Janet tablosu görünür; döndürünce blokların ayrı düzlemlerde olduğu ortaya çıkar. Hiçbir kutu başka kutuyu kapatmaz.
+- **Ortalanmış yerleşim (ADOMAH benzeri):** Her blok kendi düzleminde ortalanır; gerçek bir kule biçimi ve güçlü 3B etkisi verir, ama öndeki bloklar arkadakilerin çoğunu kapatır.
 
 **Veri dürüstlüğü:**
 
@@ -53,3 +56,14 @@ Temel: Janet'in sol basamak düzeni (1928) ve onun blokları ayrı katmanlara ay
 
 - Çalışan deneme sayfası, `docs/shots/deneme-3b/` altında birkaç ekran görüntüsü (önden, eğik, geçiş anı; C ve A′).
 - Kullanıcıya kısa rapor ve karar soruları. Belgeler bu aşamada değiştirilmez.
+
+## Sonuç (2026-12-04)
+
+Dosyalar: `deneme-3b.html`, `src/deneme/`, `src/lenses/tower.ts`, `src/stage/projection.ts`, `src/lib/spring.ts`; testler `tests/unit/tower.test.ts`, `tests/e2e/deneme-3b.spec.ts`, `tests/shots/deneme-3b.spec.ts`. Açmak için `npm run dev` → `http://localhost:5173/deneme-3b.html` (`?yon=a`, `?derinlik=teknik`, `?bakis=onden|yandan`, `?duzen=klasik`, `?kule=ortali`).
+
+1. **Okunaklılık:** Janet yerleşiminde 1440×900'de kutular ~36–40 px; sembol ve atom numarası okunuyor, adlar sığmadığı için gizli (32 sütunlu Klasik ile aynı). Kapanma yok. Ortalanmış yerleşimde kutular büyük (~90 px) ama elementlerin çoğu kapanıyor.
+2. **Akıcılık:** GPU'suz başsız Chromium'da geçiş sırasında karelerin ~%95'i 60 fps bütçesinde; yalnızca geçişin ilk 1–2 karesi gecikiyor. İlk sürümde her karede kutu boyutu değiştiği için ~%25 kare gecikiyordu; düzeltildi (boyut geçiş başında bir kez yazılıyor).
+3. **Anlaşılırlık:** Eğik bakış "yana yatırılmış Janet tablosu" gibi duruyor; 3B hissi ılımlı. Önden bakış Janet tablosu, yandan bakış blokların basamaklarını gösteriyor. "Tablo, sistemin bir izdüşümüdür" fikri önden ↔ eğik geçişte doğrudan görülüyor.
+4. **Yön:** C ve A′ ikisinde de derinlik okunuyor; görüntüler `c-*.png` ve `a-egik-1440.png`.
+
+Açık karar: Janet mi, ortalanmış mı (ya da ikisi arası); görsel yön ve font; "Kuantum kulesi" adı (Janet yerleşimi daha çok basamağa benziyor).
