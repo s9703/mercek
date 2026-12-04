@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 2 — Sahne, Klasik mercek ve görsel yön seçimi (G1–G4 tamamlandı, kullanıcı kararı bekleniyor)** (2026-12-04). Mercekten bağımsız sahne (118 kalıcı HTML kutusu + tek SVG katmanı), 18/32 sütunlu ve üç 3. grup seçenekli Klasik mercek, sol alt köşe kontrolü, Türkçe duyarlı arama, klavye gezintisi, iki yerel OFL font adayı (`Atkinson Hyperlegible Next`, `Source Sans 3`) ve 5 görüntülük yön seçim matrisi (`docs/shots/yon-secimi/`) üretildi; canlı sunucu `impeccable detect` taraması sıfır bulgu ve sıfır uyarıyla geçti. Sırada kullanıcının **yön (C vs A′)** ve **font** seçimi, ardından G5 kesinleştirme ve Aşama 2 kapanışı var.
+**Yön değişikliği — 3B deneme (Kuantum kulesi)** (2026-12-04). Aşama 2'nin G1–G4 işleri (sahne, Klasik mercek, köşe kontrolü, arama, klavye, font adayları, yön seçim matrisi) tamamlandı ve commit'lendi; G5 (yön/font kesinleştirme) bekletiliyor. Kullanıcı yönü değiştirdi: Klasik tablo **varsayılan değil**, yalnızca isteğe bağlı görünüm; ana düzenler 3B ve özgün olacak. İlk 3B düzen **Kuantum kulesi**. Sırada atılabilir 3B deneme var: `docs/plan/DENEME-3B.md`. Deneme bitip kullanıcı onaylayınca `PRODUCT.md`, `AGENTS.md`, `DESIGN.md` ve `prompts/03–07` yeniden yazılır. O zamana kadar bu belgelerdeki "3B yok" ve "Klasik varsayılan" kuralları bilinçli olarak eskidir; kullanıcı talimatı önceliklidir.
 
 ## Tamamlanan aşamalar
 
@@ -17,8 +17,12 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Kullanıcının vereceği kararlar
 
-- [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — Aşama 2
-- [ ] Font — Aşama 2
+- [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — 3B denemeden sonra, 3B düzen üzerinde gösterilerek (kullanıcı kararı, 2026-12-04)
+- [ ] Font — 3B denemeden sonra
+- [x] Klasik tablo varsayılan değil, isteğe bağlı görünüm; 3B düzenler onaylandı (geri alınabilir) — verildi, 2026-12-04
+- [x] İlk 3B düzen yalnızca Kuantum kulesi; Sarmal, Özellik arazisi ve Veri uzayları sonraya — verildi, 2026-12-04
+- [ ] Varsayılan açılış düzeni: şimdilik Kuantum kulesi; kullanıcı Sarmal ile arasında kararsız — denemeden sonra yeniden bakılacak
+- [x] Sıra: önce atılabilir 3B deneme, sonra belgeler — verildi, 2026-12-04
 - [x] Türkçe element adlarındaki kaynak farkları — verildi, 2026-12-03 (`docs/plan/ASAMA-1-ad-farklari.md`; 117 Tennesin, 104 Rutherfordiyum)
 - [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
@@ -30,6 +34,17 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - [x] Po istisnasının dayanağı: kullanıcı kararı (Vernon 2013 ücretli, metni doğrulanamadı; yalnızca okuma önerisi) — verildi, 2026-12-03
 - [x] Kaynak lisansları: Magpie/Mat2Vec ElementEmbeddings MIT'iyle; IUPAC PDF depoya alınmaz; CIAAW ve PubChem atıfla — verildi, 2026-12-03
 - [x] 32 sütunlu Klasik düzen yalnızca La–Ac ve Lu–Lr seçenekleriyle — verildi, 2026-12-03
+
+## Önceki işlerin doğrulaması (2026-12-04)
+
+Antigravity CLI oturumu (`9dcb8960`, 3–4 Aralık) ve önceki Claude Code oturumları okundu; bulgular kaynağa inilerek sınandı.
+
+- **Doğru çıkanlar:** Süper ağır başvuru izotopları (Og 295, Lr 266, Ds 282, Fl 291) depodaki 2 Aralık 2026 tarihli CIAAW (Nubase2026) tablosuna birebir uyuyor; kod en uzun yarılanma süreli adayı seçiyor ve diğer adayları `candidates` alanında saklıyor. R2 denetimi Og için 294 önermişti, ama o eski Nubase2020 bilgisine dayanıyordu. Font adayları `DESIGN.md` §4 listesinden seçilmiş; renk token'ları önce `DESIGN.md`'ye yazılmış.
+- **Açık küçük maddeler (Aşama 5'ten önce):**
+  - Lavrensiyumun `[Rn] 5f14 7s2 7p1` dizilimi doğru, ama `status: "measured"` olarak işaretli. R2 önerisinin ikinci yarısı (dizilimin doğrudan tayfla değil, iyonlaşma enerjisi ve görelilikli hesapla desteklendiğinin nota yazılması) uygulanmadı. `pipeline/curated/econf_overrides.csv` içinde `calculated` ya da açıklayıcı not düşünülmeli.
+  - Sayı biçimlemesi anlamlı sıfırları düşürüyor: Teknik modda kalsiyumun Pauling değeri `1,00` yerine `1`, silisyumunki `1,90` yerine `1,9` görünüyor. Kimyacı için yanıltıcı; özelliğe göre ondalık hane sayısı tanımlanmalı.
+  - Pauling elektronegatifliği Xe için var (`2,6`), Kr için yok: kaynak (`mendeleev`) böyle veriyor, uydurma değil, ama öğretmene tutarsız görünebilir. Yöntem sayfasında açıklanmalı.
+- **Süreç sapmaları:** Aşama 2 planını ve uygulamasını denetçi rolündeki Antigravity yazdı (kullanıcı izniyle); planın R1 eleştirisi ve R3 görsel denetimi yapılmadı. Aşama 2'nin "Klasik mercek önce" yaklaşımı ajan hatası değil, başlangıç kitindeki `prompts/02` ve `PRODUCT.md`'den geliyor; kit kullanıcının isteklerini tam yansıtmıyordu.
 
 ## Ortam (Aşama 0'da doğrulandı)
 
