@@ -15,6 +15,11 @@
   font-size: var(--yazi-xs);
 }
 
+.legend[data-yigili='true'] {
+  right: auto;
+  left: var(--bosluk-4);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

@@ -110,4 +110,31 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
     await page.keyboard.press('ArrowUp')
     await expect(page.locator('button[data-symbol="Be"]')).toBeFocused()
   })
+
+  test('dar ekranlarda paneller birbirine ve kutulara binmez', async ({ page }) => {
+    for (const size of [
+      { width: 1024, height: 768 },
+      { width: 800, height: 900 },
+    ]) {
+      await page.setViewportSize(size)
+      await page.goto('/')
+      await page.waitForTimeout(200)
+      const hits = await page.evaluate(() => {
+        const rect = (sel: string) => document.querySelector(sel)!.getBoundingClientRect()
+        const dock = rect('nav[aria-label="Sahne kontrolleri"]')
+        const panel = rect('section[aria-label="Katmanlar"]')
+        const meet = (a: DOMRect, b: DOMRect) =>
+          a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+        const out: string[] = []
+        if (meet(dock, panel)) out.push('dock×panel')
+        for (const t of document.querySelectorAll('button[data-z]')) {
+          const r = t.getBoundingClientRect()
+          if (meet(r, dock)) out.push(`dock:${t.getAttribute('data-symbol')}`)
+          if (meet(r, panel)) out.push(`panel:${t.getAttribute('data-symbol')}`)
+        }
+        return out
+      })
+      expect(hits, `${size.width}x${size.height}`).toEqual([])
+    }
+  })
 })

@@ -21,6 +21,8 @@ function formatLegendValue(value: number, unit: string | null, depth: DepthMode)
 
 interface ColorPanelProps {
   ref?: Ref<HTMLElement>
+  /** Dar ekranda köşe kontrolünün üstüne yığılırken alt kenar uzaklığı (px); null = sağ alt */
+  stackBottom: number | null
   mode: ColorMode
   property: PropertyId
   log: boolean
@@ -42,6 +44,7 @@ interface ColorPanelProps {
  */
 export function ColorPanel({
   ref,
+  stackBottom,
   mode,
   property,
   log,
@@ -59,7 +62,13 @@ export function ColorPanel({
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
   const meta = PROPERTIES.find((p) => p.id === property)
   return (
-    <section ref={ref} className={styles.legend} aria-label={tr.layers.legendLabel}>
+    <section
+      ref={ref}
+      className={styles.legend}
+      data-yigili={stackBottom !== null ? 'true' : undefined}
+      style={stackBottom !== null ? { bottom: `${stackBottom}px` } : undefined}
+      aria-label={tr.layers.legendLabel}
+    >
       <div className={styles.head}>
         <div className={dock.group} role="group" aria-label={tr.layers.colorLabel}>
           <span className={styles.label}>{tr.layers.colorLabel}</span>

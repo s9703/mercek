@@ -17,6 +17,10 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 *(yok — R1 (`docs/review/ASAMA-1-plan.md`) ve R2 (`docs/review/ASAMA-1-bilim.md`) maddelerinin tamamı yanıtlandı ve uygulandı; Aşama 5–6 Yöntem sayfası notları `docs/veri-raporu.md` §9'da kayıtlı.)*
 
+## Açık teknik konular
+
+- **Dar ekranda kule kutuları çok küçük** (2026-12-04): Janet yerleşimi 32 sütun + 3 blok aralığı genişliğinde; 1024 px'te kutular ~25 px, 800 px'te ~18 px. `PRODUCT.md` tablet öncelikli diyor. Olası çözümler: dar ekranda blokları iki sıraya kırmak (f ve d altta, p ve s üstte) ya da yakınlaştırma. Aşama 6'dan (erişilebilirlik ve duyarlı düzen) önce karar verilmeli.
+
 ## Kullanıcının vereceği kararlar
 
 - [x] Görsel yön: **C (koyu, Spektrometre odası)** — verildi, 2026-12-04 (3B kule üzerinde karşılaştırılarak)

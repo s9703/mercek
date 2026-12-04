@@ -107,8 +107,16 @@ export function App() {
   const dockRef = useRef<HTMLElement | null>(null)
   const colorPanelRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
+  // Dar ekranda renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
+  const [panelStackBottom, setPanelStackBottom] = useState<number | null>(null)
   useLayoutEffect(() => {
     const measure = () => {
+      const dock = dockRef.current?.getBoundingClientRect()
+      const panel = colorPanelRef.current?.getBoundingClientRect()
+      if (dock && panel) {
+        const fits = dock.width + panel.width + 48 <= window.innerWidth
+        setPanelStackBottom(fits ? null : Math.round(window.innerHeight - dock.top + 8))
+      }
       const h = Math.max(
         dockRef.current ? window.innerHeight - dockRef.current.getBoundingClientRect().top : 0,
         colorPanelRef.current ? window.innerHeight - colorPanelRef.current.getBoundingClientRect().top : 0,
@@ -311,6 +319,7 @@ export function App() {
       <LensCaption lens={lens} depth={depth} metric={metricProperty} />
       <ColorPanel
         ref={colorPanelRef}
+        stackBottom={panelStackBottom}
         mode={colorMode}
         property={colorProperty}
         log={effectiveLog}
