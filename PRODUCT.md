@@ -30,7 +30,7 @@ Mercek 3B kullanır, ama tabloyu süs olsun diye bir şekle sarmaz. Üçüncü b
 ### Mercekler (köşede 1–4)
 
 1. **Kuantum kulesi (varsayılan, 3B).** Janet'in sol basamak düzeninden algoritmayla hesaplanır: satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra; bloklar soldan sağa f, d, p, s. Bakış seçenekleri: Önden (Janet tablosu), Eğik (varsayılan), Yandan; sürükleyerek serbest döndürme. Konumlar **ideal (Madelung) dolum sırasına** göredir; gerçek dizilimi bu sıradan sapan 20 element işaretlenir ve gerçek dizilimleri gösterilir.
-2. **Özellik uzayı.** X ve Y eksenleri kullanıcı tarafından seçilen dağılım grafiği: atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime noktası vb. Gerekli eksenlerde logaritmik ölçek seçeneği. Verisi olmayan elementler alt kenardaki **"Veri yok" şeridine** dizilir. v1'de düzdür (2B).
+2. **Özellik uzayı.** X ve Y eksenleri kullanıcı tarafından seçilen dağılım grafiği: atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime noktası vb. Gerekli eksenlerde logaritmik ölçek seçeneği. Verisi olmayan elementler çizim alanının sağındaki **"Veri yok" şeridine** dizilir. v1'de düzdür (2B).
 3. **Benzerlik haritası.** Element vektörlerinden (varsayılan Magpie, seçenek Mat2Vec) hesaplanmış 2B harita. Altında "Bu bir izdüşümdür; mesafeler yaklaşıktır." notu görünür. Özellik uzayıyla aynı dağılım motorunu kullanır.
 4. **Klasik (isteğe bağlı).** 18 sütunlu tanıdık düzen; 32 sütun anahtarı. 3. grup seçeneği: IUPAC'ın güncel gösterimi (varsayılan), La–Ac ya da Lu–Lr. Karşılaştırma içindir; açılış merceği değildir.
 

@@ -4,11 +4,12 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 3 uygulaması tamamlandı (G1–G5); denetim ve kapanış bekliyor** (2026-12-04). Site artık 3B **Kuantum kulesi**yle açılıyor (eğik bakış; Önden, Eğik, Yandan ve sürükleyerek döndürme); Klasik `4` ile. Renk katmanı (kategori, blok, özellik; koyu zemine uyarlanmış cividis) ve zaman katmanı (keşif yılı kaydırıcısı) her iki mercekte çalışıyor. 3B deneme sayfası kaldırıldı. Ayrıntı ve ölçümler: `docs/plan/ASAMA-3.md` → Sonuç. Sırada: isteğe bağlı R3 görsel denetimi, ardından Aşama 4 (Özellik uzayı ve Benzerlik haritası, `prompts/04-ozellik-uzayi-benzerlik.md`).
+**Aşama 4 uygulaması tamamlandı; sırada Aşama 5 — Komşuluk, inceleme paneli ve görelilik** (`prompts/05-komsuluk-inceleme-gorelilik.md`) (2026-12-04). Dört mercek etkin: 1 Kuantum kulesi (varsayılan, 3B), 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik. Renk ve zaman katmanları hepsinde çalışıyor. Ayrıntılar: `docs/plan/ASAMA-3.md` ve `docs/plan/ASAMA-4.md` → Sonuç. Aşama 2–4 bağımsız denetimden (R1, R3) geçmedi; Aşama 5 öncesinde bir R3 görsel denetimi önerilir.
 
 ## Tamamlanan aşamalar
 
 - **Aşama 0 — Kurulum** (2026-12-03): Vite + React + TypeScript (strict) iskeleti, `tokens.css` (C ve A′ adayları), Türkçe yardımcılar ve testleri, ESLint kuralları, Vitest, Playwright, `shots` betiği, `pipeline/` (uv + pytest), tasarım skill'leri.
+- **Aşama 4 — Özellik uzayı ve Benzerlik haritası** (2026-12-04, uygulama): ortak dağılım motoru (`src/lenses/scatter.ts`; eksenler, tikler, deterministik çakışma önleme, sağda "Veri yok" şeridi), X/Y ekseni, logaritmik ölçek, tahminleri göster, Magpie/Mat2Vec, izdüşüm notu, Yöntem metni. 42 Vitest, 16 e2e + 1 perf testi.
 - **Aşama 3 — Kuantum kulesi, geçiş motoru, renk ve zaman katmanları** (2026-12-04, uygulama): mercekten bağımsız 3B sahne (`SceneSpec`, kendi izdüşümümüz, React dışı çizim döngüsü), kule varsayılan mercek, renk ve zaman katmanları, ekran izdüşümüne göre ok tuşu gezintisi. 37 Vitest, 13 e2e + 1 perf testi. R1 ve R3 yapılmadı.
 - **Aşama 2 — Sahne, Klasik mercek ve görsel yön** (2026-12-04): Mercekten bağımsız sahne, 18/32 sütunlu ve üç 3. grup seçenekli Klasik mercek, köşe kontrolü, Türkçe arama, klavye gezintisi; görsel yön C (koyu) ve Atkinson Hyperlegible Next kesinleşti (G5), A′ yönü, Source Sans 3 ve font karşılaştırma sayfası silindi. Ek olarak 3B Kuantum kulesi denemesi yapıldı ve yön belgeleri yeniden yazıldı. Plan ve kontrol denetimleri (R1, R3) bu aşamada yapılmadı.
 - **Aşama 1 — Veri hattı** (2026-12-03): 12 doğrulanmış kaynak anlık görüntüsü (`ciaaw` 2024 standart/kısaltılmış + 2026-12-02 Nubase2026 radyoaktif elementler dahil), 118 element (`src/data/elements.json`), özellik kataloğu (`properties.json`), Klasik 18/32 + Janet düzenleri (`layouts.json`), deterministik Magpie/Mat2Vec UMAP haritaları (`similarity.json`), ızgara + çok boyutlu benzerlik komşulukları (`neighbors.json`), 3 doğrulanmış görelilik kartı (`relativity_cards.json`), veri raporu (`docs/veri-raporu.md`), 160 pytest + 12 Vitest testi. R1 ve R2 bulgularının tamamı yanıtlandı ve uygulandı.
@@ -19,7 +20,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Açık teknik konular
 
-- **Dar ekranda kule kutuları çok küçük** (2026-12-04): Janet yerleşimi 32 sütun + 3 blok aralığı genişliğinde; 1024 px'te kutular ~25 px, 800 px'te ~18 px. `PRODUCT.md` tablet öncelikli diyor. Olası çözümler: dar ekranda blokları iki sıraya kırmak (f ve d altta, p ve s üstte) ya da yakınlaştırma. Aşama 6'dan (erişilebilirlik ve duyarlı düzen) önce karar verilmeli.
+- **Dar ekranda kule kutuları çok küçük** (2026-12-04): Janet yerleşimi 32 sütun + 3 blok aralığı genişliğinde; 1024 px'te kutular ~25 px, 800 px'te ~18 px. Dağılım merceklerinde de 1280×720'de semboller ~10 px. `PRODUCT.md` tablet öncelikli diyor. Olası çözümler: dar ekranda blokları iki sıraya kırmak (f ve d altta, p ve s üstte) ya da yakınlaştırma. Aşama 6'dan (erişilebilirlik ve duyarlı düzen) önce karar verilmeli.
 
 ## Kullanıcının vereceği kararlar
 

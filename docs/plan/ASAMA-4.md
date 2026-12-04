@@ -23,7 +23,7 @@ Dört merceği tamamlamak: kullanıcının seçtiği iki özelliğe göre dağı
 - [x] **G1: Dağılım motoru.** `src/lenses/scatter.ts` (sahne, şerit, eksen kılavuzları, tikler, çakışma önleme), mini kutu. | Test: Vitest (tikler, şerit, çakışma, 118 öğe)
 - [x] **G2: Özellik uzayı merceği.** `src/lenses/property.ts`, köşe kontrolünde X/Y seçimi, log, tahminleri göster; 2 kısayolu. | Test: Vitest + e2e
 - [x] **G3: Benzerlik haritası merceği.** `src/lenses/similarity.ts`, Magpie/Mat2Vec, not; 3 kısayolu. | Test: Vitest + e2e
-- [ ] **G4: Ekran görüntüleri, canlı tarama, DURUM.**
+- [x] **G4: Ekran görüntüleri, canlı tarama, DURUM.**
 
 ## Kabul kriterleri
 
@@ -37,3 +37,13 @@ Dört merceği tamamlamak: kullanıcının seçtiği iki özelliğe göre dağı
 ## Kapsam dışı
 
 3B Özellik uzayı ve 3B Benzerlik haritası (v2), komşuluklar (Aşama 5).
+
+## Sonuç (2026-12-04)
+
+- Dört mercek etkin; `1`–`4` kısayolları çalışıyor. 118 element her eksen seçiminde ya dağılımda ya şeritte (e2e).
+- **Benzerlik haritası:** Magpie'de 21 elementin vektörü yok (şeritte, Teknik ipucunda "vektör yok"); Mat2Vec'te 118'i de var. Veri hattının 0,04 kutu payı iki kümede de çakışmasız (Vitest, bütün çiftler); 1440×900 ve 1280×720'de ekranda hiçbir kutu çifti çakışmıyor (e2e).
+- **Plan değişikliği:** "Veri yok" şeridi plandaki gibi alt kenarda değil, çizim alanının **sağında** dikey sütunlar. Gerekçe: ekranlar yükseklikten çok genişlikte boş yer bırakıyor; alttaki şerit kutuları ~%25 küçültüyordu ve 1280×720'de sembolleri ~8 px'e indiriyordu. Şerit kesikli çizgiyle ayrılır, atom numarası sırasıyla yukarıdan aşağı dizilir.
+- **Köşe kontrolü** iki satıra ayrıldı: üstte merceğe özgü seçenekler (bakış; sütun ve 3. grup; eksenler; vektör), altta mercek seçici ve derinlik. Böylece renk paneli 1280 px'te yana sığıyor.
+- **Sığdırma** artık kılavuzları da (eksen yazıları, şerit etiketi, blok etiketleri) kapsıyor; eksen yazıları panellerin altında kalmıyor.
+- **Bilinen sınır:** 1280×720'de dağılım kutuları ~22 × 15 px, semboller ~10 px; 1440×900'de ~13 px. Dar ekran konusu `docs/DURUM.md` → Açık teknik konular.
+- Komşuluk çizgileri ve inceleme paneli Aşama 5'te. R1 ve R3 denetimleri yapılmadı.
