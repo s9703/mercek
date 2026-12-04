@@ -4,11 +4,12 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Yön değişikliği — 3B deneme (Kuantum kulesi)** (2026-12-04). Aşama 2'nin G1–G4 işleri (sahne, Klasik mercek, köşe kontrolü, arama, klavye, font adayları, yön seçim matrisi) tamamlandı ve commit'lendi; G5 (yön/font kesinleştirme) bekletiliyor. Kullanıcı yönü değiştirdi: Klasik tablo **varsayılan değil**, yalnızca isteğe bağlı görünüm; ana düzenler 3B ve özgün olacak. İlk 3B düzen **Kuantum kulesi**. 3B deneme yapıldı (`docs/plan/DENEME-3B.md` → Sonuç; sayfa `deneme-3b.html`, görüntüler `docs/shots/deneme-3b/`); kullanıcının değerlendirmesi bekleniyor. Deneme bitip kullanıcı onaylayınca `PRODUCT.md`, `AGENTS.md`, `DESIGN.md` ve `prompts/03–07` yeniden yazılır. O zamana kadar bu belgelerdeki "3B yok" ve "Klasik varsayılan" kuralları bilinçli olarak eskidir; kullanıcı talimatı önceliklidir.
+**Aşama 2 kapandı; sırada Aşama 3 — Kuantum kulesi, geçiş motoru, renk ve zaman katmanları** (`prompts/03-gecis-janet-katmanlar.md`, A. Plan) (2026-12-04). Yön değişti: varsayılan mercek 3B **Kuantum kulesi** (Janet yerleşimi, derinlik ℓ), Klasik yalnızca isteğe bağlı. 3B deneme (`deneme-3b.html`, `src/deneme/`, sonuçlar `docs/plan/DENEME-3B.md`) kullanıcı tarafından onaylandı; `PRODUCT.md`, `AGENTS.md`, `DESIGN.md`, `TERIMLER.md` ve `prompts/03–05` bu yöne göre yeniden yazıldı. Ana uygulama (`index.html`) şu an hâlâ yalnızca Klasik merceği gösteriyor ve köşe kontrolünde "1 Klasik" yazıyor; kulenin ana uygulamaya taşınması Aşama 3'ün işi.
 
 ## Tamamlanan aşamalar
 
 - **Aşama 0 — Kurulum** (2026-12-03): Vite + React + TypeScript (strict) iskeleti, `tokens.css` (C ve A′ adayları), Türkçe yardımcılar ve testleri, ESLint kuralları, Vitest, Playwright, `shots` betiği, `pipeline/` (uv + pytest), tasarım skill'leri.
+- **Aşama 2 — Sahne, Klasik mercek ve görsel yön** (2026-12-04): Mercekten bağımsız sahne, 18/32 sütunlu ve üç 3. grup seçenekli Klasik mercek, köşe kontrolü, Türkçe arama, klavye gezintisi; görsel yön C (koyu) ve Atkinson Hyperlegible Next kesinleşti (G5), A′ yönü, Source Sans 3 ve font karşılaştırma sayfası silindi. Ek olarak 3B Kuantum kulesi denemesi yapıldı ve yön belgeleri yeniden yazıldı. Plan ve kontrol denetimleri (R1, R3) bu aşamada yapılmadı.
 - **Aşama 1 — Veri hattı** (2026-12-03): 12 doğrulanmış kaynak anlık görüntüsü (`ciaaw` 2024 standart/kısaltılmış + 2026-12-02 Nubase2026 radyoaktif elementler dahil), 118 element (`src/data/elements.json`), özellik kataloğu (`properties.json`), Klasik 18/32 + Janet düzenleri (`layouts.json`), deterministik Magpie/Mat2Vec UMAP haritaları (`similarity.json`), ızgara + çok boyutlu benzerlik komşulukları (`neighbors.json`), 3 doğrulanmış görelilik kartı (`relativity_cards.json`), veri raporu (`docs/veri-raporu.md`), 160 pytest + 12 Vitest testi. R1 ve R2 bulgularının tamamı yanıtlandı ve uygulandı.
 
 ## Açık denetim maddeleri
@@ -17,13 +18,15 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Kullanıcının vereceği kararlar
 
-- [ ] Görsel yön: C (Spektrometre odası) veya A′ (Laboratuvar el kitabı) — 3B denemeden sonra, 3B düzen üzerinde gösterilerek (kullanıcı kararı, 2026-12-04)
-- [ ] Font — 3B denemeden sonra
+- [x] Görsel yön: **C (koyu, Spektrometre odası)** — verildi, 2026-12-04 (3B kule üzerinde karşılaştırılarak)
+- [x] Font: **Atkinson Hyperlegible Next** — verildi, 2026-12-04
 - [x] Klasik tablo varsayılan değil, isteğe bağlı görünüm; 3B düzenler onaylandı (geri alınabilir) — verildi, 2026-12-04
 - [x] İlk 3B düzen yalnızca Kuantum kulesi; Sarmal, Özellik arazisi ve Veri uzayları sonraya — verildi, 2026-12-04
-- [ ] Varsayılan açılış düzeni: şimdilik Kuantum kulesi; kullanıcı Sarmal ile arasında kararsız — denemeden sonra yeniden bakılacak
+- [x] Varsayılan açılış merceği: Kuantum kulesi — verildi, 2026-12-04 (kullanıcı Sarmal'ı ileride yeniden değerlendirebilir)
+- [x] Özellik uzayı ve Benzerlik haritası v1'de kalır (2B) — verildi, 2026-12-04; mercek sırası 1 Kuantum kulesi, 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik
 - [x] Sıra: önce atılabilir 3B deneme, sonra belgeler — verildi, 2026-12-04
-- [ ] 3B deneme değerlendirmesi: Janet yerleşimi mi, ortalanmış (ADOMAH benzeri) yerleşim mi; "Kuantum kulesi" adı; `TERIMLER.md` §7 deneme terimleri
+- [x] 3B yerleşim: **Janet yerleşimi** (bloklar Janet sütunlarında yan yana, derinlikte ℓ'ye göre ayrık; önden bakınca Janet tablosu) — verildi, 2026-12-04. Ortalanmış yerleşim kullanılmaz.
+- [x] Ad: "Kuantum kulesi" korunur — verildi, 2026-12-04; 3B terimleri `TERIMLER.md` §2 ve §4'e işlendi
 - [x] Türkçe element adlarındaki kaynak farkları — verildi, 2026-12-03 (`docs/plan/ASAMA-1-ad-farklari.md`; 117 Tennesin, 104 Rutherfordiyum)
 - [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
@@ -78,7 +81,7 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - **Proje kökü** `mercek/mercek-baslangic/` klasörüdür; bütün komutlar burada çalıştırılır.
 - **TypeScript 6.0 kullanılıyor, 7 değil:** typescript-eslint henüz yalnızca `< 6.1` sürümlerini destekliyor. Destek gelince yükseltilebilir.
 - **Lint kuralları:** `toUpperCase()`/`toLowerCase()` ve dil belirtilmemiş `toLocale…Case()` hata verir (`src/lib/tr.ts` kullanılmalı). JSX'e gömülü düz metin `i18next/no-literal-string` ile **uyarı** verir.
-- **Geçici aday yön ve fontlar (Aşama 2 G5'e kadar):** `tokens.css` hem `[data-yon="c"]` hem `[data-yon="a"]` değerlerini, `public/fonts/` her iki OFL font adayını (`Atkinson Hyperlegible Next` ve `Source Sans 3`) taşır. Önizleme varsayılanı geçici olarak `c` + `atkinson` olarak ayarlıdır; kullanıcı seçiminden sonra kaybeden yön ve font silinir.
+- **Tek tema ve tek font:** `tokens.css` yalnızca C yönünü `:root` altında tanımlar; `data-yon` ve `data-font` öznitelikleri artık yok. Font Atkinson Hyperlegible Next (`public/fonts/`).
 - **impeccable kancası** `.claude/settings.local.json` içindedir (git'e girmez): Claude her düzenlemeden sonra ve oturum sonunda dedektörü çalıştırır.
 - **impeccable sadeleştirmesi (2026-12-03):** Tarayıcı köprüsü kayıtları (`NativeMessagingHosts/style.impeccable.browser.json`; Chromium, Chrome, Edge, Brave) silindi; `~/.impeccable/` yerinde bırakıldı. `.claude/agents/` altından `impeccable-documenter`, `impeccable-asset-producer` ve `impeccable-manual-edit-applier` alt ajanları silindi: `DESIGN.md` dosyasını yeniden yazabiliyor, raster görsel üretiyor ve canlı tarayıcı düzenlemesine dayanıyorlardı; bu projede kullanılmıyorlar. `impeccable-finish-reviewer` ve `impeccable-motion-reviewer` kaldı. Kancanın çalıştığı aynı gün doğrulandı (oturum başında ve düzenleme sonrasında yanıt veriyor).
 - **impeccable `init` / `document` komutları çalıştırılmamalı:** bu komutlar `PRODUCT.md` ve `DESIGN.md` yazar; bizim belgelerimiz zaten var ve bağlayıcıdır.

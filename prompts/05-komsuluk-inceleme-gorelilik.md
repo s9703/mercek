@@ -19,7 +19,7 @@ Projeyi benzerlerinden ayıran özelliği, yani komşuluk kalıcılığını yap
 ### 1. Komşuluk kalıcılığı
 
 - Bir element seçilince o mercekteki komşuları SVG katmanında ince çizgilerle bağlanır.
-  - Klasik ve Janet: ızgara komşuları (`neighbors.json`).
+  - Kuantum kulesi ve Klasik: ızgara komşuları (`neighbors.json`; kulede Janet ızgarası).
   - Benzerlik haritası: çok boyutlu uzaydaki komşular (`neighbors.json`).
   - Özellik uzayı: seçili eksenlerin standartlaştırılmış değerleriyle tarayıcıda hesaplanır. Verisi olmayan elementin komşusu yoktur; panel bunu açıkça söyler.
 - Mercek değişince önceki ve yeni komşu kümeleri karşılaştırılır:

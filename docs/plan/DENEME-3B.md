@@ -59,11 +59,11 @@ Temel: Janet'in sol basamak düzeni (1928) ve onun blokları ayrı katmanlara ay
 
 ## Sonuç (2026-12-04)
 
-Dosyalar: `deneme-3b.html`, `src/deneme/`, `src/lenses/tower.ts`, `src/stage/projection.ts`, `src/lib/spring.ts`; testler `tests/unit/tower.test.ts`, `tests/e2e/deneme-3b.spec.ts`, `tests/shots/deneme-3b.spec.ts`. Açmak için `npm run dev` → `http://localhost:5173/deneme-3b.html` (`?yon=a`, `?derinlik=teknik`, `?bakis=onden|yandan`, `?duzen=klasik`, `?kule=ortali`).
+Dosyalar: `deneme-3b.html`, `src/deneme/`, `src/lenses/tower.ts`, `src/stage/projection.ts`, `src/lib/spring.ts`; testler `tests/unit/tower.test.ts`, `tests/e2e/deneme-3b.spec.ts`, `tests/shots/deneme-3b.spec.ts`. Açmak için `npm run dev` → `http://localhost:5173/deneme-3b.html` (`?derinlik=teknik`, `?bakis=onden|yandan`, `?duzen=klasik`, `?kule=ortali`).
 
 1. **Okunaklılık:** Janet yerleşiminde 1440×900'de kutular ~36–40 px; sembol ve atom numarası okunuyor, adlar sığmadığı için gizli (32 sütunlu Klasik ile aynı). Kapanma yok. Ortalanmış yerleşimde kutular büyük (~90 px) ama elementlerin çoğu kapanıyor.
 2. **Akıcılık:** GPU'suz başsız Chromium'da geçiş sırasında karelerin ~%95'i 60 fps bütçesinde; yalnızca geçişin ilk 1–2 karesi gecikiyor. İlk sürümde her karede kutu boyutu değiştiği için ~%25 kare gecikiyordu; düzeltildi (boyut geçiş başında bir kez yazılıyor).
 3. **Anlaşılırlık:** Eğik bakış "yana yatırılmış Janet tablosu" gibi duruyor; 3B hissi ılımlı. Önden bakış Janet tablosu, yandan bakış blokların basamaklarını gösteriyor. "Tablo, sistemin bir izdüşümüdür" fikri önden ↔ eğik geçişte doğrudan görülüyor.
-4. **Yön:** C ve A′ ikisinde de derinlik okunuyor; görüntüler `c-*.png` ve `a-egik-1440.png`.
+4. **Yön:** C ve A′ ikisinde de derinlik okunuyordu; A′ görüntüsü yön kararından sonra silindi.
 
-Açık karar: Janet mi, ortalanmış mı (ya da ikisi arası); görsel yön ve font; "Kuantum kulesi" adı (Janet yerleşimi daha çok basamağa benziyor).
+**Kullanıcı kararları (2026-12-04):** Janet yerleşimi; yön C (koyu); Atkinson Hyperlegible Next; ad "Kuantum kulesi" korunur; Özellik uzayı ve Benzerlik haritası v1'de 2B kalır. Belgeler buna göre yeniden yazıldı; ana uygulamaya taşıma Aşama 3'te.

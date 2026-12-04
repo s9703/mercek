@@ -62,7 +62,7 @@ Mercek'in mercekten bağımsız sahne altyapısını (118 kalıcı HTML kutusu +
 - [x] **G2: Veri katmanı, Klasik mercek ve sahne.** `src/lib/data.ts`, `src/lenses/classic.ts`, `src/stage/navigation.ts`, `src/stage/StageSvg.tsx`, `src/stage/ElementTile.tsx`, `src/stage/Stage.tsx` ve CSS Modülleri. | Test: Vitest birim testleri (Klasik 18/32 + IUPAC→Lu–Lr kuralı, ızgara ok tuşu gezintisi, Türkçe arama eşleme)
 - [x] **G3: Köşe kontrolü, arama ve uygulama bütünleştirmesi.** `src/controls/CornerControl.tsx`, `src/controls/SearchBar.tsx`, `src/controls/FontCompare.tsx` (font karşılaştırma görünümü), `src/App.tsx`. | Test: `lint`, `test`, `build`, `check:slop`
 - [x] **G4: Playwright akış testleri ve yön seçim matrisi.** `tests/e2e/classic.spec.ts`, `tests/shots/yon-secimi.spec.ts`, `tests/shots/shots.spec.ts`; `docs/shots/yon-secimi/` altına 5 matris görüntüsü ve `docs/shots/ana-*.png`. | Test: `test:e2e`, `shots`, görsel inceleme, canlı sunucuda `impeccable detect` (0 bulgu, 0 uyarı)
-- [ ] **G5: Kullanıcı yön ve font seçimi sonrası kesinleştirme.** *(Kullanıcı C / A′ ve font kararını verdikten sonra uygulanır.)* `DESIGN.md` "Seçilen yön" bölümü doldurulur, kaybeden yön ve font silinir, `docs/DURUM.md` güncellenir.
+- [x] **G5: Kullanıcı yön ve font seçimi sonrası kesinleştirme.** (2026-12-04: C + Atkinson; seçim 3B deneme üzerinde yapıldı, `docs/plan/DENEME-3B.md`.) *(Kullanıcı C / A′ ve font kararını verdikten sonra uygulanır.)* `DESIGN.md` "Seçilen yön" bölümü doldurulur, kaybeden yön ve font silinir, `docs/DURUM.md` güncellenir.
 
 ---
 

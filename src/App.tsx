@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
-import { FontCompare } from './controls/FontCompare.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import { tr } from './i18n/tr.ts'
 import { getClassicLayout } from './lenses/classic.ts'
@@ -15,42 +14,28 @@ import {
 import { searchElements } from './lib/search.ts'
 import { Stage } from './stage/Stage.tsx'
 
-type DirectionCandidate = 'c' | 'a'
-type FontCandidate = 'atkinson' | 'source'
-
 interface InitialParams {
-  direction: DirectionCandidate
-  font: FontCandidate
   depth: DepthMode
   columns: ClassicColumns
   group3: Group3Option
-  compareFonts: boolean
 }
 
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
-      direction: 'c',
-      font: 'atkinson',
       depth: 'student',
       columns: 18,
       group3: 'iupac',
-      compareFonts: false,
     }
   }
   const params = new URLSearchParams(window.location.search)
-  const yon = params.get('yon')
-  const font = params.get('font')
   const derinlik = params.get('derinlik')
   const sutun = params.get('sutun')
   const grup3 = params.get('grup3')
   return {
-    direction: yon === 'a' ? 'a' : 'c',
-    font: font === 'source' ? 'source' : 'atkinson',
     depth: derinlik === 'teknik' ? 'technical' : 'student',
     columns: sutun === '32' ? 32 : 18,
     group3: grup3 === 'la_ac' || grup3 === 'lu_lr' ? grup3 : 'iupac',
-    compareFonts: params.get('karsilastir') === 'font',
   }
 }
 
@@ -68,11 +53,6 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [announcement, setAnnouncement] = useState<string>('')
-
-  useEffect(() => {
-    document.documentElement.dataset.yon = initial.direction
-    document.documentElement.dataset.font = initial.font
-  }, [initial.direction, initial.font])
 
   const spec = useMemo(() => getClassicLayout(columns, group3), [columns, group3])
   const searchResult = useMemo(
@@ -129,7 +109,6 @@ export function App() {
   }, [searchResult])
 
   useEffect(() => {
-    if (initial.compareFonts) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target as HTMLElement | null
@@ -176,11 +155,7 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [initial.compareFonts, searchOpen, selectedZ, handleCloseSearch])
-
-  if (initial.compareFonts) {
-    return <FontCompare />
-  }
+  }, [searchOpen, selectedZ, handleCloseSearch])
 
   return (
     <main aria-label={tr.app.title}>

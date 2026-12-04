@@ -15,6 +15,8 @@ Kod, değişken ve dosya adları İngilizcedir. Kullanıcıya görünen her meti
 
 **Mercek**, periyodik tabloyu tek bir sabit çizim olarak değil, aynı 118 elementin farklı "merceklerden" görüldüğü canlı bir sistem olarak sunan, tamamen Türkçe bir web sitesidir. Elementler ekranda kalıcı nesnelerdir; mercek değişince yeni konumlarına akarlar. Kullanıcı hangi elementlerin birlikte hareket ettiğini ve hangi komşulukların koptuğunu kendi gözüyle görür.
 
+Varsayılan mercek 3B **Kuantum kulesi**dir: Janet sol basamak düzeni, s, p, d ve f blokları ayrı derinlik düzlemlerinde (derinlik = ℓ). Klasik periyodik tablo yalnızca isteğe bağlı bir karşılaştırma merceğidir (kullanıcı kararı, 2026-12-04).
+
 Temel fikir: *Periyodik sistem, elementler arasındaki sıra ve benzerlik ilişkileridir; periyodik tablo bu sistemin bir izdüşümüdür.* Ayrıntılar `PRODUCT.md` içindedir.
 
 Hedef kitle aynı anda hem lise öğrencisi hem kimya bilen biridir. Bu, **Derinlik** ayarıyla (Öğrenci ↔ Teknik) çözülür; ayrı siteler yapılmaz.
@@ -41,7 +43,7 @@ Hedef kitle aynı anda hem lise öğrencisi hem kimya bilen biridir. Bu, **Derin
 - **Stil: CSS Modules + tek merkezi `src/styles/tokens.css`.** Tailwind, shadcn/ui, hazır bileşen kitleri ve hazır tema paketleri kullanılmaz.
 - **d3:** Yalnızca gerekli alt paketler (`d3-scale`, `d3-interpolate` vb.). `d3-force` yalnızca gerekirse, hafif çakışma önleyici olarak kullanılır; düzen hesaplamaz.
 - **Hareket:** Kritik sönümlü (sıçramasız) yay animasyonu. Küçük bir yardımcı kütüphane (ör. `motion` içindeki `animate`) ya da tek dosyalık kendi yay fonksiyonumuz kullanılabilir; ikisi birden kullanılmaz.
-- **3B / WebGL yok.** Orbital şekilleri dahil her şey HTML, CSS ve SVG ile çizilir.
+- **3B izdüşüm, WebGL yok.** 3B mercekler (Kuantum kulesi) kendi küçük perspektif izdüşümümüzle (`src/stage/projection.ts`) çizilir; three.js, WebGL ve CSS `preserve-3d` sahneleri kullanılmaz. Orbital şekilleri dahil her şey HTML, CSS ve SVG ile çizilir. Üçüncü boyut yalnızca gerçek bir bilgiyi kodladığında kullanılır (`PRODUCT.md`).
 - **Backend yok.** Statik site. Veri, derleme öncesinde Python veri hattıyla üretilen JSON dosyalarından okunur.
 - **Testler:** Vitest (birim), Playwright (ekran görüntüsü ve akış), pytest (veri).
 
@@ -76,9 +78,11 @@ mercek/
 
 ### 3.3 Sahne ve çizim
 
-- 118 element kutusu **HTML öğesidir**; `position: absolute` ile yerleşir ve **yalnızca `transform: translate3d(x, y, 0)` ve `opacity`** ile hareket eder. Genişlik, yükseklik, `top`, `left`, `margin` animasyonu yasaktır.
-- Komşuluk çizgileri, eksenler ve kılavuzlar kutuların **altındaki tek bir SVG katmanında** çizilir.
-- Her mercek, `(element) → {x, y}` döndüren saf bir konum fonksiyonudur. Sahne mercekten habersizdir; yalnızca hedef koordinatlara gider.
+- 118 element kutusu **HTML öğesidir**; `position: absolute` ile yerleşir ve **yalnızca `transform` (`translate3d(x, y, 0)` + perspektif için `scale`) ve `opacity`** ile hareket eder. Genişlik, yükseklik, `top`, `left`, `margin` animasyonu yasaktır; kutu boyutu yalnızca sığdırma değişince, geçiş başında bir kez yazılır.
+- Kutular her zaman izleyiciye dönüktür (billboard); 3B'de yalnızca konumları, ölçekleri ve derinlik sıraları (`z-index`) değişir.
+- Komşuluk çizgileri, eksenler, kılavuzlar ve 3B blok düzlemleri kutuların **altındaki tek bir SVG katmanında**, aynı izdüşümle çizilir.
+- Her mercek, `(element) → {x, y, depth}` döndüren saf bir konum fonksiyonudur (düz merceklerde `depth = 0`). Sahne mercekten habersizdir; yalnızca hedef koordinatlara ve kameraya (`yaw`, `pitch`, `distance`) gider. Mercek değişince kamera da aynı yayla hedef bakışa geçer.
+- **Ad çakışması:** Veride `z` atom numarasıdır; 3B derinlik koordinatının adı her yerde `depth`tir.
 - Seçili element, katman ve filtreler mercek değişince korunur.
 
 ### 3.4 Hareket kuralları
@@ -86,16 +90,17 @@ mercek/
 - Mercek geçişi: kritik sönümlü yay, toplam süre yaklaşık 450–650 ms. Mesafeye göre en fazla 120 ms'lik kademeli gecikme olabilir. Sıçrama (overshoot) yoktur.
 - Üzerine gelince büyüme, zıplama, parlama yoktur. Yalnızca çerçeve veya zemin tonu değişir (≈120 ms).
 - `prefers-reduced-motion` açıksa geçişler yaklaşık 150 ms'lik solma ya da anında konum değişimidir.
-- Hedef: orta seviye bir dizüstü bilgisayarda geçiş sırasında 60 fps.
+- Hedef: orta seviye bir dizüstü bilgisayarda geçiş ve döndürme sırasında 60 fps. Animasyon karesinde React yeniden çizimi yapılmaz; konumlar `requestAnimationFrame` içinde doğrudan DOM'a yazılır.
 
 ### 3.5 Klavye
 
 | Tuş | İşlev |
 |---|---|
-| `1` `2` `3` `4` | Mercek değiştir (Klasik, Janet, Özellik uzayı, Benzerlik haritası) |
+| `1` `2` `3` `4` | Mercek değiştir (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik) |
+| Sürükleme (fare veya dokunma) | Kuantum kulesini döndür |
 | Harfle yazmaya başlamak veya `/` | Aramayı aç |
 | Arama açıkken rakam | Atom numarasıyla ara (rakamlar yalnızca arama kutusu açıkken arama yapar) |
-| Ok tuşları | Odağı komşu elemente taşı |
+| Ok tuşları | Odağı ekranda o yöndeki en yakın elemente taşı (3B'de izdüşüme göre) |
 | `Enter` | İnceleme panelini aç |
 | `Esc` | Paneli veya aramayı kapat |
 | `D` | Derinlik: Öğrenci ↔ Teknik |
@@ -148,9 +153,10 @@ Lisans ve kullanım koşulları her kaynak için `sources.json` içine yazılır
 
 - **Klasik düzen:** Grup ve periyot verisinden hesaplanır. 3. grup için üç seçenek bulunur: varsayılan (IUPAC'ın yayımladığı güncel tablodaki gösterim, derleme sırasında doğrulanır), La–Ac ve Lu–Lr.
 - **Janet (sol basamak) düzeni:** Elektron dizilim kuralından (n+l) algoritmayla hesaplanır, elle konum yazılmaz. Testler bilinen konumları doğrular: He, Be'nin üstünde, s-bloğunda; bloklar soldan sağa f, d, p, s.
+- **Kuantum kulesi:** Janet düzeninden (`layouts.json` → `janet`) tarayıcıda saf fonksiyonla türetilir (`src/lenses/tower.ts`): satır n + ℓ, yatay Janet sütunu, derinlik ℓ. Yeni konum verisi yazılmaz. Konumlar ideal (Madelung) dolum sırasına göredir; gerçek dizilimi sapan elementler `elements.json`'daki dizilimden hesaplanır (şu an 20 element) ve arayüzde işaretlenir. Vitest bunu ve blok/satır kontrol noktalarını doğrular.
 - **Benzerlik haritası:** Element vektörleri UMAP ile 2 boyuta indirgenir. Rastgelelik tohumu sabittir. Kutuların çakışması Python'da çözülür, böylece her çalıştırmada aynı sonuç çıkar.
-- **Komşuluklar:** Benzerlik haritasında komşular 2B harita üzerinden değil, **orijinal çok boyutlu vektör uzayında** hesaplanır; 2B izdüşüm mesafeleri bozar. Klasik ve Janet'te komşu, ızgara bitişiğidir. Özellik uzayında komşular, seçili eksenlerin standartlaştırılmış değerleriyle tarayıcıda hesaplanır.
-- **Görelilik ısı haritası v2'dir.** v1'de yalnızca dört vaka kartı vardır: Au, Hg, Og, Cn.
+- **Komşuluklar:** Benzerlik haritasında komşular 2B harita üzerinden değil, **orijinal çok boyutlu vektör uzayında** hesaplanır; 2B izdüşüm mesafeleri bozar. Klasik ve Kuantum kulesinde komşu, ızgara bitişiğidir (kulede Janet ızgarası). Özellik uzayında komşular, seçili eksenlerin standartlaştırılmış değerleriyle tarayıcıda hesaplanır.
+- **Görelilik ısı haritası v2'dir.** v1'de yalnızca vaka kartları vardır (hedef Au, Hg, Og, Cn; arayüze yalnızca kaynağı doğrulananlar girer, bkz. `docs/DURUM.md`).
 
 ### 4.5 Veri testleri (pytest) en az şunları denetler
 

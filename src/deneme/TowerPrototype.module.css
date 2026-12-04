@@ -32,7 +32,7 @@
 
 .plane {
   fill: var(--yuzey);
-  fill-opacity: 0.45;
+  fill-opacity: var(--opaklik-duzlem);
   stroke: var(--cizgi-guclu);
   stroke-width: 1;
 }

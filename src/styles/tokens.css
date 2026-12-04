@@ -2,14 +2,12 @@
  * Mercek tasarım değerleri — DESIGN.md ile birebir eşleşir.
  * Koda doğrudan renk, font, gölge, yarıçap veya süre yazılmaz (AGENTS.md §2, kural 4).
  *
- * DESIGN.md §2: iki aday yön. Seçimden sonra kaybeden yön ve kaybeden font silinir.
+ * DESIGN.md §2: seçilen yön C (koyu) ve font Atkinson Hyperlegible Next (2026-12-04).
  */
 
 :root {
   /* Tipografi — modüler ölçek (1,2 oranı; DESIGN.md §4) */
-  --font-atkinson: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-  --font-source: 'Source Sans 3', system-ui, sans-serif;
-  --font-ana: var(--font-atkinson);
+  --font-ana: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
   --yazi-2xs: 0.694rem;
   --yazi-xs: 0.833rem;
@@ -31,20 +29,13 @@
 
   /* Opaklık ve hareket (DESIGN.md §6.1, §7) */
   --opaklik-sonuk: 0.34;
+  --opaklik-duzlem: 0.45;
   --hareket-durum: 120ms;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }
 
-[data-font='atkinson'] {
-  --font-ana: var(--font-atkinson);
-}
-
-[data-font='source'] {
-  --font-ana: var(--font-source);
-}
-
-/* Yön C — "Spektrometre odası" (koyu) */
-[data-yon='c'] {
+/* Seçilen yön: C — "Spektrometre odası" (koyu); DESIGN.md §2 */
+:root {
   color-scheme: dark;
   --zemin: #17191c;
   --yuzey: #1f2226;
@@ -97,62 +88,6 @@
   --kat-actinide-zemin: #272130;
   --kat-actinide-cizgi: #766392;
   --kat-actinide-hover: #322a3d;
-}
-
-/* Yön A′ — "Laboratuvar el kitabı" (açık) */
-[data-yon='a'] {
-  color-scheme: light;
-  --zemin: #eceef0;
-  --yuzey: #fafbfb;
-  --yuzey-etkin: #dfe3e8;
-  --cizgi: #c8cdd2;
-  --cizgi-guclu: #7e8690;
-  --metin: #1b1f24;
-  --metin-ikincil: #495058;
-  --odak: #1b1f24;
-  --tarama: rgba(27, 31, 36, 0.09);
-  --secim-zemin: #cbd2da;
-
-  /* Veri paleti: 10 mat mineral pigment kategorisi (DESIGN.md §3.2) */
-  --kat-alkali_metal-zemin: #f4dfda;
-  --kat-alkali_metal-cizgi: #a85e50;
-  --kat-alkali_metal-hover: #ecd0c9;
-
-  --kat-alkaline_earth_metal-zemin: #f2e8d0;
-  --kat-alkaline_earth_metal-cizgi: #917636;
-  --kat-alkaline_earth_metal-hover: #e8dbbb;
-
-  --kat-transition_metal-zemin: #e1e5ea;
-  --kat-transition_metal-cizgi: #6c7682;
-  --kat-transition_metal-hover: #d5dbe2;
-
-  --kat-post_transition_metal-zemin: #d8e8ec;
-  --kat-post_transition_metal-cizgi: #4b7a87;
-  --kat-post_transition_metal-hover: #c8dee4;
-
-  --kat-metalloid-zemin: #ebe7d5;
-  --kat-metalloid-cizgi: #7e7240;
-  --kat-metalloid-hover: #e0dac3;
-
-  --kat-reactive_nonmetal-zemin: #d9e5f4;
-  --kat-reactive_nonmetal-cizgi: #4e73a3;
-  --kat-reactive_nonmetal-hover: #c8d9ee;
-
-  --kat-halogen-zemin: #d7eae2;
-  --kat-halogen-cizgi: #427d66;
-  --kat-halogen-hover: #c6e0d5;
-
-  --kat-noble_gas-zemin: #efe0e7;
-  --kat-noble_gas-cizgi: #945d77;
-  --kat-noble_gas-hover: #e5d0da;
-
-  --kat-lanthanide-zemin: #efe4d5;
-  --kat-lanthanide-cizgi: #8b6e47;
-  --kat-lanthanide-hover: #e4d5c1;
-
-  --kat-actinide-zemin: #e5e0ee;
-  --kat-actinide-cizgi: #6f5b8e;
-  --kat-actinide-hover: #d8d1e6;
 }
 
 @media (prefers-reduced-motion: reduce) {

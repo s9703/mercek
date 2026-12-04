@@ -8,34 +8,37 @@ Mercek, aynı 118 elementi farklı merceklerden gösteren ve mercekler arasında
 
 İnternetteki periyodik tablo sitelerinin çoğu iki şeyden birini yapıyor: aynı ızgarayı bilgi kartlarıyla dolduruyor ya da aynı ızgarayı küre, sarmal veya silindir gibi başka bir şekle sarıyor. Mercek'in farkı şu: Tablo çizilmiş bir resim değil, **verilerden hesaplanan bir düzen.** Hangi düzenin seçildiği, neyin vurgulanıp neyin bozulduğunu belirler. Site, bunu kullanıcıya tek kelime anlatmadan, geçişlerin kendisiyle gösterir.
 
+Mercek 3B kullanır, ama tabloyu süs olsun diye bir şekle sarmaz. Üçüncü boyut yalnızca gerçek bir bilgiyi kodladığında kullanılır: Kuantum kulesinde derinlik, açısal momentum kuantum sayısıdır (ℓ). Kuleye önden bakınca Janet tablosu görünür; düz tablo, bu yapının bir izdüşümüdür. Klasik periyodik tablo da sitededir, ama varsayılan değildir; isteyen için bir karşılaştırma merceğidir.
+
 ## Kitle
 
-- **Öğrenci:** Tanıdık tabloyla başlar, merceklerle oynayarak eğilimleri ve istisnaları görür.
+- **Öğrenci:** Kuantum kulesiyle başlar; blokların neden 2, 6, 10, 14 elementlik olduğunu ve elementlerin elektron yapısına göre nasıl dizildiğini görür. Merceklerle oynayarak eğilimleri ve istisnaları keşfeder; isterse tanıdık Klasik tabloya geçer.
 - **Kimya bilen kullanıcı:** Değerleri birimleri, kaynakları ve belirsizlik durumlarıyla görür; özellik uzayında kendi karşılaştırmalarını yapar.
 
 İkisi de aynı ekranı kullanır. Fark, **Derinlik** ayarındadır.
 
 ## İlk 30 saniye
 
-1. Sayfa açılır açılmaz, karşılama başlığı veya tanıtım metni olmadan, Klasik mercekte 118 element görünür.
-2. Köşede sade bir kontrol vardır: dört mercek, katman, derinlik.
-3. Kullanıcı `2`ye basar veya "Janet"e tıklar; elementler akarak yeni yerlerine geçer. Helyum'un soy gazların yanından s-bloğuna taşındığını görür.
-4. Bir elemente tıklar; sağdan inceleme paneli açılır ve elementin komşuları işaretlenir. Mercek değiştirince hangi komşuların yanında kaldığını, hangilerinin koptuğunu görür.
+1. Sayfa açılır açılmaz, karşılama başlığı veya tanıtım metni olmadan, **Kuantum kulesi** eğik bakışla görünür: 118 element, s, p, d ve f blokları ayrı derinlik düzlemlerinde.
+2. Köşede sade bir kontrol vardır: dört mercek, bakış, katman, derinlik.
+3. Kullanıcı kuleyi sürükleyip döndürür ya da "Önden"e basar; bloklar tek düzleme iner ve Janet tablosu görünür. Helyumun soy gazların yanında değil, s-bloğunda berilyumun üstünde durduğunu görür.
+4. `4`e basar; elementler akarak tanıdık Klasik tablodaki yerlerine geçer. Helyum soy gazların yanına gider.
+5. Bir elemente tıklar; sağdan inceleme paneli açılır ve elementin komşuları işaretlenir. Mercek değiştirince hangi komşuların yanında kaldığını, hangilerinin koptuğunu görür.
 
 ## v1 kapsamı
 
 ### Mercekler (köşede 1–4)
 
-1. **Klasik.** 18 sütunlu tanıdık düzen; 32 sütun anahtarı. 3. grup seçeneği: IUPAC'ın güncel gösterimi (varsayılan), La–Ac ya da Lu–Lr.
-2. **Janet (sol basamak).** Elektron yapısına göre dizilim: satırlar n+l değerine göre, bloklar soldan sağa f, d, p, s.
-3. **Özellik uzayı.** X ve Y eksenleri kullanıcı tarafından seçilen dağılım grafiği: atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime noktası vb. Gerekli eksenlerde logaritmik ölçek seçeneği. Verisi olmayan elementler alt kenardaki **"Veri yok" şeridine** dizilir.
-4. **Benzerlik haritası.** Element vektörlerinden (varsayılan Magpie, seçenek Mat2Vec) hesaplanmış 2B harita. Altında "Bu bir izdüşümdür; mesafeler yaklaşıktır." notu görünür. Özellik uzayıyla aynı dağılım motorunu kullanır.
+1. **Kuantum kulesi (varsayılan, 3B).** Janet'in sol basamak düzeninden algoritmayla hesaplanır: satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra; bloklar soldan sağa f, d, p, s. Bakış seçenekleri: Önden (Janet tablosu), Eğik (varsayılan), Yandan; sürükleyerek serbest döndürme. Konumlar **ideal (Madelung) dolum sırasına** göredir; gerçek dizilimi bu sıradan sapan 20 element işaretlenir ve gerçek dizilimleri gösterilir.
+2. **Özellik uzayı.** X ve Y eksenleri kullanıcı tarafından seçilen dağılım grafiği: atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime noktası vb. Gerekli eksenlerde logaritmik ölçek seçeneği. Verisi olmayan elementler alt kenardaki **"Veri yok" şeridine** dizilir. v1'de düzdür (2B).
+3. **Benzerlik haritası.** Element vektörlerinden (varsayılan Magpie, seçenek Mat2Vec) hesaplanmış 2B harita. Altında "Bu bir izdüşümdür; mesafeler yaklaşıktır." notu görünür. Özellik uzayıyla aynı dağılım motorunu kullanır.
+4. **Klasik (isteğe bağlı).** 18 sütunlu tanıdık düzen; 32 sütun anahtarı. 3. grup seçeneği: IUPAC'ın güncel gösterimi (varsayılan), La–Ac ya da Lu–Lr. Karşılaştırma içindir; açılış merceği değildir.
 
 ### Her mercekte çalışan katmanlar
 
 - **Renk:** Kategori (varsayılan), blok veya seçilen bir özellik (sıralı renk ölçeği).
 - **Zaman:** Keşif yılı kaydırıcısı. Seçilen yıldan sonra keşfedilen elementler silinmez, yalnızca dış çizgiyle gösterilir. Antik çağdan beri bilinen elementler ayrı bir dilimdedir.
-- **Görelilik:** Dört vaka kartı (Au, Hg, Og, Cn). Bu elementler küçük bir işaretle vurgulanır; kart inceleme panelinde açılır. Her kartta "ölçüm" ya da "hesap" etiketi ve kaynak bulunur.
+- **Görelilik:** Vaka kartları (hedef: Au, Hg, Og, Cn; şu an kaynağı doğrulanmış olanlar Og ve Cn, bkz. `docs/DURUM.md`). Bu elementler küçük bir işaretle vurgulanır; kart inceleme panelinde açılır. Her kartta "ölçüm" ya da "hesap" etiketi ve kaynak bulunur.
 
 ### Derinlik (Öğrenci ↔ Teknik)
 
@@ -44,7 +47,7 @@ Mercek, aynı 118 elementi farklı merceklerden gösteren ve mercekler arasında
 
 ### İmza özellik: Komşuluk kalıcılığı
 
-Seçili bir elementin o merceğe göre en yakın komşuları ince çizgilerle işaretlenir. Mercek değiştirince:
+Seçili bir elementin o merceğe göre en yakın komşuları ince çizgilerle işaretlenir. Kuantum kulesinde komşu Janet ızgarasındaki bitişik elementlerdir, Klasik'te Klasik ızgaradaki (`neighbors.json`). Mercek değiştirince:
 
 - yanında kalan komşular **"kalıcı"**,
 - uzaklaşanlar **"kopan"**,
@@ -78,11 +81,13 @@ Masaüstü ve tablet öncelikli. Telefonda bütün işlevler çalışır; düzen
 - Spektrum ve ses katmanı (NIST)
 - Mendeleev'in 1869 boşlukları, tarihsel tablolar
 - İngilizce arayüz
-- 3B herhangi bir şey
+- Başka 3B mercekler (karar bekliyor): Sarmal (Janet'in 1928 sarmalı; 1'den 118'e kesintisiz dizi), Özellik arazisi (yükseklik = seçilen özellik), Özellik uzayı ve Benzerlik haritasının 3B sürümleri
+- Kuantum kulesinin ortalanmış (ADOMAH benzeri) yerleşimi: denendi, öndeki bloklar arkadakileri kapattığı için reddedildi (2026-12-04)
 
 ## Başarı ölçütleri
 
 - Bir öğrenci, açıklama okumadan 1 dakika içinde mercek değiştirip bir elemente tıklayabiliyor.
+- Kuantum kulesinin varsayılan bakışlarında (Önden, Eğik, Yandan) hiçbir element sembolü kapanmıyor; döndürme ve geçiş akıcı.
 - Kimya bilen biri, gördüğü her sayının kaynağını en fazla iki tıklamayla bulabiliyor.
 - Hiçbir ekran görüntüsü "yapay zekâ yapmış" izlenimi vermiyor (`DESIGN.md` yasak listesine göre denetlenir).
 - Geçişler orta seviye bir dizüstü bilgisayarda takılmadan akıyor.

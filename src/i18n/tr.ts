@@ -113,7 +113,7 @@ export const tr = {
     selectedPrefix: 'Seçili element:',
     selectionCleared: 'Seçim kaldırıldı.',
   },
-  /** 3B deneme sayfası (docs/plan/DENEME-3B.md); terimler TERIMLER.md §7'de onay bekliyor. */
+  /** 3B deneme sayfası (docs/plan/DENEME-3B.md); terimler TERIMLER.md §2 ve §4. */
   deneme: {
     badge: 'Deneme sürümü',
     towerTitle: 'Kuantum kulesi',
@@ -123,7 +123,7 @@ export const tr = {
     towerSummaryTechnical:
       'Satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra. Konumlar ideal (Madelung) dolum sırasına göredir.',
     classicSummary: 'Tanıdık 18 sütunlu düzen; karşılaştırma için.',
-    layoutGroup: 'Düzen',
+    layoutGroup: 'Mercek',
     cameraGroup: 'Bakış',
     cameraFront: 'Önden',
     cameraOblique: 'Eğik',
@@ -136,26 +136,6 @@ export const tr = {
     configLabel: 'Elektron dizilimi',
     anomalyNote: 'Gerçek dizilim ideal dolum sırasından sapar; kuledeki yeri ideal sıraya göredir.',
     anomalyLegend: 'Altı noktalı sembol: dizilimi ideal sıradan sapan element (20 element).',
-  },
-  fontCompare: {
-    title: 'Font karşılaştırması',
-    subtitle: 'Aşama 2 yön ve tipografi seçimi (1440×900)',
-    atkinsonName: 'Atkinson Hyperlegible Next',
-    atkinsonNote: 'OFL 1.1, değişken kesim (200–800), yüksek karakter ayrımı (I, l, 1, İ, ı)',
-    sourceName: 'Source Sans 3',
-    sourceNote: 'OFL 1.1, değişken kesim (200–900), kompakt metin uyumu',
-    turkishHeading: 'Türkçe karakter ve metin örneği',
-    turkishSample: 'Iğdır, İş, Şişli, ağ, Ğ, Çanakkale, Özgül, Üçüncül',
-    turkishBody:
-      'Periyodik sistem, elementler arasındaki sıra ve benzerlik ilişkileridir; periyodik tablo bu sistemin bir izdüşümüdür.',
-    elementsHeadingLight: 'Element kutuları — açık yüzey (Yön A′)',
-    elementsHeadingDark: 'Element kutuları — koyu yüzey (Yön C)',
-    numbersHeading: 'Eşit genişlikli sayı sütunları (tabular-nums)',
-    colElement: 'Element',
-    colMass: 'Atom kütlesi',
-    colPauling: 'Pauling',
-    colMelting: 'Erime noktası',
-    colDensity: 'Yoğunluk',
   },
 } as const
 
