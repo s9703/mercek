@@ -15,7 +15,7 @@ Bu projede yalnızca Opus 5.5 kullanılır; Sonnet kullanılmaz. İşe göre de�
 ## Oturum düzeni
 
 1. Her oturuma `docs/DURUM.md` dosyasını okuyarak başla.
-2. Tek oturumda tek görev. Görev bitince commit et, `docs/DURUM.md` dosyasını güncelle ve kullanıcıya `/clear` ile yeni oturum açmasını öner.
+2. Bir oturumda birden çok görev yapılabilir; kullanıcı istemedikçe yeni oturum açmayı önerme. Her görev bitince commit et ve `docs/DURUM.md` dosyasını güncelle; böylece oturum ne zaman biterse bitsin iş kaybolmaz.
 3. Bir görev beklenenden büyük çıkarsa dur, planı böl ve kullanıcıya bildir.
 4. `docs/review/` altındaki raporlara yanıtı inşa rolü olarak sen yazarsın (§7).
 

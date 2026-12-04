@@ -41,7 +41,7 @@ F. Kapanış     Claude Code, Opus 5.5 High           → docs/DURUM.md
 
 - **A:** Claude Code'da `/model` ile Opus 5.5'i ve High düşünme seviyesini seç, plan moduna geç ve şunu yaz: *"prompts/0N-....md dosyasını oku. A. Plan adımını uygula."*
 - **B:** Antigravity'de şunu yaz: *"prompts/R1-plan-elestirisi.md dosyasını oku ve Aşama N için uygula."*
-- **C:** Claude Code'da `/clear` ile yeni oturum aç, `/model` ile Opus 5.5'i ve Medium düşünme seviyesini seç ve şunu yaz: *"prompts/0N-....md dosyasını oku. B. Uygulama adımını uygula. Önce docs/review/ASAMA-N-plan.md raporuna yanıt yaz."*
+- **C:** Claude Code'da `/model` ile Opus 5.5'i ve Medium düşünme seviyesini seç ve şunu yaz: *"prompts/0N-....md dosyasını oku. B. Uygulama adımını uygula. Önce docs/review/ASAMA-N-plan.md raporuna yanıt yaz."*
 - **D:** Antigravity'de R3 (ve gerekiyorsa R2 veya R4).
 - **E:** Claude Code'da: *"docs/review/ASAMA-N-gorsel.md raporunu oku, maddelere yanıt yaz ve kritikleri düzelt."*
 - **F:** Claude Code'da Opus 5.5 High ile: *"Aşama N'nin C. Kapanış adımını uygula."*
@@ -58,7 +58,7 @@ F. Kapanış     Claude Code, Opus 5.5 High           → docs/DURUM.md
 
 ## 5. Kota taktikleri (iki Pro plan)
 
-- **Tek oturum, tek görev.** Görev bitince Claude Code'da `/clear`. Uzun oturumlar bağlamı şişirir ve kotayı hızlı yer.
+- **Oturumlar sürebilir.** Aynı oturumda birden çok görevle devam edilebilir; Claude Code uzun konuşmayı gerektiğinde kendisi özetler. Her görev commit'lenip `docs/DURUM.md` güncellendiği için yeni oturum açmak zorunlu değildir.
 - Kalan kullanımı Claude Code'da `/usage` ile kontrol et.
 - **High düşünme seviyesini yalnızca plan, kapanış ve iki kez takılınan hatalarda kullan;** asıl yükü Opus 5.5 Medium taşısın.
 - **Antigravity'de Neon'u High'da tut.** xhigh, High'dan çok az daha iyi ama çok daha uzun düşünüyor ve kotayı hızla eritiyor.
