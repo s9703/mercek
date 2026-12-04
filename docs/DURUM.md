@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 1 — Veri hattı tamamlandı ve kapatıldı** (2026-12-03). R1 plan denetimi, G0–G11 uygulaması, R2 bilimsel denetimi (`docs/review/ASAMA-1-bilim.md`), R2 düzeltmeleri ve C. Kapanış adımı bitti. Sırada **Aşama 2 — İskelet, Klasik düzen ve yön seçimi** (`prompts/02-iskelet-klasik-yon-secimi.md`, A. Plan adımı — Claude Code, Opus 5.5 High, plan modu).
+**Aşama 2 — Sahne, Klasik mercek ve görsel yön seçimi (G1–G4 tamamlandı, kullanıcı kararı bekleniyor)** (2026-12-04). Mercekten bağımsız sahne (118 kalıcı HTML kutusu + tek SVG katmanı), 18/32 sütunlu ve üç 3. grup seçenekli Klasik mercek, sol alt köşe kontrolü, Türkçe duyarlı arama, klavye gezintisi, iki yerel OFL font adayı (`Atkinson Hyperlegible Next`, `Source Sans 3`) ve 5 görüntülük yön seçim matrisi (`docs/shots/yon-secimi/`) üretildi; canlı sunucu `impeccable detect` taraması sıfır bulgu ve sıfır uyarıyla geçti. Sırada kullanıcının **yön (C vs A′)** ve **font** seçimi, ardından G5 kesinleştirme ve Aşama 2 kapanışı var.
 
 ## Tamamlanan aşamalar
 
@@ -62,7 +62,7 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - **Proje kökü** `mercek/mercek-baslangic/` klasörüdür; bütün komutlar burada çalıştırılır.
 - **TypeScript 6.0 kullanılıyor, 7 değil:** typescript-eslint henüz yalnızca `< 6.1` sürümlerini destekliyor. Destek gelince yükseltilebilir.
 - **Lint kuralları:** `toUpperCase()`/`toLowerCase()` ve dil belirtilmemiş `toLocale…Case()` hata verir (`src/lib/tr.ts` kullanılmalı). JSX'e gömülü düz metin `i18next/no-literal-string` ile **uyarı** verir.
-- **Varsayılan yön yok:** `tokens.css` yalnızca `[data-yon="c"]` ve `[data-yon="a"]` altında değer tanımlar; sayfa şimdilik tarayıcının varsayılan beyaz zemininde boş görünür. Aşama 2'de `<html data-yon="…">` ile seçilecek.
+- **Geçici aday yön ve fontlar (Aşama 2 G5'e kadar):** `tokens.css` hem `[data-yon="c"]` hem `[data-yon="a"]` değerlerini, `public/fonts/` her iki OFL font adayını (`Atkinson Hyperlegible Next` ve `Source Sans 3`) taşır. Önizleme varsayılanı geçici olarak `c` + `atkinson` olarak ayarlıdır; kullanıcı seçiminden sonra kaybeden yön ve font silinir.
 - **impeccable kancası** `.claude/settings.local.json` içindedir (git'e girmez): Claude her düzenlemeden sonra ve oturum sonunda dedektörü çalıştırır.
 - **impeccable sadeleştirmesi (2026-12-03):** Tarayıcı köprüsü kayıtları (`NativeMessagingHosts/style.impeccable.browser.json`; Chromium, Chrome, Edge, Brave) silindi; `~/.impeccable/` yerinde bırakıldı. `.claude/agents/` altından `impeccable-documenter`, `impeccable-asset-producer` ve `impeccable-manual-edit-applier` alt ajanları silindi: `DESIGN.md` dosyasını yeniden yazabiliyor, raster görsel üretiyor ve canlı tarayıcı düzenlemesine dayanıyorlardı; bu projede kullanılmıyorlar. `impeccable-finish-reviewer` ve `impeccable-motion-reviewer` kaldı. Kancanın çalıştığı aynı gün doğrulandı (oturum başında ve düzenleme sonrasında yanıt veriyor).
 - **impeccable `init` / `document` komutları çalıştırılmamalı:** bu komutlar `PRODUCT.md` ve `DESIGN.md` yazar; bizim belgelerimiz zaten var ve bağlayıcıdır.

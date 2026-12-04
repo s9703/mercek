@@ -11,6 +11,7 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport)
     await page.goto('/')
     await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
     await page.screenshot({
       path: `docs/shots/ana-${viewport.width}x${viewport.height}.png`,
       fullPage: false,
