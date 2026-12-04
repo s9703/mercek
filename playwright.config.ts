@@ -18,6 +18,14 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      // Akıcılık ölçümü: e2e bittikten sonra, tek başına (npm run test:e2e içinde)
+      name: 'perf',
+      testDir: './tests/perf',
+      fullyParallel: false,
+      dependencies: ['e2e'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       // npm run shots — standart ekran görüntüleri docs/shots/ altına
       name: 'shots',
       testDir: './tests/shots',

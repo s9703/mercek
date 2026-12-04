@@ -149,30 +149,6 @@ export const tr = {
     selectedPrefix: 'Seçili element:',
     selectionCleared: 'Seçim kaldırıldı.',
   },
-  /** 3B deneme sayfası (docs/plan/DENEME-3B.md); terimler TERIMLER.md §2 ve §4. */
-  deneme: {
-    badge: 'Deneme sürümü',
-    towerTitle: 'Kuantum kulesi',
-    classicTitle: 'Klasik tablo',
-    towerSummary:
-      'Elementler elektron yapısına göre dizilir. Her blok ayrı bir düzlemdedir; bloğun genişliği o alt kabuğa sığan elektron sayısıdır: 2, 6, 10, 14.',
-    towerSummaryTechnical:
-      'Satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra. Konumlar ideal (Madelung) dolum sırasına göredir.',
-    classicSummary: 'Tanıdık 18 sütunlu düzen; karşılaştırma için.',
-    layoutGroup: 'Mercek',
-    cameraGroup: 'Bakış',
-    cameraFront: 'Önden',
-    cameraOblique: 'Eğik',
-    cameraSide: 'Yandan',
-    dragHint: 'Sürüklenerek döndürülebilir.',
-    blockSuffix: '-bloğu',
-    lPrefix: 'ℓ = ',
-    rowPrefix: 'n + ℓ = ',
-    noSelection: 'Element seçilmedi.',
-    configLabel: 'Elektron dizilimi',
-    anomalyNote: 'Gerçek dizilim ideal dolum sırasından sapar; kuledeki yeri ideal sıraya göredir.',
-    anomalyLegend: 'Altı noktalı sembol: dizilimi ideal sıradan sapan element (20 element).',
-  },
 } as const
 
 export type Tr = typeof tr

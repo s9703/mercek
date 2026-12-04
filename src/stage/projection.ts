@@ -1,5 +1,5 @@
 /**
- * Küçük perspektif izdüşümü (3B deneme). WebGL kullanılmaz: 118 element HTML kutusu
+ * Küçük perspektif izdüşümü (AGENTS.md §3.1, §3.3). WebGL kullanılmaz: 118 element HTML kutusu
  * olarak kalır ve her zaman izleyiciye dönüktür; yalnızca konumu, ölçeği ve derinlik
  * sırası bu fonksiyonla hesaplanır.
  *

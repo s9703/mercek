@@ -131,8 +131,14 @@ export function Stage({
   const guideRefs = useRef(new Map<string, SVGElement | null>())
   const guideGroupRef = useRef<SVGGElement | null>(null)
   const sceneRef = useRef<SceneSpec>(scene)
+  const selectedRef = useRef<number | null>(selectedZ)
   const dragRef = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean; id: number } | null>(null)
   const [compact, setCompact] = useState(false)
+  // Tek ve sabit ref fonksiyonu: memo'lu kutular gereksiz yere yeniden çizilmesin.
+  // 118 kutu hiç kaldırılmaz (AGENTS.md §2.3); z, kutunun data-z özniteliğinden okunur.
+  const tileRef = useCallback((node: HTMLButtonElement | null) => {
+    if (node) tileRefs.current.set(Number(node.dataset.z), node)
+  }, [])
 
   const anim = useRef<AnimState | null>(null)
   if (anim.current === null) {
@@ -194,12 +200,17 @@ export function Stage({
       if (!el) continue
       const q = toScreen(p)
       el.style.transform = `translate3d(${(q.x - halfW).toFixed(2)}px, ${(q.y - halfH).toFixed(2)}px, 0) scale(${(q.scale * fitScale).toFixed(4)})`
-      const order = String(10000 - Math.round(q.depth * 20))
-      if (el.style.getPropertyValue('--sira') !== order) el.style.setProperty('--sira', order)
+      // z-index doğrudan yazılır: CSS değişkeni iç öğelere miras kaldığı için her karede
+      // bütün kutu içeriğinin stilini yeniden hesaplatıyordu (2026-12-04 ölçümü).
+      const front = el === document.activeElement || z === selectedRef.current ? 20000 : 0
+      const order = String(10000 - Math.round(q.depth * 20) + front)
+      if (el.style.zIndex !== order) el.style.zIndex = order
       s.screen.set(z, { x: q.x, y: q.y })
     }
 
     if (guideGroupRef.current) guideGroupRef.current.style.opacity = s.guideAlpha.toFixed(3)
+    // Görünmez kılavuzlar güncellenmez (geçişin ilk yarısı); belirince yerlerine yazılır.
+    if (s.guideAlpha === 0) return
     for (const g of sceneRef.current.guides) {
       const node = guideRefs.current.get(g.key)
       if (!node) continue
@@ -343,10 +354,11 @@ export function Stage({
     renderFrame()
   }, [bottomInset, applyTileSize, renderFrame])
 
-  // Sıkışık düzen değişince kutu içerikleri yeniden çizilir; konumları yeniden yaz.
+  // Sıkışık düzen, odak veya seçim değişince konumları ve derinlik sırasını yeniden yaz.
   useLayoutEffect(() => {
+    selectedRef.current = selectedZ
     renderFrame()
-  }, [compact, depth, renderFrame])
+  }, [compact, depth, focusedZ, selectedZ, renderFrame])
 
   const handleTileKeyDown = useCallback(
     (z: number, event: KeyboardEvent<HTMLButtonElement>) => {
@@ -434,9 +446,7 @@ export function Stage({
         {elements.map((element) => (
           <ElementTile
             key={element.z}
-            ref={(node) => {
-              tileRefs.current.set(element.z, node)
-            }}
+            ref={tileRef}
             element={element}
             depth={depth}
             metricProperty={metricProperty}

@@ -23,7 +23,7 @@
 - [x] **G2: Kuantum kulesi merceği.** `src/lenses/tower.ts` (SceneSpec + kılavuzlar), bakış seçicisi, sürükleyerek döndürme, sapma işareti, mercek seçicisi (1 Kule, 4 Klasik), varsayılan açılış kule. | Test: Vitest + e2e (`tower.spec.ts`)
 - [x] **G3: Renk katmanı.** `src/controls/LayerControl.tsx`, `src/lib/palette.ts`, `Legend.tsx`, token'lar. | Test: palet birim testi, e2e
 - [x] **G4: Zaman katmanı.** Kaydırıcı, antik çağ dilimi, dış çizgi durumu. | Test: e2e
-- [ ] **G5: Denemenin kaldırılması, performans ölçümü, ekran görüntüleri, DURUM.** | Test: tümü + `shots`
+- [x] **G5: Denemenin kaldırılması, performans ölçümü, ekran görüntüleri, DURUM.** | Test: tümü + `shots`
 
 ## Kabul kriterleri
 
@@ -38,3 +38,10 @@
 ## Kapsam dışı
 
 Özellik uzayı ve Benzerlik haritası (Aşama 4), inceleme paneli ve komşuluk çizgileri (Aşama 5), görelilik katmanı (Aşama 5).
+
+## Sonuç (2026-12-04)
+
+- **Performans** (başsız Chromium, GPU'suz, `tests/perf/transition.spec.ts`): kule → Klasik geçişinde ilk kare ~83 ms (mercek değişiminin React ve yerleşim işi: kutular büyüyüp adlar görünür), sonraki ~33 karenin 2–5'i 20 ms'yi aşıyor. Bulunan ve düzeltilen iki darboğaz: (1) her karede kutu boyutunun değişmesi (yerleşim) → boyut geçiş başında bir kez yazılıyor; (2) derinlik sırasının CSS değişkeniyle (`--sira`) yazılması, kutu içeriğinin tamamının stilini yeniden hesaplatıyordu → `z-index` doğrudan yazılıyor. Paralel testler kare sürelerini şişirdiği için ölçüm ayrı `perf` projesinde, e2e bittikten sonra çalışır.
+- **Kapanma:** Hazır bakışlarda (Önden, Eğik, Yandan; 1440×900 ve 1280×720) hiçbir sembolün kapanmadığı tarayıcı testiyle doğrulanıyor. "Yandan" bakış 0,72 rad ile sınırlı; daha büyük açıda s-bloğu sütunları birbirini kapatıyor. Kutular bakış açısıyla orantılı küçülür.
+- **Bilinen küçük kusur:** 1280×720 eğik bakışta f-bloğunun en uzak kutularının (La–Ac) kenarları 1–2 px değiyor; semboller okunuyor.
+- **Denetim:** R1 (plan) ve R3 (görsel) bu aşamada yapılmadı.

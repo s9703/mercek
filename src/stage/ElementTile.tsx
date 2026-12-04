@@ -1,4 +1,4 @@
-import { forwardRef, type CSSProperties, type KeyboardEvent } from 'react'
+import { forwardRef, memo, type CSSProperties, type KeyboardEvent } from 'react'
 import {
   absentReasonLabel,
   accessibleElementName,
@@ -31,7 +31,9 @@ interface ElementTileProps {
   onKeyDown: (z: number, event: KeyboardEvent<HTMLButtonElement>) => void
 }
 
-export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(function ElementTile(
+/** Yalnızca kendi prop'ları değişince yeniden çizilir (mercek geçişinin ilk karesi kısa kalsın). */
+export const ElementTile = memo(
+  forwardRef<HTMLButtonElement, ElementTileProps>(function ElementTile(
   {
     element,
     depth,
@@ -105,4 +107,5 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
       )}
     </button>
   )
-})
+  }),
+)

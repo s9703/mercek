@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "playwright test --project=e2e",
+    "test:e2e": "playwright test --project=e2e --project=perf",
     "shots": "playwright test --project=shots",
     "lint": "eslint . && tsc -b",
     "data": "cd pipeline && uv run python run_all.py",

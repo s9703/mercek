@@ -260,7 +260,7 @@ Bir görev ancak şu koşulların hepsi sağlanınca bitmiş sayılır:
 | `npm run dev` | Geliştirme sunucusu |
 | `npm run build` | Üretim derlemesi |
 | `npm run test` | Vitest |
-| `npm run test:e2e` | Playwright akış testleri |
+| `npm run test:e2e` | Playwright akış testleri, ardından tek başına akıcılık ölçümü (`tests/perf/`) |
 | `npm run shots` | Standart ekran görüntülerini `docs/shots/` altına alır |
 | `npm run lint` | ESLint ve TypeScript kontrolü |
 | `npm run data` | Veri hattını çalıştırır ve `src/data/` dosyalarını üretir |

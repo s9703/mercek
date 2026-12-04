@@ -59,7 +59,7 @@ Temel: Janet'in sol basamak düzeni (1928) ve onun blokları ayrı katmanlara ay
 
 ## Sonuç (2026-12-04)
 
-Dosyalar: `deneme-3b.html`, `src/deneme/`, `src/lenses/tower.ts`, `src/stage/projection.ts`, `src/lib/spring.ts`; testler `tests/unit/tower.test.ts`, `tests/e2e/deneme-3b.spec.ts`, `tests/shots/deneme-3b.spec.ts`. Açmak için `npm run dev` → `http://localhost:5173/deneme-3b.html` (`?derinlik=teknik`, `?bakis=onden|yandan`, `?duzen=klasik`, `?kule=ortali`).
+Deneme sayfası (`deneme-3b.html`, `src/deneme/`) Aşama 3'te ana uygulamaya taşındıktan sonra silindi; aşağıdaki adresler artık çalışmaz. Kalıcı dosyalar: `src/lenses/tower.ts`, `src/stage/projection.ts`, `src/lib/spring.ts`; testler `tests/unit/tower.test.ts`, `tests/e2e/deneme-3b.spec.ts`, `tests/shots/deneme-3b.spec.ts`. Açmak için `npm run dev` → `http://localhost:5173/deneme-3b.html` (`?derinlik=teknik`, `?bakis=onden|yandan`, `?duzen=klasik`, `?kule=ortali`).
 
 1. **Okunaklılık:** Janet yerleşiminde 1440×900'de kutular ~36–40 px; sembol ve atom numarası okunuyor, adlar sığmadığı için gizli (32 sütunlu Klasik ile aynı). Kapanma yok. Ortalanmış yerleşimde kutular büyük (~90 px) ama elementlerin çoğu kapanıyor.
 2. **Akıcılık:** GPU'suz başsız Chromium'da geçiş sırasında karelerin ~%95'i 60 fps bütçesinde; yalnızca geçişin ilk 1–2 karesi gecikiyor. İlk sürümde her karede kutu boyutu değiştiği için ~%25 kare gecikiyordu; düzeltildi (boyut geçiş başında bir kez yazılıyor).

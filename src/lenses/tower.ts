@@ -2,10 +2,8 @@ import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
 
-export type { WorldPoint }
-
 /**
- * Kuantum kulesi (3B deneme, docs/plan/DENEME-3B.md).
+ * Kuantum kulesi (varsayılan mercek; PRODUCT.md, docs/plan/DENEME-3B.md).
  *
  * Janet sol basamak düzeninden (layouts.json → janet) türetilir; yeni konum verisi uydurulmaz.
  * Dikey eksen satır (n + ℓ), yatay eksen Janet sütunu (soldan sağa f, d, p, s; bloklar
@@ -74,13 +72,10 @@ function blockXOffset(block: BlockLetter): number {
 const DEPTH_CENTER = 1.5 * TOWER_LAYER_GAP
 
 /**
- * `janet`: bloklar Janet sütunlarında yan yana (önden bakınca Janet tablosu, örtüşme yok).
- * `centered`: her blok kendi düzleminde ortalanır (ADOMAH benzeri kule; öndeki bloklar
- * arkadakilerin ortasını kapatabilir).
+ * Bloklar Janet sütunlarında yan yana (önden bakınca Janet tablosu, örtüşme yok).
+ * Ortalanmış (ADOMAH benzeri) yerleşim denendi ve reddedildi (docs/plan/DENEME-3B.md).
  */
-export type TowerArrangement = 'janet' | 'centered'
-
-export function getTowerPositions(arrangement: TowerArrangement = 'janet'): ReadonlyMap<number, TowerPoint> {
+export function getTowerPositions(): ReadonlyMap<number, TowerPoint> {
   const janet = LAYOUTS.janet
   if (!janet) throw new Error('Düzen bulunamadı: janet')
   const out = new Map<number, TowerPoint>()
@@ -94,10 +89,7 @@ export function getTowerPositions(arrangement: TowerArrangement = 'janet'): Read
       row,
       block,
       k,
-      x:
-        arrangement === 'janet'
-          ? p.col + blockXOffset(block) - X_CENTER
-          : k - 1 - (blockWidth(block) - 1) / 2,
+      x: p.col + blockXOffset(block) - X_CENTER,
       y: row - ROW_CENTER,
       depth: BLOCK_L[block] * TOWER_LAYER_GAP - DEPTH_CENTER,
     })
@@ -195,7 +187,7 @@ let cachedPositions: ReadonlyMap<number, TowerPoint> | null = null
  * veya kılavuz değişince geçiş başlatmaz).
  */
 export function getTowerScene(camera: Camera, technical: boolean, labels: TowerLabels): SceneSpec {
-  cachedPositions ??= getTowerPositions('janet')
+  cachedPositions ??= getTowerPositions()
   const positions = cachedPositions
   const guides: Guide[] = []
   for (const ext of getTowerBlockExtents(positions)) {
