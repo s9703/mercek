@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import { tr } from './i18n/tr.ts'
@@ -8,18 +8,22 @@ import { LensCaption } from './controls/LensCaption.tsx'
 import {
   ELEMENTS,
   ELEMENTS_BY_Z,
+  PROPERTIES,
   type ClassicColumns,
   type DepthMode,
   type Group3Option,
   type PropertyId,
 } from './lib/data.ts'
 import { searchElements } from './lib/search.ts'
+import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
+import { ColorPanel } from './controls/ColorPanel.tsx'
 import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
 
 export type LensId = 'tower' | 'classic'
 
 interface InitialParams {
+  color: ColorMode
   lens: LensId
   view: TowerView
   depth: DepthMode
@@ -30,6 +34,7 @@ interface InitialParams {
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
+      color: 'category',
       lens: 'tower',
       view: 'oblique',
       depth: 'student',
@@ -42,7 +47,9 @@ function readInitialParams(): InitialParams {
   const sutun = params.get('sutun')
   const grup3 = params.get('grup3')
   const bakis = params.get('bakis')
+  const renk = params.get('renk')
   return {
+    color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : 'category',
     lens: params.get('mercek') === 'klasik' ? 'classic' : 'tower',
     view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
     depth: derinlik === 'teknik' ? 'technical' : 'student',
@@ -66,6 +73,9 @@ export function App() {
   const [lens, setLens] = useState<LensId>(initial.lens)
   const [towerView, setTowerView] = useState<TowerView | null>(initial.view)
   const [towerCamera, setTowerCamera] = useState<Camera>(TOWER_CAMERAS[initial.view])
+  const [colorMode, setColorMode] = useState<ColorMode>(initial.color)
+  const [colorProperty, setColorProperty] = useState<PropertyId>('ionization_energy_1')
+  const [colorLog, setColorLog] = useState<boolean>(false)
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
   const [depth, setDepth] = useState<DepthMode>(initial.depth)
@@ -81,6 +91,47 @@ export function App() {
     [towerCamera, depth],
   )
   const scene = lens === 'tower' ? towerScene : classicScene
+
+  // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
+  const dockRef = useRef<HTMLElement | null>(null)
+  const colorPanelRef = useRef<HTMLElement | null>(null)
+  const [bottomInset, setBottomInset] = useState(0)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const h = Math.max(
+        dockRef.current ? window.innerHeight - dockRef.current.getBoundingClientRect().top : 0,
+        colorPanelRef.current ? window.innerHeight - colorPanelRef.current.getBoundingClientRect().top : 0,
+      )
+      setBottomInset(Math.round(h))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    if (dockRef.current) observer.observe(dockRef.current)
+    if (colorPanelRef.current) observer.observe(colorPanelRef.current)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+
+  const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
+  const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
+  const colorDomain = useMemo(
+    () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog) : null),
+    [colorMode, colorProperty, effectiveLog],
+  )
+  const fills = useMemo(() => {
+    if (colorMode !== 'property' || !colorDomain) return null
+    const out = new Map<number, string | null>()
+    for (const e of ELEMENTS) {
+      const v = colorableValue(e.properties[colorProperty], colorDomain.log)
+      out.set(e.z, v === null ? null : sequentialColor(normalize(v, colorDomain)))
+    }
+    return out
+  }, [colorMode, colorProperty, colorDomain])
+  // Teknik modda kutuda gösterilen değer: özellik renklendiriliyorsa o özellik.
+  const metricProperty: PropertyId = colorMode === 'property' ? colorProperty : TECHNICAL_SAMPLE_PROPERTY
 
   const handleLensChange = useCallback((next: LensId) => {
     setLens(next)
@@ -234,7 +285,10 @@ export function App() {
         markedIds={lens === 'tower' ? ANOMALIES : null}
         onUserRotate={handleUserRotate}
         depth={depth}
-        metricProperty={TECHNICAL_SAMPLE_PROPERTY}
+        metricProperty={metricProperty}
+        colorMode={colorMode}
+        fills={fills}
+        bottomInset={bottomInset}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
         matchedIds={searchResult ? searchResult.matchedIds : null}
@@ -242,13 +296,25 @@ export function App() {
         onFocusZ={setFocusedZ}
       />
 
-      <LensCaption lens={lens} depth={depth} />
+      <LensCaption lens={lens} depth={depth} metric={metricProperty} />
+      <ColorPanel
+        ref={colorPanelRef}
+        mode={colorMode}
+        property={colorProperty}
+        log={effectiveLog}
+        domain={colorDomain}
+        depth={depth}
+        onModeChange={setColorMode}
+        onPropertyChange={setColorProperty}
+        onLogChange={setColorLog}
+      />
 
       <CornerControl
         lens={lens}
         towerView={towerView}
         onLensChange={handleLensChange}
         onViewChange={handleViewChange}
+        ref={dockRef}
         columns={columns}
         group3={group3}
         iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}

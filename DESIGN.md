@@ -65,7 +65,26 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | `lanthanide` | `#2D261C` | `#8A714F` | `#393024` |
 | `actinide` | `#272130` | `#766392` | `#322A3D` |
 
-- **Sıralı palet (özellik değerleri):** Algısal olarak düzgün ve renk körlüğüne uygun bir ölçek (cividis veya viridis ailesinden ya da eşdeğeri). Gökkuşağı (jet) paleti yasaktır.
+- **Blok paleti (renk katmanı "Blok"):** Dört sabit ton; kategori tonlarından ayrı tutulur. Ana metin ≥ 11:1, ikincil metin (hover dahil) ≥ 6,4:1, çerçeve/zemin ≥ 3,7:1.
+
+| Blok | Zemin | Çerçeve | Hover |
+|---|---|---|---|
+| s | `#3D221B` | `#9A6558` | `#472A23` |
+| p | `#0C2F3B` | `#417D94` | `#163844` |
+| d | `#262A33` | `#6C7586` | `#2E333C` |
+| f | `#2F2B0E` | `#7E7642` | `#383317` |
+
+- **Sıralı palet (özellik değerleri):** Cividis'ten türetilmiş, koyu zemine uyarlanmış beş durak (`--palet-1` … `--palet-5`). Ton ve doygunluk cividis'ten alınır; OKLab açıklığı 0,29–0,50 aralığına sıkıştırılır ki açık metin her tonda okunsun (ana metin ≥ 4,7:1). Aradaki değerler `color-mix(in oklab, …)` ile iki durak arasında karıştırılır. Bu katmanda kutu içindeki ikincil metin ana metin rengine geçer. Gökkuşağı (jet) paleti yasaktır.
+
+| Durak | Değer | Ana metin kontrastı |
+|---|---|---|
+| `--palet-1` | `#062A57` | 11,4:1 |
+| `--palet-2` | `#2A3759` | 9,4:1 |
+| `--palet-3` | `#454648` | 7,5:1 |
+| `--palet-4` | `#5D552F` | 6,0:1 |
+| `--palet-5` | `#6E651E` | 4,8:1 |
+
+- **Veri yok (renk katmanında):** Zemin şeffaf, nötr çerçeve, süper ağır taramasıyla aynı diyagonal tarama; tahmini değerler varsayılan olarak "veri yok" sayılır.
 - **Ayrışan palet:** Yalnızca işaretli büyüklükler için (ör. bir referansa göre fark).
 - **Emisyon çizgisi renkleri:** Kategori paleti olarak **kullanılmaz.** Yalnızca v2'deki spektrum katmanında, gerçek dalga boylarından üretilir.
 

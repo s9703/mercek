@@ -12,6 +12,8 @@ const PAGES = [
   { name: 'kule-onden', url: '/?bakis=onden' },
   { name: 'kule-yandan', url: '/?bakis=yandan' },
   { name: 'klasik', url: '/?mercek=klasik' },
+  { name: 'renk-ozellik', url: '/?renk=ozellik&derinlik=teknik' },
+  { name: 'renk-blok-klasik', url: '/?renk=blok&mercek=klasik' },
 ] as const
 
 for (const viewport of VIEWPORTS) {

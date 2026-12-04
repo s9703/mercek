@@ -215,7 +215,8 @@ export function getTowerScene(camera: Camera, technical: boolean, labels: TowerL
     guides.push({
       kind: 'text',
       key: `block-${ext.block}`,
-      at: { x: ext.xMin, y: top - 0.55, depth: ext.depth },
+      // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
+      at: { x: ext.xMin, y: top - 1.1, depth: ext.depth },
       text: `${ext.block}${labels.blockSuffix}${technical ? ` (${labels.lPrefix}${ext.l})` : ''}`,
       anchor: 'start',
       tone: 'blockLabel',

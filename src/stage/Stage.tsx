@@ -9,6 +9,7 @@ import {
 } from 'react'
 import type { DepthMode, ElementRecord, PropertyId } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
+import type { ColorMode } from '../lib/palette.ts'
 import { SPRING_DONE, criticalSpringProgress, lerp } from '../lib/spring.ts'
 import { ElementTile } from './ElementTile.tsx'
 import { fitToViewport, projectPoint, projectedBounds, type Camera, type WorldPoint } from './projection.ts'
@@ -25,6 +26,11 @@ interface StageProps {
   matchedIds: ReadonlySet<number> | null
   /** Sembolün altı noktalı çizilecek elementler (ör. ideal dolum sırasından sapanlar) */
   markedIds: ReadonlySet<number> | null
+  colorMode: ColorMode
+  /** 'property' kipinde element → renk (null = veri yok) */
+  fills: ReadonlyMap<number, string | null> | null
+  /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
+  bottomInset: number
   onSelect: (z: number) => void
   onFocusZ: (z: number) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
@@ -43,10 +49,10 @@ function tileFraction(cam: Camera): number {
   return TILE_FRACTION * Math.min(1, Math.cos(cam.yaw) / 0.97, Math.cos(cam.pitch) / 0.97)
 }
 /** Bu genişliğin altında kutu sıkışık düzene geçer. */
-const COMPACT_BELOW = 52
+const COMPACT_BELOW = 48
 const MAX_STAGGER_MS = 120
 /** Kenar boşlukları: üstte arama ve eksen, altta köşe kontrolü, sağda satır etiketleri */
-const PAD = { top: 68, right: 72, bottom: 88, left: 44 }
+const PAD = { top: 68, right: 72, bottom: 72, left: 44 }
 
 interface Fit {
   unit: number
@@ -68,7 +74,7 @@ interface AnimState {
   guideAlpha: number
   start: number
   raf: number | null
-  size: { w: number; h: number }
+  size: { w: number; h: number; bottom: number }
   aspect: number
   tilePx: number
   screen: Map<number, { x: number; y: number }>
@@ -82,11 +88,11 @@ function lerpFit(a: Fit, b: Fit, t: number): Fit {
   return { unit: lerp(a.unit, b.unit, t), offsetX: lerp(a.offsetX, b.offsetX, t), offsetY: lerp(a.offsetY, b.offsetY, t) }
 }
 
-function availableSize(size: { w: number; h: number }) {
-  return { w: Math.max(size.w - PAD.left - PAD.right, 240), h: Math.max(size.h - PAD.top - PAD.bottom, 200) }
+function availableSize(size: { w: number; h: number; bottom: number }) {
+  return { w: Math.max(size.w - PAD.left - PAD.right, 240), h: Math.max(size.h - PAD.top - size.bottom, 200) }
 }
 
-function computeFit(targets: ReadonlyMap<number, WorldPoint>, cam: Camera, aspect: number, size: { w: number; h: number }): Fit {
+function computeFit(targets: ReadonlyMap<number, WorldPoint>, cam: Camera, aspect: number, size: { w: number; h: number; bottom: number }): Fit {
   const avail = availableSize(size)
   return fitToViewport(projectedBounds(targets.values(), cam, 0.5, 0.5 * aspect), avail.w, avail.h)
 }
@@ -110,6 +116,9 @@ export function Stage({
   focusedZ,
   matchedIds,
   markedIds,
+  colorMode,
+  fills,
+  bottomInset,
   onSelect,
   onFocusZ,
   onUserRotate,
@@ -140,7 +149,7 @@ export function Stage({
       guideAlpha: 1,
       start: 0,
       raf: null,
-      size: { w: 1440, h: 900 },
+      size: { w: 1440, h: 900, bottom: PAD.bottom },
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
@@ -299,7 +308,7 @@ export function Stage({
     const update = () => {
       const rect = el.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
-      s.size = { w: rect.width, h: rect.height }
+      s.size = { ...s.size, w: rect.width, h: rect.height }
       const fit = computeFit(s.to, s.camTo, s.aspect, s.size)
       s.fit = fit
       s.fitFrom = fit
@@ -316,6 +325,21 @@ export function Stage({
       s.raf = null
     }
   }, [applyTileSize, renderFrame])
+
+  // Alt paneller büyüyüp küçülünce geçişsiz yeniden sığdır.
+  useLayoutEffect(() => {
+    const s = anim.current
+    if (!s) return
+    const bottom = Math.max(PAD.bottom, bottomInset + 12)
+    if (s.size.bottom === bottom) return
+    s.size = { ...s.size, bottom }
+    const fit = computeFit(s.to, s.camTo, s.aspect, s.size)
+    s.fit = fit
+    s.fitFrom = fit
+    s.fitTo = fit
+    applyTileSize()
+    renderFrame()
+  }, [bottomInset, applyTileSize, renderFrame])
 
   // Sıkışık düzen değişince kutu içerikleri yeniden çizilir; konumları yeniden yaz.
   useLayoutEffect(() => {
@@ -418,6 +442,8 @@ export function Stage({
             selected={selectedZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
             marked={markedIds?.has(element.z) ?? false}
+            colorMode={colorMode}
+            fill={fills?.get(element.z) ?? null}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}

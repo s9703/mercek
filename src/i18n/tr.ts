@@ -108,7 +108,18 @@ export const tr = {
     label: 'Derinlik',
     student: 'Öğrenci',
     technical: 'Teknik',
-    technicalSampleLabel: 'Gösterilen değer: Pauling elektronegatifliği',
+    technicalValuePrefix: 'Gösterilen değer:',
+  },
+  /** Renk ve zaman katmanları (TERIMLER.md §4: "Katman") */
+  layers: {
+    colorLabel: 'Renk',
+    category: 'Kategori',
+    block: 'Blok',
+    property: 'Özellik',
+    propertySelect: 'Renklendirilen özellik',
+    log: 'Logaritmik',
+    legendLabel: 'Renk açıklaması',
+    noData: 'veri yok',
   },
   controls: {
     regionLabel: 'Sahne kontrolleri',

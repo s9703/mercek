@@ -1,0 +1,117 @@
+.legend {
+  position: fixed;
+  right: var(--bosluk-4);
+  bottom: var(--bosluk-4);
+  z-index: 40000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  width: min(30rem, calc(100vw - 2 * var(--bosluk-4)));
+  padding: var(--bosluk-1) var(--bosluk-3) var(--bosluk-2) var(--bosluk-1);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-1) var(--bosluk-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: var(--yaricap-kutu);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+}
+
+.swatch[data-kategori='alkali_metal'] { background-color: var(--kat-alkali_metal-zemin); border-color: var(--kat-alkali_metal-cizgi); }
+.swatch[data-kategori='alkaline_earth_metal'] { background-color: var(--kat-alkaline_earth_metal-zemin); border-color: var(--kat-alkaline_earth_metal-cizgi); }
+.swatch[data-kategori='transition_metal'] { background-color: var(--kat-transition_metal-zemin); border-color: var(--kat-transition_metal-cizgi); }
+.swatch[data-kategori='post_transition_metal'] { background-color: var(--kat-post_transition_metal-zemin); border-color: var(--kat-post_transition_metal-cizgi); }
+.swatch[data-kategori='metalloid'] { background-color: var(--kat-metalloid-zemin); border-color: var(--kat-metalloid-cizgi); }
+.swatch[data-kategori='reactive_nonmetal'] { background-color: var(--kat-reactive_nonmetal-zemin); border-color: var(--kat-reactive_nonmetal-cizgi); }
+.swatch[data-kategori='halogen'] { background-color: var(--kat-halogen-zemin); border-color: var(--kat-halogen-cizgi); }
+.swatch[data-kategori='noble_gas'] { background-color: var(--kat-noble_gas-zemin); border-color: var(--kat-noble_gas-cizgi); }
+.swatch[data-kategori='lanthanide'] { background-color: var(--kat-lanthanide-zemin); border-color: var(--kat-lanthanide-cizgi); }
+.swatch[data-kategori='actinide'] { background-color: var(--kat-actinide-zemin); border-color: var(--kat-actinide-cizgi); }
+.swatch[data-blok='s'] { background-color: var(--blok-s-zemin); border-color: var(--blok-s-cizgi); }
+.swatch[data-blok='p'] { background-color: var(--blok-p-zemin); border-color: var(--blok-p-cizgi); }
+.swatch[data-blok='d'] { background-color: var(--blok-d-zemin); border-color: var(--blok-d-cizgi); }
+.swatch[data-blok='f'] { background-color: var(--blok-f-zemin); border-color: var(--blok-f-cizgi); }
+
+.swatch[data-yok='true'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 45%, var(--tarama) 45%, var(--tarama) 55%, transparent 55%);
+  background-size: 5px 5px;
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  min-width: 14rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--metin);
+}
+
+.bar {
+  height: 10px;
+  border-radius: var(--yaricap-kutu);
+  border: 1px solid var(--cizgi);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.label {
+  padding: 0 var(--bosluk-2);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+}
+
+.select {
+  min-height: 28px;
+  max-width: 15rem;
+  padding: 0 var(--bosluk-2);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  background-color: var(--yuzey);
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+}
+
+.chips,
+.scale {
+  padding-left: var(--bosluk-2);
+}

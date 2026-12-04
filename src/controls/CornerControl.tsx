@@ -1,4 +1,5 @@
 import type { LensId } from '../App.tsx'
+import type { Ref } from 'react'
 import type { ClassicColumns, DepthMode, Group3Option } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
 import type { TowerView } from '../lenses/tower.ts'
@@ -12,6 +13,7 @@ interface CornerControlProps {
   towerView: TowerView | null
   onLensChange: (lens: LensId) => void
   onViewChange: (view: TowerView) => void
+  ref?: Ref<HTMLElement>
   columns: ClassicColumns
   group3: Group3Option
   iupacFallbackToLuLr: boolean
@@ -31,6 +33,7 @@ export function CornerControl({
   towerView,
   onLensChange,
   onViewChange,
+  ref,
   columns,
   group3,
   iupacFallbackToLuLr,
@@ -40,7 +43,7 @@ export function CornerControl({
   onDepthChange,
 }: CornerControlProps) {
   return (
-    <nav className={styles.dock} aria-label={tr.controls.regionLabel}>
+    <nav ref={ref} className={styles.dock} aria-label={tr.controls.regionLabel}>
       {iupacFallbackToLuLr && (
         <div className={styles.note} role="status">
           {tr.classic.iupac32Note}

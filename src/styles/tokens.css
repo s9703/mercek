@@ -88,6 +88,27 @@
   --kat-actinide-zemin: #272130;
   --kat-actinide-cizgi: #766392;
   --kat-actinide-hover: #322a3d;
+
+  /* Blok paleti (renk katmanı; DESIGN.md §3.2) */
+  --blok-s-zemin: #3d221b;
+  --blok-s-cizgi: #9a6558;
+  --blok-s-hover: #472a23;
+  --blok-p-zemin: #0c2f3b;
+  --blok-p-cizgi: #417d94;
+  --blok-p-hover: #163844;
+  --blok-d-zemin: #262a33;
+  --blok-d-cizgi: #6c7586;
+  --blok-d-hover: #2e333c;
+  --blok-f-zemin: #2f2b0e;
+  --blok-f-cizgi: #7e7642;
+  --blok-f-hover: #383317;
+
+  /* Sıralı palet: koyu zemine uyarlanmış cividis (DESIGN.md §3.2) */
+  --palet-1: #062a57;
+  --palet-2: #2a3759;
+  --palet-3: #454648;
+  --palet-4: #5d552f;
+  --palet-5: #6e651e;
 }
 
 @media (prefers-reduced-motion: reduce) {

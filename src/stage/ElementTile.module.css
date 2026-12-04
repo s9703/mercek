@@ -214,3 +214,53 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+
+/* Renk katmanı: blok (DESIGN.md §3.2) — kategori kurallarından sonra gelir */
+.tile[data-renk='blok'][data-blok='s'] {
+  --tile-bg: var(--blok-s-zemin);
+  --tile-border: var(--blok-s-cizgi);
+  --tile-hover: var(--blok-s-hover);
+}
+
+.tile[data-renk='blok'][data-blok='p'] {
+  --tile-bg: var(--blok-p-zemin);
+  --tile-border: var(--blok-p-cizgi);
+  --tile-hover: var(--blok-p-hover);
+}
+
+.tile[data-renk='blok'][data-blok='d'] {
+  --tile-bg: var(--blok-d-zemin);
+  --tile-border: var(--blok-d-cizgi);
+  --tile-hover: var(--blok-d-hover);
+}
+
+.tile[data-renk='blok'][data-blok='f'] {
+  --tile-bg: var(--blok-f-zemin);
+  --tile-border: var(--blok-f-cizgi);
+  --tile-hover: var(--blok-f-hover);
+}
+
+/* Renk katmanı: özellik değeri (sıralı palet). İkincil metin ana metne geçer (kontrast). */
+.tile[data-renk='deger'] {
+  --tile-bg: var(--deger-renk);
+  --tile-border: color-mix(in oklab, var(--deger-renk) 55%, var(--metin));
+  --tile-hover: color-mix(in oklab, var(--deger-renk) 92%, var(--metin));
+  --metin-ikincil: var(--metin);
+}
+
+/* Renk katmanında değeri olmayan element: şeffaf zemin, nötr çerçeve, tarama */
+.tile[data-renk='yok'] {
+  --tile-bg: transparent;
+  --tile-border: var(--cizgi-guclu);
+  --tile-hover: var(--yuzey-etkin);
+  background-image: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent 45%,
+    var(--tarama) 45%,
+    var(--tarama) 55%,
+    transparent 55%,
+    transparent 100%
+  );
+  background-size: 7px 7px;
+}

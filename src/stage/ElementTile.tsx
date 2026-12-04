@@ -1,4 +1,4 @@
-import { forwardRef, type KeyboardEvent } from 'react'
+import { forwardRef, type CSSProperties, type KeyboardEvent } from 'react'
 import {
   absentReasonLabel,
   accessibleElementName,
@@ -8,6 +8,7 @@ import {
   type PropertyId,
 } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
+import type { ColorMode } from '../lib/palette.ts'
 import styles from './ElementTile.module.css'
 
 interface ElementTileProps {
@@ -19,6 +20,9 @@ interface ElementTileProps {
   dimmed: boolean
   /** Sembolün altı noktalı (ör. ideal dolum sırasından sapan element) */
   marked: boolean
+  /** Renk katmanı; 'property' kipinde `fill` sıralı palet rengidir, null = veri yok */
+  colorMode: ColorMode
+  fill: string | null
   tabIndex: number
   onSelect: (z: number) => void
   onFocusElement: (z: number) => void
@@ -34,6 +38,8 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
     selected,
     dimmed,
     marked,
+    colorMode,
+    fill,
     tabIndex,
     onSelect,
     onFocusElement,
@@ -64,6 +70,9 @@ export const ElementTile = forwardRef<HTMLButtonElement, ElementTileProps>(funct
       data-z={element.z}
       data-symbol={element.symbol}
       data-kategori={element.category.code}
+      data-blok={element.block}
+      data-renk={colorMode === 'category' ? undefined : colorMode === 'block' ? 'blok' : fill ? 'deger' : 'yok'}
+      style={colorMode === 'property' && fill ? ({ '--deger-renk': fill } as CSSProperties) : undefined}
       data-superheavy={element.superheavy ? 'true' : undefined}
       data-sonuk={dimmed ? 'true' : undefined}
       data-tahmini={isEstimated ? 'true' : undefined}
