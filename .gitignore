@@ -1,6 +1,7 @@
 # Bağımlılıklar ve derleme çıktıları
 node_modules/
 dist/
+dist-pages/
 dist-ssr/
 *.local
 *.tsbuildinfo

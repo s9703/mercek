@@ -9,6 +9,7 @@ import { madelungAnomalies } from '../lenses/tower.ts'
 import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
 import { LensMiniSchematic, NeighborDiagram, ProjectionDiagram, TowerSectionDiagram } from './AboutDiagrams.tsx'
 import styles from './AboutPage.module.css'
+import { pathFor } from '../lib/route.ts'
 
 const ANOMALY_COUNT = madelungAnomalies().size
 const SOURCE_COUNT = (rawSources as readonly unknown[]).length
@@ -24,7 +25,7 @@ interface AboutPageProps {
 /**
  * Hakkında sayfası (/hakkinda).
  * Mercek tasarım dilinde (DESIGN.md) asimetrik iki sütunlu editoryal monografi:
- * geliştirme amacı, bilimsel özgünlük ayrımı, dört mercek dizini ve veri dürüstlüğü ilkeleri.
+ * geliştirme amacı, bilimsel özgünlük ayrımı, beş mercek dizini ve veri dürüstlüğü ilkeleri.
  */
 export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMethod }: AboutPageProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null)
@@ -50,7 +51,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
             {tr.about.backToStage}
           </button>
           <a
-            href="/yontem"
+            href={pathFor('method')}
             className={styles.navLink}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -209,7 +210,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
               {tr.about.backToStage}
             </button>
             <a
-              href="/yontem"
+              href={pathFor('method')}
               className={styles.navLink}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

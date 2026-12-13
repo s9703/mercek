@@ -3,6 +3,7 @@ import { RELATIVITY_CARDS_BY_Z, type ElementRecord, type RelativityClaim } from 
 import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 const KELVIN_OFFSET = 273.15
 const NEVER_MEASURED_Z = new Set([112, 118])
@@ -61,7 +62,7 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
             <p className={styles.relativitySource}>
               {onOpenSource ? (
                 <a
-                  href={`/yontem#kaynak-${card.source_id}`}
+                  href={sourceHref(card.source_id)}
                   title={src.title}
                   onClick={(e) => {
                     e.preventDefault()

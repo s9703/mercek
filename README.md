@@ -43,13 +43,26 @@ npm run test:e2e   # Playwright uçtan uca ve akıcılık testleri
 npm run test:data  # Python veri hattı pytest doğrulamaları (pipeline/)
 ```
 
-Aynı denetimler her push'ta GitHub Actions ile çalışır (`.github/workflows/ci.yml`).
+Aynı denetimler ana dala her push'ta, çekme isteklerinde ve elle başlatılınca GitHub Actions ile çalışır (`.github/workflows/ci.yml`).
+
+Alt yolda yayın denemesi (site `/mercek/` tabanıyla derlenir ve GitHub Pages gibi davranan yerel sunucuda açılır):
+
+```bash
+npm run build:pages   # dist-pages/ (taban yolu /mercek/)
+npm run test:pages    # Playwright: sayfalar, derin bağlantılar, 404 yönlendirmesi, fontlar
+```
 
 Veri JSON'larını (`src/data/*.json`) sıfırdan yeniden üretmek için:
 
 ```bash
 npm run data
 ```
+
+## Yayın
+
+Site statiktir ve GitHub Pages proje sitesi olarak yayınlanır: `https://s9703.github.io/mercek/`. Bütün yollar derlemenin taban yolundan türetilir (`src/lib/route.ts`); bilinmeyen yollarda derlemenin ürettiği `404.html` istenen adresi saklayıp siteye döner ve uygulama adresi geri yükler.
+
+Yayın, sürüm etiketiyle (`git tag v1.0 && git push origin v1.0`) ya da Actions sekmesinden elle başlatılan **Yayın** iş akışıyla (`.github/workflows/yayin.yml`) yapılır. Ön koşul: depo ayarlarında **Settings → Pages → Source: GitHub Actions**.
 
 ## Belgeler
 

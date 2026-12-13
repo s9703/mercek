@@ -36,6 +36,7 @@ jobs:
       - run: npm run check:slop
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=e2e --trace off
+      - run: npx playwright test -c playwright.pages.config.ts --trace off
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

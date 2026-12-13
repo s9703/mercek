@@ -44,6 +44,7 @@ import {
   type PropertyId,
   metricCaptionName,
 } from './lib/data.ts'
+import { pageFromPath, pathFor, sourceHref, sourceIdFromHash, type AppPage } from './lib/route.ts'
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
 import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
@@ -74,12 +75,7 @@ const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
 const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
 const LazyAboutPage = lazy(() => import('./pages/AboutPage.tsx'))
 
-const METHOD_PATH = '/yontem'
-const ABOUT_PATH = '/hakkinda'
-const SOURCE_HASH_PREFIX = '#kaynak-'
 const REDIRECT_KEY = 'mercek:redirect'
-
-type AppPage = 'stage' | 'method' | 'about'
 
 function readRoute(): { page: AppPage; sourceId: string | null } {
   if (typeof window === 'undefined') return { page: 'stage', sourceId: null }
@@ -94,12 +90,8 @@ function readRoute(): { page: AppPage; sourceId: string | null } {
   } catch {
     // Depolama erişimi kısıtlı ortamlarda sessizce geçilir.
   }
-  const pathname = window.location.pathname.replace(/\/+$/, '')
-  if (pathname === ABOUT_PATH) return { page: 'about', sourceId: null }
-  const isMethod = pathname === METHOD_PATH
-  const hash = window.location.hash
-  const sourceId = isMethod && hash.startsWith(SOURCE_HASH_PREFIX) ? decodeURIComponent(hash.slice(SOURCE_HASH_PREFIX.length)) : null
-  return { page: isMethod ? 'method' : 'stage', sourceId }
+  const page = pageFromPath(window.location.pathname)
+  return { page, sourceId: page === 'method' ? sourceIdFromHash(window.location.hash) : null }
 }
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
@@ -282,20 +274,19 @@ export function App() {
   }, [route.page])
 
   const openMethod = useCallback((sourceId?: string) => {
-    const hash = sourceId ? `${SOURCE_HASH_PREFIX}${encodeURIComponent(sourceId)}` : ''
-    window.history.pushState(null, '', `${METHOD_PATH}${hash}`)
+    window.history.pushState(null, '', sourceId ? sourceHref(sourceId) : pathFor('method'))
     setRoute({ page: 'method', sourceId: sourceId ?? null })
     setAnnouncement(tr.announce.methodOpened)
   }, [])
 
   const openAbout = useCallback(() => {
-    window.history.pushState(null, '', ABOUT_PATH)
+    window.history.pushState(null, '', pathFor('about'))
     setRoute({ page: 'about', sourceId: null })
     setAnnouncement(tr.announce.aboutOpened)
   }, [])
 
   const closeSubpage = useCallback(() => {
-    window.history.pushState(null, '', '/')
+    window.history.pushState(null, '', pathFor('stage'))
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(tr.announce.stageOpened)
   }, [])
@@ -303,7 +294,7 @@ export function App() {
   const openLensFromAbout = useCallback((next: LensId) => {
     setLens(next)
     setTowerBlockFocus(null)
-    window.history.pushState(null, '', '/')
+    window.history.pushState(null, '', pathFor('stage'))
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
@@ -1236,7 +1227,7 @@ export function App() {
           leading={
             <>
               <a
-                href={ABOUT_PATH}
+                href={pathFor('about')}
                 className={searchStyles.utilBtn}
                 aria-label={tr.controls.aboutAria}
                 onClick={(event) => {
@@ -1248,7 +1239,7 @@ export function App() {
                 {tr.controls.aboutLink}
               </a>
               <a
-                href={METHOD_PATH}
+                href={pathFor('method')}
                 className={searchStyles.utilBtn}
                 aria-label={tr.controls.methodAria}
                 onClick={(event) => {

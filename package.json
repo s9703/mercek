@@ -1,12 +1,14 @@
 {
   "name": "mercek",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "build:pages": "tsc -b && vite build --base=/mercek/ --outDir dist-pages --emptyOutDir",
+    "test:pages": "playwright test -c playwright.pages.config.ts",
     "test": "vitest run",
     "test:e2e": "playwright test --project=e2e --project=perf",
     "shots": "playwright test --project=shots",

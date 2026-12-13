@@ -3,6 +3,7 @@ import { DIAGONAL_BY_Z, ELEMENTS_BY_Z, type DiagonalMetric, type ElementRecord }
 import { formatNumber, formatQuantity } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 const CHARGE_SUP: Readonly<Record<number, string>> = {
   1: '⁺',
@@ -101,7 +102,7 @@ export function DiagonalSection({ element, onSelect, onOpenSource }: DiagonalSec
         <span>{tr.inspector.diagonalSourcePrefix}</span>
         {onOpenSource ? (
           <a
-            href={`/yontem#kaynak-${pair.source_id}`}
+            href={sourceHref(pair.source_id)}
             title={textSrc.title}
             onClick={(e) => {
               e.preventDefault()
@@ -116,7 +117,7 @@ export function DiagonalSection({ element, onSelect, onOpenSource }: DiagonalSec
         <span>({pair.locator})</span>
         {onOpenSource ? (
           <a
-            href="/yontem#kaynak-mendeleev"
+            href={sourceHref('mendeleev')}
             title={numSrc.title}
             onClick={(e) => {
               e.preventDefault()

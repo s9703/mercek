@@ -276,3 +276,5 @@ Bir görev ancak şu koşulların hepsi sağlanınca bitmiş sayılır:
 | `npm run data` | Veri hattını çalıştırır ve `src/data/` dosyalarını üretir |
 | `npm run test:data` | pytest veri testleri |
 | `npm run check:slop` | `npx impeccable detect src/` |
+| `npm run build:pages` | `/mercek/` taban yoluyla derleme (`dist-pages/`, GitHub Pages) |
+| `npm run test:pages` | Alt yolda yayın denemesi (Playwright, Pages benzeri yerel sunucu) |

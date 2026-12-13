@@ -12,7 +12,7 @@ const SYMBOLS = {
 } as const
 
 /**
- * Şekil 1: Tek bir 118 elementlik periyodik sistemin dört farklı merceğe izdüşümü.
+ * Şekil 1: Tek bir 118 elementlik periyodik sistemin beş farklı merceğe izdüşümü.
  * Tamamen tokens.css değişkenleriyle çizilir; dekoratif değil, yapısal bir şemadır.
  */
 export function ProjectionDiagram() {

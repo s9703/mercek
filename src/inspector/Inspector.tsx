@@ -20,6 +20,7 @@ import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx
 import { IsotopeStrip } from './IsotopeStrip.tsx'
 import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
@@ -426,7 +427,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     const src = sourceInfo(sourceId)
     return onOpenSource ? (
       <a
-        href={`/yontem#kaynak-${sourceId}`}
+        href={sourceHref(sourceId)}
         title={src.title}
         onClick={(e) => {
           e.preventDefault()

@@ -4,6 +4,7 @@ import type { ElementRecord, IsotopeRecord } from '../lib/data.ts'
 import { NBSP, formatNumber, formatPercent, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 const ISOTOPES_BY_Z: ReadonlyMap<number, IsotopeRecord> = new Map(
   (rawIsotopes as unknown as readonly IsotopeRecord[]).map((r) => [r.z, r]),
@@ -61,7 +62,7 @@ export function IsotopeStrip({ element, onOpenSource }: IsotopeStripProps) {
     if (onOpenSource) {
       return (
         <a
-          href={`/yontem#kaynak-${sourceId}`}
+          href={sourceHref(sourceId)}
           title={src.title}
           onClick={(e) => {
             e.preventDefault()
