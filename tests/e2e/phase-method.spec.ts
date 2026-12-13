@@ -44,12 +44,22 @@ test.describe('faz katmanı, yöntem sayfası, kısayollar ve dar ekran', () => 
     await expect(dialog).toHaveCount(0)
   })
 
-  test('1280x720 dar ekranda inceleme paneli sahnenin üstüne biner (rightInset = 0)', async ({ page }) => {
+  test('1280x720: panel açıkken sahne kalan genişliğe sığar, hiçbir kutu panelin altında kalmaz', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 })
-    await page.goto('/?mercek=klasik')
-    await page.locator('button[data-z="26"]').click()
-    await expect(page.locator('[data-inceleme]')).toBeVisible()
-    const inset = await page.locator('main').evaluate((el) => getComputedStyle(el).getPropertyValue('--cekmece-payi').trim())
-    expect(inset).toBe('0px')
+    for (const url of ['/?mercek=klasik', '/?bakis=egik', '/?bakis=yandan']) {
+      await page.goto(url)
+      await page.locator('button[data-z="26"]').click()
+      const drawer = page.locator('[data-inceleme]')
+      await expect(drawer).toBeVisible()
+      const inset = await page.locator('main').evaluate((el) => getComputedStyle(el).getPropertyValue('--cekmece-payi').trim())
+      expect(inset).toBe('380px')
+      // Yeniden sığdırma yayı bitsin.
+      await page.waitForTimeout(900)
+      const drawerLeft = (await drawer.boundingBox())!.x
+      const rightmost = await page.evaluate(() =>
+        Math.max(...[...document.querySelectorAll('button[data-z]')].map((b) => b.getBoundingClientRect().right)),
+      )
+      expect(rightmost).toBeLessThan(drawerLeft)
+    }
   })
 })

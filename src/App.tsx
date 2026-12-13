@@ -324,9 +324,10 @@ export function App() {
     return () => window.removeEventListener('resize', read)
   }, [])
   const isMobile = viewportWidth <= MOBILE_BREAKPOINT
-  const overlayDrawer = viewportWidth <= 1320
   const compactTower = viewportWidth <= 1100
-  const rightInset = !isMobile && selectedZ !== null && !overlayDrawer ? drawerWidth : 0
+  // Masaüstünde çekmece sahneyi her genişlikte daraltır: sahne kalan alana yeniden sığdırılır,
+  // hiçbir kutu panelin altında kalmaz (kullanıcı kararı, 2026-12-13; DESIGN.md §6.3).
+  const rightInset = !isMobile && selectedZ !== null ? drawerWidth : 0
 
   useEffect(() => {
     if (lens !== 'similarity' || similarityReady) return
