@@ -11,7 +11,7 @@ test.describe('inceleme paneli', () => {
     await expect(panel).toBeVisible()
     await expect(panel.getByRole('heading', { level: 2, name: 'Demir' })).toBeFocused()
     await expect(panel.getByText('26. element')).toBeVisible()
-    await expect(panel.locator('[data-ozellik="density"]')).toHaveText('7,87 g/cm³')
+    await expect(panel.locator('[data-ozellik="density"]')).toHaveText('7,874 g/cm³')
 
     await page.keyboard.press('Escape')
     await expect(panel).toHaveCount(0)

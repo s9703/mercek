@@ -18,7 +18,8 @@ test('renk katmanı: blok ve özellik kipleri, veri yok ve lejant', async ({ pag
   await expect(panel.getByText('25 eV')).toBeVisible()
 
   await panel.getByRole('combobox', { name: 'Renklendirilen özellik' }).selectOption('melting_point')
-  await expect(panel.getByText(/°C/).first()).toBeVisible()
+  // Tek teknik standart (Derinlik modu kaldırıldı): sıcaklık ölçeği kelvin
+  await expect(panel.getByText(/^[\d.]+\s?K$/).first()).toBeVisible()
   await panel.getByRole('button', { name: 'Logaritmik' }).click()
   await expect(panel.getByText('(logaritmik)')).toBeVisible()
 
