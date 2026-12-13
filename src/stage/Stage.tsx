@@ -13,7 +13,7 @@ import type { ColorMode } from '../lib/palette.ts'
 import { SPRING_DONE, criticalSpringProgress, lerp } from '../lib/spring.ts'
 import { ElementTile } from './ElementTile.tsx'
 import { fitToViewport, projectPoint, projectedBounds, type Camera, type WorldPoint } from './projection.ts'
-import { isArrowKey, screenNeighbor, type Guide, type SceneSpec } from './scene.ts'
+import { isArrowKey, screenNeighbor, type Guide, type NeighborLink, type SceneSpec } from './scene.ts'
 import styles from './Stage.module.css'
 
 interface StageProps {
@@ -34,6 +34,8 @@ interface StageProps {
   undiscoveredIds: ReadonlySet<number> | null
   tileNotes: ReadonlyMap<number, string> | null
   dashedIds: ReadonlySet<number> | null
+  /** Seçili elementten komşularına çizilecek çizgiler (kalıcı / yeni / kopan) */
+  neighborLinks: readonly NeighborLink[] | null
   onSelect: (z: number) => void
   onFocusZ: (z: number) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
@@ -190,6 +192,7 @@ export function Stage({
   undiscoveredIds,
   tileNotes,
   dashedIds,
+  neighborLinks,
   onSelect,
   onFocusZ,
   onUserRotate,
@@ -201,6 +204,8 @@ export function Stage({
   const guideGroupRef = useRef<SVGGElement | null>(null)
   const sceneRef = useRef<SceneSpec>(scene)
   const selectedRef = useRef<number | null>(selectedZ)
+  const linkRefs = useRef(new Map<number, SVGLineElement | null>())
+  const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
   const dragRef = useRef<{
     x: number
     y: number
@@ -294,6 +299,19 @@ export function Stage({
       const order = String(10000 - Math.round(q.depth * 20) + front)
       if (el.style.zIndex !== order) el.style.zIndex = order
       s.screen.set(z, { x: q.x, y: q.y })
+    }
+
+    // Komşuluk çizgileri kutu merkezlerine bağlıdır; geçiş boyunca elementlerle birlikte gider.
+    const sel = selectedRef.current
+    const from = sel === null ? undefined : s.screen.get(sel)
+    for (const link of linksRef.current ?? []) {
+      const node = linkRefs.current.get(link.z)
+      const to = s.screen.get(link.z)
+      if (!node || !from || !to) continue
+      node.setAttribute('x1', from.x.toFixed(1))
+      node.setAttribute('y1', from.y.toFixed(1))
+      node.setAttribute('x2', to.x.toFixed(1))
+      node.setAttribute('y2', to.y.toFixed(1))
     }
 
     if (guideGroupRef.current) guideGroupRef.current.style.opacity = s.guideAlpha.toFixed(3)
@@ -455,8 +473,9 @@ export function Stage({
   // Sıkışık düzen, odak veya seçim değişince konumları ve derinlik sırasını yeniden yaz.
   useLayoutEffect(() => {
     selectedRef.current = selectedZ
+    linksRef.current = neighborLinks
     renderFrame()
-  }, [compact, depth, focusedZ, selectedZ, renderFrame])
+  }, [compact, depth, focusedZ, selectedZ, neighborLinks, renderFrame])
 
   const handleTileKeyDown = useCallback(
     (z: number, event: KeyboardEvent<HTMLButtonElement>) => {
@@ -633,6 +652,21 @@ export function Stage({
             />
           ))}
         </g>
+        {neighborLinks && neighborLinks.length > 0 && (
+          <g className={styles.neighbors} data-komsuluk="">
+            {neighborLinks.map((link) => (
+              <line
+                key={link.z}
+                ref={(node) => {
+                  linkRefs.current.set(link.z, node)
+                }}
+                className={LINK_CLASS[link.state]}
+                data-komsu-z={link.z}
+                data-komsu-durum={link.state}
+              />
+            ))}
+          </g>
+        )}
       </svg>
 
       <div ref={layerRef} className={styles.tilesLayer}>
@@ -669,6 +703,13 @@ const TEXT_CLASS = {
   series: styles.seriesLabel,
   blockLabel: styles.blockLabel,
   placeholderText: styles.placeholderText,
+} as const
+
+const LINK_CLASS = {
+  plain: styles.linkKept,
+  kept: styles.linkKept,
+  added: styles.linkAdded,
+  lost: styles.linkLost,
 } as const
 
 const SHAPE_CLASS = {

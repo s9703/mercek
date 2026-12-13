@@ -30,6 +30,13 @@
   /* Opaklık ve hareket (DESIGN.md §6.1, §7) */
   --opaklik-sonuk: 0.34;
   --opaklik-duzlem: 0.92;
+
+  /* Komşuluk çizgileri (DESIGN.md §6.6) */
+  --komsu-kalin: 2px;
+  --komsu-ince: 1.5px;
+  --komsu-kesik: 6 4;
+  --komsu-nokta: 0.5 5;
+  --opaklik-kopan: 0.75;
   --hareket-durum: 120ms;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }

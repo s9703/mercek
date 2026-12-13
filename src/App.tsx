@@ -25,6 +25,8 @@ import { Stage } from './stage/Stage.tsx'
 import { getPropertyScene } from './lenses/property.ts'
 import { getSimilarityScene, similarityNotes, type VectorSet } from './lenses/similarity.ts'
 import { PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
+import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
+import { useNeighbors } from './inspector/useNeighbors.ts'
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic'
 
@@ -151,6 +153,23 @@ export function App() {
         : lens === 'similarity'
           ? similarityScene
           : classicScene
+  const neighborSpec: NeighborSpec =
+    lens === 'tower'
+      ? { kind: 'grid', layout: 'janet' }
+      : lens === 'classic'
+        ? { kind: 'grid', layout: classicLayout(columns, group3) }
+        : lens === 'similarity'
+          ? { kind: 'similarity', vectors }
+          : {
+              kind: 'property',
+              x: axisX,
+              y: axisY,
+              xLog: axisXLog && logOk(axisX),
+              yLog: axisYLog && logOk(axisY),
+              showEstimates,
+            }
+  const neighbors = useNeighbors(neighborSpec, selectedZ)
+
   const tileNotes =
     depth !== 'technical' ? null : lens === 'property' ? propertyScene.notes : lens === 'similarity' ? similarityNotes(vectors) : null
 
@@ -359,6 +378,7 @@ export function App() {
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
+        neighborLinks={neighbors?.links ?? null}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
         matchedIds={searchResult ? searchResult.matchedIds : null}

@@ -28,6 +28,15 @@ export interface GuideText {
 
 export type Guide = GuideShape | GuideText
 
+/**
+ * Seçili elementten bir komşuya çizgi (docs/plan/ASAMA-5.md M2). Durum çizgi biçimiyle ayrılır:
+ * plain (karşılaştırılacak önceki mercek yok) ve kept düz, added kesikli, lost noktalı.
+ */
+export interface NeighborLink {
+  z: number
+  state: 'plain' | 'kept' | 'added' | 'lost'
+}
+
 export interface SceneSpec {
   /** Kimlik değişince geçiş başlar (aynı kimlik = aynı hedef). */
   id: string

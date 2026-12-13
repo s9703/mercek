@@ -199,6 +199,19 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 - Eksen etiketleri birimleriyle birlikte yazılır.
 - "Veri yok" şeridi kesikli bir çizgiyle ayrılır. Teknik modda, üzerine gelince nedeni gösterir (ölçülmemiş / tanımsız / bilinmiyor).
 
+### 6.6 Komşuluk çizgileri
+
+- Seçili elementten komşularına, kutuların altındaki SVG katmanında, kutu merkezleri arasında düz çizgiler. Uçlar her karede yazılır; geçiş boyunca çizgi elementlere bağlı kalır.
+- Durum **renkle değil çizgi biçimiyle** ayrılır (renk yalnızca veriyi kodlar; çizgiler nötr metin tonundadır):
+
+| Durum | Görünüm | Token |
+|---|---|---|
+| Komşu (karşılaştırma yok) ve kalıcı | Düz, 2 px, `--metin` | `--komsu-kalin` |
+| Yeni | Kesikli (6 / 4), 1,5 px, `--metin` | `--komsu-ince`, `--komsu-kesik` |
+| Kopan | Noktalı (yuvarlak uçlu), 1,5 px, `--metin-ikincil`, opaklık 0,75 | `--komsu-nokta`, `--opaklik-kopan` |
+
+- Kopan komşunun çizgisi onun yeni yerine kadar çizilir: ne kadar uzaklaştığı görünür. Komşu bitişikse çizgi kutuların altında kalır ve görünmeyebilir; durumu panelde yazıyla da verilir.
+
 ## 7. Hareket
 
 | Token | Değer | Kullanım |

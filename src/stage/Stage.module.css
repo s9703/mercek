@@ -92,3 +92,28 @@
   stroke: var(--cizgi);
   stroke-width: 1;
 }
+
+/* Komşuluk çizgileri (DESIGN.md §6.6): durum renkle değil çizgi biçimiyle ayrılır. */
+.neighbors line {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.linkKept {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-kalin);
+}
+
+.linkAdded {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-kesik);
+}
+
+.linkLost {
+  stroke: var(--metin-ikincil);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-nokta);
+  opacity: var(--opaklik-kopan);
+}
