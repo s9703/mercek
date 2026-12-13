@@ -5,6 +5,7 @@ import {
   ELEMENTS_BY_Z,
   accessibleElementName,
   formatPropertyShort,
+  formatTileValue,
 } from '../../src/lib/data.ts'
 import { NBSP } from '../../src/lib/tr.ts'
 import { searchElements } from '../../src/lib/search.ts'
@@ -65,6 +66,15 @@ describe('erişilebilir element adları', () => {
   it('çok küçük pozitif değerleri sıfıra yuvarlamadan bilimsel gösterimle biçimler', () => {
     const h = ELEMENTS_BY_Z.get(1)!
     expect(formatPropertyShort(h.properties.density)).toBe(`8,99${NBSP}×${NBSP}10⁻⁵${NBSP}g/cm³`)
+  })
+
+  it('kutudaki değer birimsiz ve kutuya göre yuvarlanmış yazılır (DESIGN.md §6.1)', () => {
+    const el = (z: number) => ELEMENTS_BY_Z.get(z)!
+    expect(formatTileValue(el(1).properties.ionization_energy_1)).toBe('13,6')
+    expect(formatTileValue(el(1).properties.density)).toBe('<0,01')
+    expect(formatTileValue(el(44).properties.melting_point)).toBe('2.606')
+    expect(formatTileValue(el(3).properties.en_pauling)).toBe('0,98')
+    expect(formatTileValue(el(118).properties.en_pauling)).toBe('—')
   })
 })
 

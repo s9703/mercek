@@ -4,7 +4,7 @@
   left: 0;
   width: var(--kutu-genislik);
   height: var(--kutu-yukseklik);
-  padding: var(--bosluk-1) 3px;
+  padding: var(--bosluk-1) 2px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -170,7 +170,8 @@
   font-size: var(--yazi-2xs);
   font-weight: 500;
   color: var(--metin-ikincil);
-  font-variant-numeric: tabular-nums;
+  /* Kutuda sayılar kutular arasında hizalanmaz; orantılı rakamlar dar kutuda değerin sığmasını sağlar. */
+  font-variant-numeric: proportional-nums;
   text-align: left;
 }
 
@@ -178,7 +179,7 @@
   font-size: var(--yazi-2xs);
   font-weight: 500;
   color: var(--metin-ikincil);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;

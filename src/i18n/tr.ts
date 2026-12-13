@@ -67,6 +67,8 @@ export const tr = {
     superheavy: 'süper ağır elementler',
     superheavyNote: 'süper ağır element, kategori gruptan çıkarım',
     noDataDash: '—',
+    /** Kutuda çok küçük değer: "<0,01" */
+    lessThan: '<',
   },
   lenses: {
     groupLabel: 'Mercek seçimi',

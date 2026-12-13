@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
-import type { PropertyId } from '../lib/data.ts'
-import { trSentence } from '../lib/tr.ts'
+import { metricCaptionName, type PropertyId } from '../lib/data.ts'
 import styles from './LensCaption.module.css'
 
 /**
@@ -63,7 +62,7 @@ export function LensCaption({
       {lens === 'lines' && <p className={styles.line}>{lines3d ? tr.lines.caption3d : tr.lines.caption2d}</p>}
       {(lens === 'tower' || lens === 'classic' || lens === 'lines') && (
         <p className={styles.line}>
-          {tr.layers.metricValuePrefix} {trSentence(tr.properties[metric])}
+          {tr.layers.metricValuePrefix} {metricCaptionName(metric)}
         </p>
       )}
       {hint ? <p className={styles.line}>{hint}</p> : null}

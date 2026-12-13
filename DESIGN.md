@@ -163,7 +163,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | Derinlik | İçerik |
 |---|---|
 | Öğrenci | Atom numarası, sembol, ad |
-| Teknik | Atom numarası, sembol, ad, seçili katmanın değeri (birimli) |
+| Teknik | Atom numarası, sembol, ad, seçili katmanın değeri (kutuda birimsiz; birim açıklama satırında, aşağıya bakın) |
 
 | Durum | Görünüm |
 |---|---|
@@ -177,6 +177,8 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | Görelilik kartı var | Görelilik katmanı açıkken sağ üst köşede küçük, renksiz geometrik köşe işareti (`--metin`) |
 
 Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli durumlarda (sönük, veri yok, henüz keşfedilmemiş) gölge yoktur, çünkü gölge içi boş bir çerçeveyi dolu gösterirdi.
+
+**Kutudaki değer (2026-12-13):** Kutunun üst satırında atom numarası solda, gösterilen değer sağdadır. Değer kutuda **birimsiz** ve kutuya göre yuvarlanmış yazılır: 100 ve üstü tam sayı, 10 ve üstü bir ondalık, daha küçükler en çok iki ondalık; 0,01'den küçük pozitif değerler (gazların yoğunluğu) "<0,01". Birim sahne açıklamasında her zaman görünür ("Gösterilen değer: Birinci iyonlaşma enerjisi (eV)") ve renk ölçeğinde yazılıdır; tam değer, birimi ve durumu ipucunda ve inceleme panelinde durur. Kutuda sayılar orantılı rakamla yazılır (kutular arasında hizalama yoktur); yatay iç pay 2 px'tir. Gerekçe: 1280×720'de birimli değer 11 özelliğin 9'unda kutuya sığmıyor, kesilip atom numarasıyla birleşiyordu (118 kutunun 106'sına kadar).
 
 **Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 

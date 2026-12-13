@@ -4,7 +4,7 @@ import rawLayouts from '../data/layouts.json'
 import rawProperties from '../data/properties.json'
 import rawRelativityCards from '../data/relativity_cards.json'
 import { tr } from '../i18n/tr.ts'
-import { NBSP, formatNumber, formatQuantity, formatScientific } from './tr.ts'
+import { NBSP, formatNumber, formatQuantity, formatScientific, trSentence } from './tr.ts'
 
 export type CategoryCode = keyof typeof tr.categories
 export type PropertyId = keyof typeof tr.properties
@@ -183,6 +183,18 @@ export const ELEMENTS = rawElements as unknown as readonly ElementRecord[]
 export const ELEMENTS_BY_Z: ReadonlyMap<number, ElementRecord> = new Map(ELEMENTS.map((e) => [e.z, e]))
 export const LAYOUTS = rawLayouts as unknown as Record<string, LayoutData>
 export const PROPERTIES = rawProperties as unknown as readonly PropertyMeta[]
+
+/** Özelliğin birimi (birimsiz büyüklüklerde null). */
+export function propertyUnit(id: PropertyId): string | null {
+  return PROPERTIES.find((p) => p.id === id)?.unit ?? null
+}
+
+/** Sahne açıklamasındaki gösterilen değer satırı: "Birinci iyonlaşma enerjisi (eV)". */
+export function metricCaptionName(id: PropertyId): string {
+  const unit = propertyUnit(id)
+  const name = trSentence(tr.properties[id])
+  return unit ? `${name} (${unit})` : name
+}
 export const RELATIVITY_CARDS = rawRelativityCards as unknown as readonly RelativityCard[]
 export const RELATIVITY_CARDS_BY_Z: ReadonlyMap<number, readonly RelativityCard[]> = (() => {
   const m = new Map<number, RelativityCard[]>()
@@ -221,6 +233,24 @@ export function formatPropertyShort(val: ScientificValue): string {
   }
   const opts: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }
   return val.unit ? formatQuantity(val.value, val.unit, opts) : formatNumber(val.value, opts)
+}
+
+/**
+ * Kutunun içinde gösterilen kısa değer (DESIGN.md §6.1): birimsiz ve kutuya sığacak kadar yuvarlanmış.
+ * Birim sahne açıklamasında ("Gösterilen değer: … (eV)") ve renk ölçeğinde, tam değer ipucunda ve
+ * inceleme panelinde durur. 100 ve üstü tam sayı, 10 ve üstü bir, daha küçükler iki ondalıkla;
+ * 0,01'den küçük pozitif değerler (gazların yoğunluğu) "<0,01" olarak yazılır.
+ */
+export function formatTileValue(val: ScientificValue): string {
+  if (val.status === 'absent' || val.value === null) {
+    return tr.element.noDataDash
+  }
+  const abs = Math.abs(val.value)
+  if (abs > 0 && abs < 0.01) {
+    return `${tr.element.lessThan}${formatNumber(0.01)}`
+  }
+  const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2
+  return formatNumber(val.value, { maximumFractionDigits: digits })
 }
 
 /** Veri yok nedenini Türkçe döndürür (Teknik mod ipucu için). */

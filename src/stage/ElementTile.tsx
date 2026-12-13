@@ -3,6 +3,7 @@ import {
   absentReasonLabel,
   accessibleElementName,
   formatPropertyShort,
+  formatTileValue,
   type ElementRecord,
   type PropertyId,
 } from '../lib/data.ts'
@@ -85,6 +86,8 @@ export const ElementTile = memo(
     const isEstimated = propValue.status === 'estimated'
     const isAbsent = propValue.status === 'absent'
     const metricText = formatPropertyShort(propValue)
+    // Kutuda birimsiz kısa değer; birim sahne açıklamasında, tam değer ipucunda (DESIGN.md §6.1).
+    const tileText = formatTileValue(propValue)
 
     const baseTooltip = `${element.name_tr} (${tr.properties[metricProperty]}: ${
       isAbsent ? absentReasonLabel(propValue) : metricText
@@ -156,7 +159,7 @@ export const ElementTile = memo(
       >
         <span className={styles.topRow}>
           <span className={styles.z}>{element.z}</span>
-          {!compact && !mini && <span className={styles.metric}>{metricText}</span>}
+          {!compact && !mini && <span className={styles.metric}>{tileText}</span>}
         </span>
         <span className={marked ? `${styles.symbol} ${styles.marked}` : styles.symbol} translate="no">
           {element.symbol}
@@ -166,7 +169,7 @@ export const ElementTile = memo(
             <span className={styles.miniName}>{element.name_tr}</span>
           ) : null
         ) : compact ? (
-          <span className={styles.compactMetric}>{metricText}</span>
+          <span className={styles.compactMetric}>{tileText}</span>
         ) : (
           <span className={styles.name}>{element.name_tr}</span>
         )}

@@ -42,6 +42,7 @@ import {
   type ClassicColumns,
   type Group3Option,
   type PropertyId,
+  metricCaptionName,
 } from './lib/data.ts'
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
@@ -1037,7 +1038,7 @@ export function App() {
             ? lines3d
               ? tr.lines.caption3d
               : tr.lines.caption2d
-            : `${tr.layers.metricValuePrefix} ${trSentence(tr.properties[metricProperty])}`
+            : `${tr.layers.metricValuePrefix} ${metricCaptionName(metricProperty)}`
 
   const layersActive =
     colorMode !== 'category' ||
