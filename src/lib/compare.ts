@@ -19,8 +19,6 @@ export const COMPARE_PROPERTIES: readonly PropertyId[] = [
   'density',
 ]
 
-export type BondTendency = 'metallic' | 'ionic' | 'covalent' | 'polarCovalent' | 'metalloidTransition'
-
 export interface CompareRow {
   id: PropertyId
   valA: ScientificValue
@@ -43,7 +41,6 @@ export interface BondTriangleResult {
   available: boolean
   mean: number | null
   diff: number | null
-  tendency: BondTendency | null
   /** Üçgen çiziminin köşe sınırları (en düşük ve en yüksek ölçülen Pauling EN'den türetilir) */
   minEn: number
   maxEn: number
@@ -62,13 +59,11 @@ export interface ElementComparison {
   triangle: BondTriangleResult
 }
 
-function classifyBondTendency(mean: number, diff: number): BondTendency {
-  if (diff >= 1.7) return 'ionic'
-  if (mean <= 1.85 && diff < 0.5) return 'metallic'
-  if (mean >= 2.2 && diff < 0.5) return 'covalent'
-  if (mean < 2.2 && diff < 0.8) return 'metalloidTransition'
-  return 'polarCovalent'
-}
+/*
+ * Bölge sınırı (ör. "|Δχ| ≥ 1,7 ise iyonik") kasıtlı olarak hesaplanmaz: Van Arkel–Ketelaar
+ * üçgeninde sınırlar yazara ve ölçeğe göre değişir (Pauling için 1,5–2,0 arası önerilir) ve
+ * kaynağı doğrulanmış tek bir eşik yoktur (AGENTS.md §2.1). Yalnızca konum gösterilir.
+ */
 
 function pairTriangleCoords(z1: number, z2: number): { mean: number; diff: number } | null {
   const e1 = ELEMENTS_BY_Z.get(z1)
@@ -90,8 +85,9 @@ const REFERENCE_PAIRS: readonly { id: string; z1: number; z2: number; diatomic?:
 function computeReferencePoints(): { minEn: number; maxEn: number; references: TriangleReference[] } {
   const cs = ELEMENTS_BY_Z.get(55)
   const f = ELEMENTS_BY_Z.get(9)
-  const minEn = usable(cs!.properties.en_pauling, false, false) ?? 0.79
-  const maxEn = usable(f!.properties.en_pauling, false, false) ?? 3.98
+  const minEn = cs ? usable(cs.properties.en_pauling, false, false) : null
+  const maxEn = f ? usable(f.properties.en_pauling, false, false) : null
+  if (minEn === null || maxEn === null) throw new Error('Üçgen köşeleri için Cs ve F Pauling değerleri gerekli')
 
   const references: TriangleReference[] = []
   for (const ref of REFERENCE_PAIRS) {
@@ -145,7 +141,6 @@ export function compareElements(
             available: true,
             mean,
             diff,
-            tendency: classifyBondTendency(mean, diff),
             minEn: TRIANGLE_BASE.minEn,
             maxEn: TRIANGLE_BASE.maxEn,
             references: TRIANGLE_BASE.references,
@@ -155,7 +150,6 @@ export function compareElements(
           available: false,
           mean: null,
           diff: null,
-          tendency: null,
           minEn: TRIANGLE_BASE.minEn,
           maxEn: TRIANGLE_BASE.maxEn,
           references: TRIANGLE_BASE.references,

@@ -142,7 +142,7 @@ function BondTriangle({ comparison }: { comparison: ElementComparison }) {
         ) : null}
       </svg>
 
-      {triangle.available && triangle.mean !== null && triangle.diff !== null && triangle.tendency ? (
+      {triangle.available && triangle.mean !== null && triangle.diff !== null ? (
         <dl className={inspectorStyles.list}>
           <div className={inspectorStyles.row}>
             <dt>{tr.compare.triangleMeanLabel}</dt>
@@ -151,10 +151,6 @@ function BondTriangle({ comparison }: { comparison: ElementComparison }) {
           <div className={inspectorStyles.row}>
             <dt>{tr.compare.triangleDiffLabel}</dt>
             <dd data-bag-fark="">{formatNumber(triangle.diff, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</dd>
-          </div>
-          <div className={inspectorStyles.row}>
-            <dt>{tr.compare.triangleTendencyLabel}</dt>
-            <dd data-bag-egilim="">{tr.compare.tendencies[triangle.tendency]}</dd>
           </div>
         </dl>
       ) : (

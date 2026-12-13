@@ -209,18 +209,10 @@ export const tr = {
     triangleIonic: 'İyonik',
     triangleMeanLabel: 'Ortalama (χ̄)',
     triangleDiffLabel: 'Fark (|Δχ|)',
-    triangleTendencyLabel: 'Baskın bağ eğilimi',
     triangleUnavailable:
       'En az bir elementin Pauling elektronegatifliği tanımsız veya eksik olduğu için bağ üçgeni konumu hesaplanamaz.',
     triangleScaleNote:
-      'Pauling ölçeğine (en_pauling) dayanan yaklaşımdır; Allen ölçeği farklı sınırlar verir. Referans ikililer (Cs, F₂, CsF, SiC) aynı veri setinden türetilir.',
-    tendencies: {
-      metallic: 'Metalik baskın',
-      ionic: 'İyonik baskın',
-      covalent: 'Kovalent baskın',
-      polarCovalent: 'Polar kovalent / geçiş',
-      metalloidTransition: 'Metalik–kovalent geçiş',
-    },
+      'Konum Pauling elektronegatifliğinden hesaplanır; başvuru noktaları (Cs, F₂, CsF, SiC) aynı veriden türetilir. Bölgeler arasındaki sınırlar kaynaktan kaynağa değiştiği için bağ türü etiketi verilmez: Pauling ölçeğinde iyonik–kovalent ayrımı için 1,5 ile 2,0 arasında farklı değerler önerilmiştir.',
   },
   /** Benzerlik haritası (3. mercek; prompts/04) */
   similarity: {
@@ -268,7 +260,6 @@ export const tr = {
   viewport: {
     regionLabel: 'Görünüm ve yakınlaştırma kontrolleri',
     compassAria: '3B yönelim pusulası',
-    presetsLabel: 'Hazır bakış düzlemleri',
     zoomGroupLabel: 'Yakınlaştırma',
     zoomIn: 'Yakınlaştır',
     zoomOut: 'Uzaklaştır',
