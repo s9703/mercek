@@ -1,6 +1,6 @@
 # DESIGN.md — Mercek
 
-> **Durum: Kesin (2026-12-04).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. Açık yön (A′) ve diğer font adayları bu belgeden ve koddan silindi.
+> **Durum: Kesin (2026-12-04, 2026-12-13'te genişletildi).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. 2026-12-13'te kullanıcı ikinci bir açık tema istedi; varsayılan koyu kalır (§2.1). Kutu gölgesi, kalınlıklı blok tepsileri ve yeni eğik bakış aynı gün eklendi.
 
 Bu belge Google'ın açık DESIGN.md yaklaşımını izler: önce gerekçeler ve ilkeler, sonra kesin değerler (token'lar). Koddaki her görsel değer `src/styles/tokens.css` dosyasından gelir ve o dosya bu belgeyle birebir eşleşir.
 
@@ -14,7 +14,7 @@ Mercek bir **bilimsel ölçüm aracı** gibi davranır: sakin, kesin, gösteriş
 - **Akılda kalacak tek an mercek geçişidir.** Bütün hareket bütçesi oraya harcanır; başka yerde efekt yoktur.
 - **Renk yalnızca veriyi kodlar.** Menüler, butonlar, kaydırıcılar ve başlıklar renksizdir.
 
-## 2. Görsel yön: C — "Spektrometre odası" (koyu)
+## 2. Görsel yön: C — "Spektrometre odası" (koyu, varsayılan)
 
 Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Yön, konunun kendisinden (spektroskopi) türetilmiştir; bilinen yapay zekâ kalıplarından kaçınmak için bilerek seçilmiştir.
 
@@ -30,12 +30,40 @@ Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Y
 | `--odak` | `#E7E6E3` | Seçim ve odak çerçevesi. Renk değil, parlaklık farkı. |
 | `--tarama` | `rgba(231, 230, 227, 0.11)` | Süper ağır elementlerde diyagonal tarama çizgisi |
 | `--secim-zemin` | `#3A414A` | Metin seçimi arka planı |
+| `--golge-kutu` | `0 1px 1px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.32)` | Element kutusunun kalkma gölgesi (§5, §6.1) |
+| `--duzlem-ust` | `#23272D` | 3B blok tepsisinin üst yüzü (§6.4) |
+| `--duzlem-kenar` | `#0F1113` | Tepsinin kalınlığı (yan yüzler) |
+| `--duzlem-cizgi` | `#4A5059` | Tepsinin kenar çizgisi |
 
 ### Seçilen yön
 
 - **Yön:** C, koyu. **Font:** Atkinson Hyperlegible Next. **Tarih:** 2026-12-04. **Seçen:** kullanıcı.
 - **Nasıl seçildi:** İki aday yön (C ve açık A′ "Laboratuvar el kitabı") önce Klasik tablo üzerinde, sonra 3B Kuantum kulesi denemesi üzerinde çizildi (`docs/plan/DENEME-3B.md`). 3B derinlik koyu zeminde daha belirgin; Atkinson, küçük kutularda I, l, 1, İ, ı ayrımını en iyi yapan aday.
-- İkinci tema v1'de yapılmaz; tek tema kusursuz yapılır.
+- İkinci tema başta v1 dışındaydı; kullanıcı 2026-12-13'te iki tema istedi, varsayılan koyu (§2.1).
+
+### 2.1 İkinci tema: "Kâğıt" (açık)
+
+Sıcak, mat bir kâğıt zemini. Kategori ve blok tonları aynı ton açılarında, açık zemine uyarlanmış pastellerdir. Serif başlık ve vurgu rengi yoktur; §9'daki "krem zemin + serif başlık + kiremit vurgu" üçlüsüne girmez.
+
+- **Seçim:** Arama kutusunun solunda "Zemin rengi" grubu: **Koyu** ve **Açık** düğmeleri (`aria-pressed`). Varsayılan koyudur; işletim sisteminin açık/koyu tercihi izlenmez (kullanıcı kararı). Seçim tarayıcıda saklanır (`localStorage`, anahtar `mercek-tema`) ve sayfa çizilmeden önce uygulanır.
+- **Uygulama:** `document.documentElement` üzerinde `data-tema="acik"`; token'lar `tokens.css` içinde `:root[data-tema='acik']` bloğundadır. Bileşenler yalnızca token kullandığı için temaya özel bileşen kuralı yoktur.
+
+| Token | Değer | Not |
+|---|---|---|
+| `--zemin` | `#F1EEE7` | Mat kâğıt; saf beyaz değil |
+| `--yuzey` | `#FBFAF6` | Panel ve çekmece zemini |
+| `--yuzey-etkin` | `#E6E2D8` | Etkin sekme, hover yüzeyi |
+| `--cizgi` | `#D8D3C7` | Ayırıcı ve kılavuz çizgileri |
+| `--cizgi-guclu` | `#8A857A` | Kontrollerde belirgin kenarlık (zemine karşı 3,2:1) |
+| `--metin` | `#1C1B18` | Ana metin |
+| `--metin-ikincil` | `#4A4740` | Zemine karşı 8,0:1 |
+| `--odak` | `#1C1B18` | Seçim ve odak çerçevesi |
+| `--tarama` | `rgba(28, 27, 24, 0.10)` | Diyagonal tarama |
+| `--secim-zemin` | `#DDD7CA` | Metin seçimi arka planı |
+| `--golge-kutu` | `0 1px 1px rgba(28,27,24,.14), 0 3px 8px rgba(28,27,24,.10)` | Kutu gölgesi |
+| `--duzlem-ust` | `#E8E4DA` | Tepsi üst yüzü |
+| `--duzlem-kenar` | `#CDC6B6` | Tepsi kalınlığı |
+| `--duzlem-cizgi` | `#B3AC9D` | Tepsi kenar çizgisi |
 
 ## 3. Renk
 
@@ -50,31 +78,31 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
   - Renk körlüğü simülasyonunda (protanopi, döteranopi, tritanopi) ayırt edilebilirlik test edilir. Okabe–Ito paleti başlangıç noktası olarak alınabilir; seçilen zemine göre ayarlanır.
   - Renk tek başına bilgi taşımaz. Kategori, inceleme panelinde ve erişilebilir adlarda yazıyla da belirtilir.
   - **Süper ağır elementler** (Z ≥ 104, `superheavy` bayrağı) kendi kategori renginde, üzerine taramayla (hatch) gösterilir: kategorileri deneysel değil, gruptan çıkarımdır. Tarama ayrı bir renk sınıfı değildir.
-  - **Kategori renk token'ları (her kategoride ana metin ≥ 11:1, ikincil metin ≥ 4,7:1, çerçeve ≥ 3,1:1 kontrastlı):**
+  - **Kategori renk token'ları.** Koyu temada zeminler 2026-12-13'te belirginleştirildi (OKLab açıklığı ≈ 0,345, doygunluk ×1,5): kutular sahneden ayrılsın diye. Kontrast (zemin ve hover dahil, en düşük değer): koyu temada ana metin ≥ 7,9:1, ikincil metin ≥ 5,0:1, çerçeve sahne zeminine karşı ≥ 4,0:1; açık temada ana metin ≥ 11,5:1, ikincil metin ≥ 6,2:1, çerçeve sahne zeminine karşı ≥ 3,7:1.
 
-| Kategori kodu | Zemin | Çerçeve | Hover |
-|---|---|---|---|
-| `alkali_metal` | `#36211D` | `#9B6054` | `#432A25` |
-| `alkaline_earth_metal` | `#332B19` | `#947B43` | `#403620` |
-| `transition_metal` | `#22262C` | `#5E6875` | `#2B3038` |
-| `post_transition_metal` | `#1D2B2F` | `#4E7884` | `#25363B` |
-| `metalloid` | `#2C291C` | `#847849` | `#383424` |
-| `reactive_nonmetal` | `#1C2736` | `#5477A3` | `#243245` |
-| `halogen` | `#1B2D26` | `#4B826D` | `#233A31` |
-| `noble_gas` | `#2F2329` | `#8E6478` | `#3B2C34` |
-| `lanthanide` | `#2D261C` | `#8A714F` | `#393024` |
-| `actinide` | `#272130` | `#766392` | `#322A3D` |
+| Kategori kodu | Koyu: zemin | Koyu: çerçeve | Koyu: hover | Açık: zemin | Açık: çerçeve | Açık: hover |
+|---|---|---|---|---|---|---|
+| `alkali_metal` | `#502F29` | `#AE7265` | `#5A3832` | `#F5D8D2` | `#A85E50` | `#E9CDC7` |
+| `alkaline_earth_metal` | `#44371A` | `#A78D55` | `#4D4023` | `#ECDFBE` | `#917636` | `#E0D4B3` |
+| `transition_metal` | `#333A43` | `#6F7987` | `#3C434C` | `#DBE0E7` | `#6C7682` | `#D0D5DC` |
+| `post_transition_metal` | `#273D44` | `#5F8A96` | `#30464D` | `#CFE4EA` | `#4B7A87` | `#C4D9DE` |
+| `metalloid` | `#3E3925` | `#968A5A` | `#47422E` | `#E6E0C8` | `#7E7240` | `#DBD5BD` |
+| `reactive_nonmetal` | `#283A52` | `#6589B6` | `#31435C` | `#D1E1F6` | `#4E73A3` | `#C6D6EA` |
+| `halogen` | `#234035` | `#5D947F` | `#2C493E` | `#CDE7DC` | `#427D66` | `#C2DBD1` |
+| `noble_gas` | `#46333C` | `#A1758A` | `#503C45` | `#EDD9E3` | `#945D77` | `#E1CED8` |
+| `lanthanide` | `#423727` | `#9C8360` | `#4B4030` | `#ECDDC9` | `#8B6E47` | `#E0D2BE` |
+| `actinide` | `#3E344C` | `#8874A5` | `#473D56` | `#E3DCEF` | `#6F5B8E` | `#D8D1E3` |
 
-- **Blok paleti (renk katmanı "Blok"):** Dört sabit ton; kategori tonlarından ayrı tutulur. Ana metin ≥ 11:1, ikincil metin (hover dahil) ≥ 6,4:1, çerçeve/zemin ≥ 3,7:1.
+- **Blok paleti (renk katmanı "Blok"):** Dört sabit ton; kategori tonlarından ayrı tutulur. Koyu temada ana metin ≥ 7,9:1, ikincil metin (hover dahil) ≥ 5,0:1, çerçeve sahne zeminine karşı ≥ 4,7:1; açık temada ana metin ≥ 11,3:1, ikincil metin ≥ 6,1:1, çerçeve ≥ 4,6:1.
 
-| Blok | Zemin | Çerçeve | Hover |
-|---|---|---|---|
-| s | `#3D221B` | `#9A6558` | `#472A23` |
-| p | `#0C2F3B` | `#417D94` | `#163844` |
-| d | `#262A33` | `#6C7586` | `#2E333C` |
-| f | `#2F2B0E` | `#7E7642` | `#383317` |
+| Blok | Koyu: zemin | Koyu: çerçeve | Koyu: hover | Açık: zemin | Açık: çerçeve | Açık: hover |
+|---|---|---|---|---|---|---|
+| s | `#562C21` | `#AD7769` | `#60352A` | `#F7D5CD` | `#8D594D` | `#EBCAC2` |
+| p | `#004053` | `#538FA7` | `#0F495D` | `#C3E4F2` | `#357288` | `#B8D9E6` |
+| d | `#333947` | `#7D8798` | `#3C4251` | `#D9DEE9` | `#60697A` | `#CED3DD` |
+| f | `#413A06` | `#908853` | `#4A4312` | `#E3DFC1` | `#726A36` | `#D8D4B6` |
 
-- **Sıralı palet (özellik değerleri):** Cividis'ten türetilmiş, koyu zemine uyarlanmış beş durak (`--palet-1` … `--palet-5`). Ton ve doygunluk cividis'ten alınır; OKLab açıklığı 0,29–0,50 aralığına sıkıştırılır ki açık metin her tonda okunsun (ana metin ≥ 4,7:1). Aradaki değerler `color-mix(in oklab, …)` ile iki durak arasında karıştırılır. Bu katmanda kutu içindeki ikincil metin ana metin rengine geçer. Gökkuşağı (jet) paleti yasaktır.
+- **Sıralı palet (özellik değerleri):** Cividis'ten türetilmiş beş durak (`--palet-1` … `--palet-5`). Ton ve doygunluk cividis'ten alınır. Koyu temada OKLab açıklığı 0,29–0,50 aralığına sıkıştırılır ki açık metin her tonda okunsun (ana metin ≥ 4,7:1); açık temada 0,80–0,94 aralığındadır (koyu metin ≥ 9,2:1). Aradaki değerler `color-mix(in oklab, …)` ile iki durak arasında karıştırılır. Bu katmanda kutu içindeki ikincil metin ana metin rengine geçer. Gökkuşağı (jet) paleti yasaktır.
 
 | Durak | Değer | Ana metin kontrastı |
 |---|---|---|
@@ -82,7 +110,15 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | `--palet-2` | `#2A3759` | 9,4:1 |
 | `--palet-3` | `#454648` | 7,5:1 |
 | `--palet-4` | `#5D552F` | 6,0:1 |
-| `--palet-5` | `#6E651E` | 4,8:1 |
+| `--palet-5` | `#6E651E` | 4,7:1 |
+
+| Durak (açık tema) | Değer | Ana metin kontrastı |
+|---|---|---|
+| `--palet-1` | `#A2C0EA` | 9,2:1 |
+| `--palet-2` | `#BBC9E8` | 10,4:1 |
+| `--palet-3` | `#D3D4D6` | 11,6:1 |
+| `--palet-4` | `#E7E0C1` | 13,0:1 |
+| `--palet-5` | `#F4EEB9` | 14,6:1 |
 
 - **Veri yok (renk katmanında):** Zemin şeffaf, nötr çerçeve, süper ağır taramasıyla aynı diyagonal tarama; tahmini değerler varsayılan olarak "veri yok" sayılır.
 - **Ayrışan palet:** Yalnızca işaretli büyüklükler için (ör. bir referansa göre fark).
@@ -99,13 +135,13 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 - **Seçilen font:** Atkinson Hyperlegible Next (OFL), `public/fonts/` altından `latin` + `latin-ext` alt kümeleriyle servis edilir (`ℓ` dahil). Adaylar (Fira Sans, Source Sans 3, Libre Franklin) 2026-12-04'te elendi.
 - **Yasak:** Inter, Roboto, Arial, Open Sans, Space Grotesk, Geist, Instrument Serif/Sans; veri etiketlerinde monospace.
 - **Ölçek:** Modüler bir ölçek (1,2 oranı) kullanılır; 12/14/16/18/24/30/36… gibi hazır Tailwind ölçeği kullanılmaz. Değerler `tokens.css` içinde tanımlanır: `--yazi-2xs: 0.694rem`, `--yazi-xs: 0.833rem`, `--yazi-md: 1rem`, `--yazi-lg: 1.2rem`, `--yazi-xl: 1.44rem` (bütün işlevsel metinler ≥ 11 px okunaklılık eşiğinin üstündedir). `--yazi-2xs` yalnızca kutu içi etiketlerde ve eksen etiketlerinde kullanılır; paragraf metni en az `--yazi-xs`'tir.
-- **Köşe yarıçapı ve boşluk token'ları (`tokens.css`):** `--yaricap-kutu: 3px`, `--yaricap-ic: 3px`, `--yaricap-panel: 6px` (3 px iç boşlukla eş merkezli); `--bosluk-1: 3px`, `--bosluk-2: 6px`, `--bosluk-3: 10px`, `--bosluk-4: 16px`, `--bosluk-5: 24px`; `--opaklik-sonuk: 0.34`, `--opaklik-duzlem: 0.45` (3B blok düzlemi dolgusu).
+- **Köşe yarıçapı ve boşluk token'ları (`tokens.css`):** `--yaricap-kutu: 3px`, `--yaricap-ic: 3px`, `--yaricap-panel: 6px` (3 px iç boşlukla eş merkezli); `--bosluk-1: 3px`, `--bosluk-2: 6px`, `--bosluk-3: 10px`, `--bosluk-4: 16px`, `--bosluk-5: 24px`; `--opaklik-sonuk: 0.34`, `--opaklik-duzlem: 0.92` (3B blok tepsisinin üst yüzü; neredeyse opak ki arkadaki blok tepsinin altından okunmasın).
 - **Satır uzunluğu:** Paneldeki açıklamalarda en fazla ~70 karakter.
 
 ## 5. Yerleşim ve biçim
 
 - **Köşe yarıçapı:** Element kutularında 3–4 px. Paneller 6 px'i geçmez. İç içe öğelerde dış yarıçap = iç yarıçap + iç boşluk.
-- **Gölge:** Yalnızca inceleme çekmecesinde, tek ve yumuşak bir derinlik gölgesi. Kutularda gölge yoktur.
+- **Gölge:** İnceleme çekmecesinde tek ve yumuşak bir derinlik gölgesi. Element kutularında kısa, nötr bir kalkma gölgesi (`--golge-kutu`; 2026-12-13): kutu, tepsinin üstünde duran bir nesne gibi okunur. Gölge renkli değildir, uzaklığa göre değişmez ve sahne hareket ederken (mercek geçişi, döndürme, süzülme) çizilmez: 118 bulanık gölgenin her karede yeniden boyanması 60 fps bütçesini aşıyor (ölçüm 2026-12-13). Başka hiçbir öğede gölge yoktur.
 - **Gruplama:** Önce boşlukla, gerekirse ince çizgiyle yapılır. Her şeyi kartlara koymak ve iç içe kartlar yasaktır.
 - **Boşluk ritmi:** Her yerde aynı boşluk kullanılmaz; ilişkili öğeler yakın, gruplar arası daha geniş.
 - **Hizalama:** Metin sola hizalıdır. Ortalama yalnızca element kutusunun içinde kullanılır.
@@ -125,9 +161,13 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | Üzerinde (hover) | Yalnızca zemin tonu değişir; boyut değişmez |
 | Odakta (klavye) | Görünür odak çerçevesi |
 | Seçili | Kalın çerçeve; komşuluk çizgileri görünür |
-| Sönük | Zaman filtresi veya arama dışı kalan: yalnızca dış çizgi, düşük opaklık |
+| Sönük | Zaman filtresi veya arama dışı kalan: yalnızca dış çizgi, düşük opaklık, gölgesiz |
 | Tahmini değer | Kesikli çerçeve |
-| Veri yok | "Veri yok" şeridinde, nötr görünüm |
+| Veri yok | "Veri yok" şeridinde, nötr görünüm, gölgesiz |
+
+Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli durumlarda (sönük, veri yok, henüz keşfedilmemiş) gölge yoktur, çünkü gölge içi boş bir çerçeveyi dolu gösterirdi.
+
+**Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
 ### 6.2 Köşe kontrolü
 
@@ -145,11 +185,12 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ### 6.4 3B sahne (Kuantum kulesi)
 
-- **Kutular her zaman izleyiciye dönüktür** (billboard). Döndürme kutuyu eğmez; yalnızca konumu, perspektif ölçeği ve derinlik sırası değişir. Metin hiçbir açıda yamulmaz.
-- **Derinlik ipucu yalnızca perspektif ölçeği ve blok düzlemleridir.** Uzaklık için opaklık, bulanıklık, sis veya gölge kullanılmaz (opaklık "sönük" durumuna ayrılmıştır).
-- **Blok düzlemleri:** Her blok ince bir çerçeve ve hafif yüzey dolgusuyla (`--yuzey`, düşük opaklık) çizilir; etiketi düzlemin sol üst köşesinin üstündedir ("s-bloğu"; Teknik modda "s-bloğu (ℓ = 0)").
+- **Kutular her zaman izleyiciye dönüktür** (billboard). Döndürme kutuyu eğmez; yalnızca konumu, perspektif ölçeği ve derinlik sırası değişir. Metin hiçbir açıda yamulmaz ve kule arkadan görülse de aynalanmaz ("d" hiçbir zaman "b" olmaz). Kutu boyutu bakış açısının kosinüsünün mutlak değeriyle küçülür, en az %50'ye kadar.
+- **Derinlik ipucu perspektif ölçeği ve blok tepsileridir.** Uzaklık için opaklık, bulanıklık, sis veya uzaklığa bağlı gölge kullanılmaz (opaklık "sönük" durumuna ayrılmıştır; kutu gölgesi her uzaklıkta aynıdır, §5).
+- **Blok tepsileri:** Her blok kalınlığı olan bir tepsi olarak çizilir: üst yüz `--duzlem-ust` (`--opaklik-duzlem`) ve `--duzlem-cizgi` kenarı; altında 0,35 hücre kalınlığında, `--duzlem-kenar` dolgulu bir gövde (üst ve alt yüzün sekiz köşesinin izdüşümündeki dışbükey zarf). Bloklar arasında 1,2 hücrelik derinlik boşluğu vardır (`TOWER_BLOCK_SPACING`); böylece hiçbir hazır bakışta bir blok ötekinin son sütununu örtmez. Etiket tepsinin sol üst köşesinin üstündedir ("s-bloğu"; Teknik modda "s-bloğu (ℓ = 0)").
 - **Satır etiketleri** her satırın en sağdaki elementinin yanında durur (Öğrenci: sayı; Teknik: "n + ℓ = 4").
-- **Varsayılan bakış eğiktir;** önden bakış Janet tablosunu, yandan bakış blok basamaklarını gösterir. Sürükleyerek döndürme serbesttir, bırakınca sahne yeniden sığdırılır.
+- **Varsayılan bakış eğiktir:** sapma −0,35 rad, eğim 0,5 rad, uzaklık 36 (2026-12-13). Kule s-bloğu tarafından görülür; s- ve p-blokları (H, He ve ana grup elementleri) öne ve büyük gelir, kule ekranı doldurur. Önden bakış Janet tablosunu, yandan bakış (sapma 0,72) blok basamaklarını gösterir.
+- **Sürükleyerek döndürme "tutup çevirme"dir:** sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne döner (piksel başına 0,006 rad yatay, 0,004 rad dikey; eğim −0,3…1,3 rad arasında sınırlı). Bırakınca sahne kısa bir süre süzülür (§7). Döndürme bitince sahne yalnızca kule ekrandan belirgin taşıyorsa ya da gereksiz küçük kalıyorsa yumuşakça yeniden sığdırılır; aksi hâlde olduğu yerde kalır ve zıplamaz.
 - **Hiçbir varsayılan bakışta bir kutu başka bir kutunun sembolünü kapatmaz.** Kapanma yalnızca kullanıcı serbestçe döndürünce olabilir.
 - **İdeal dolum sırasından sapan 20 element** sembolün altında noktalı çizgiyle işaretlenir; açıklaması seçim panelindedir. Bu işaret renk kullanmaz.
 
@@ -166,11 +207,13 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | `--hareket-kademe` | En fazla 120 ms (mesafeye göre) | Geçişte kademeli başlangıç |
 | `--hareket-durum` | 120 ms, yavaşlayan eğri | Hover ve odak |
 | `--hareket-cekmece` | ≈220 ms, yavaşlayan eğri | Çekmece açılışı |
+| Süzülme (kod sabiti) | Üstel sönüm, zaman sabiti 220 ms; hız en çok 0,004 rad/ms | Sürükleme bırakıldıktan sonra kulenin dönmeyi sürdürmesi |
 
 - Yalnızca `transform` ve `opacity` animasyonu yapılır.
 - Sıçrama (bounce, overshoot) yoktur.
 - `prefers-reduced-motion` açıkken geçişler solma veya anında konum değişimidir; kamera da anında yeni açıya geçer.
-- Kamera ve elementler aynı yayla, aynı anda hareket eder; kamera kendi başına sürekli dönmez (otomatik dönüş yoktur).
+- Kamera ve elementler aynı yayla, aynı anda hareket eder; kamera kendi başına sürekli dönmez (otomatik dönüş yoktur). Süzülme yalnızca kullanıcının kendi hareketinin devamıdır; `prefers-reduced-motion` açıkken süzülme olmaz.
+- Sahne hareket ederken kutu gölgeleri kapanır, durunca geri gelir (§5).
 
 ## 8. Erişilebilirlik
 

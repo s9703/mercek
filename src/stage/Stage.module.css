@@ -66,11 +66,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 3B blok tepsisi: üst yüz ve altındaki kalınlık (DESIGN.md §6.4) */
 .plane {
-  fill: var(--yuzey);
+  fill: var(--duzlem-ust);
   fill-opacity: var(--opaklik-duzlem);
-  stroke: var(--cizgi-guclu);
+  stroke: var(--duzlem-cizgi);
   stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.slab {
+  fill: var(--duzlem-kenar);
+  stroke: var(--duzlem-cizgi);
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
 
 .blockLabel {

@@ -5,14 +5,16 @@ import type { Camera, WorldPoint } from './projection.ts'
  * Sahne mercekten habersizdir: yalnızca dünya koordinatlarını, kamerayı ve kılavuzları çizer.
  */
 
-export type GuideTone = 'axis' | 'series' | 'plane' | 'placeholder' | 'line' | 'blockLabel' | 'placeholderText'
+export type GuideTone = 'axis' | 'series' | 'plane' | 'slab' | 'placeholder' | 'line' | 'blockLabel' | 'placeholderText'
 
 export interface GuideShape {
   kind: 'shape'
   key: string
   /** Kapalı çokgen (≥ 3 nokta) veya çizgi (2 nokta) */
   points: readonly WorldPoint[]
-  tone: 'plane' | 'placeholder' | 'line'
+  tone: 'plane' | 'slab' | 'placeholder' | 'line'
+  /** Noktaların ekran izdüşümünün dışbükey örtüsü çizilir (ör. kalınlığı olan tepsinin silueti). */
+  hull?: boolean
 }
 
 export interface GuideText {

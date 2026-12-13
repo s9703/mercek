@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { tr } from '../i18n/tr.ts'
 import styles from './SearchBar.module.css'
 
@@ -10,6 +10,8 @@ interface SearchBarProps {
   onChange: (value: string) => void
   onSubmitFirst: () => void
   onClose: () => void
+  /** Arama düğmesinin solunda duran yardımcı denetim (ör. tema) */
+  leading?: ReactNode
 }
 
 function SearchIcon() {
@@ -55,6 +57,7 @@ export function SearchBar({
   onChange,
   onSubmitFirst,
   onClose,
+  leading,
 }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement | null>(null)
 
@@ -76,6 +79,7 @@ export function SearchBar({
 
   return (
     <div className={styles.wrap}>
+      {leading}
       {!open ? (
         <button
           type="button"

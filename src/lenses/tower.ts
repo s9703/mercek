@@ -25,7 +25,9 @@ const JANET_BLOCK_START: Readonly<Record<BlockLetter, number>> = { f: 0, d: 14, 
 /** Bloklar arasındaki derinlik aralığı (dünya birimi; 1 birim = bir kutu adımı). */
 export const TOWER_LAYER_GAP = 3
 /** Bloklar arasındaki yatay aralık (dünya birimi). */
-export const TOWER_BLOCK_SPACING = 0.6
+export const TOWER_BLOCK_SPACING = 1.2
+/** Blok tepsisinin kalınlığı (dünya birimi; DESIGN.md §6.4) */
+export const TOWER_SLAB_THICKNESS = 0.35
 
 export interface TowerPoint extends WorldPoint {
   z: number
@@ -169,7 +171,7 @@ export type TowerView = 'front' | 'oblique' | 'side'
 /** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
 export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   front: { yaw: 0, pitch: 0, distance: 48 },
-  oblique: { yaw: 0.38, pitch: 0.5, distance: 40 },
+  oblique: { yaw: -0.35, pitch: 0.5, distance: 36 },
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
   side: { yaw: 0.72, pitch: 0.2, distance: 80 },
 }
@@ -193,6 +195,24 @@ export function getTowerScene(camera: Camera, technical: boolean, labels: TowerL
   for (const ext of getTowerBlockExtents(positions)) {
     const top = rowToY(ext.firstRow) - 0.5
     const bottom = rowToY(ext.lastRow) + 0.5
+    // Tepsinin kalınlığı: düzlemin arkasındaki ikinci yüz; ikisinin örtüsü kutu gibi görünür.
+    const back = ext.depth + TOWER_SLAB_THICKNESS
+    guides.push({
+      kind: 'shape',
+      key: `slab-${ext.block}`,
+      tone: 'slab',
+      hull: true,
+      points: [
+        { x: ext.xMin, y: top, depth: ext.depth },
+        { x: ext.xMax, y: top, depth: ext.depth },
+        { x: ext.xMax, y: bottom, depth: ext.depth },
+        { x: ext.xMin, y: bottom, depth: ext.depth },
+        { x: ext.xMin, y: top, depth: back },
+        { x: ext.xMax, y: top, depth: back },
+        { x: ext.xMax, y: bottom, depth: back },
+        { x: ext.xMin, y: bottom, depth: back },
+      ],
+    })
     guides.push({
       kind: 'shape',
       key: `plane-${ext.block}`,

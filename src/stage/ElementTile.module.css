@@ -13,6 +13,8 @@
   border-radius: var(--yaricap-kutu);
   border: 1px solid var(--tile-border, var(--cizgi));
   background-color: var(--tile-bg, var(--yuzey));
+  /* Kutu düzlemden hafifçe kalkar (DESIGN.md §6.1); gölge katmanla birlikte taşınır, karede yeniden çizilmez. */
+  box-shadow: var(--golge-kutu);
   color: var(--metin);
   cursor: pointer;
   user-select: none;
@@ -36,7 +38,9 @@
 
 .tile[aria-pressed='true'] {
   border-color: var(--odak);
-  box-shadow: inset 0 0 0 1px var(--odak);
+  box-shadow:
+    inset 0 0 0 1px var(--odak),
+    var(--golge-kutu);
 }
 
 /* Süper ağır elementler (Z ≥ 104): gruptan çıkarım uyarısı olarak diyagonal tarama */
@@ -62,6 +66,7 @@
 .tile[data-sonuk='true'] {
   background-color: transparent;
   background-image: none;
+  box-shadow: none;
   border-color: var(--cizgi-guclu);
   opacity: var(--opaklik-sonuk);
 }
@@ -178,9 +183,13 @@
   text-overflow: ellipsis;
 }
 
-/* 32 sütun / dar kutu görünümü */
+/* 32 sütun / dar kutu görünümü. Sembol kalan yüksekliğe sığacak kadar küçülür (en çok olağan
+   boyut); kutu 3B bakışta 27 px'e kadar inebiliyor ve sabit boyutlu yazı alt kenardan taşıyordu.
+   Yazı 11 px'in altına inmez: yer yetmezse önce satırlar düşer (aşağıdaki @container kuralları). */
 .compact {
-  padding: 3px 2px;
+  container-type: size;
+  --kutu-ic: calc(var(--kutu-yukseklik) - 4px);
+  padding: 2px;
 }
 
 .compact .topRow {
@@ -188,11 +197,38 @@
 }
 
 .compact .symbol {
-  font-size: var(--yazi-md);
+  font-size: min(var(--yazi-md), calc(var(--kutu-ic) - var(--yazi-2xs)));
+  line-height: 1;
 }
 
-.compact .name {
-  display: none;
+/* Teknik derinlikte üç satır: numara, sembol, değer */
+.compact:has(.compactMetric) .symbol {
+  font-size: min(var(--yazi-md), calc(var(--kutu-ic) - 2 * var(--yazi-2xs)));
+}
+
+/* Üç satıra yer yoksa atom numarası düşer (erişilebilir adda ve panelde kalır). */
+@container (height < 40px) {
+  .compact:has(.compactMetric) .topRow {
+    display: none;
+  }
+
+  .compact:has(.compactMetric) .symbol {
+    font-size: min(var(--yazi-md), calc(var(--kutu-ic) - var(--yazi-2xs)));
+  }
+}
+
+/* İki satıra da yer yoksa yalnızca sembol kalır; değer üzerine gelince ipucunda görünür. */
+@container (height < 29px) {
+  .compact .topRow,
+  .compact .compactMetric {
+    display: none;
+  }
+
+  .compact .symbol,
+  .compact:has(.compactMetric) .symbol {
+    margin-block: auto;
+    font-size: min(var(--yazi-md), var(--kutu-ic));
+  }
 }
 
 .compactMetric {
@@ -248,6 +284,7 @@
 /* Renk katmanında değeri olmayan element: şeffaf zemin, nötr çerçeve, tarama */
 .tile[data-renk='yok'] {
   --tile-bg: transparent;
+  box-shadow: none;
   --tile-border: var(--cizgi-guclu);
   --tile-hover: var(--yuzey-etkin);
   background-image: linear-gradient(
@@ -265,6 +302,7 @@
 /* Zaman katmanı: seçilen yılda henüz keşfedilmemiş — silinmez, yalnızca dış çizgi (PRODUCT.md) */
 .tile[data-kesfedilmemis='true'] {
   --tile-bg: transparent;
+  box-shadow: none;
   --tile-hover: var(--yuzey);
   background-image: none;
 }
@@ -289,4 +327,14 @@
   /* Küçük kutuda sembol kutudan taşmasın: yazı kutu yüksekliğiyle sınırlanır. */
   font-size: min(var(--yazi-md), calc(var(--kutu-yukseklik) * 0.62));
   line-height: 1;
+}
+
+/* Sahne hareket ederken (geçiş, döndürme) gölge çizilmez: 118 bulanık gölgenin her karede
+   yeniden boyanması 60 fps bütçesini aşıyor (DESIGN.md §6.1). Seçili kutunun halkası kalır. */
+:global([data-hareket]) .tile {
+  box-shadow: none;
+}
+
+:global([data-hareket]) .tile[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--odak);
 }

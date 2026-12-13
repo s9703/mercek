@@ -29,7 +29,7 @@
 
   /* Opaklık ve hareket (DESIGN.md §6.1, §7) */
   --opaklik-sonuk: 0.34;
-  --opaklik-duzlem: 0.45;
+  --opaklik-duzlem: 0.92;
   --hareket-durum: 120ms;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -48,60 +48,66 @@
   --tarama: rgba(231, 230, 227, 0.11);
   --secim-zemin: #3a414a;
 
-  /* Veri paleti: 10 mat mineral pigment kategorisi (DESIGN.md §3.2) */
-  --kat-alkali_metal-zemin: #36211d;
-  --kat-alkali_metal-cizgi: #9b6054;
-  --kat-alkali_metal-hover: #432a25;
+  /* Derinlik: kutu gölgesi ve 3B blok tepsileri (DESIGN.md §6.1, §6.4) */
+  --golge-kutu: 0 1px 1px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.32);
+  --duzlem-ust: #23272d;
+  --duzlem-kenar: #0f1113;
+  --duzlem-cizgi: #4a5059;
 
-  --kat-alkaline_earth_metal-zemin: #332b19;
-  --kat-alkaline_earth_metal-cizgi: #947b43;
-  --kat-alkaline_earth_metal-hover: #403620;
+  /* Veri paleti: 10 mat mineral pigment kategorisi (DESIGN.md §3.2; 2026-12-13 açıklık 0,345) */
+  --kat-alkali_metal-zemin: #502f29;
+  --kat-alkali_metal-cizgi: #ae7265;
+  --kat-alkali_metal-hover: #5a3832;
 
-  --kat-transition_metal-zemin: #22262c;
-  --kat-transition_metal-cizgi: #5e6875;
-  --kat-transition_metal-hover: #2b3038;
+  --kat-alkaline_earth_metal-zemin: #44371a;
+  --kat-alkaline_earth_metal-cizgi: #a78d55;
+  --kat-alkaline_earth_metal-hover: #4d4023;
 
-  --kat-post_transition_metal-zemin: #1d2b2f;
-  --kat-post_transition_metal-cizgi: #4e7884;
-  --kat-post_transition_metal-hover: #25363b;
+  --kat-transition_metal-zemin: #333a43;
+  --kat-transition_metal-cizgi: #6f7987;
+  --kat-transition_metal-hover: #3c434c;
 
-  --kat-metalloid-zemin: #2c291c;
-  --kat-metalloid-cizgi: #847849;
-  --kat-metalloid-hover: #383424;
+  --kat-post_transition_metal-zemin: #273d44;
+  --kat-post_transition_metal-cizgi: #5f8a96;
+  --kat-post_transition_metal-hover: #30464d;
 
-  --kat-reactive_nonmetal-zemin: #1c2736;
-  --kat-reactive_nonmetal-cizgi: #5477a3;
-  --kat-reactive_nonmetal-hover: #243245;
+  --kat-metalloid-zemin: #3e3925;
+  --kat-metalloid-cizgi: #968a5a;
+  --kat-metalloid-hover: #47422e;
 
-  --kat-halogen-zemin: #1b2d26;
-  --kat-halogen-cizgi: #4b826d;
-  --kat-halogen-hover: #233a31;
+  --kat-reactive_nonmetal-zemin: #283a52;
+  --kat-reactive_nonmetal-cizgi: #6589b6;
+  --kat-reactive_nonmetal-hover: #31435c;
 
-  --kat-noble_gas-zemin: #2f2329;
-  --kat-noble_gas-cizgi: #8e6478;
-  --kat-noble_gas-hover: #3b2c34;
+  --kat-halogen-zemin: #234035;
+  --kat-halogen-cizgi: #5d947f;
+  --kat-halogen-hover: #2c493e;
 
-  --kat-lanthanide-zemin: #2d261c;
-  --kat-lanthanide-cizgi: #8a714f;
-  --kat-lanthanide-hover: #393024;
+  --kat-noble_gas-zemin: #46333c;
+  --kat-noble_gas-cizgi: #a1758a;
+  --kat-noble_gas-hover: #503c45;
 
-  --kat-actinide-zemin: #272130;
-  --kat-actinide-cizgi: #766392;
-  --kat-actinide-hover: #322a3d;
+  --kat-lanthanide-zemin: #423727;
+  --kat-lanthanide-cizgi: #9c8360;
+  --kat-lanthanide-hover: #4b4030;
+
+  --kat-actinide-zemin: #3e344c;
+  --kat-actinide-cizgi: #8874a5;
+  --kat-actinide-hover: #473d56;
 
   /* Blok paleti (renk katmanı; DESIGN.md §3.2) */
-  --blok-s-zemin: #3d221b;
-  --blok-s-cizgi: #9a6558;
-  --blok-s-hover: #472a23;
-  --blok-p-zemin: #0c2f3b;
-  --blok-p-cizgi: #417d94;
-  --blok-p-hover: #163844;
-  --blok-d-zemin: #262a33;
-  --blok-d-cizgi: #6c7586;
-  --blok-d-hover: #2e333c;
-  --blok-f-zemin: #2f2b0e;
-  --blok-f-cizgi: #7e7642;
-  --blok-f-hover: #383317;
+  --blok-s-zemin: #562c21;
+  --blok-s-cizgi: #ad7769;
+  --blok-s-hover: #60352a;
+  --blok-p-zemin: #004053;
+  --blok-p-cizgi: #538fa7;
+  --blok-p-hover: #0f495d;
+  --blok-d-zemin: #333947;
+  --blok-d-cizgi: #7d8798;
+  --blok-d-hover: #3c4251;
+  --blok-f-zemin: #413a06;
+  --blok-f-cizgi: #908853;
+  --blok-f-hover: #4a4312;
 
   /* Sıralı palet: koyu zemine uyarlanmış cividis (DESIGN.md §3.2) */
   --palet-1: #062a57;
@@ -109,6 +115,86 @@
   --palet-3: #454648;
   --palet-4: #5d552f;
   --palet-5: #6e651e;
+}
+
+/* İkinci tema: açık, "Kâğıt" (kullanıcı kararı 2026-12-13; varsayılan koyu). DESIGN.md §2.1 */
+:root[data-tema='acik'] {
+  color-scheme: light;
+  --zemin: #f1eee7;
+  --yuzey: #fbfaf6;
+  --yuzey-etkin: #e6e2d8;
+  --cizgi: #d8d3c7;
+  --cizgi-guclu: #8a857a;
+  --metin: #1c1b18;
+  --metin-ikincil: #4a4740;
+  --odak: #1c1b18;
+  --tarama: rgba(28, 27, 24, 0.1);
+  --secim-zemin: #ddd7ca;
+
+  --golge-kutu: 0 1px 1px rgba(28, 27, 24, 0.14), 0 3px 8px rgba(28, 27, 24, 0.1);
+  --duzlem-ust: #e8e4da;
+  --duzlem-kenar: #cdc6b6;
+  --duzlem-cizgi: #b3ac9d;
+
+  --kat-alkali_metal-zemin: #f5d8d2;
+  --kat-alkali_metal-cizgi: #a85e50;
+  --kat-alkali_metal-hover: #e9cdc7;
+
+  --kat-alkaline_earth_metal-zemin: #ecdfbe;
+  --kat-alkaline_earth_metal-cizgi: #917636;
+  --kat-alkaline_earth_metal-hover: #e0d4b3;
+
+  --kat-transition_metal-zemin: #dbe0e7;
+  --kat-transition_metal-cizgi: #6c7682;
+  --kat-transition_metal-hover: #d0d5dc;
+
+  --kat-post_transition_metal-zemin: #cfe4ea;
+  --kat-post_transition_metal-cizgi: #4b7a87;
+  --kat-post_transition_metal-hover: #c4d9de;
+
+  --kat-metalloid-zemin: #e6e0c8;
+  --kat-metalloid-cizgi: #7e7240;
+  --kat-metalloid-hover: #dbd5bd;
+
+  --kat-reactive_nonmetal-zemin: #d1e1f6;
+  --kat-reactive_nonmetal-cizgi: #4e73a3;
+  --kat-reactive_nonmetal-hover: #c6d6ea;
+
+  --kat-halogen-zemin: #cde7dc;
+  --kat-halogen-cizgi: #427d66;
+  --kat-halogen-hover: #c2dbd1;
+
+  --kat-noble_gas-zemin: #edd9e3;
+  --kat-noble_gas-cizgi: #945d77;
+  --kat-noble_gas-hover: #e1ced8;
+
+  --kat-lanthanide-zemin: #ecddc9;
+  --kat-lanthanide-cizgi: #8b6e47;
+  --kat-lanthanide-hover: #e0d2be;
+
+  --kat-actinide-zemin: #e3dcef;
+  --kat-actinide-cizgi: #6f5b8e;
+  --kat-actinide-hover: #d8d1e3;
+
+  --blok-s-zemin: #f7d5cd;
+  --blok-s-cizgi: #8d594d;
+  --blok-s-hover: #ebcac2;
+  --blok-p-zemin: #c3e4f2;
+  --blok-p-cizgi: #357288;
+  --blok-p-hover: #b8d9e6;
+  --blok-d-zemin: #d9dee9;
+  --blok-d-cizgi: #60697a;
+  --blok-d-hover: #ced3dd;
+  --blok-f-zemin: #e3dfc1;
+  --blok-f-cizgi: #726a36;
+  --blok-f-hover: #d8d4b6;
+
+  /* Sıralı palet: açık zemine uyarlanmış cividis (açıklık 0,80–0,94) */
+  --palet-1: #a2c0ea;
+  --palet-2: #bbc9e8;
+  --palet-3: #d3d4d6;
+  --palet-4: #e7e0c1;
+  --palet-5: #f4eeb9;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -156,6 +156,11 @@ export const tr = {
   controls: {
     regionLabel: 'Sahne kontrolleri',
   },
+  theme: {
+    groupLabel: 'Zemin rengi',
+    dark: 'Koyu',
+    light: 'Açık',
+  },
   search: {
     openLabel: 'Element ara',
     inputLabel: 'Element adı, sembol veya atom numarası ara',

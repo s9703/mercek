@@ -84,6 +84,7 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | İnceleme paneli | Sağdan açılan çekmece |
 | Yöntem ve kaynaklar | Yöntem sayfası |
 | Tahminleri göster | Tahmini değer anahtarı |
+| Zemin rengi: Koyu / Açık | Tema seçicisi (arama kutusunun solunda). "Tema", "karanlık mod" ve "aydınlık mod" denmez. |
 
 ## 5. Yazım ve biçim
 
@@ -104,3 +105,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-03 | Element adları: TÜBİTAK posteri ve MEB 10. sınıf kitabı arasındaki 10 farkta TÜBİTAK/TDK yazımı (Neon, Niyobyum, Teknetyum, Neodim, Disprosyum, Lütesyum, Siborgiyum, Metneryum, Flerovyum, Livermoryum); 104 Rutherfordiyum korunur; 117 "Tenesin" yerine iki kaynağın ortak yazımı "Tennesin". | Kullanıcı |
 | 2026-12-03 | Yeni terimler: kovalent yarıçap, Pauling elektronegatifliği, Allen elektronegatifliği, Mendeleev numarası, keşif yılı. | Kullanıcı |
 | 2026-12-04 | 3B yön: Kuantum kulesi (ad korunur), alt kabuk, açısal momentum kuantum sayısı (ℓ), ideal dolum sırası, bakış; mercek sırası Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik. | Kullanıcı (yön ve ad kararı); terim yazımları inşa rolü önerisi |
+| 2026-12-13 | Yeni terim: Zemin rengi (Koyu / Açık). | Kullanıcı (iki tema kararı); terim inşa rolü önerisi |

@@ -43,13 +43,47 @@ interface StageProps {
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
 const TILE_FRACTION = 0.9
 
+/** Yan bakışta kutuların inebileceği en küçük oran (daha küçüğü okunmaz). */
+const MIN_FORESHORTEN = 0.5
+
 /**
  * Kutular izleyiciye dönük olduğundan, kamera döndükçe komşu kutular arasındaki ekran
- * aralığı cos(açı) oranında daralır; kutu da aynı oranda küçültülür ki semboller
- * birbirini kapatmasın (DESIGN.md §6.4).
+ * aralığı |cos(açı)| oranında daralır; kutu da aynı oranda küçültülür ki semboller
+ * birbirini kapatmasın (DESIGN.md §6.4). Mutlak değer şarttır: 90°'yi geçen açıda
+ * kosinüs negatif olur ve kutu (yazısıyla birlikte) aynalanırdı.
  */
+function foreshorten(angle: number): number {
+  return Math.max(MIN_FORESHORTEN, Math.abs(Math.cos(angle)) / 0.97)
+}
+
 function tileFraction(cam: Camera): number {
-  return TILE_FRACTION * Math.min(1, Math.cos(cam.yaw) / 0.97, Math.cos(cam.pitch) / 0.97)
+  return TILE_FRACTION * Math.min(1, foreshorten(cam.yaw), foreshorten(cam.pitch))
+}
+
+/** Sürükleme duyarlılığı (radyan/piksel) ve bırakınca süzülmenin sönümü (ms). */
+const DRAG_YAW_PER_PX = 0.006
+const DRAG_PITCH_PER_PX = 0.004
+const PITCH_MIN = -0.3
+const PITCH_MAX = 1.3
+const INERTIA_DECAY_MS = 220
+const INERTIA_MIN_SPEED = 0.00004 // radyan/ms
+/** Süzülme hızının üst sınırı (radyan/ms): hızlı bir savurma kuleyi en çok ≈ 0,9 rad döndürür. */
+const INERTIA_MAX_SPEED = 0.004
+
+function clampPitch(pitch: number): number {
+  return Math.min(PITCH_MAX, Math.max(PITCH_MIN, pitch))
+}
+
+/**
+ * Bırakınca sahne hâlâ ekrana rahatça sığıyorsa yeniden sığdırılmaz; zıplama hissi olmasın.
+ * Taşma varsa ya da sahne belirgin biçimde küçük kaldıysa yeniden sığdırılır.
+ */
+function needsRefit(current: Fit, target: Fit, avail: { w: number; h: number }): boolean {
+  const ratio = target.unit / current.unit
+  if (ratio < 0.97 || ratio > 1.4) return true
+  const shiftX = Math.abs(target.offsetX - current.offsetX) * current.unit
+  const shiftY = Math.abs(target.offsetY - current.offsetY) * current.unit
+  return shiftX > avail.w * 0.12 || shiftY > avail.h * 0.12
 }
 /** Bu genişliğin altında kutu sıkışık düzene geçer. */
 const COMPACT_BELOW = 48
@@ -112,6 +146,25 @@ function computeFit(
   return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * aspect), avail.w, avail.h)
 }
 
+/** Ekran noktalarının dışbükey örtüsü (monoton zincir); birkaç noktalık tepsi siluetleri için. */
+function convexHull<T extends { x: number; y: number }>(points: readonly T[]): T[] {
+  const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y)
+  if (sorted.length < 3) return sorted
+  const cross = (o: T, a: T, b: T) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+  const lower: T[] = []
+  for (const p of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, p) <= 0) lower.pop()
+    lower.push(p)
+  }
+  const upper: T[] = []
+  for (let i = sorted.length - 1; i >= 0; i -= 1) {
+    const p = sorted[i]!
+    while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, p) <= 0) upper.pop()
+    upper.push(p)
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)]
+}
+
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
@@ -148,12 +201,31 @@ export function Stage({
   const guideGroupRef = useRef<SVGGElement | null>(null)
   const sceneRef = useRef<SceneSpec>(scene)
   const selectedRef = useRef<number | null>(selectedZ)
-  const dragRef = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean; id: number } | null>(null)
+  const dragRef = useRef<{
+    x: number
+    y: number
+    yaw: number
+    pitch: number
+    moved: boolean
+    id: number
+    /** Son hareketlerden süzülen açısal hız (radyan/ms) */
+    vYaw: number
+    vPitch: number
+    lastT: number
+    lastX: number
+    lastY: number
+  } | null>(null)
+  const inertiaRef = useRef<number | null>(null)
   const [compact, setCompact] = useState(false)
   // Tek ve sabit ref fonksiyonu: memo'lu kutular gereksiz yere yeniden çizilmesin.
   // 118 kutu hiç kaldırılmaz (AGENTS.md §2.3); z, kutunun data-z özniteliğinden okunur.
   const tileRef = useCallback((node: HTMLButtonElement | null) => {
     if (node) tileRefs.current.set(Number(node.dataset.z), node)
+  }, [])
+
+  /** Sahne hareket ederken kutu gölgeleri kapanır (ElementTile.module.css, DESIGN.md §6.1). */
+  const setMoving = useCallback((on: boolean) => {
+    containerRef.current?.toggleAttribute('data-hareket', on)
   }, [])
 
   const anim = useRef<AnimState | null>(null)
@@ -242,7 +314,8 @@ export function Stage({
           node.setAttribute('x2', pts[1]!.x.toFixed(1))
           node.setAttribute('y2', pts[1]!.y.toFixed(1))
         } else {
-          node.setAttribute('points', pts.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '))
+          const outline = g.hull ? convexHull(pts) : pts
+          node.setAttribute('points', outline.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '))
         }
       }
     }
@@ -268,8 +341,9 @@ export function Stage({
       s.guideAlpha = Math.max(0, Math.min(1, (e - 0.5) * 2))
       renderFrame()
       s.raf = done ? null : requestAnimationFrame((n) => tickRef.current(n))
+      if (done) setMoving(false)
     },
-    [renderFrame],
+    [renderFrame, setMoving],
   )
   useEffect(() => {
     tickRef.current = tick
@@ -307,9 +381,10 @@ export function Stage({
         renderFrame()
         return
       }
+      setMoving(true)
       if (s.raf === null) s.raf = requestAnimationFrame((n) => tickRef.current(n))
     },
-    [applyTileSize, renderFrame],
+    [applyTileSize, renderFrame, setMoving],
   )
 
   // Mercek, seçenek veya bakış değişince geçiş. Yalnızca kılavuz metni değiştiyse (ör. derinlik)
@@ -322,9 +397,16 @@ export function Stage({
     const c0 = prev.camera
     const c1 = scene.camera
     const sameCamera = c0.yaw === c1.yaw && c0.pitch === c1.pitch && c0.distance === c1.distance
-    if (samePositions && sameCamera) {
+    const live = anim.current?.cam
+    const alreadyThere = live !== undefined && live.yaw === c1.yaw && live.pitch === c1.pitch && live.distance === c1.distance
+    if (samePositions && (sameCamera || alreadyThere)) {
       renderFrame()
       return
+    }
+    // Yeni bakış ya da mercek: süzülen döndürme varsa bırakılır, geçiş onu ezmesin.
+    if (inertiaRef.current !== null) {
+      cancelAnimationFrame(inertiaRef.current)
+      inertiaRef.current = null
     }
     startTransition(scene, scene.camera, !samePositions)
   }, [scene, startTransition, renderFrame])
@@ -391,11 +473,68 @@ export function Stage({
     [onFocusZ],
   )
 
-  const onPointerDown = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    const s = anim.current
-    if (!s || event.button !== 0 || !sceneRef.current.rotatable) return
-    dragRef.current = { x: event.clientX, y: event.clientY, yaw: s.cam.yaw, pitch: s.cam.pitch, moved: false, id: event.pointerId }
+  const stopInertia = useCallback(() => {
+    if (inertiaRef.current !== null) cancelAnimationFrame(inertiaRef.current)
+    inertiaRef.current = null
   }, [])
+
+  const setCamera = useCallback(
+    (cam: Camera) => {
+      const s = anim.current
+      if (!s) return
+      s.cam = cam
+      s.camFrom = cam
+      s.camTo = cam
+      renderFrame()
+    },
+    [renderFrame],
+  )
+
+  /** Döndürme bittiğinde: gerekiyorsa yumuşakça yeniden sığdır, açıyı uygulamaya bildir. */
+  const settleRotation = useCallback(() => {
+    const s = anim.current
+    if (!s) return
+    const target = computeFit(s.to, s.cam, s.aspect, s.size, sceneRef.current.guides)
+    if (needsRefit(s.fit, target, availableSize(s.size))) {
+      startTransition(sceneRef.current, s.cam, false)
+    } else {
+      s.fitFrom = s.fit
+      s.fitTo = s.fit
+      applyTileSize()
+      renderFrame()
+      setMoving(false)
+    }
+    onUserRotate?.(s.cam)
+  }, [startTransition, applyTileSize, renderFrame, setMoving, onUserRotate])
+
+  const onPointerDown = useCallback(
+    (event: PointerEvent<HTMLDivElement>) => {
+      const s = anim.current
+      if (!s || event.button !== 0 || !sceneRef.current.rotatable) return
+      const wasCoasting = inertiaRef.current !== null
+      stopInertia()
+      const now = performance.now()
+      dragRef.current = {
+        x: event.clientX,
+        y: event.clientY,
+        yaw: s.cam.yaw,
+        pitch: s.cam.pitch,
+        moved: false,
+        id: event.pointerId,
+        vYaw: 0,
+        vPitch: 0,
+        lastT: now,
+        lastX: event.clientX,
+        lastY: event.clientY,
+      }
+      // Süzülürken tıklamak onu yalnızca durdurur; açı yine de bildirilsin.
+      if (wasCoasting) {
+        setMoving(false)
+        onUserRotate?.(s.cam)
+      }
+    },
+    [stopInertia, setMoving, onUserRotate],
+  )
 
   const onPointerMove = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
@@ -408,18 +547,24 @@ export function Stage({
       if (!drag.moved) {
         drag.moved = true
         containerRef.current?.setPointerCapture(drag.id)
+        setMoving(true)
       }
-      const cam: Camera = {
-        yaw: drag.yaw - dx * 0.006,
-        pitch: Math.min(1.3, Math.max(-0.3, drag.pitch + dy * 0.004)),
+      // Sahne tutulup çevrilir: sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne gelir.
+      const now = performance.now()
+      const dt = Math.max(now - drag.lastT, 1)
+      const blend = Math.min(1, dt / 50)
+      drag.vYaw = drag.vYaw * (1 - blend) + (((event.clientX - drag.lastX) * DRAG_YAW_PER_PX) / dt) * blend
+      drag.vPitch = drag.vPitch * (1 - blend) + (((event.clientY - drag.lastY) * DRAG_PITCH_PER_PX) / dt) * blend
+      drag.lastT = now
+      drag.lastX = event.clientX
+      drag.lastY = event.clientY
+      setCamera({
+        yaw: drag.yaw + dx * DRAG_YAW_PER_PX,
+        pitch: clampPitch(drag.pitch + dy * DRAG_PITCH_PER_PX),
         distance: s.cam.distance,
-      }
-      s.cam = cam
-      s.camFrom = cam
-      s.camTo = cam
-      renderFrame()
+      })
     },
-    [renderFrame],
+    [setCamera, setMoving],
   )
 
   const onPointerUp = useCallback(() => {
@@ -427,10 +572,42 @@ export function Stage({
     dragRef.current = null
     const s = anim.current
     if (!drag?.moved || !s) return
-    // Bırakınca yeni açıya göre yeniden sığdır.
-    startTransition(sceneRef.current, s.cam, false)
-    onUserRotate?.(s.cam)
-  }, [startTransition, onUserRotate])
+    // Son hareketten bu yana bekleme olduysa hız sıfırlanır (tutup bırakınca süzülmez).
+    const idle = performance.now() - drag.lastT
+    let vYaw = idle > 80 ? 0 : drag.vYaw
+    let vPitch = idle > 80 ? 0 : drag.vPitch
+    const speed = Math.hypot(vYaw, vPitch)
+    if (speed > INERTIA_MAX_SPEED) {
+      vYaw *= INERTIA_MAX_SPEED / speed
+      vPitch *= INERTIA_MAX_SPEED / speed
+    }
+    if (prefersReducedMotion() || Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED * 4) {
+      settleRotation()
+      return
+    }
+    let last = performance.now()
+    const coast = (now: number) => {
+      const cur = anim.current
+      if (!cur) return
+      const dt = Math.min(now - last, 40)
+      last = now
+      const pitch = clampPitch(cur.cam.pitch + vPitch * dt)
+      if (pitch === PITCH_MIN || pitch === PITCH_MAX) vPitch = 0
+      setCamera({ yaw: cur.cam.yaw + vYaw * dt, pitch, distance: cur.cam.distance })
+      const decay = Math.exp(-dt / INERTIA_DECAY_MS)
+      vYaw *= decay
+      vPitch *= decay
+      if (Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED) {
+        inertiaRef.current = null
+        settleRotation()
+        return
+      }
+      inertiaRef.current = requestAnimationFrame(coast)
+    }
+    inertiaRef.current = requestAnimationFrame(coast)
+  }, [setCamera, settleRotation])
+
+  useEffect(() => stopInertia, [stopInertia])
 
   return (
     <div
@@ -496,6 +673,7 @@ const TEXT_CLASS = {
 
 const SHAPE_CLASS = {
   plane: styles.plane,
+  slab: styles.slab,
   placeholder: styles.placeholderBox,
   line: styles.guideLine,
 } as const

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
+import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
+import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
 import { TOWER_CAMERAS, getTowerScene, madelungAnomalies, type TowerView } from './lenses/tower.ts'
@@ -107,6 +109,12 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [announcement, setAnnouncement] = useState<string>('')
+  const [theme, setTheme] = useState<Theme>(readStoredTheme)
+  const handleThemeChange = useCallback((next: Theme) => {
+    applyTheme(next)
+    storeTheme(next)
+    setTheme(next)
+  }, [])
 
   const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
   const towerScene = useMemo(
@@ -335,6 +343,7 @@ export function App() {
         onChange={setSearchQuery}
         onSubmitFirst={handleSubmitFirstMatch}
         onClose={handleCloseSearch}
+        leading={<ThemeSwitch theme={theme} onChange={handleThemeChange} />}
       />
 
       <Stage
