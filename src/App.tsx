@@ -9,7 +9,8 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import { CornerControl } from './controls/CornerControl.tsx'
+import { BottomBar } from './controls/BottomBar.tsx'
+import { ClassicOptions, LinesOptions, PropertyOptions, SimilarityOptions, TowerOptions } from './controls/LensOptions.tsx'
 import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
 import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
@@ -28,6 +29,9 @@ import {
   type TowerView,
 } from './lenses/tower.ts'
 import { LensCaption } from './controls/LensCaption.tsx'
+import { TransitionNote } from './controls/TransitionNote.tsx'
+import { useLensTransition } from './controls/useLensTransition.ts'
+import { DEFAULT_AXES, buildSearch, parseAxis, parseSelected } from './lib/urlState.ts'
 import {
   DIAGONAL_BY_Z,
   ELEMENTS,
@@ -60,11 +64,6 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import {
-  LinesOptions,
-  PropertyOptions,
-  SimilarityOptions,
-} from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
 import { compareElements } from './lib/compare.ts'
@@ -127,6 +126,9 @@ const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
 }
 
 interface InitialParams {
+  selected: number | null
+  axisX: PropertyId
+  axisY: PropertyId
   year: number | null
   relativity: boolean
   color: ColorMode
@@ -140,6 +142,9 @@ interface InitialParams {
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
+      selected: null,
+      axisX: DEFAULT_AXES.x,
+      axisY: DEFAULT_AXES.y,
       year: null,
       relativity: false,
       color: 'category',
@@ -159,6 +164,9 @@ function readInitialParams(): InitialParams {
   const sicaklikRaw = params.get('sicaklik')
   const sicaklik = sicaklikRaw !== null && sicaklikRaw !== '' ? Number(sicaklikRaw) : NaN
   return {
+    selected: parseSelected(params),
+    axisX: parseAxis(params, 'x'),
+    axisY: parseAxis(params, 'y'),
     year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
     relativity: params.get('gorelilik') === '1',
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
@@ -211,11 +219,11 @@ export function App() {
   const [hoveredLegend, setHoveredLegend] = useState<LegendHighlight>(null)
 
   // Seçim, üzerine gelinen (canlı prob) ve iki element karşılaştırma durumu
-  const [selectedZ, setSelectedZ] = useState<number | null>(null)
+  const [selectedZ, setSelectedZ] = useState<number | null>(initial.selected)
   const [hoveredZ, setHoveredZ] = useState<number | null>(null)
   const [compareZ, setCompareZ] = useState<number | null>(null)
   const [comparePicking, setComparePicking] = useState<boolean>(false)
-  const [focusedZ, setFocusedZ] = useState<number>(1)
+  const [focusedZ, setFocusedZ] = useState<number>(initial.selected ?? 1)
   const [viewportInfo, setViewportInfo] = useState<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
@@ -229,8 +237,8 @@ export function App() {
 
   // Özellik uzayı (2): 2B ↔ 3B
   const [property3d, setProperty3d] = useState<boolean>(false)
-  const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
-  const [axisY, setAxisY] = useState<PropertyId>('ionization_energy_1')
+  const [axisX, setAxisX] = useState<PropertyId>(initial.axisX)
+  const [axisY, setAxisY] = useState<PropertyId>(initial.axisY)
   const [axisZ, setAxisZ] = useState<PropertyId>('en_pauling')
   const [axisXLog, setAxisXLog] = useState<boolean>(false)
   const [axisYLog, setAxisYLog] = useState<boolean>(false)
@@ -312,9 +320,10 @@ export function App() {
     return () => window.removeEventListener('resize', read)
   }, [])
   const isMobile = viewportWidth <= MOBILE_BREAKPOINT
-  const overlayDrawer = viewportWidth <= 1320
   const compactTower = viewportWidth <= 1100
-  const rightInset = !isMobile && selectedZ !== null && !overlayDrawer ? drawerWidth : 0
+  // Masaüstünde çekmece sahneyi her genişlikte daraltır: sahne kalan alana yeniden sığdırılır,
+  // hiçbir kutu panelin altında kalmaz (kullanıcı kararı, 2026-12-13; DESIGN.md §6.3).
+  const rightInset = !isMobile && selectedZ !== null ? drawerWidth : 0
 
   useEffect(() => {
     if (lens !== 'similarity' || similarityReady) return
@@ -395,6 +404,28 @@ export function App() {
               }
 
   const neighbors = useNeighbors(neighborSpec, selectedZ)
+  const lensTransition = useLensTransition(lens, neighborSpec)
+
+  // Paylaşılabilir bağlantı: sahne durumu adres çubuğuna yazılır (geçmişe kayıt eklenmez).
+  useEffect(() => {
+    if (route.page !== 'stage') return
+    const search = buildSearch({
+      lens,
+      view: towerView,
+      color: colorMode,
+      phaseTempK,
+      year: timeOn ? year : null,
+      relativity: relativityOn,
+      columns,
+      group3,
+      selectedZ,
+      axisX,
+      axisY,
+    })
+    if (search !== window.location.search) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${search}`)
+    }
+  }, [route.page, lens, towerView, colorMode, phaseTempK, timeOn, year, relativityOn, columns, group3, selectedZ, axisX, axisY])
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
     if (lens !== 'classic' || selectedZ === null) return base
@@ -455,35 +486,28 @@ export function App() {
         ? linesScene.estimatedIds
         : null
 
-  // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
+  // Alt çubuk sahneyi örtmesin: gerçek yüksekliği ölçülür (dar masaüstünde iki satıra kayabilir).
   const dockRef = useRef<HTMLElement | null>(null)
-  const colorPanelRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
-  const [panelStackBottom, setPanelStackBottom] = useState<number | null>(null)
+  // Mobilde yarı açık inceleme sayfasının yüksekliği: sahne sayfanın üstündeki alana sığdırılır.
+  const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
+  const [captionBottom, setCaptionBottom] = useState(0)
   useLayoutEffect(() => {
-    const measure = () => {
-      const dock = dockRef.current?.getBoundingClientRect()
-      const panel = colorPanelRef.current?.getBoundingClientRect()
-      if (dock && panel) {
-        const fits = dock.width + panel.width + 48 <= window.innerWidth - rightInset
-        setPanelStackBottom(fits ? null : Math.round(window.innerHeight - dock.top + 8))
-      }
-      const h = Math.max(
-        dockRef.current ? window.innerHeight - dockRef.current.getBoundingClientRect().top : 0,
-        colorPanelRef.current ? window.innerHeight - colorPanelRef.current.getBoundingClientRect().top : 0,
-      )
-      setBottomInset(Math.round(h))
+    const el = dockRef.current
+    if (!el) {
+      setBottomInset(0)
+      return
     }
+    const measure = () => setBottomInset(Math.round(window.innerHeight - el.getBoundingClientRect().top))
     measure()
     const observer = new ResizeObserver(measure)
-    if (dockRef.current) observer.observe(dockRef.current)
-    if (colorPanelRef.current) observer.observe(colorPanelRef.current)
+    observer.observe(el)
     window.addEventListener('resize', measure)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [rightInset, isMobile])
+  }, [isMobile])
 
   const colorDomain = useMemo(
     () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, showEstimates) : null),
@@ -937,6 +961,15 @@ export function App() {
     handleLinesViewChange,
   ])
 
+  // Mobilde sahne alt çubuğun (ve açıksa inceleme sayfasının) üstünde kalır; 58, sayfasız eski yerleşimi korur.
+  const mobileSheetOpen = isMobile && selectedElement !== null && !comparePicking && mobileSheetHeight > 0
+  const stageBottomInset = isMobile ? (mobileSheetOpen ? bottomInset + mobileSheetHeight : 58) : bottomInset
+  // Sayfa açılınca veya seçim değişince seçili kutu sayfanın üstünde görünür kalsın (yakınlaştırılmışsa kaydırılır).
+  useEffect(() => {
+    if (!mobileSheetOpen || selectedZ === null) return
+    stageRef.current?.ensureVisible(selectedZ)
+  }, [mobileSheetOpen, selectedZ, stageBottomInset])
+
   const isCameraRotatedCustom =
     (lens === 'tower' && (towerView !== 'oblique' || towerBlockFocus !== null)) ||
     (lens === 'property' && property3d && propertyView !== 'iso') ||
@@ -1036,7 +1069,21 @@ export function App() {
       />
     ) : lens === 'similarity' ? (
       <SimilarityOptions value={vectors} onChange={setVectors} />
-    ) : lens === 'lines' ? (
+    ) : lens === 'tower' ? (
+      <TowerOptions
+        view={towerView}
+        blockFocus={towerBlockFocus}
+        onViewChange={handleViewChange}
+        onBlockFocus={handleTowerBlockFocus}
+      />
+    ) : lens === 'classic' ? (
+      <ClassicOptions
+        columns={columns}
+        group3={group3}
+        onColumnsChange={handleColumnsChange}
+        onGroup3Change={handleGroup3Change}
+      />
+    ) : (
       <LinesOptions
         is3d={lines3d}
         elevationProp={elevationProp}
@@ -1049,13 +1096,61 @@ export function App() {
         onClearFamilies={handleClearFamilies}
         onResetCamera={handleResetLinesCamera}
       />
-    ) : undefined
+    )
+
+  const optionsSummary = (() => {
+    const label = tr.bar.optionsLabel[lens]
+    if (lens === 'tower') {
+      const view = towerView ? tr.tower[towerView] : tr.bar.freeView
+      const block = towerBlockFocus ? `, ${towerBlockFocus}${tr.tower.blockSuffix}` : ''
+      return `${label}: ${view}${block}`
+    }
+    if (lens === 'classic') {
+      const g3 = group3 === 'iupac' ? tr.classic.group3Iupac : group3 === 'la_ac' ? tr.classic.group3LaAc : tr.classic.group3LuLr
+      return `${label}: ${columns === 18 ? tr.classic.columns18 : tr.classic.columns32}, ${g3}`
+    }
+    if (lens === 'property') return `${label}: ${property3d ? tr.propertySpace.mode3d : tr.propertySpace.mode2d}`
+    if (lens === 'similarity') return `${label}: ${tr.similarity[vectors]}`
+    return `${label}: ${lines3d ? tr.lines.mode3d : tr.lines.mode2d}`
+  })()
+
+  const pinnedLegendText =
+    pinnedLegend === null
+      ? ''
+      : pinnedLegend.kind === 'category'
+        ? ` (${trSentence(tr.categories[pinnedLegend.code])})`
+        : ` (${pinnedLegend.block}${tr.tower.blockSuffix})`
+  const colorSummary = `${tr.layers.colorLabel}: ${tr.layers[colorMode]}${pinnedLegendText}`
+
+  // Masaüstünde açık katmanların notları sol üstteki açıklamada durur (alt çubuk tek satır kalsın diye).
+  const layerNotes = [
+    ...(lens === 'classic' && classicScene.iupacFallbackToLuLr ? [tr.classic.iupac32Note] : []),
+    ...(timeOn ? [tr.layers.timeNote] : []),
+    ...(relativityOn ? [tr.layers.relativityNote] : []),
+    ...(showEstimates ? [tr.layers.estimatesNote] : []),
+    ...(bridgesAvailable && bridgesOn ? [tr.bridges.note] : []),
+  ]
+
+  // Alt çubuğun genişliğini değiştiren her şey; değişince yoğunluk kademesi yeniden ölçülür.
+  const barFitKey = [
+    viewportWidth,
+    lens,
+    towerView,
+    towerBlockFocus,
+    columns,
+    group3,
+    property3d,
+    lines3d,
+    selectedFamilies.size,
+    vectors,
+    colorSummary,
+    timeOn,
+    bridgesAvailable,
+  ].join('|')
 
   const colorPanelNode = (
     <ColorPanel
-      ref={isMobile ? undefined : colorPanelRef}
-      embedded={isMobile}
-      stackBottom={isMobile ? null : panelStackBottom}
+      showToggles={isMobile}
       mode={colorMode}
       property={colorProperty}
       log={effectiveLog}
@@ -1088,7 +1183,10 @@ export function App() {
     selectedZ !== null ? handleCloseInspector : mobileSheet !== null ? handleCloseMobileSheet : undefined
 
   return (
-    <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
+    <main
+      aria-label={tr.app.title}
+      style={{ '--cekmece-payi': `${rightInset}px`, '--alt-cubuk': `${bottomInset}px` } as CSSProperties}
+    >
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
@@ -1189,7 +1287,8 @@ export function App() {
         colorMode={colorMode}
         fills={fills}
         phases={phases}
-        bottomInset={isMobile ? 58 : bottomInset}
+        bottomInset={stageBottomInset}
+        topInset={isMobile ? 0 : captionBottom}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
@@ -1215,7 +1314,14 @@ export function App() {
           property3d={property3d}
           lines3d={lines3d}
           similarityLoading={lens === 'similarity' && !similarityReady}
-        />
+          hint={dragHint}
+          notes={layerNotes}
+          onBottomChange={setCaptionBottom}
+        >
+          {lensTransition ? (
+            <TransitionNote transition={lensTransition} total={ELEMENTS.length} onSelect={handleSelectFromPanel} />
+          ) : null}
+        </LensCaption>
       ) : null}
 
       <HoverProbe
@@ -1272,6 +1378,7 @@ export function App() {
             onClose={handleCloseInspector}
             onSelect={handleSelectFromPanel}
             onOpenSource={openMethod}
+            onSheetHeightChange={setMobileSheetHeight}
           />
         </Suspense>
       ) : null}
@@ -1280,44 +1387,40 @@ export function App() {
 
       {isMobile ? (
         <MobileBottomDock
+          ref={dockRef}
           lens={lens}
           sheet={mobileSheet}
           onSheetChange={handleMobileSheetChange}
           onLensChange={handleLensChange}
           captionText={mobileCaptionText}
           layersActive={layersActive}
-          towerView={towerView}
-          towerBlockFocus={towerBlockFocus}
-          onViewChange={handleViewChange}
-          onTowerBlockFocus={handleTowerBlockFocus}
-          columns={columns}
-          group3={group3}
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-          onColumnsChange={handleColumnsChange}
-          onGroup3Change={handleGroup3Change}
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
         />
       ) : (
-        <>
-          {colorPanelNode}
-          <CornerControl
-            lens={lens}
-            towerView={towerView}
-            towerBlockFocus={towerBlockFocus}
-            onLensChange={handleLensChange}
-            onTowerBlockFocus={handleTowerBlockFocus}
-            dragHint={dragHint}
-            lensOptions={lensOptionsNode}
-            onViewChange={handleViewChange}
-            ref={dockRef}
-            columns={columns}
-            group3={group3}
-            iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-            onColumnsChange={handleColumnsChange}
-            onGroup3Change={handleGroup3Change}
-          />
-        </>
+        <BottomBar
+          ref={dockRef}
+          lens={lens}
+          onLensChange={handleLensChange}
+          lensOptions={lensOptionsNode}
+          optionsSummary={optionsSummary}
+          colorSummary={colorSummary}
+          colorContent={colorPanelNode}
+          timeOn={timeOn}
+          year={year}
+          range={TIME_RANGE}
+          onTimeOnChange={setTimeOn}
+          onYearChange={setYear}
+          relativityOn={relativityOn}
+          onRelativityOnChange={setRelativityOn}
+          showEstimates={showEstimates}
+          onShowEstimatesChange={setShowEstimates}
+          bridgesAvailable={bridgesAvailable}
+          bridgesOn={bridgesOn}
+          onBridgesOnChange={setBridgesOn}
+          fitKey={barFitKey}
+        />
       )}
     </main>
   )

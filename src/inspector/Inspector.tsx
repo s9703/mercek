@@ -1,11 +1,19 @@
-import { forwardRef, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import {
+  forwardRef,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import { tr } from '../i18n/tr.ts'
 import type { IsoBridgeResult } from '../lib/bridges.ts'
 import type { ElementComparison } from '../lib/compare.ts'
-import { ELEMENTS_BY_Z, PROPERTIES, type ElementRecord } from '../lib/data.ts'
-import { NBSP, formatNumber, trSentence, trUpper } from '../lib/tr.ts'
+import { ELEMENTS_BY_Z, PROPERTIES, type ElementRecord, type PropertyId } from '../lib/data.ts'
+import { NBSP, formatNumber, trSentence } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
-import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
+import { configParts, formatPanelValue, sentenceCase, shellCountsText, sourceInfo, statusNote } from './format.ts'
 import { ComparePanel } from './ComparePanel.tsx'
 import { DiagonalSection } from './DiagonalSection.tsx'
 import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx'
@@ -34,7 +42,12 @@ interface InspectorProps {
   onClose: () => void
   onSelect: (z: number) => void
   onOpenSource?: (sourceId: string) => void
+  /** Mobilde yarı açık alt sayfanın yüksekliği (px); sahne bunun üstüne sığdırılır. Kapanınca 0. */
+  onSheetHeightChange?: (height: number) => void
 }
+
+/** Mobilde yarı açık sayfada gösterilen üç temel özellik: periyodik eğilimlerin klasik üçlüsü. */
+const PEEK_PROPERTIES: readonly PropertyId[] = ['atomic_radius', 'ionization_energy_1', 'en_pauling']
 
 const SUPERSCRIPT: Record<string, string> = {
   '0': '⁰',
@@ -109,6 +122,71 @@ function formatBridgeDelta(delta: number, unit: string | null): string {
   return unit ? `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}${NBSP}${unit}` : `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}`
 }
 
+type SectionId = 'dizilim' | 'kutu' | 'komsu' | 'ozellik'
+
+/** Katlanan bölümler sayfa açık kaldıkça hatırlanır (panel kapanıp açılınca ve element değişince korunur). */
+const collapsedSections = new Set<SectionId>()
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg className={styles.sectionChevron} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <polyline
+        points={open ? '3,7.5 6,4.5 9,7.5' : '3,4.5 6,7.5 9,4.5'}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+/** Katlanabilir panel bölümü: başlık bir düğmedir (aria-expanded), içerik kapalıyken gizlenir. */
+function Section({
+  id,
+  title,
+  note,
+  closed,
+  onToggle,
+  children,
+}: {
+  id: SectionId
+  title: string
+  note?: string
+  /** Katlanmış bölümler */
+  closed: ReadonlySet<SectionId>
+  onToggle: (id: SectionId) => void
+  children: ReactNode
+}) {
+  const open = !closed.has(id)
+  const headingId = `inceleme-${id}`
+  const bodyId = `inceleme-${id}-icerik`
+  return (
+    <section className={styles.section} aria-labelledby={headingId} data-bolum={id}>
+      <h3 className={styles.sectionHeading}>
+        <button
+          type="button"
+          id={headingId}
+          className={styles.sectionToggle}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => onToggle(id)}
+        >
+          <span>
+            {title}
+            {note ? <span className={styles.headingNote}> {note}</span> : null}
+          </span>
+          <ChevronIcon open={open} />
+        </button>
+      </h3>
+      <div id={bodyId} hidden={!open}>
+        {children}
+      </div>
+    </section>
+  )
+}
+
 interface SheetDragState {
   pointerId: number
   startY: number
@@ -139,6 +217,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     onClose,
     onSelect,
     onOpenSource,
+    onSheetHeightChange,
   },
   headingRef,
 ) {
@@ -153,6 +232,18 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         ...diff.lost.map((z) => ({ z, state: 'lost' as const })),
       ]
     : (diff?.kept ?? []).map((z) => ({ z, state: null }))
+
+  const [closedSections, setClosedSections] = useState<ReadonlySet<SectionId>>(() => new Set(collapsedSections))
+  const toggleSection = (id: SectionId) => {
+    setClosedSections((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      collapsedSections.clear()
+      for (const x of next) collapsedSections.add(x)
+      return next
+    })
+  }
 
   const [detent, setDetent] = useState<SheetDetent>('peek')
   const [dragging, setDragging] = useState(false)
@@ -240,6 +331,20 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     }
   }
 
+  // Yarı açık sayfanın yüksekliği sahneye bildirilir (sürüklerken değil; tam açıkken son yarı açık değer kalır).
+  useLayoutEffect(() => {
+    const el = drawerRef.current
+    if (!mobileSheet || detent !== 'peek' || !el || !onSheetHeightChange) return
+    const report = () => {
+      if (dragRef.current === null) onSheetHeightChange(Math.round(el.getBoundingClientRect().height))
+    }
+    report()
+    const observer = new ResizeObserver(report)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [mobileSheet, detent, onSheetHeightChange])
+  useEffect(() => () => onSheetHeightChange?.(0), [onSheetHeightChange])
+
   const toggleDetent = () => {
     setDetent((prev) => (prev === 'peek' ? 'full' : 'peek'))
   }
@@ -317,9 +422,65 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     )
   }
 
-  const singleContent = (
-    <>
-      <header className={styles.header}>
+  const sourceLink = (sourceId: string) => {
+    const src = sourceInfo(sourceId)
+    return onOpenSource ? (
+      <a
+        href={`/yontem#kaynak-${sourceId}`}
+        title={src.title}
+        onClick={(e) => {
+          e.preventDefault()
+          onOpenSource(sourceId)
+        }}
+      >
+        {src.name}
+      </a>
+    ) : src.url ? (
+      <a href={src.url} title={src.title} target="_blank" rel="noreferrer">
+        {src.name}
+      </a>
+    ) : (
+      src.name
+    )
+  }
+
+  const propertyRow = (id: PropertyId) => {
+    const val = element.properties[id]
+    const status = statusNote(val, showEstimates)
+    const sourceEl = val.value !== null ? sourceLink(val.source) : null
+    return (
+      <Row
+        key={id}
+        label={sentenceCase(tr.properties[id])}
+        note={
+          status || sourceEl ? (
+            <>
+              {status ? trSentence(status) : null}
+              {status && sourceEl ? '; ' : null}
+              {sourceEl}
+            </>
+          ) : null
+        }
+      >
+        <span data-ozellik={id}>{formatPanelValue(val, showEstimates, element.precision?.[id])}</span>
+      </Row>
+    )
+  }
+
+  const massValue =
+    mass.value === null
+      ? tr.element.noDataDash
+      : element.precision?.atomic_mass !== undefined
+        ? formatNumber(mass.value, {
+            minimumFractionDigits: element.precision.atomic_mass,
+            maximumFractionDigits: element.precision.atomic_mass,
+          })
+        : formatNumber(mass.value, { maximumFractionDigits: 6 })
+
+  // Başlık: sembol, ad, sıra; altında kategori, blok ve periyot ayrı etiketli satırlarda (nokta ayraçlı tek satır değil).
+  const header = (
+    <header className={styles.header}>
+      <div className={styles.headerTop}>
         <div className={styles.title}>
           <span className={styles.symbol} translate="no">
             {element.symbol}
@@ -332,237 +493,96 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             {tr.inspector.ordinalSuffix}
           </span>
         </div>
-        <div className={styles.headerActions}>
-          {onStartCompare ? (
-            <button
-              type="button"
-              className={styles.close}
-              aria-pressed={comparePicking}
-              onClick={onStartCompare}
-            >
-              {comparePicking ? tr.compare.buttonActive : tr.compare.button}
-            </button>
-          ) : null}
-          <button type="button" className={styles.close} onClick={onClose}>
-            {tr.inspector.close}
-          </button>
-        </div>
-      </header>
-
-      <section className={styles.section} aria-labelledby="inceleme-kimlik">
-        <h3 id="inceleme-kimlik">{tr.inspector.identity}</h3>
-        <dl className={styles.list}>
-          <Row label={tr.inspector.atomicNumber}>{element.z}</Row>
-          <Row
-            label={tr.inspector.atomicMass}
-            note={
-              mass.value === null && iso
-                ? trSentence(`${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`)
-                : mass.value === null
-                  ? trSentence(tr.inspector.noStandardWeight)
-                  : (() => {
-                      const src = sourceInfo(mass.source)
-                      return (
-                        <>
-                          {tr.inspector.sourcePrefix}{' '}
-                          {onOpenSource ? (
-                            <a
-                              href={`/yontem#kaynak-${mass.source}`}
-                              title={src.title}
-                              onClick={(e) => {
-                                e.preventDefault()
-                                onOpenSource(mass.source)
-                              }}
-                            >
-                              {src.name}
-                            </a>
-                          ) : (
-                            src.name
-                          )}
-                        </>
-                      )
-                    })()
-            }
-          >
-            {mass.value === null
-              ? tr.element.noDataDash
-              : element.precision?.atomic_mass !== undefined
-                ? formatNumber(mass.value, {
-                    minimumFractionDigits: element.precision.atomic_mass,
-                    maximumFractionDigits: element.precision.atomic_mass,
-                  })
-                : formatNumber(mass.value, { maximumFractionDigits: 6 })}
-          </Row>
-          <Row label={tr.inspector.category}>{trSentence(tr.categorySingular[element.category.code])}</Row>
-          <Row label={tr.inspector.block}>
-            {trUpper(element.block)}
-            {tr.inspector.blockSuffix}
-          </Row>
-          <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
-          <Row label={tr.inspector.period}>{element.period}</Row>
-          <Row
-            label={tr.inspector.discoveryYear}
-            note={(() => {
-              const src = sourceInfo(element.discovery.source)
-              const srcLink = onOpenSource ? (
-                <a
-                  href={`/yontem#kaynak-${element.discovery.source}`}
-                  title={src.title}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onOpenSource(element.discovery.source)
-                  }}
-                >
-                  {src.name}
-                </a>
-              ) : (
-                src.name
-              )
-              return (
-                <>
-                  {element.discovery.note_tr ? <span data-kesif-not="">{element.discovery.note_tr} </span> : null}
-                  {tr.inspector.sourcePrefix} {srcLink}
-                </>
-              )
-            })()}
-          >
-            <span data-kesif-yili="">
-              {element.discovery.ancient || element.discovery.year === null
-                ? tr.inspector.discoveryAncient
-                : String(element.discovery.year)}
-            </span>
-          </Row>
+        <button type="button" className={styles.close} onClick={onClose}>
+          {tr.inspector.close}
+        </button>
+      </div>
+      <div className={styles.headerFacts}>
+        <dl className={styles.facts} data-ozet-satirlari="">
+          <div>
+            <dt>{tr.inspector.category}</dt>
+            <dd>{trSentence(tr.categorySingular[element.category.code])}</dd>
+          </div>
+          <div>
+            <dt>{tr.inspector.block}</dt>
+            <dd translate="no">{element.block}</dd>
+          </div>
+          <div>
+            <dt>{tr.inspector.period}</dt>
+            <dd>{element.period}</dd>
+          </div>
         </dl>
-      </section>
-
-      <section className={styles.section} aria-labelledby="inceleme-dizilim">
-        <h3 id="inceleme-dizilim">{tr.inspector.configuration}</h3>
-        <p className={styles.configLine}>
-          <Configuration text={econf.shorthand} />
-        </p>
-        {econf.full !== econf.shorthand ? (
-          <p className={styles.configFull}>
-            <span className={styles.note}>{tr.inspector.configurationFull}</span> <Configuration text={econf.full} />
-          </p>
+        {onStartCompare ? (
+          <button type="button" className={styles.close} aria-pressed={comparePicking} onClick={onStartCompare}>
+            {comparePicking ? tr.compare.buttonActive : tr.compare.button}
+          </button>
         ) : null}
+      </div>
+    </header>
+  )
+
+  const peekContent = (
+    <>
+      {header}
+      <dl className={styles.peekGrid} aria-label={tr.inspector.keyProperties} data-temel-ozellikler="">
+        {PEEK_PROPERTIES.map((id) => {
+          const val = element.properties[id]
+          const status = statusNote(val, showEstimates)
+          return (
+            <div key={id}>
+              <dt>{sentenceCase(tr.properties[id])}</dt>
+              <dd className={styles.peekValue}>
+                <span data-ozellik={id}>{formatPanelValue(val, showEstimates, element.precision?.[id])}</span>
+              </dd>
+              <dd className={styles.note}>
+                {status ? trSentence(status) : null}
+                {status && val.value !== null ? '; ' : null}
+                {val.value !== null ? sourceLink(val.source) : null}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </>
+  )
+
+  const singleContent = (
+    <>
+      {header}
+
+      <Section id="dizilim" title={tr.inspector.configuration} closed={closedSections} onToggle={toggleSection}>
+        <div className={styles.configGrid}>
+          <div className={styles.configText}>
+            <p className={styles.configLine}>
+              <Configuration text={econf.shorthand} />
+            </p>
+            {econf.full !== econf.shorthand ? (
+              <p className={styles.configFull}>
+                <span className={styles.note}>{tr.inspector.configurationFull}</span> <Configuration text={econf.full} />
+              </p>
+            ) : null}
+            <p className={styles.remark} data-kabuk-sayilari="">
+              {shellCountsText(element)}
+            </p>
+          </div>
+          <ShellDiagram element={element} compact />
+        </div>
         {anomaly ? <p className={styles.remark}>{tr.inspector.anomaly}</p> : null}
         {econf.status === 'calculated' ? <p className={styles.remark}>{tr.inspector.configurationCalculated}</p> : null}
-        {econf.note === 'sato2015_relativistic_7p1' ? (
-          <p className={styles.remark}>{tr.inspector.lrConfigNote}</p>
-        ) : null}
-      </section>
+        {econf.note === 'sato2015_relativistic_7p1' ? <p className={styles.remark}>{tr.inspector.lrConfigNote}</p> : null}
+      </Section>
 
-      <section className={styles.section} aria-labelledby="inceleme-kabuk">
-        <h3 id="inceleme-kabuk">{tr.inspector.shells}</h3>
-        <ShellDiagram element={element} />
-      </section>
-
-      <section className={styles.section} aria-labelledby="inceleme-kutu">
-        <h3 id="inceleme-kutu">{tr.inspector.boxes}</h3>
+      <Section id="kutu" title={tr.inspector.boxes} closed={closedSections} onToggle={toggleSection}>
         <OrbitalBoxes element={element} />
-      </section>
+      </Section>
 
-      <section className={styles.section} aria-labelledby="inceleme-orbital">
-        <h3 id="inceleme-orbital">{tr.inspector.orbitalShape}</h3>
-        <OrbitalShape element={element} />
-      </section>
-
-      <section className={styles.section} aria-labelledby="inceleme-izotop">
-        <h3 id="inceleme-izotop">{tr.inspector.isotopes}</h3>
-        <IsotopeStrip element={element} onOpenSource={onOpenSource} />
-      </section>
-
-      <RelativitySection element={element} onOpenSource={onOpenSource} />
-
-      <section className={styles.section} aria-labelledby="inceleme-ozellik">
-        <h3 id="inceleme-ozellik">{tr.inspector.properties}</h3>
-        <dl className={styles.list}>
-          {PROPERTIES.filter((p) => p.id !== 'atomic_mass').map((p) => {
-            const val = element.properties[p.id]
-            const status = statusNote(val, showEstimates)
-            const source = val.value !== null ? sourceInfo(val.source) : null
-            const sourceEl = source ? (
-              onOpenSource ? (
-                <a
-                  href={`/yontem#kaynak-${val.source}`}
-                  title={source.title}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onOpenSource(val.source)
-                  }}
-                >
-                  {source.name}
-                </a>
-              ) : source.url ? (
-                <a href={source.url} title={source.title} target="_blank" rel="noreferrer">
-                  {source.name}
-                </a>
-              ) : (
-                source.name
-              )
-            ) : null
-            return (
-              <Row
-                key={p.id}
-                label={sentenceCase(tr.properties[p.id])}
-                note={
-                  status || sourceEl ? (
-                    <>
-                      {status ? trSentence(status) : null}
-                      {status && sourceEl ? '; ' : null}
-                      {sourceEl}
-                    </>
-                  ) : null
-                }
-              >
-                <span data-ozellik={p.id}>
-                  {formatPanelValue(val, showEstimates, element.precision?.[p.id])}
-                </span>
-              </Row>
-            )
-          })}
-        </dl>
-      </section>
-
-      {bridges ? (
-        <section className={styles.section} aria-labelledby="inceleme-kopru" data-kopru-panel="">
-          <h3 id="inceleme-kopru">{tr.bridges.panelTitle}</h3>
-          <p className={styles.remark}>
-            {`${tr.bridges.metricPrefix} ${trSentence(tr.properties[bridges.property])}. ${tr.bridges.bandNote}`}
-          </p>
-          {bridges.sourceValue === null ? (
-            <p className={styles.remark}>{tr.bridges.missingSource}</p>
-          ) : bridges.matches.length === 0 ? (
-            <p className={styles.remark}>{tr.bridges.noMatches}</p>
-          ) : (
-            <ul className={styles.neighbors}>
-              {bridges.matches.map((m) => {
-                const target = ELEMENTS_BY_Z.get(m.z)
-                if (!target) return null
-                return (
-                  <li key={m.z} data-kopru-liste={m.z}>
-                    <button type="button" className={styles.neighbor} onClick={() => onSelect(m.z)}>
-                      <span className={styles.neighborSymbol} translate="no">
-                        {target.symbol}
-                      </span>
-                      <span>{target.name_tr}</span>
-                    </button>
-                    <span className={styles.bridgeMeta}>{formatBridgeDelta(m.delta, m.unit)}</span>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </section>
-      ) : null}
-
-      <section className={styles.section} aria-labelledby="inceleme-komsu">
-        <h3 id="inceleme-komsu">
-          {tr.inspector.neighbors}{' '}
-          <span className={styles.headingNote}>
-            ({lensName} {tr.inspector.neighborsIn})
-          </span>
-        </h3>
+      <Section
+        id="komsu"
+        title={tr.inspector.neighbors}
+        note={`(${lensName} ${tr.inspector.neighborsIn})`}
+        closed={closedSections}
+        onToggle={toggleSection}
+      >
         <p className={styles.remark}>{tr.inspector.neighborRule[lens]}</p>
         {diff?.overlap ? (
           <p className={styles.overlap} data-ortusme={`${diff.overlap.kept}/${diff.overlap.previous}`}>
@@ -598,6 +618,93 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             })}
           </ul>
         )}
+      </Section>
+
+      {bridges ? (
+        <section className={styles.section} aria-labelledby="inceleme-kopru" data-kopru-panel="">
+          <h3 id="inceleme-kopru">{tr.bridges.panelTitle}</h3>
+          <p className={styles.remark}>
+            {`${tr.bridges.metricPrefix} ${trSentence(tr.properties[bridges.property])}. ${tr.bridges.bandNote}`}
+          </p>
+          {bridges.sourceValue === null ? (
+            <p className={styles.remark}>{tr.bridges.missingSource}</p>
+          ) : bridges.matches.length === 0 ? (
+            <p className={styles.remark}>{tr.bridges.noMatches}</p>
+          ) : (
+            <ul className={styles.neighbors}>
+              {bridges.matches.map((m) => {
+                const target = ELEMENTS_BY_Z.get(m.z)
+                if (!target) return null
+                return (
+                  <li key={m.z} data-kopru-liste={m.z}>
+                    <button type="button" className={styles.neighbor} onClick={() => onSelect(m.z)}>
+                      <span className={styles.neighborSymbol} translate="no">
+                        {target.symbol}
+                      </span>
+                      <span>{target.name_tr}</span>
+                    </button>
+                    <span className={styles.bridgeMeta}>{formatBridgeDelta(m.delta, m.unit)}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
+      <Section id="ozellik" title={tr.inspector.keyProperties} closed={closedSections} onToggle={toggleSection}>
+        <dl className={styles.list}>{PROPERTIES.filter((p) => p.id !== 'atomic_mass').map((p) => propertyRow(p.id))}</dl>
+      </Section>
+
+      <RelativitySection element={element} onOpenSource={onOpenSource} />
+
+      <section className={styles.section} aria-labelledby="inceleme-kimlik">
+        <h3 id="inceleme-kimlik">{tr.inspector.identity}</h3>
+        <dl className={styles.list}>
+          <Row label={tr.inspector.atomicNumber}>{element.z}</Row>
+          <Row
+            label={tr.inspector.atomicMass}
+            note={
+              mass.value === null && iso
+                ? trSentence(`${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`)
+                : mass.value === null
+                  ? trSentence(tr.inspector.noStandardWeight)
+                  : (
+                      <>
+                        {tr.inspector.sourcePrefix} {sourceLink(mass.source)}
+                      </>
+                    )
+            }
+          >
+            {massValue}
+          </Row>
+          <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
+          <Row
+            label={tr.inspector.discoveryYear}
+            note={
+              <>
+                {element.discovery.note_tr ? <span data-kesif-not="">{element.discovery.note_tr} </span> : null}
+                {tr.inspector.sourcePrefix} {sourceLink(element.discovery.source)}
+              </>
+            }
+          >
+            <span data-kesif-yili="">
+              {element.discovery.ancient || element.discovery.year === null
+                ? tr.inspector.discoveryAncient
+                : String(element.discovery.year)}
+            </span>
+          </Row>
+        </dl>
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-orbital">
+        <h3 id="inceleme-orbital">{tr.inspector.orbitalShape}</h3>
+        <OrbitalShape element={element} />
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-izotop">
+        <h3 id="inceleme-izotop">{tr.inspector.isotopes}</h3>
+        <IsotopeStrip element={element} onOpenSource={onOpenSource} />
       </section>
 
       <DiagonalSection element={element} onSelect={onSelect} onOpenSource={onOpenSource} />
@@ -609,7 +716,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       {sheetHandleBar}
       {mobileSheet ? (
         <div ref={scrollRef} className={styles.sheetScroll}>
-          {singleContent}
+          {detent === 'peek' ? peekContent : singleContent}
         </div>
       ) : (
         singleContent

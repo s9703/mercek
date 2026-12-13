@@ -1,4 +1,4 @@
-import type { Ref } from 'react'
+import { useEffect } from 'react'
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, type CategoryCode, type PropertyId } from '../lib/data.ts'
 import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.ts'
@@ -6,7 +6,7 @@ import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.
 import type { TimeRange } from '../lib/time.ts'
 import type { BlockLetter } from '../lenses/tower.ts'
 import dock from './CornerControl.module.css'
-import { NBSP, formatNumber, formatQuantity, trLower, trSentence, trUpper } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, trLower, trSentence } from '../lib/tr.ts'
 import styles from './ColorPanel.module.css'
 
 const CATEGORY_ORDER = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
@@ -32,9 +32,6 @@ function formatLegendValue(value: number, unit: string | null): string {
 }
 
 interface ColorPanelProps {
-  ref?: Ref<HTMLElement>
-  /** Dar ekranda köşe kontrolünün üstüne yığılırken alt kenar uzaklığı (px); null = sağ alt */
-  stackBottom: number | null
   mode: ColorMode
   property: PropertyId
   log: boolean
@@ -56,8 +53,11 @@ interface ColorPanelProps {
   onBridgesOnChange: (on: boolean) => void
   phaseTempK: number
   onPhaseTempChange: (tempK: number) => void
-  /** Mobil alt çekmece içinde gömülü çizim (sabit konumlandırma kapalı) */
-  embedded?: boolean
+  /**
+   * Zaman, Görelilik, Tahminler ve Köprüler düğmeleri ve notları da çizilsin mi (mobil Katman sayfası).
+   * Masaüstünde bunlar alt çubukta durur; panel yalnızca renk kipini, seçeneklerini ve lejantı taşır.
+   */
+  showToggles?: boolean
   /** Lejantta tıklanarak sabitlenmiş kategori/blok vurgusu */
   pinnedLegend?: LegendHighlight
   onToggleLegend?: (target: Exclude<LegendHighlight, null>) => void
@@ -65,14 +65,12 @@ interface ColorPanelProps {
 }
 
 /**
- * Renk ve analiz katmanları paneli: sağ altta (DESIGN.md §3.2).
- * Kategori ve blok lejant öğeleri etkileşimlidir: üzerine gelince sahnede öne çıkarır,
- * tıklanınca o grubu sabitler.
+ * Renk kipi, seçenekleri ve lejant (DESIGN.md §3.2); masaüstünde alt çubuğun açılır panelinde,
+ * mobilde Katman sayfasında. Kategori ve blok lejant öğeleri etkileşimlidir: üzerine gelince sahnede
+ * öne çıkarır, tıklanınca o grubu sabitler.
  */
 export function ColorPanel({
-  ref,
-  stackBottom,
-  embedded = false,
+  showToggles = true,
   mode,
   property,
   log,
@@ -103,13 +101,13 @@ export function ColorPanel({
   const phaseTempText = `${formatQuantity(Math.round(phaseTempK), 'K', { maximumFractionDigits: 0 })} (${phaseCelsius})`
   const isRoomTemp = Math.abs(phaseTempK - ROOM_TEMP_K) < 0.6
   const meta = PROPERTIES.find((p) => p.id === property)
+  // Panel kapanırken üzerine gelme vurgusu sahnede asılı kalmasın.
+  useEffect(() => () => onHoverLegend?.(null), [onHoverLegend])
   return (
     <section
-      ref={ref}
-      className={embedded ? styles.embedded : styles.legend}
-      data-yigili={!embedded && stackBottom !== null ? 'true' : undefined}
-      style={!embedded && stackBottom !== null ? { bottom: `${stackBottom}px` } : undefined}
-      aria-label={tr.layers.legendLabel}
+      className={styles.panel}
+      data-renk-paneli=""
+      aria-label={showToggles ? tr.layers.legendLabel : tr.layers.colorLabel}
     >
       <div className={styles.head}>
         <div className={dock.group} role="group" aria-label={tr.layers.colorLabel}>
@@ -181,7 +179,7 @@ export function ColorPanel({
                   onPointerLeave={() => onHoverLegend?.(null)}
                 >
                   <span className={styles.swatch} data-blok={b} aria-hidden="true" />
-                  {trUpper(b)}
+                  {b}
                   {tr.tower.blockSuffix}
                 </button>
               </li>
@@ -247,58 +245,62 @@ export function ColorPanel({
           <p className={styles.note}>{tr.layers.phaseNote}</p>
         </div>
       )}
-      <div className={styles.head}>
-        <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
-          {tr.layers.timeLabel}
-        </button>
-        {timeOn && (
-          <>
-            <input
-              type="range"
-              className={styles.range}
-              aria-label={tr.layers.timeSlider}
-              aria-valuetext={yearText}
-              min={range.ancient}
-              max={range.max}
-              step={1}
-              value={year}
-              onChange={(event) => onYearChange(Number(event.target.value))}
-            />
-            <span className={styles.year}>{yearText}</span>
-          </>
-        )}
-        <button
-          type="button"
-          className={dock.segment}
-          aria-pressed={relativityOn}
-          onClick={() => onRelativityOnChange(!relativityOn)}
-        >
-          {tr.layers.relativityLabel}
-        </button>
-        <button
-          type="button"
-          className={dock.segment}
-          aria-pressed={showEstimates}
-          onClick={() => onShowEstimatesChange(!showEstimates)}
-        >
-          {tr.layers.estimatesLabel}
-        </button>
-        {bridgesAvailable && (
-          <button
-            type="button"
-            className={dock.segment}
-            aria-label={tr.bridges.toggleAria}
-            aria-pressed={bridgesOn}
-            onClick={() => onBridgesOnChange(!bridgesOn)}
-          >
-            {tr.bridges.toggleLabel}
-          </button>
-        )}
-      </div>
-      {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
-      {relativityOn && <p className={styles.note}>{tr.layers.relativityNote}</p>}
-      {showEstimates && <p className={styles.note}>{tr.layers.estimatesNote}</p>}
-      {bridgesAvailable && bridgesOn && <p className={styles.note}>{tr.bridges.note}</p>}
+      {showToggles ? (
+        <>
+          <div className={styles.head}>
+            <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
+              {tr.layers.timeLabel}
+            </button>
+            {timeOn && (
+              <>
+                <input
+                  type="range"
+                  className={styles.range}
+                  aria-label={tr.layers.timeSlider}
+                  aria-valuetext={yearText}
+                  min={range.ancient}
+                  max={range.max}
+                  step={1}
+                  value={year}
+                  onChange={(event) => onYearChange(Number(event.target.value))}
+                />
+                <span className={styles.year}>{yearText}</span>
+              </>
+            )}
+            <button
+              type="button"
+              className={dock.segment}
+              aria-pressed={relativityOn}
+              onClick={() => onRelativityOnChange(!relativityOn)}
+            >
+              {tr.layers.relativityLabel}
+            </button>
+            <button
+              type="button"
+              className={dock.segment}
+              aria-pressed={showEstimates}
+              onClick={() => onShowEstimatesChange(!showEstimates)}
+            >
+              {tr.layers.estimatesLabel}
+            </button>
+            {bridgesAvailable && (
+              <button
+                type="button"
+                className={dock.segment}
+                aria-label={tr.bridges.toggleAria}
+                aria-pressed={bridgesOn}
+                onClick={() => onBridgesOnChange(!bridgesOn)}
+              >
+                {tr.bridges.toggleLabel}
+              </button>
+            )}
+          </div>
+          {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
+          {relativityOn && <p className={styles.note}>{tr.layers.relativityNote}</p>}
+          {showEstimates && <p className={styles.note}>{tr.layers.estimatesNote}</p>}
+          {bridgesAvailable && bridgesOn && <p className={styles.note}>{tr.bridges.note}</p>}
+        </>
+      ) : null}
     </section>
   )
 }

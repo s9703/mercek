@@ -1,5 +1,4 @@
 import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
-import { trUpper } from '../lib/tr.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
 
@@ -72,7 +71,8 @@ const X_CENTER = (31 + 3 * TOWER_BLOCK_SPACING) / 2
 const COMPACT_UPPER_WIDTH = 17 + 2 * TOWER_BLOCK_SPACING
 const COMPACT_X_CENTER = COMPACT_UPPER_WIDTH / 2
 const COMPACT_ROW_CENTER = 5.75
-const COMPACT_F_ROW_OFFSET = 2.5
+/** f-bloğu en arka düzlemdedir (ℓ = 3); eğik bakışta yukarı kayar, bu yüzden aralık geniş tutulur. */
+const COMPACT_F_ROW_OFFSET = 8
 
 function blockXOffset(block: BlockLetter): number {
   // f: 0, d: 1, p: 2, s: 3 aralık
@@ -203,7 +203,7 @@ export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
   side: { yaw: 0.72, pitch: 0.2, distance: 78 },
   // Üstten eğik kat planı: dört ℓ bloğu (s, p, d, f) paralel basamaklar hâlinde ayrılır.
-  top: { yaw: 0, pitch: 1.18, distance: 44 },
+  top: { yaw: 0, pitch: 1.0, distance: 44 },
 }
 
 export interface TowerLabels {
@@ -278,7 +278,7 @@ export function getTowerScene(
       depthGroup: groupId,
       // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
       at: { x: ext.xMin, y: top - 1.05, depth: ext.depth },
-      text: `${trUpper(ext.block)}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
+      text: `${ext.block}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
       anchor: 'start',
       tone: 'blockLabel',
     })

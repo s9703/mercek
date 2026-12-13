@@ -10,7 +10,7 @@ test('sayfa Türkçe ve hatasız açılır', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr')
-  await expect(page).toHaveTitle('Mercek')
+  await expect(page).toHaveTitle(/^Mercek/)
   await expect(page.getByRole('main', { name: 'Mercek' })).toBeAttached()
   expect(errors).toEqual([])
 })

@@ -1,0 +1,55 @@
+# Sürekli tümleştirme: AGENTS.md §8 "Bitti" tanımındaki denetimlerin otomatik hâli.
+# Akıcılık ölçümü (tests/perf) paylaşımlı makinelerde gürültülü olduğu için burada çalışmaz.
+name: Denetimler
+
+# Her dalda her push'ta çalıştırmak yerine: ana dal, çekme istekleri ve elle başlatma.
+# (2026-12-13: hesaptaki ödeme kilidi kalkana kadar işler GitHub tarafında başlatılamıyor;
+# her push'ta başarısız iş ve bildirim üretmemesi için tetikleyiciler dar tutuldu.)
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arayuz:
+    name: Arayüz (lint, Vitest, derleme, Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+      - run: npm run check:slop
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=e2e --trace off
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-sonuclari
+          path: test-results/
+          retention-days: 7
+
+  veri:
+    name: Veri hattı (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: pytest
+        working-directory: pipeline
+        run: uv run pytest -q

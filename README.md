@@ -1,18 +1,22 @@
 # Mercek
 
-Aynı 118 kimyasal elementi dört farklı bilimsel mercekten gösteren ve mercekler arasında elementlerin nasıl yer değiştirdiğini canlı olarak izleten, kaynaklı ve tamamen Türkçe etkileşimli periyodik sistem.
+Aynı 118 kimyasal elementi beş farklı bilimsel mercekten gösteren ve mercekler arasında elementlerin nasıl yer değiştirdiğini canlı olarak izleten, kaynaklı ve tamamen Türkçe etkileşimli periyodik sistem.
 
 ![Mercek — Kuantum kulesi](docs/shots/ana-1440x900.png)
 
 ## Mercekler ve özellikler
 
 - **1 — Kuantum kulesi (varsayılan, 3B):** Janet'in sol basamak düzeninden (`n + ℓ`, derinlik `ℓ`) hesaplanır; önden bakışta Janet tablosu görünür. İdeal (Madelung) dolum sırasından sapan 20 element işaretlenir.
-- **2 — Özellik uzayı:** Atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime/kaynama noktası gibi özellikler arasında seçilebilir X–Y dağılım grafiği (logaritmik ölçek ve "Veri yok" şeridi).
+- **2 — Özellik uzayı:** Atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime/kaynama noktası gibi özellikler arasında seçilebilir X–Y (isteğe bağlı 3B'de X–Y–Z) dağılım grafiği (logaritmik ölçek ve "Veri yok" şeridi).
 - **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden deterministik olarak hesaplanan 2B izdüşüm haritası.
 - **4 — Klasik tablo:** 18 ve 32 sütunlu, üç farklı 3. grup seçeneğine (`IUPAC`, `La–Ac`, `Lu–Lr`) sahip tanıdık düzen.
+- **5 — Kimyasal hatlar:** On kimyasal aile atom numarası sırasıyla paralel hatlar hâlinde; 3B'de seçilen özellik hattın yüksekliği olur.
+- **Geçiş özeti:** Mercek değişince bütün tablo için korunan komşuluk oranı ve bütün komşularını değiştiren elementler (ör. "Klasik → Kuantum kulesi: korunan komşuluk %98. Bütün komşuları değişen: He"). Yöntem sayfasında aynı hesap bütün mercek çiftleri için tablo olarak verilir.
 - **Katmanlar:** Kategori, blok veya sıralı özellik rengi; keşif yılı (`Zaman`) kaydırıcısı; 1 atm `Faz` sıcaklık kaydırıcısı; `Au`, `Hg`, `Cn`, `Og` için kaynaklı `Görelilik` vaka kartları.
 - **İnceleme paneli ve komşuluk kalıcılığı:** Seçilen elementin o mercekteki en yakın komşuları işaretlenir; mercek değiştiğinde hangi komşuların kalıcı, kopan veya yeni olduğu ve çapraz ilişkiler (`Li–Mg`, `Be–Al`, `B–Si`) gösterilir. Panelde kabuk diyagramı, orbital kutuları, 2B açısal orbital şekli ve izotop şeridi bulunur.
-- **Derinlik modu:** **Öğrenci** (sade görünüm, °C) ve **Teknik** (birimler, `ölçüm/hesap/tahmini/veri yok` durumları, anlamlı basamaklar, K/°C, tahmini değer anahtarı, doğrudan `/yontem` kaynak çapaları).
+- **Karşılaştırma ve köprüler:** İki elementin özellikleri yan yana, Van Arkel–Ketelaar üçgeninde konum; başka ailelerden aynı değere yakın elementler.
+- **Tek teknik standart:** Birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, anlamlı basamaklar ve doğrudan `/yontem` kaynak çapaları her zaman görünür.
+- **Paylaşılabilir bağlantı:** Görünüm ve seçili element adres çubuğuna yazılır (`/?mercek=klasik&el=Au`).
 - **Yöntem ve kaynaklar (`/yontem`):** Tüm merceklerin hesaplanma yöntemi, veri kaynakları, lisansları ve bilinen sınırlamalar.
 
 | Önden bakış (Janet) | İnceleme paneli | Özellik uzayı |
@@ -38,6 +42,8 @@ npm test           # Vitest birim testleri
 npm run test:e2e   # Playwright uçtan uca ve akıcılık testleri
 npm run test:data  # Python veri hattı pytest doğrulamaları (pipeline/)
 ```
+
+Aynı denetimler her push'ta GitHub Actions ile çalışır (`.github/workflows/ci.yml`).
 
 Veri JSON'larını (`src/data/*.json`) sıfırdan yeniden üretmek için:
 

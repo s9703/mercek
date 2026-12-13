@@ -21,12 +21,14 @@ v1 sırasında ortaya çıkan ama kapsam dışı kalan fikirler buraya yazılır
 | Alexander–Chancourtois silindiri | Sarmal merceğiyle birlikte değerlendirilir | Yeni veri gerekmez | v2 (Sarmal kararıyla) |
 | Radyal olasılık grafiği, 3B orbital bulutu | Teknik modda; "hidrojen benzeri yaklaşım" etiketiyle | Hesaplanır | v2 |
 | Spektrum çizgileri ve sese dönüştürme | `PRODUCT.md` v2'deki spektrum ve ses katmanı | NIST ASD anlık görüntüsü | v2 (zaten listede) |
-| Van Arkel–Ketelaar üçgeni | İki element karşılaştırmasında bağ türü | Elektronegatiflik (var) | v2 (karşılaştırma özelliği gerekir) |
-| Kimyasal "metro ağı" ve en kısa yol | Aile hatları ve köprüler üzerinde rota | Savunulabilir bir bağlantı tanımı gerekir | v2, tanım netleşirse |
+| Kimyasal "metro ağı"nda en kısa yol | Kimyasal hatlar (5. mercek) ve köprüler üzerinde rota | Savunulabilir bir bağlantı tanımı gerekir | v2, tanım netleşirse (hatlar ve köprüler 2026-12-13'te v1'e girdi; rota girmedi) |
 | Seçilmiş tepkimeler ve entalpiler | İki element seçilince tepkime kartı | NIST-JANAF gibi lisanslı bir kaynak | Kapsam dışı |
 
 ## Diğer fikirler
 
 | Tarih | Fikir | Kimden | Not |
 |---|---|---|---|
-| | | | |
+| 2026-12-13 | Van Arkel–Ketelaar bölge sınırları | Aşama 8 | Karşılaştırma panelinde üçgen v1'e girdi, ama bağ türü etiketi kaynaksız eşiklerle verildiği için kaldırıldı. Açık erişimli, sayısal sınır veren bir kaynak (ör. Allen ölçeğiyle) bulunursa `pipeline/curated/` üzerinden eklenebilir. |
+| 2026-12-13 | Pettifor (Mendeleev numarası) dizisi Kimyasal hatlara seçenek olarak | Aşama 8 | Veri var (`mendeleev_number`). Hatlar şu an aile içinde atom numarasına göre dizilir; Pettifor sırası bütün elementleri tek bir kimyasal benzerlik ölçeğine koyar. Komşuluk uyumu tablosuna yeni bir satır olarak da eklenebilir. |
+| 2026-12-13 | Geçiş özetinden "rehberli sorular" | Aşama 8 | "Helyum neden iki yerde?" gibi, paylaşılabilir bağlantılarla kurulan kısa diziler. Her iddia kaynaklı olmalı; yazı içeriği inceleme ister. |
+| 2026-12-13 | `elements.json` için sıkı biçim | Aşama 8 | Ana paket 726 kB (gzip 146 kB); çoğu element verisi. Veri hattı arayüz için ayrıca sıkıştırılmış bir JSON üretebilir. Açılış hızı ölçülmeden yapılmaz. |

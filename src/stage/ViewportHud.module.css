@@ -63,43 +63,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.presetGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  width: 100%;
-}
-
-.presetBtn {
-  min-height: 24px;
-  padding: 0 4px;
-  border: 1px solid transparent;
-  border-radius: var(--yaricap-ic);
-  background-color: transparent;
-  color: var(--metin-ikincil);
-  font-size: var(--yazi-2xs);
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color var(--hareket-durum) var(--egri-yavaslayan),
-    border-color var(--hareket-durum) var(--egri-yavaslayan),
-    color var(--hareket-durum) var(--egri-yavaslayan);
-}
-
-.presetBtn:hover {
-  background-color: var(--yuzey-etkin);
-  color: var(--metin);
-}
-
-.presetBtn[aria-pressed='true'] {
-  background-color: var(--yuzey-etkin);
-  border-color: var(--cizgi-guclu);
-  color: var(--metin);
-  font-weight: 600;
-}
-
 .zoomRow {
   display: grid;
   grid-template-columns: 24px 1fr 24px;

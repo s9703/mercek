@@ -2,22 +2,32 @@ import { tr } from '../i18n/tr.ts'
 import { shellCounts, valenceSubshells, type OrbitalBox } from '../lib/electrons.ts'
 import type { ElementRecord } from '../lib/data.ts'
 import { orbitalLobes, orbitalMetaForElement } from '../lib/orbitals.ts'
-import { formatNumber, trSentence } from '../lib/tr.ts'
+import { trSentence } from '../lib/tr.ts'
+import { shellCountsText } from './format.ts'
 import styles from './ElectronDiagrams.module.css'
 
 const RING_START = 18
 const RING_STEP = 15
 const DOT_R = 2.1
 
-/** Kabuk diyagramı (2B SVG): çekirdek ve n'ye göre halkalar, her halkada elektron noktaları. */
-export function ShellDiagram({ element }: { element: ElementRecord }) {
+/** Küçük kabuk diyagramı (panelde elektron diziliminin yanında) */
+const COMPACT = { start: 9, step: 6.5, dot: 1.5, margin: 4 }
+
+/**
+ * Kabuk diyagramı (2B SVG): çekirdek ve n'ye göre halkalar, her halkada elektron noktaları.
+ * `compact`: elektron diziliminin yanında küçük çizim; yazılı karşılığı yanındaki metindedir.
+ */
+export function ShellDiagram({ element, compact = false }: { element: ElementRecord; compact?: boolean }) {
   const counts = shellCounts(element)
-  const outer = RING_START + RING_STEP * (counts.length - 1)
-  const size = 2 * (outer + 8)
+  const start = compact ? COMPACT.start : RING_START
+  const step = compact ? COMPACT.step : RING_STEP
+  const dotR = compact ? COMPACT.dot : DOT_R
+  const outer = start + step * (counts.length - 1)
+  const size = 2 * (outer + (compact ? COMPACT.margin : 8))
   const c = size / 2
-  const label = `${tr.inspector.shellsCounts} ${counts.map((n) => formatNumber(n)).join(', ')}`
+  const label = shellCountsText(element)
   return (
-    <figure className={styles.figure}>
+    <figure className={compact ? styles.figureCompact : styles.figure}>
       <svg
         className={styles.shells}
         viewBox={`0 0 ${size} ${size}`}
@@ -26,25 +36,27 @@ export function ShellDiagram({ element }: { element: ElementRecord }) {
         role="img"
         aria-label={label}
       >
-        <circle cx={c} cy={c} r={RING_START - 8} className={styles.nucleus} />
-        <text x={c} y={c} className={styles.nucleusText} textAnchor="middle" dominantBaseline="central">
-          {element.symbol}
-        </text>
+        <circle cx={c} cy={c} r={compact ? 3 : RING_START - 8} className={compact ? styles.nucleusDot : styles.nucleus} />
+        {compact ? null : (
+          <text x={c} y={c} className={styles.nucleusText} textAnchor="middle" dominantBaseline="central">
+            {element.symbol}
+          </text>
+        )}
         {counts.map((count, i) => {
-          const r = RING_START + RING_STEP * i
+          const r = start + step * i
           return (
             <g key={i}>
               <circle cx={c} cy={c} r={r} className={styles.ring} />
               {Array.from({ length: count }, (_, k) => {
                 // Noktalar halkada eşit aralıklı; ilk nokta tepede.
                 const a = -Math.PI / 2 + (2 * Math.PI * k) / count
-                return <circle key={k} cx={c + r * Math.cos(a)} cy={c + r * Math.sin(a)} r={DOT_R} className={styles.dot} />
+                return <circle key={k} cx={c + r * Math.cos(a)} cy={c + r * Math.sin(a)} r={dotR} className={styles.dot} />
               })}
             </g>
           )
         })}
       </svg>
-      <figcaption className={styles.caption}>{label}</figcaption>
+      {compact ? null : <figcaption className={styles.caption}>{label}</figcaption>}
     </figure>
   )
 }

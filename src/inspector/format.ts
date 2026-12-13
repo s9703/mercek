@@ -1,6 +1,7 @@
 import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
-import { absentReasonLabel, type ScientificValue } from '../lib/data.ts'
+import { absentReasonLabel, type ElementRecord, type ScientificValue } from '../lib/data.ts'
+import { shellCounts } from '../lib/electrons.ts'
 import { NBSP, formatNumber, formatQuantity, formatScientific, trSentence } from '../lib/tr.ts'
 
 /** İnceleme panelinin saf biçimleme yardımcıları (docs/plan/ASAMA-5.md M4). */
@@ -87,4 +88,11 @@ export function sourceInfo(id: string): { name: string; title: string; url: stri
 /** Cümle içi yazılmış terimi etiket olarak büyük harfle başlatır (Türkçe kurallarıyla: "ışık" → "Işık"). */
 export function sentenceCase(text: string): string {
   return trSentence(text)
+}
+
+/** Kabuklardaki elektron sayılarının yazılı karşılığı (kabuk diyagramının erişilebilir adı ve görünür metni). */
+export function shellCountsText(element: ElementRecord): string {
+  return `${tr.inspector.shellsCounts} ${shellCounts(element)
+    .map((n) => formatNumber(n))
+    .join(', ')}`
 }

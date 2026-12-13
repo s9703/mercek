@@ -183,3 +183,42 @@ export function diffNeighbors(previous: readonly number[] | null, current: reado
     overlap: { kept: kept.length, previous: previous.length },
   }
 }
+
+export interface TransitionSummary {
+  /** Önceki mercekte komşusu olup yeni mercekte de komşu kalan bağların sayısı */
+  kept: number
+  /** Önceki mercekteki toplam komşu bağı (yalnızca iki mercekte de karşılaştırılabilen elementler) */
+  previous: number
+  /** İki mercekte de komşu listesi olan element sayısı */
+  compared: number
+  /** Önceki komşularından hiçbiri yeni mercekte komşu kalmayan elementler (Z sırasıyla) */
+  rewired: readonly number[]
+  /** Bütün komşularını koruyan elementler (Z sırasıyla) */
+  intact: readonly number[]
+}
+
+/**
+ * Mercek geçişinin bütün tablo için komşuluk özeti (imza özelliğin genellemesi).
+ * Tanım inceleme panelindeki örtüşmeyle aynıdır: her element için önceki komşulardan kaçı kaldı.
+ * Verisi olmayan (komşu listesi boş) elementler karşılaştırmaya girmez; sahte sıfır sayılmaz.
+ */
+export function summarizeTransition(previous: NeighborSpec, current: NeighborSpec): TransitionSummary {
+  let kept = 0
+  let prevTotal = 0
+  let compared = 0
+  const rewired: number[] = []
+  const intact: number[] = []
+  for (const e of ELEMENTS) {
+    const before = neighborsOf(previous, e.z)
+    const after = neighborsOf(current, e.z)
+    if (before.length === 0 || after.length === 0) continue
+    compared += 1
+    const now = new Set(after)
+    const k = before.filter((z) => now.has(z)).length
+    kept += k
+    prevTotal += before.length
+    if (k === 0) rewired.push(e.z)
+    if (k === before.length) intact.push(e.z)
+  }
+  return { kept, previous: prevTotal, compared, rewired, intact }
+}

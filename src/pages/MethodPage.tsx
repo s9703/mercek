@@ -3,6 +3,7 @@ import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
 import type { Theme } from '../lib/theme.ts'
 import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
+import { LensMatrix } from './LensMatrix.tsx'
 import styles from './MethodPage.module.css'
 
 interface UpstreamSource {
@@ -125,6 +126,15 @@ export function MethodPage({ theme, onThemeChange, onBack, onOpenAbout, focusSou
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className={styles.section} aria-labelledby="yontem-uyum">
+          <h2 id="yontem-uyum" className={styles.heading}>
+            {tr.method.matrixTitle}
+          </h2>
+          <p className={styles.body}>{tr.method.matrixIntro}</p>
+          <LensMatrix />
+          <p className={styles.note}>{tr.method.matrixNote}</p>
         </section>
 
         <section className={styles.section} aria-labelledby="yontem-kaynaklar">

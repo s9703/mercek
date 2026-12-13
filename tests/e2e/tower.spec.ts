@@ -17,7 +17,7 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     await expect(page.getByRole('button', { name: /Kuantum kulesi/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('S-bloğu')).toBeVisible()
+    await expect(page.getByText('s-bloğu')).toBeVisible()
 
     // Kulede He, Be'nin hemen üstünde (s-bloğu)
     const he = await tileBox(page, 'He')
@@ -45,7 +45,7 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
       { width: 1440, height: 900 },
       { width: 1280, height: 720 },
     ]) {
-      for (const bakis of ['onden', 'egik', 'yandan']) {
+      for (const bakis of ['onden', 'egik', 'yandan', 'ustten']) {
         await page.setViewportSize(size)
         await page.goto(`/?bakis=${bakis}`)
         await page.waitForTimeout(150)
@@ -120,17 +120,22 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
       await page.goto('/')
       await page.waitForTimeout(200)
       const hits = await page.evaluate(() => {
-        const rect = (sel: string) => document.querySelector(sel)!.getBoundingClientRect()
+        const rect = (sel: string) => document.querySelector(sel)?.getBoundingClientRect() ?? null
         const dock = rect('nav[aria-label="Sahne kontrolleri"]')
+        // ≤ 860 px'de Katmanlar paneli alt çubuktaki "Katman" düğmesiyle açılır; varsayılan olarak kapalıdır.
         const panel = rect('section[aria-label="Katmanlar"]')
-        const meet = (a: DOMRect, b: DOMRect) =>
-          a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+        const meet = (a: DOMRect | null, b: DOMRect | null) =>
+          !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
         const out: string[] = []
+        if (!dock) out.push('dock yok')
         if (meet(dock, panel)) out.push('dock×panel')
         for (const t of document.querySelectorAll('button[data-z]')) {
           const r = t.getBoundingClientRect()
           if (meet(r, dock)) out.push(`dock:${t.getAttribute('data-symbol')}`)
           if (meet(r, panel)) out.push(`panel:${t.getAttribute('data-symbol')}`)
+          const sym = t.querySelector('span[translate="no"]')!.getBoundingClientRect()
+          const hit = document.elementFromPoint(sym.left + sym.width / 2, sym.top + sym.height / 2)
+          if (!hit || !t.contains(hit)) out.push(`kapalı:${t.getAttribute('data-symbol')}`)
         }
         return out
       })

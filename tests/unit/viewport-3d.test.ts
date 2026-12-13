@@ -130,7 +130,9 @@ describe('dinamik kamera-duyarlı 3B küp motoru', () => {
 
 describe('Kuantum kulesi ve 3B Kimyasal hatlar derinlik düzeni', () => {
   it('Kuantum kulesi Üstten bakış kamerası ve 4 blok derinlik grubu (s/p/d/f) tanımlar', () => {
-    expect(TOWER_CAMERAS.top.pitch).toBeGreaterThan(1.0)
+    // Üstten bakış eğikten belirgin biçimde diktir; 1 rad üstünde semboller üst üste biner (e2e)
+    expect(TOWER_CAMERAS.top.pitch).toBeGreaterThan(TOWER_CAMERAS.oblique.pitch * 1.8)
+    expect(TOWER_CAMERAS.top.pitch).toBeLessThanOrEqual(1.0)
     const scene = getTowerScene(TOWER_CAMERAS.oblique, {
       blockSuffix: tr.tower.blockSuffix,
       lPrefix: tr.tower.lPrefix,

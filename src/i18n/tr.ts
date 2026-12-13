@@ -209,18 +209,10 @@ export const tr = {
     triangleIonic: 'İyonik',
     triangleMeanLabel: 'Ortalama (χ̄)',
     triangleDiffLabel: 'Fark (|Δχ|)',
-    triangleTendencyLabel: 'Baskın bağ eğilimi',
     triangleUnavailable:
       'En az bir elementin Pauling elektronegatifliği tanımsız veya eksik olduğu için bağ üçgeni konumu hesaplanamaz.',
     triangleScaleNote:
-      'Pauling ölçeğine (en_pauling) dayanan yaklaşımdır; Allen ölçeği farklı sınırlar verir. Referans ikililer (Cs, F₂, CsF, SiC) aynı veri setinden türetilir.',
-    tendencies: {
-      metallic: 'Metalik baskın',
-      ionic: 'İyonik baskın',
-      covalent: 'Kovalent baskın',
-      polarCovalent: 'Polar kovalent / geçiş',
-      metalloidTransition: 'Metalik–kovalent geçiş',
-    },
+      'Konum Pauling elektronegatifliğinden hesaplanır; başvuru noktaları (Cs, F₂, CsF, SiC) aynı veriden türetilir. Bölgeler arasındaki sınırlar kaynaktan kaynağa değiştiği için bağ türü etiketi verilmez: Pauling ölçeğinde iyonik–kovalent ayrımı için 1,5 ile 2,0 arasında farklı değerler önerilmiştir.',
   },
   /** Benzerlik haritası (3. mercek; prompts/04) */
   similarity: {
@@ -268,7 +260,6 @@ export const tr = {
   viewport: {
     regionLabel: 'Görünüm ve yakınlaştırma kontrolleri',
     compassAria: '3B yönelim pusulası',
-    presetsLabel: 'Hazır bakış düzlemleri',
     zoomGroupLabel: 'Yakınlaştırma',
     zoomIn: 'Yakınlaştır',
     zoomOut: 'Uzaklaştır',
@@ -287,6 +278,17 @@ export const tr = {
     methodAria: 'Yöntem ve kaynaklar sayfasını aç',
     shortcutsLabel: '?',
     shortcutsAria: 'Klavye kısayollarını göster',
+  },
+  /** Masaüstü alt çubuğu (DESIGN.md §6.2): seçenekler açılır paneldeyken düğme yazısı "Bakış: Eğik" biçimindedir. */
+  bar: {
+    optionsLabel: {
+      tower: 'Bakış',
+      classic: 'Düzen',
+      property: 'Eksenler',
+      similarity: 'Vektör',
+      lines: 'Hatlar',
+    },
+    freeView: 'serbest',
   },
   mobile: {
     lensShort: {
@@ -368,10 +370,7 @@ export const tr = {
     configurationCalculated: 'Dizilim ölçülmedi; hesaba dayanır.',
     lrConfigNote: 'Görelilik etkisiyle kararlılaşan 7p¹ temel durumu iyonlaşma enerjisi ölçümü (Sato ve ark. 2015) ve hesapla desteklenir.',
     anomaly: 'Gerçek dizilim ideal (Madelung) dolum sırasından sapar.',
-    shells: 'Kabuk diyagramı',
-    shellsStudent: 'Elektronların kabuklara (katmanlara) dağılımı.',
     shellsCounts: 'Kabuklardaki elektron sayısı, içten dışa:',
-    shellsLabel: 'kabukta',
     boxes: 'Orbital kutuları',
     boxesNote: 'Her kutu bir orbitaldir, oklar elektronlardır. Kutular önce tek tek, sonra çift dolar (Hund kuralı).',
     boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar gösterilir.',
@@ -459,6 +458,7 @@ export const tr = {
       band_gap_solid: 'Katı hâl bant aralığı',
     },
     properties: 'Özellikler',
+    keyProperties: 'Temel özellikler',
     sourcePrefix: 'Kaynak:',
     neighbors: 'Komşular',
     neighborsIn: 'mercekte',
@@ -488,6 +488,19 @@ export const tr = {
       charge_radius_ratio: 'Yük/yarıçap oranı',
       ionization_energy_1: 'Birinci iyonlaşma enerjisi',
     },
+  },
+  /** Mercek geçiş özeti: bütün tablo için komşuluk kalıcılığı (PRODUCT.md, imza özellik) */
+  transition: {
+    regionLabel: 'Son mercek geçişinin komşuluk özeti',
+    arrow: '→',
+    keptLabel: 'korunan komşuluk',
+    comparedPrefix: 'iki mercekte de komşusu olan',
+    comparedSuffix: 'element',
+    rewiredLabel: 'Bütün komşuları değişen:',
+    rewiredNone: 'Bütün komşuları değişen element yok.',
+    morePrefix: 've',
+    moreSuffix: 'element daha',
+    selectHint: 'İnceleme panelinde aç',
   },
   announce: {
     lensTower: 'Mercek: Kuantum kulesi',
@@ -586,6 +599,22 @@ export const tr = {
         body: 'Kategori, Blok, Özellik (sıralı OKLab paleti) ve Faz (1 atm basınçta 0–6.000 K sıcaklık sürgüsü) renk katmanları bütün merceklerde çalışır. Zaman katmanı henüz keşfedilmemiş elementleri yalnızca dış çizgiyle gösterir; Görelilik katmanı doğrulanmış dört vakayı (Au, Hg, Cn, Og) işaretler. Eş-değer köprüleri farklı ailelerde ölçek aralığının ±%3 bandına giren en yakın elementleri bağlar. İki element karşılaştırması yan yana farkları ve Pauling ölçeğinde Van Arkel–Ketelaar bağ üçgenini hesaplar.',
       },
     ],
+    matrixTitle: 'Merceklerin komşuluk uyumu',
+    matrixIntro:
+      'Her hücre, satırdaki mercekten sütundaki merceğe geçildiğinde komşulukların yüzde kaçının korunduğunu gösterir. Hesap sahnedeki geçiş özetiyle aynıdır ve bu sayfa açıldığında tarayıcıda, sitedeki veriden yapılır: her element için önceki komşulardan kaçının yeni mercekte de komşu kaldığı sayılır ve 118 element üzerinden toplanır.',
+    matrixNote:
+      'Tablo simetrik değildir, çünkü her mercekte bir elementin komşu sayısı farklıdır: Klasik ızgarada 4 komşusu olan bir elementin kulede 3 komşusu varsa, iki yönde farklı oranlar çıkar. Komşu listesi olmayan elementler (ör. Magpie vektörü bulunmayan Cf–Og) o çiftte karşılaştırmaya girmez. Özellik uzayı varsayılan eksenlerle (atom yarıçapı ve birinci iyonlaşma enerjisi) hesaplanmıştır; eksen değişince sonuç da değişir.',
+    matrixCorner: 'Önceki → Yeni',
+    matrixDiagonal: '—',
+    matrixCaption: 'Korunan komşuluk oranı (satır: önceki mercek, sütun: yeni mercek)',
+    matrixLenses: {
+      tower: 'Kuantum kulesi',
+      classic: 'Klasik',
+      magpie: 'Benzerlik (Magpie)',
+      mat2vec: 'Benzerlik (Mat2Vec)',
+      lines: 'Kimyasal hatlar',
+      property: 'Özellik uzayı',
+    },
     sourcesTitle: 'Veri kaynakları ve lisanslar',
     sourcesIntro:
       'Aşağıdaki liste, uygulamanın veri hattı tarafından üretilen kaynak kaydından (sources.json) doğrudan okunur. Hiçbir bilimsel sayı elle uydurulmaz; kaynağı bulunamayan değerler "veri yok" olarak işaretlenir. Veri dosyalarında "derived:" öneki taşıyan alanlar, ham kaynaklardaki birincil alanlardan (ör. atom numarası veya elektron dizilimi) deterministik olarak türetilen hesapları gösterir.',
@@ -748,10 +777,10 @@ export const tr = {
       lensClassic: 'Klasik',
       lensLines: 'Kimyasal hatlar',
       elevationAxis: '2B hat / 3B irtifa',
-      blockF: 'F-bloğu (ℓ = 3)',
-      blockD: 'D-bloğu (ℓ = 2)',
-      blockP: 'P-bloğu (ℓ = 1)',
-      blockS: 'S-bloğu (ℓ = 0)',
+      blockF: 'f-bloğu (ℓ = 3)',
+      blockD: 'd-bloğu (ℓ = 2)',
+      blockP: 'p-bloğu (ℓ = 1)',
+      blockS: 's-bloğu (ℓ = 0)',
       frontNote: 'Önden bakış: Janet (1929)',
       depthAxis: 'Derinlik (ℓ)',
       heNote: 'He, Be üstünde',

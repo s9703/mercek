@@ -158,6 +158,8 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ### 6.1 Element kutusu
 
+> **2026-12-13:** Derinlik (Öğrenci ↔ Teknik) ayarı kaldırıldı. Bu belgedeki "Teknik" kuralları artık her zaman geçerlidir; "Öğrenci" satırları tarihî kayıt olarak durur.
+
 | Derinlik | İçerik |
 |---|---|
 | Öğrenci | Atom numarası, sembol, ad |
@@ -178,20 +180,26 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 **Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
-### 6.2 Köşe kontrolü
+### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
 
-- Sol altta sabit durur.
-- Mercekler numaralarıyla birlikte bir **bölmeli seçici** olarak gösterilir (1 Kuantum kulesi, 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik). Hap şeklinde rozetler kullanılmaz.
-- Kuantum kulesinde bakış seçicisi (Önden, Eğik, Yandan) aynı kontrolde ikincil düzeydedir.
-- Katman ve derinlik ayarları aynı kontrolde, ikincil düzeydedir.
-- Etiketler ayırıcı noktayla birleştirilmez.
+Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam genişlikte **tek ince bir satırdadır** (kullanıcı kararı, 2026-12-13): `--yuzey` zemin, üstte `--cizgi` ince çizgi, köşe yarıçapı ve gölge yok. Gruplar boşlukla ve ince dikey ayraçla ayrılır; kart veya kutu içine alınmaz. Yüksekliği ölçülür ve sahne bunun üstüne sığdırılır; inceleme çekmecesi çubuğun üstünde biter.
+
+- **Soldan sağa:** mercek seçici (numaralı bölmeli seçici: 1 Kuantum kulesi … 5 Kimyasal hatlar; hap rozet yok) │ merceğe özgü seçenekler (kulede bakış ve blok odağı; Klasik'te sütun sayısı ve 3. grup; Özellik uzayında 2B/3B ve eksenler; Benzerlik haritasında vektör; Kimyasal hatlarda kip ve hat filtresi) │ **Renk** düğmesi, Zaman (açıkken yanında yıl kaydırıcısı), Görelilik, Tahminler, Köprüler (Klasik ve Kimyasal hatlarda).
+- **Lejant açılırdır:** "Renk: Kategori" düğmesi, renk kipini (Kategori, Blok, Özellik, Faz), kipin seçeneklerini (özellik seçimi ve logaritmik ölçek; faz sıcaklığı) ve lejantı düğmenin üstünde açılan bir panelde gösterir. Lejantta sabitlenen grup düğmenin yazısında da durur ("Renk: Kategori (Halojenler)").
+- **Sığma kademeleri:** Satır sığmazsa sırasıyla (1) mercek adları kısalır (Kuantum, Özellik, Benzerlik, Klasik, Hatlar; tam ad erişilebilir adda ve ipucunda), (2) merceğe özgü seçenekler "Bakış: Eğik" biçimli tek bir açılır düğmeye toplanır, (3) çok dar masaüstünde satır ikinciye kayar. 1440 px'te tam adlar, 1280 px'te kısa adlar ve satır içi bakış düğmeleri kullanılır.
+- **Açılır panel:** Düğmenin üstünde, `--yuzey` zemin, `--cizgi-guclu` çerçeve, `--yaricap-panel`; gölgesiz. Kipsizdir: Esc, dışarı tıklama ya da düğmeye yeniden basma kapatır; Esc o sırada seçim veya aramayı kapatmaz. Görünüm alanının sağına taşarsa sola kayar.
+- **Notlar:** Sürükleme ipucu ve açık katmanların notları (Zaman, Görelilik, Tahminler, Köprüler, 32 sütunda Lu–Lr) sol üstteki mercek açıklamasının altında yazılır; çubukta paragraf metni olmaz.
+- Etiketler ayırıcı noktayla birleştirilmez. Mobilde (≤ 860 px) ayrı alt çubuk ve yarım sayfalar kullanılır (`MobileBottomDock`).
 
 ### 6.3 İnceleme çekmecesi
 
-- Sağdan açılır, `--cekmece-genislik` (380 px; dar ekranda ekran genişliği) genişliktedir. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
+- Sağdan açılan **sabit sütun**dur: `--cekmece-genislik` (320 px; 2026-12-13'te 380 px'ten indirildi, kullanıcı kararı) genişliktedir; masaüstünde alt çubuğun üstünde biter. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
 - Element seçilince (tıklama ya da `Enter`) açılır; `Esc`, "Kapat" düğmesi ya da sahnenin boş yerine tıklama kapatır ve seçimi kaldırır. Odak açılınca panel başlığına, kapanınca elementin kutusuna döner. Seçim ve panel mercek değişince korunur.
-- Geniş ekranda (> 1320 px) açıkken sahne kalan alana yumuşakça yeniden sığdırılır; sağ üstteki tema ve arama grubu ile renk paneli çekmece genişliği kadar sola kayar (`translate`). Dar ekranda (≤ 1320 px, ör. 1280×720) çekmece sahneyi daraltmaz, üstüne biner (kullanıcı kararı, 2026-12-13). Renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
-- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum (Öğrenci modunda yalnızca ölçüm olmayanlar) ve Teknik modda kaynağın kısa adı (`/yontem#kaynak-<id>` bağlantısı) yazılır.
+- Masaüstünde (> 860 px) çekmece açıkken sahne her genişlikte kalan alana yumuşakça yeniden sığdırılır ve ortalanır; hiçbir kutu çekmecenin altında kalmaz (kullanıcı kararı, 2026-12-13; önceki "≤ 1320 px'te üstüne biner" kuralının yerine). Sağ üstteki tema ve arama grubu ile görünüm kontrolü çekmece genişliği kadar sola kayar (`translate`).
+- **Mobilde (≤ 860 px) alt sayfa** (kullanıcı kararı, 2026-12-13): Seçim, mobil alt çubuğun **üstünde** duran bir alt sayfada açılır. **Yarı açık** hâlde yalnızca başlık (sembol, ad, sıra; Kategori, Blok, Periyot satırları; Kapat ve Karşılaştır) ve **üç temel özellik** (atom yarıçapı, birinci iyonlaşma enerjisi, Pauling elektronegatifliği; periyodik eğilimlerin klasik üçlüsü) görünür; üçü yan yana sütunlardadır, her birinde etiket, değer ve altında durum ile kaynak. Sayfa içeriği kadar yüksektir (en çok ekranın yarısı); sahne sayfanın üstünde kalan alana yumuşakça yeniden sığdırılır ve seçili kutu her zaman sayfanın üstünde görünür kalır (yakınlaştırılmışsa kaydırılır). "Tam aç" bütün bölümleri gösterir; tam açık sayfa üst çubuğun altına kadar uzanır.
+- **Sıra (2026-12-13, kullanıcı kararı):** başlık (sembol, ad, sıra; altında **Kategori**, **Blok**, **Periyot** ayrı etiketli satırlarda; nokta ayraçlı tek satır kullanılmaz; sağda Kapat ve Karşılaştır) → **Elektron dizilimi** (kısa ve açık yazım, kabuklardaki elektron sayıları; yanında küçük kabuk diyagramı) → **Orbital kutuları** → **Komşular** (kalıcı / yeni / kopan) → (Köprüler açıksa eş-değer köprüleri) → **Temel özellikler** → Görelilik kartı → **Kimlik** (atom numarası, atom kütlesi, grup, keşif yılı) → orbital tipinin şekli → izotoplar → çapraz ilişki.
+- **Katlanabilir bölümler:** Elektron dizilimi, Orbital kutuları, Komşular ve Temel özellikler. Başlık tam genişlikte bir düğmedir (`aria-expanded`), sağında küçük yön işareti; üzerine gelince yalnızca işaretin tonu değişir. Katlanan bölüm sayfa açık kaldıkça (element değişince, panel kapanıp açılınca) kapalı kalır. Bölümler ince `--cizgi` çizgileriyle ayrılır.
+- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum ve kaynağın kısa adı (`/yontem#kaynak-<id>` bağlantısı) yazılır.
 - **Orbital tipinin şekli:** En dış alt kabuğun açısal olasılık yoğunluğunun (`|Y_ℓm(θ)|²`) 2B kesitidir; işaret farkı renk yerine dolu dolgu ve tarama deseniyle gösterilir. Başlık açıkça "Orbital tipinin şekli (açısal kısım; elemente özgü değildir)" yazar.
 - **İzotop şeridi:** Yatay, renksiz bir özet şerididir; kararlı izotoplar doğal bolluk yüzdesiyle, doğal radyoaktif ve en uzun ömürlü radyoaktif izotoplar yarılanma süresiyle yazılır.
 - **Görelilik kartı:** Yalnızca kaynağı doğrulanmış elementlerde (Au, Hg, Cn, Og) görünür. Görelilikli ve göreliliksiz değerler yan yana tablo/satır biçiminde, durum etiketi, kaynak yeri ve DOI bağlantısıyla verilir.
@@ -294,3 +302,9 @@ Bunlardan biri görülürse hatadır.
 ## 10. İstisnalar
 
 *(Bir yasak bilinçli olarak çiğnenirse buraya gerekçesiyle yazılır. Gerekçesiz istisna yoktur.)*
+
+## Ek: Aşama 8 bileşenleri (2026-12-13)
+
+- **Geçiş özeti:** Sol üstteki mercek açıklamasının altında, `--cizgi` renkli ince bir ayraçtan sonra iki satır (`--yazi-xs`, `--metin-ikincil`). Bütün komşularını değiştiren elementler küçük sembol düğmeleridir (`--yuzey` zemin, `--cizgi-guclu` çerçeve, üzerine gelince yalnızca zemin tonu değişir). Animasyon, solma ya da vurgu yoktur; özet bir sonraki mercek değişimine kadar durur. Sahne, açıklamanın ölçülen alt kenarının altına sığdırılır.
+- **Komşuluk uyumu tablosu (Yöntem sayfası):** Renksiz; sayılar sağa yaslı, `tabular-nums`; yalnızca yatay `--cizgi` ayraçları. Isı haritası rengi kullanılmaz (okuma düzeni renksizdir).
+- **Görünüm kontrolü (sağ üst):** Yalnızca yönelim pusulası ve yakınlaştırma. Hazır bakış düğmeleri tek yerdedir (alt çubuk, §6.2); aynı düğmenin iki kopyası bulunmaz.

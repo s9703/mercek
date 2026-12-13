@@ -54,6 +54,9 @@ test.describe('dağılım mercekleri', () => {
     await page.getByRole('button', { name: 'Tahminler' }).click()
     await expect(page.getByRole('button', { name: 'Tahminler' })).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: '3B' }).click()
+    // 3B'de eksen seçicileri çubuğa sığmazsa "Eksenler: 3B" açılır paneline geçer.
+    const options = page.locator('[data-acilir="options"]')
+    if (await options.count()) await options.click()
     await expect(page.getByRole('combobox', { name: 'Z ekseni' })).toBeVisible()
     await expect(page.locator('button[data-z]')).toHaveCount(118)
   })

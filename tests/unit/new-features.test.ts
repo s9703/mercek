@@ -113,24 +113,22 @@ describe('eş-değer köprüleri', () => {
 })
 
 describe('iki element karşılaştırma ve Van Arkel–Ketelaar bağ üçgeni', () => {
-  it('Na–Cl iyonik, Cs–Rb metalik, F–Cl kovalent eğilim verir', () => {
+  it('üçgen konumu veriden hesaplanır, kaynaksız bağ türü etiketi üretilmez', () => {
     const nacl = compareElements(11, 17, new Set())!
     expect(nacl.triangle.available).toBe(true)
-    expect(nacl.triangle.tendency).toBe('ionic')
+    expect(nacl.triangle.mean).toBeCloseTo((0.93 + 3.16) / 2, 5)
+    expect(nacl.triangle.diff).toBeCloseTo(3.16 - 0.93, 5)
+    expect('tendency' in nacl.triangle).toBe(false)
     expect(nacl.sameFamily).toBe(false)
 
     const csrb = compareElements(55, 37, new Set([55]))!
-    expect(csrb.triangle.available).toBe(true)
-    expect(csrb.triangle.tendency).toBe('metallic')
     expect(csrb.sameFamily).toBe(true)
 
     const clbr = compareElements(17, 35, new Set([35]))!
-    expect(clbr.triangle.available).toBe(true)
-    expect(clbr.triangle.tendency).toBe('covalent')
     expect(clbr.areNeighbors).toBe(true)
-
-    const fcl = compareElements(9, 17, new Set([17]))!
-    expect(fcl.triangle.tendency).toBe('polarCovalent')
+    // Köşeler veri setindeki en uç Pauling değerleridir (Cs ve F)
+    expect(clbr.triangle.minEn).toBeCloseTo(0.79, 5)
+    expect(clbr.triangle.maxEn).toBeCloseTo(3.98, 5)
   })
 
   it('elektronegatifliği tanımsız elementte sahte nokta üretmez ve Li–Mg çapraz çiftini tanır', () => {

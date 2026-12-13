@@ -21,7 +21,6 @@ import { ElementTile } from './ElementTile.tsx'
 import {
   DEFAULT_VIEWPORT,
   clampZoom,
-  computeSphericalFit,
   fitToViewport,
   interpolateCamera,
   normalizeAngle,
@@ -47,6 +46,8 @@ export interface StageHandle {
   resetViewport: () => void
   focusElement: (z: number) => void
   focusElements: (zs: readonly number[]) => void
+  /** Elementin kutusu sahnenin görünür alanında değilse (ör. mobilde alt sayfanın altında) yakınlığı bozmadan kaydırır. */
+  ensureVisible: (z: number) => void
 }
 
 interface StageProps {
@@ -66,6 +67,8 @@ interface StageProps {
   phases?: ReadonlyMap<number, Phase | null> | null
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
+  /** Sol üstteki açıklamanın kapladığı yükseklik (px); 0 = yalnızca sabit kenar payı */
+  topInset?: number
   /** Sağdaki inceleme çekmecesinin genişliği (px); açıkken sahne kalan alana sığdırılır */
   rightInset: number
   /** Sahnenin boş yerine tıklandı (sürükleme değil) */
@@ -100,12 +103,15 @@ interface StageProps {
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
 const TILE_FRACTION = 0.9
 const VOLUME_TILE_FRACTION = 0.92
-/** Kuantum kulesinde yan bakışta kutuların inebileceği en küçük oran (detay kaybını azaltır). */
-const MIN_FORESHORTEN = 0.68
+/**
+ * Kutular izleyiciye dönük olduğundan, kamera döndükçe komşu kutular arasındaki ekran aralığı
+ * cos(açı) ile daralır; kutu da aynı oranda küçülmezse yan ve üst bakışta semboller üst üste biner.
+ * Bu alt sınırın altındaki kutu okunmaz.
+ */
+const MIN_FORESHORTEN = 0.5
 
 function foreshorten(angle: number): number {
-  const c = Math.abs(Math.cos(angle))
-  return Math.max(MIN_FORESHORTEN, MIN_FORESHORTEN + (1 - MIN_FORESHORTEN) * Math.min(1, c / 0.92))
+  return Math.max(MIN_FORESHORTEN, Math.abs(Math.cos(angle)) / 0.97)
 }
 
 function tileFraction(cam: Camera, mode: SceneSpec['foreshortenMode']): number {
@@ -166,7 +172,7 @@ interface AnimState {
   guideAlpha: number
   start: number
   raf: number | null
-  size: { w: number; h: number; bottom: number; right: number }
+  size: StageSize
   aspect: number
   tilePx: number
   screen: Map<number, { x: number; y: number }>
@@ -181,8 +187,19 @@ function lerpVp(a: ViewportTransform, b: ViewportTransform, t: number): Viewport
   return { zoom: lerp(a.zoom, b.zoom, t), panX: lerp(a.panX, b.panX, t), panY: lerp(a.panY, b.panY, t) }
 }
 
-function availableSize(size: { w: number; h: number; bottom: number; right: number }, scene: SceneSpec) {
-  const pad = getStagePad(size.w, scene.rotatable)
+/** Sahne kabının boyutu ve panellerin kapladığı kenar payları (piksel). */
+interface StageSize {
+  w: number
+  h: number
+  /** Sol üstteki açıklama ve geçiş özetinin alt kenarı */
+  top: number
+  bottom: number
+  right: number
+}
+
+function availableSize(size: StageSize, scene: SceneSpec) {
+  const basePad = getStagePad(size.w, scene.rotatable)
+  const pad = { ...basePad, top: Math.max(basePad.top, size.top) }
   const totalW = Math.max(size.w - pad.left - pad.right - size.right, 200)
   const totalH = Math.max(size.h - pad.top - Math.max(pad.bottom, size.bottom), 180)
   const rail = computePinnedRailMetrics(scene.pinnedIds?.size ?? 0, totalW, totalH, size.w)
@@ -191,8 +208,19 @@ function availableSize(size: { w: number; h: number; bottom: number; right: numb
   return { w: plotW, h: plotH, totalW, totalH, pad, rail }
 }
 
+/** Kılavuz yazısının yaklaşık genişliği (dünya birimi / karakter); sığdırmada yazının ucu da hesaba katılır. */
+const TEXT_WORLD_PER_CHAR = 0.13
+
 function guidePoints(guides: readonly Guide[]): WorldPoint[] {
-  return guides.flatMap((g) => (g.kind === 'text' ? [g.at] : g.points))
+  return guides.flatMap((g) => {
+    if (g.kind !== 'text') return g.points
+    const w = g.text.length * TEXT_WORLD_PER_CHAR
+    const x0 = g.anchor === 'start' ? g.at.x : g.anchor === 'end' ? g.at.x - w : g.at.x - w / 2
+    return [
+      { ...g.at, x: x0 },
+      { ...g.at, x: x0 + w },
+    ]
+  })
 }
 
 function cubeCornerPoints(scene: SceneSpec): WorldPoint[] {
@@ -214,7 +242,7 @@ function cubeCornerPoints(scene: SceneSpec): WorldPoint[] {
 function computeFit(
   scene: SceneSpec,
   cam: Camera,
-  size: { w: number; h: number; bottom: number; right: number },
+  size: StageSize,
 ): Fit {
   const avail = availableSize(size, scene)
   const pinned = scene.pinnedIds
@@ -224,11 +252,8 @@ function computeFit(
   }
   const points = [...activePositions, ...guidePoints(scene.guides), ...cubeCornerPoints(scene)]
 
-  // 3B döndürülebilir sahnelerde dönüşten bağımsız kararlı sığdırma:
-  // Döndürme sonrası ani zıplamayı tamamen ortadan kaldırır.
-  if (scene.rotatable) {
-    return computeSphericalFit(points, cam, avail.w, avail.h, 0.5, 0.5 * scene.cellAspect)
-  }
+  // Sığdırma hedef bakışın gerçek izdüşümüne göre yapılır (hazır bakışlar ekranı doldurur).
+  // Serbest sürüklemede sığdırma sabit kalır (settleRotation), bu yüzden döndürürken zıplama olmaz.
   return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * scene.cellAspect), avail.w, avail.h)
 }
 
@@ -425,6 +450,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     fills,
     phases,
     bottomInset,
+    topInset = 0,
     rightInset,
     onBackgroundClick,
     undiscoveredIds,
@@ -557,7 +583,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       guideAlpha: 1,
       start: 0,
       raf: null,
-      size: { w: 1440, h: 900, bottom: 72, right: 0 },
+      size: { w: 1440, h: 900, top: 0, bottom: 72, right: 0 },
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
@@ -1027,6 +1053,26 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       focusElements: (zs: readonly number[]) => {
         focusElementsImpl(zs)
       },
+      ensureVisible: (z: number) => {
+        const s = anim.current
+        const scene = sceneRef.current
+        const p = scene.positions.get(z)
+        if (!s || !p || scene.pinnedIds?.has(z)) return
+        // Hedef bakış ve hedef sığdırmaya göre (geçiş sürerken de doğru): alan merkezine göre konum.
+        const avail = availableSize(s.size, scene)
+        const q = projectPoint(p, s.camTo)
+        const vp = s.vpTo
+        const x = (q.x + s.fitTo.offsetX) * s.fitTo.unit * vp.zoom + vp.panX
+        const y = (q.y + s.fitTo.offsetY) * s.fitTo.unit * vp.zoom + vp.panY
+        // Sığdırmayla aynı ölçü (kutunun yarısı, dünya biriminde 0,5): sığmış görünümde kenar kutuları kaydırma istemez.
+        const unit = s.fitTo.unit * vp.zoom
+        const halfW = Math.max(avail.w / 2 - 0.5 * unit + 1, 0)
+        const halfH = Math.max(avail.h / 2 - 0.5 * scene.cellAspect * unit + 1, 0)
+        const dx = x > halfW ? halfW - x : x < -halfW ? -halfW - x : 0
+        const dy = y > halfH ? halfH - y : y < -halfH ? -halfH - y : 0
+        if (dx === 0 && dy === 0) return
+        animateViewportTo({ zoom: vp.zoom, panX: vp.panX + dx, panY: vp.panY + dy })
+      },
     }),
     [animateViewportTo, focusElementsImpl],
   )
@@ -1096,21 +1142,43 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     }
   }, [applyTileSize, renderFrame])
 
-  // Alt paneller büyüyüp küçülünce geçişsiz yeniden sığdır.
+  // Sol üstteki açıklama (geçiş özeti dahil) uzayıp kısalınca sahne yumuşakça yeniden sığdırılır.
+  useLayoutEffect(() => {
+    const s = anim.current
+    if (!s) return
+    const top = topInset > 0 ? topInset + 14 : 0
+    if (s.size.top === top) return
+    s.size = { ...s.size, top }
+    s.fitFrom = s.fit
+    s.fitTo = computeFit(sceneRef.current, s.camTo, s.size)
+    if (s.raf === null) {
+      s.fit = s.fitTo
+      applyTileSize()
+      renderFrame()
+    }
+  }, [topInset, applyTileSize, renderFrame])
+
+  // Alt paneller büyüyüp küçülünce yeniden sığdır: küçük değişimde geçişsiz, büyükte (mobilde alt sayfanın
+  // açılıp kapanması) yumuşakça.
   useLayoutEffect(() => {
     const s = anim.current
     if (!s) return
     const pad = getStagePad(s.size.w, sceneRef.current.rotatable)
     const bottom = Math.max(pad.bottom, bottomInset + 10)
     if (s.size.bottom === bottom) return
+    const large = Math.abs(s.size.bottom - bottom) >= 48
     s.size = { ...s.size, bottom }
+    if (large && s.tilePx > 0) {
+      startTransition(sceneRef.current, s.camTo, false)
+      return
+    }
     const fit = computeFit(sceneRef.current, s.camTo, s.size)
     s.fit = fit
     s.fitFrom = fit
     s.fitTo = fit
     applyTileSize()
     renderFrame()
-  }, [bottomInset, applyTileSize, renderFrame])
+  }, [bottomInset, applyTileSize, renderFrame, startTransition])
 
   // İnceleme çekmecesi açılıp kapanınca sahne kalan alana yumuşakça yeniden sığdırılır.
   useLayoutEffect(() => {

@@ -3,6 +3,11 @@
   margin: var(--bosluk-2) 0 0;
 }
 
+.figureCompact {
+  margin: 0;
+  flex-shrink: 0;
+}
+
 .shells {
   display: block;
   max-width: 100%;
@@ -19,6 +24,10 @@
   fill: var(--yuzey-etkin);
   stroke: var(--cizgi-guclu);
   stroke-width: 1;
+}
+
+.nucleusDot {
+  fill: var(--metin-ikincil);
 }
 
 .nucleusText {

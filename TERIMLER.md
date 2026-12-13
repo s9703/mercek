@@ -75,22 +75,26 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 
 | Terim | Anlamı |
 |---|---|
-| Mercek | Elementlerin dizilme biçimi (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik). Arayüzde "düzen" denmez. |
+| Mercek | Elementlerin dizilme biçimi (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik, Kimyasal hatlar). Arayüzde "düzen" denmez. |
 | Katman | Rengin veya vurgunun neyi gösterdiği (Renk, Zaman, Görelilik) |
-| Derinlik | Öğrenci ↔ Teknik |
+| ~~Derinlik~~ | Öğrenci ↔ Teknik ayarı 2026-12-13'te kaldırıldı; arayüz tek teknik standartla çalışır. Terim, 3B kulede yalnızca ℓ ekseni için kullanılır ("derinlik ekseni"). |
 | Kuantum kulesi | 1. mercek, varsayılan, 3B; Janet sol basamak düzeninin blokları ayrı düzlemlere ayrılmış hâli |
 | Janet | Kuantum kulesinin önden görünüşü; açıklamada "sol basamak tablosu" |
 | Özellik uzayı | 2. mercek |
 | Benzerlik haritası | 3. mercek |
 | Klasik | 4. mercek, isteğe bağlı karşılaştırma |
-| bakış | Kuantum kulesinde kamera açısı seçicisi: Önden, Eğik, Yandan. "kamera" ve "perspektif" denmez. |
+| Kimyasal hatlar | 5. mercek; on kimyasal aile atom numarası sırasıyla paralel hatlar hâlinde |
+| bakış | Kuantum kulesinde kamera açısı seçicisi: Önden, Eğik, Yandan, Üstten. "kamera" ve "perspektif" denmez. |
 | Komşular | Seçili elemente o mercekte en yakın elementler |
 | kalıcı / kopan / yeni | Komşuluk durumları |
+| korunan komşuluk | Mercek değişince önceki komşulardan yeni mercekte de komşu kalanların oranı (`%98`). Yüzdeye iyelik eki getirilmez ("%98'i" yazılmaz); cümle eki gerektirmeyecek biçimde kurulur. |
+| geçiş özeti | Mercek değişince sol üstte beliren, bütün tablo için korunan komşuluk satırı |
+| komşuluk uyumu | Yöntem sayfasında mercek çiftleri arasındaki korunan komşuluk tablosu |
 | Veri yok | Değeri olmayan elementlerin şeridi |
 | ölçüm / hesap / tahmini / veri yok | Değer durumları |
 | İnceleme paneli | Sağdan açılan çekmece |
 | Yöntem ve kaynaklar | Yöntem sayfası |
-| Tahminleri göster | Tahmini değer anahtarı (yalnızca Teknik modda) |
+| Tahminleri göster | Tahmini değer anahtarı (Katmanlar panelinde) |
 | Faz | 1 atm basınçta katı, sıvı, gaz renk katmanı ve sıcaklık kaydırıcısı |
 | Kısayollar | `?` tuşuyla açılan klavye kısayolları penceresi |
 | Zemin rengi: Koyu / Açık | Tema seçicisi (arama kutusunun solunda). "Tema", "karanlık mod" ve "aydınlık mod" denmez. |
@@ -100,7 +104,7 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 - Ondalık ayırıcı virgül, binlik ayırıcı nokta: `2,54`, `1.064`.
 - Yüzde: `%45`.
 - Sayı ile birim arasında bölünmez boşluk: `146 pm`, `1.064 °C`, `7,87 g/cm³`.
-- Sıcaklık: Öğrenci modunda °C; Teknik modda K, yanında °C.
+- Sıcaklık: K; inceleme panelinde yanında °C (2026-12-13'ten beri tek standart; önceden Öğrenci modunda yalnızca °C idi).
 - Sıra sayıları: `26. element` (nokta ile).
 - Başlıklar Türkçenin olağan yazımıyla yazılır, her kelime büyük harfle başlamaz: "Yöntem ve kaynaklar", "Yöntem Ve Kaynaklar" değil.
 - Ünlem, emoji, "Hadi", "Keşfet!" gibi ifadeler kullanılmaz.
@@ -116,3 +120,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-04 | 3B yön: Kuantum kulesi (ad korunur), alt kabuk, açısal momentum kuantum sayısı (ℓ), ideal dolum sırası, bakış; mercek sırası Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik. | Kullanıcı (yön ve ad kararı); terim yazımları inşa rolü önerisi |
 | 2026-12-13 | Yeni terim: Zemin rengi (Koyu / Açık). | Kullanıcı (iki tema kararı); terim inşa rolü önerisi |
 | 2026-12-13 | Aşama 5–6 terimleri: faz (katı, sıvı, gaz), süblimleşme, doğal bolluk, orbital kutusu, spin, görelilikli / göreliliksiz, çapraz ilişki, kısayollar. | Plan onayı (2026-12-13); terim yazımları inşa rolü önerisi |
+| 2026-12-13 | Derinlik (Öğrenci ↔ Teknik) ayarı kaldırıldı (kullanıcının kendi commit'i `6487925`); yeni terimler: Kimyasal hatlar, Üstten (bakış), korunan komşuluk, geçiş özeti, komşuluk uyumu. | Kullanıcı (Derinlik kararı); terim yazımları inşa rolü önerisi (Aşama 8) |
