@@ -1,6 +1,7 @@
 import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
+import { tr } from '../i18n/tr.ts'
 
 /**
  * Kuantum kulesi (varsayılan mercek; PRODUCT.md, docs/plan/DENEME-3B.md).
@@ -325,6 +326,6 @@ export function getTowerScene(
     guides,
     foreshortenMode: 'grid',
     depthGroups,
-    compassLabels: { x: 'k', y: 'n+ℓ', z: 'ℓ' },
+    compassLabels: tr.compass.tower,
   }
 }

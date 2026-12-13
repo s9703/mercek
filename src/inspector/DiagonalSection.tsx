@@ -100,21 +100,25 @@ export function DiagonalSection({ element, onSelect, onOpenSource }: DiagonalSec
       </p>
       <p className={styles.relativitySource}>
         <span>{tr.inspector.diagonalSourcePrefix}</span>
-        {onOpenSource ? (
-          <a
-            href={sourceHref(pair.source_id)}
-            title={textSrc.title}
-            onClick={(e) => {
-              e.preventDefault()
-              onOpenSource(pair.source_id)
-            }}
-          >
-            {textSrc.name}
-          </a>
-        ) : (
-          <span>{textSrc.name}</span>
-        )}
-        <span>({pair.locator})</span>
+        {/* İç içe parantez olmasın: "OpenStax Chemistry 2e; Bölüm 10 (iyonik ikame) …; mendeleev" */}
+        <span>
+          {onOpenSource ? (
+            <a
+              href={sourceHref(pair.source_id)}
+              title={textSrc.title}
+              onClick={(e) => {
+                e.preventDefault()
+                onOpenSource(pair.source_id)
+              }}
+            >
+              {textSrc.name}
+            </a>
+          ) : (
+            textSrc.name
+          )}
+          {tr.inspector.locatorSep} {pair.locator}
+          {tr.inspector.locatorSep}
+        </span>
         {onOpenSource ? (
           <a
             href={sourceHref('mendeleev')}

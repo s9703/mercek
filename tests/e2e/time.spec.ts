@@ -12,11 +12,11 @@ test('zaman katmanı: 1869, antik çağ ve klavyeyle kaydırma', async ({ page }
   await expect(page.locator('button[data-z="31"]')).toHaveAttribute('data-kesfedilmemis', 'true') // Ga
   await expect(page.locator('button[data-z="15"]')).not.toHaveAttribute('data-kesfedilmemis', 'true') // P
   await expect(page.locator('button[data-z]')).toHaveCount(118)
-  await expect(page.getByText('Bu yıldan sonra keşfedilenler yalnızca dış çizgiyle gösterilir.')).toBeVisible()
+  await expect(page.getByText('Seçili yıldan sonra keşfedilenler yalnızca dış çizgiyle gösterilir.')).toBeVisible()
 
   await slider.focus()
   await page.keyboard.press('Home')
-  await expect(slider).toHaveAttribute('aria-valuetext', 'Antik çağ')
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Antik Çağ')
   await expect(page.locator('button[data-kesfedilmemis="true"]')).toHaveCount(118 - 13)
 
   await page.keyboard.press('End')

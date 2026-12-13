@@ -8,7 +8,7 @@ Aynı 118 kimyasal elementi beş farklı bilimsel mercekten gösteren ve mercekl
 
 - **1 — Kuantum kulesi (varsayılan, 3B):** Janet'in sol basamak düzeninden (`n + ℓ`, derinlik `ℓ`) hesaplanır; önden bakışta Janet tablosu görünür. İdeal (Madelung) dolum sırasından sapan 20 element işaretlenir.
 - **2 — Özellik uzayı:** Atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime/kaynama noktası gibi özellikler arasında seçilebilir X–Y (isteğe bağlı 3B'de X–Y–Z) dağılım grafiği (logaritmik ölçek ve "Veri yok" şeridi).
-- **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden deterministik olarak hesaplanan 2B izdüşüm haritası.
+- **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden sabit rastgelelik tohumuyla hesaplanan 2B izdüşüm haritası.
 - **4 — Klasik tablo:** 18 ve 32 sütunlu, üç farklı 3. grup seçeneğine (`IUPAC`, `La–Ac`, `Lu–Lr`) sahip tanıdık düzen.
 - **5 — Kimyasal hatlar:** On kimyasal aile atom numarası sırasıyla paralel hatlar hâlinde; 3B'de seçilen özellik hattın yüksekliği olur.
 - **Geçiş özeti:** Mercek değişince bütün tablo için korunan komşuluk oranı ve bütün komşularını değiştiren elementler (ör. "Klasik → Kuantum kulesi: korunan komşuluk %98. Bütün komşuları değişen: He"). Yöntem sayfasında aynı hesap bütün mercek çiftleri için tablo olarak verilir.

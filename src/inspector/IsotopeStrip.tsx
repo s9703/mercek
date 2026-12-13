@@ -1,44 +1,18 @@
 import rawIsotopes from '../data/isotopes.json'
 import { tr } from '../i18n/tr.ts'
 import type { ElementRecord, IsotopeRecord } from '../lib/data.ts'
-import { NBSP, formatNumber, formatPercent, trSentence } from '../lib/tr.ts'
-import { sourceInfo } from './format.ts'
+import { formatNumber, trSentence } from '../lib/tr.ts'
+import { formatAbundance, formatHalfLife, sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
 import { sourceHref } from '../lib/route.ts'
 
 const ISOTOPES_BY_Z: ReadonlyMap<number, IsotopeRecord> = new Map(
   (rawIsotopes as unknown as readonly IsotopeRecord[]).map((r) => [r.z, r]),
 )
-const HALF_LIFE_UNITS: Readonly<Record<string, string>> = tr.inspector.halfLifeUnits
 const CIAAW_SOURCE_ID = 'ciaaw'
 const SOURCE_SEP = ', '
 
-/** Yarılanma süresini Türkçe sayı ve birimle biçimler. */
-function formatHalfLife(value: number | null, unit: string | null, rawText: string | null): string {
-  if (rawText) {
-    // CIAAW biçimi: "80(60) s", "4.21(16) Ma", "15.7(4) Ma" → Türkçe ondalık + birim
-    const cleaned = rawText.replace(/\([^)]+\)/g, '').trim()
-    const match = /^(\d+(?:\.\d+)?)\s*(Ma|ka|a|d|h|min|s|ms)$/.exec(cleaned)
-    if (match) {
-      const n = Number(match[1])
-      const unitMap: Readonly<Record<string, string>> = {
-        ms: tr.inspector.halfLifeUnits.msec,
-        s: tr.inspector.halfLifeUnits.sec,
-        min: tr.inspector.halfLifeUnits.minute,
-        h: tr.inspector.halfLifeUnits.hour,
-        d: tr.inspector.halfLifeUnits.day,
-        a: tr.inspector.halfLifeUnits.year,
-        ka: tr.inspector.halfLifeUnits.kyear,
-        Ma: tr.inspector.halfLifeUnits.Myear,
-      }
-      return `${formatNumber(n, { maximumFractionDigits: 3 })}${NBSP}${unitMap[match[2]!] ?? match[2]}`
-    }
-    return rawText
-  }
-  if (value === null || !unit) return tr.element.noDataDash
-  const label = HALF_LIFE_UNITS[unit] ?? unit
-  return `${formatNumber(value, { maximumFractionDigits: 3 })}${NBSP}${label}`
-}
+
 
 interface IsotopeStripProps {
   element: ElementRecord
@@ -89,7 +63,7 @@ export function IsotopeStrip({ element, onOpenSource }: IsotopeStripProps) {
                   {element.symbol}
                 </span>
                 <span className={styles.isotopeMeta}>
-                  {formatPercent(iso.abundance, { maximumFractionDigits: iso.abundance < 0.1 ? 3 : 2 })}
+                  {formatAbundance(iso.abundance)}
                 </span>
               </li>
             ))}
@@ -110,7 +84,7 @@ export function IsotopeStrip({ element, onOpenSource }: IsotopeStripProps) {
                   {element.symbol}
                 </span>
                 <span className={styles.isotopeMeta}>
-                  {formatPercent(iso.abundance, { maximumFractionDigits: iso.abundance < 0.1 ? 3 : 2 })}
+                  {formatAbundance(iso.abundance)}
                 </span>
                 <span className={styles.isotopeMeta}>
                   {formatHalfLife(iso.half_life, iso.half_life_unit, null)}

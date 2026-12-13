@@ -76,6 +76,8 @@ interface StageProps {
   undiscoveredIds: ReadonlySet<number> | null
   tileNotes: ReadonlyMap<number, string> | null
   dashedIds: ReadonlySet<number> | null
+  /** "Tahminler" anahtarı (kutudaki değer ve ipucu buna göre yazılır) */
+  showEstimates?: boolean
   /** Görelilik katmanı açıkken köşeden işaretlenecek elementler */
   relativityIds?: ReadonlySet<number> | null
   /** Seçili elementten komşularına çizilecek çizgiler (kalıcı / yeni / kopan) */
@@ -96,7 +98,7 @@ interface StageProps {
   onViewportInfo?: (info: StageViewportInfo) => void
   /** Boş sahneye çift tıklandığında tam görünüm sıfırlama */
   onDoubleReset?: () => void
-  /** Dokunmatik uzun basma büyüteci (optik nişangâh) etkinleşince / kapanınca */
+  /** Dokunmatik uzun basma büyüteci etkinleşince / kapanınca */
   onTouchLoupe?: (active: boolean) => void
 }
 
@@ -456,6 +458,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     undiscoveredIds,
     tileNotes,
     dashedIds,
+    showEstimates = false,
     relativityIds,
     neighborLinks,
     bridgeLinks = null,
@@ -513,7 +516,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     onTouchLoupeRef.current = onTouchLoupe
   }, [onCameraFrame, onViewportInfo, onTouchLoupe])
 
-  // Dokunmatik uzun basma optik nişangâh (Dokunmatik Mercek)
+  // Dokunmatik uzun basma büyüteci
   const loupeTimerRef = useRef<number | null>(null)
   const loupeStateRef = useRef<{
     active: boolean
@@ -1442,7 +1445,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         return
       }
 
-      // Tek parmak dokunmatik uzun basma: "Dokunmatik Mercek" optik nişangâhını hazırla
+      // Tek parmak dokunmatik uzun basma: büyüteci hazırla
       if (event.pointerType === 'touch' && pointersRef.current.size === 1) {
         clearLoupeTimer()
         const startX = event.clientX
@@ -1841,7 +1844,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
           />
         )}
 
-        {/* Dokunmatik uzun basma optik nişangâhı (Dokunmatik Mercek) */}
+        {/* Dokunmatik uzun basma büyüteci */}
         <g ref={loupeGroupRef} style={{ display: 'none' }} data-dokunmatik-mercek="">
           <circle ref={loupeOuterRef} className={styles.loupeOuter} r="22" />
           <circle ref={loupeInnerRef} className={styles.loupeRing} r="13" />
@@ -1870,6 +1873,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             undiscovered={undiscoveredIds?.has(element.z) ?? false}
             note={tileNotes?.get(element.z) ?? null}
             estimated={dashedIds?.has(element.z) ?? false}
+            showEstimates={showEstimates}
             relativityMarked={relativityIds?.has(element.z) ?? false}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}

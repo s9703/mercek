@@ -580,7 +580,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       <Section
         id="komsu"
         title={tr.inspector.neighbors}
-        note={`(${lensName} ${tr.inspector.neighborsIn})`}
+        note={`(${tr.inspector.neighborsIn} ${lensName})`}
         closed={closedSections}
         onToggle={toggleSection}
       >

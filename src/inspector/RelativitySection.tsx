@@ -31,7 +31,7 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
   if (!cards || cards.length === 0) return null
 
   const summaryMap = tr.inspector.relativitySummaries as Readonly<
-    Record<number, { student: string; technical: string }>
+    Record<number, { technical: string }>
   >
   const summary = summaryMap[element.z]
   const claimLabels = tr.inspector.relativityClaims as Readonly<Record<string, string>>
@@ -53,7 +53,8 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
                   <dd>
                     <span>{formatClaimValue(claim)}</span>
                     <span className={styles.note}>
-                      {trSentence(tr.status[claim.status])} ({claim.locator})
+                      {trSentence(tr.status[claim.status])}
+                      {tr.inspector.locatorSep} {claim.locator}
                     </span>
                   </dd>
                 </div>

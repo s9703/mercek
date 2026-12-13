@@ -103,6 +103,15 @@ describe('Türkçe duyarlı element araması', () => {
     const bySym = searchElements(ELEMENTS, 'Fe')
     expect(bySym!.orderedIds[0]).toBe(26)
   })
+
+  it('Latin harfli sembolü Türkçe küçültmeden eşler: "i" iyottur, indiyum değil (R4 Ö2)', () => {
+    for (const q of ['i', 'I', 'ı']) {
+      expect(searchElements(ELEMENTS, q)!.orderedIds[0]).toBe(53)
+    }
+    expect(searchElements(ELEMENTS, 'in')!.orderedIds[0]).toBe(49)
+    expect(searchElements(ELEMENTS, 'ır')!.orderedIds[0]).toBe(77)
+    expect(searchElements(ELEMENTS, 'ir')!.orderedIds[0]).toBe(77)
+  })
 })
 
 describe('ekran izdüşümüne göre klavye gezintisi ve sığdırma', () => {

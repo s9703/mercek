@@ -273,7 +273,7 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
       tileContent: 'symbol',
       foreshortenMode: 'volume',
       floorY: BASE_Y_3D,
-      compassLabels: { x: 'Sıra', y: 'İrtifa', z: 'Aile' },
+      compassLabels: tr.compass.lines,
     },
     estimatedIds,
     missingIds,

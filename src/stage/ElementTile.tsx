@@ -43,6 +43,8 @@ interface ElementTileProps {
   note: string | null
   /** Konumu tahmini değere dayanıyor (kesikli çerçeve) */
   estimated: boolean
+  /** "Tahminler" anahtarı: kapalıyken tahmini değer kutuda ve ipucunda gösterilmez (AGENTS.md §4.2) */
+  showEstimates: boolean
   /** Görelilik katmanı açıkken doğrulanmış vaka kartı işareti */
   relativityMarked?: boolean
   tabIndex: number
@@ -72,6 +74,7 @@ export const ElementTile = memo(
       undiscovered,
       note,
       estimated,
+      showEstimates,
       relativityMarked = false,
       tabIndex,
       onSelect,
@@ -84,14 +87,21 @@ export const ElementTile = memo(
   ) {
     const propValue = element.properties[metricProperty]
     const isEstimated = propValue.status === 'estimated'
-    const isAbsent = propValue.status === 'absent'
-    const metricText = formatPropertyShort(propValue)
+    const isAbsent = propValue.status === 'absent' || propValue.value === null
+    // Tahminler kapalıyken tahmini değer ölçüm gibi okunmasın: kutuda "—", ipucunda "tahmini (gizli)".
+    const hiddenEstimate = isEstimated && !showEstimates
     // Kutuda birimsiz kısa değer; birim sahne açıklamasında, tam değer ipucunda (DESIGN.md §6.1).
-    const tileText = formatTileValue(propValue)
+    const tileText = hiddenEstimate ? tr.element.noDataDash : formatTileValue(propValue)
+    // İpucunda ölçüm dışındaki durumlar adıyla yazılır ("237 pm, hesap"; "5,47 eV, tahmini").
+    const tooltipValue = isAbsent
+      ? absentReasonLabel(propValue)
+      : hiddenEstimate
+        ? tr.propertySpace.hiddenEstimate
+        : propValue.status === 'measured'
+          ? formatPropertyShort(propValue)
+          : `${formatPropertyShort(propValue)}, ${tr.status[propValue.status]}`
 
-    const baseTooltip = `${element.name_tr} (${tr.properties[metricProperty]}: ${
-      isAbsent ? absentReasonLabel(propValue) : metricText
-    })`
+    const baseTooltip = `${element.name_tr} (${tr.properties[metricProperty]}: ${tooltipValue})`
     const phaseNote = colorMode === 'phase' ? (phase ? PHASE_LABELS[phase] : tr.layers.noData) : null
     const tooltip = [
       baseTooltip,
@@ -141,7 +151,7 @@ export const ElementTile = memo(
         data-karsilastir={compareSelected ? 'true' : undefined}
         data-sonuk={dimmed ? 'true' : undefined}
         data-kesfedilmemis={undiscovered ? 'true' : undefined}
-        data-tahmini={isEstimated || estimated ? 'true' : undefined}
+        data-tahmini={(isEstimated && showEstimates) || estimated ? 'true' : undefined}
         data-veri-yok={isAbsent ? 'true' : undefined}
         aria-label={accessibleElementName(element)}
         aria-pressed={selected || compareSelected}

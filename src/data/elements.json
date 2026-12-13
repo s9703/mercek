@@ -149,7 +149,7 @@
     "discovery": {
       "ancient": false,
       "criterion": "first_observation",
-      "note_tr": "Güneş tayfında ilk gözlem 1868 (P. Janssen ve N. Lockyer); yeryüzünde ilk yalıtım 1895'tedir (W. Ramsay).",
+      "note_tr": "Güneş tayfında ilk gözlem 1868 (P. Janssen ve N. Lockyer); yeryüzünde ilk kez 1895'te elde edildi (W. Ramsay).",
       "source": "pubchem",
       "year": 1868
     },
@@ -1179,7 +1179,7 @@
     "discovery": {
       "ancient": false,
       "criterion": "first_observation",
-      "note_tr": "Elementin varlığı 1810'da önerildi (A.-M. Ampère); element hâlinde ilk gözlem ve yalıtım 1886'dadır (H. Moissan).",
+      "note_tr": "Elementin varlığı 1810'da önerildi (A.-M. Ampère); element hâlinde ilk kez 1886'da elde edildi (H. Moissan).",
       "source": "mendeleev",
       "year": 1886
     },
@@ -1789,7 +1789,7 @@
     "discovery": {
       "ancient": false,
       "criterion": "first_observation",
-      "note_tr": "Şap bileşikleri antik çağda biliniyordu; metalik alüminyum ilk kez 1825'te (H. C. Ørsted) elde edildi.",
+      "note_tr": "Şap bileşikleri Antik Çağ'da biliniyordu; metalik alüminyum ilk kez 1825'te (H. C. Ørsted) elde edildi.",
       "source": "mendeleev",
       "year": 1825
     },
@@ -2914,7 +2914,7 @@
     "discovery": {
       "ancient": false,
       "criterion": "first_observation",
-      "note_tr": "Kireç bileşikleri antik çağda biliniyordu; metalik kalsiyum ilk kez 1808'de (H. Davy) elektrolizle elde edildi.",
+      "note_tr": "Kireç bileşikleri Antik Çağ'da biliniyordu; metalik kalsiyum ilk kez 1808'de (H. Davy) elektrolizle elde edildi.",
       "source": "mendeleev",
       "year": 1808
     },
@@ -4609,7 +4609,7 @@
     "discovery": {
       "ancient": true,
       "criterion": "ancient",
-      "note_tr": "Metalik çinko antik dönemde Hindistan'da üretiliyordu; Avrupa'da ilk bağımsız yalıtım 1746'dadır (A. S. Marggraf).",
+      "note_tr": "Metalik çinko Antik Çağ'da Hindistan'da üretiliyordu; Avrupa'da ilk kez 1746'da ayrı bir metal olarak elde edildi (A. S. Marggraf).",
       "source": "mendeleev",
       "year": null
     },
@@ -7121,7 +7121,7 @@
     "discovery": {
       "ancient": false,
       "criterion": "first_observation",
-      "note_tr": "İlk kesin yalıtım 1844 (K. E. Claus); 1827'deki erken çalışma (G. Osann) sonradan geri çekildi.",
+      "note_tr": "İlk kez 1844'te kesin olarak elde edildi (K. E. Claus); 1827'deki erken çalışma (G. Osann) sonradan geri çekildi.",
       "source": "mendeleev",
       "year": 1844
     },
@@ -14857,7 +14857,7 @@
     "discovery": {
       "ancient": true,
       "criterion": "ancient",
-      "note_tr": "Eski çağlardan beri biliniyordu; kurşun ve kalaydan ayrı bir element olduğu 1753'te (C. F. Geoffroy) gösterildi.",
+      "note_tr": "Antik Çağ'dan beri biliniyordu; kurşun ve kalaydan ayrı bir element olduğu 1753'te (C. F. Geoffroy) gösterildi.",
       "source": "mendeleev",
       "year": null
     },

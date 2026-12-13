@@ -1286,6 +1286,7 @@ export function App() {
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={dashedIds}
+        showEstimates={showEstimates}
         relativityIds={relativityOn ? RELATIVITY_Z_SET : null}
         neighborLinks={stageNeighborLinks}
         bridgeLinks={stageBridgeLinks}

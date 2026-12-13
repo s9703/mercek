@@ -70,10 +70,10 @@ export function HoverProbe({
   } else if (lens === 'tower') {
     const tp = TOWER_MAP.get(element.z)
     if (tp) {
-      items.push({ label: 'n + ℓ', value: String(tp.row) })
+      items.push({ label: tr.compass.tower.y, value: String(tp.row) })
       items.push({
         label: tr.inspector.block,
-        value: `${tp.block}${tr.tower.blockSuffix} (ℓ = ${BLOCK_L[tp.block]})`,
+        value: `${tp.block}${tr.tower.blockSuffix} (${tr.tower.lPrefix}${BLOCK_L[tp.block]})`,
       })
     }
     items.push({ label: tr.inspector.configuration, value: element.electron_configuration.shorthand })
