@@ -98,3 +98,23 @@
   font-size: var(--yazi-2xs);
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 560px) {
+  .backdrop {
+    padding: calc(var(--bosluk-3) + env(safe-area-inset-top, 0px)) var(--bosluk-3)
+      calc(var(--bosluk-3) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dialog {
+    max-height: calc(100dvh - 2 * var(--bosluk-3));
+  }
+
+  .close {
+    min-height: 36px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-1);
+  }
+}

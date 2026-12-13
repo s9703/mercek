@@ -24,6 +24,8 @@ interface HoverProbeProps {
   metricProperty: PropertyId
   showEstimates: boolean
   anomaly: boolean
+  /** Dokunmatik uzun basma büyüteci etkinse mobilde üst şeritte göster */
+  forceVisible?: boolean
 }
 
 function formatMetric(el: ElementRecord, prop: PropertyId, showEstimates: boolean): string {
@@ -53,6 +55,7 @@ export function HoverProbe({
   metricProperty,
   showEstimates,
   anomaly,
+  forceVisible = false,
 }: HoverProbeProps) {
   if (!element) return null
 
@@ -94,13 +97,19 @@ export function HoverProbe({
   }
 
   return (
-    <div className={styles.probe} aria-hidden="true" data-canli-prob="">
+    <div
+      className={styles.probe}
+      aria-hidden="true"
+      data-canli-prob=""
+      data-dokunmatik={forceVisible ? 'true' : undefined}
+    >
       <div className={styles.head}>
         <span className={styles.symbol} translate="no">
           {element.symbol}
         </span>
         <span className={styles.name}>{element.name_tr}</span>
         <span className={styles.z}>{`${tr.viewport.probeZPrefix} ${element.z}`}</span>
+        {forceVisible && <span className={styles.loupeHint}>{tr.mobile.loupeHint}</span>}
       </div>
       <dl className={styles.metrics}>
         {items.map((item) => (

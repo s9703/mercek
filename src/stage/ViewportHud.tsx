@@ -18,6 +18,8 @@ export interface ViewPresetItem {
 interface ViewportHudProps {
   /** 3B döndürülebilir sahne mi (yönelim pusulasını gösterir) */
   is3d: boolean
+  /** Küçük ekranlarda (≤ 860 px) ince sağ kenar rayı kipi */
+  compact?: boolean
   camera: Camera
   compassLabels?: CompassLabels
   viewPresets?: readonly ViewPresetItem[]
@@ -48,11 +50,12 @@ const AXIS_VECS: ReadonlyArray<{ id: 'x' | 'y' | 'z'; vec: WorldPoint }> = [
 /**
  * Sağ kenar görünüm araç çubuğu:
  * - 3B sahnelerde 60 fps canlı dönen yönelim pusulası ve hızlı bakış düzlemleri
- * - Bütün merceklerde hassas yakınlaştırma (+ / % / −), odaklanma ve sıfırlama
+ * - Küçük ekranlarda 44 px ince ray; pusulaya dokunmak bakış düzlemlerini sırayla döndürür
  */
 export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(function ViewportHud(
   {
     is3d,
+    compact = false,
     camera,
     compassLabels,
     viewPresets,
@@ -112,57 +115,109 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
   }, [is3d, camera])
 
   const labels = compassLabels ?? { x: 'X', y: 'Y', z: 'Z' }
+  const activePreset = viewPresets?.find((p) => p.active) ?? null
+
+  const handleCyclePreset = () => {
+    if (!viewPresets || viewPresets.length === 0) return
+    const idx = viewPresets.findIndex((p) => p.active)
+    const next = viewPresets[(idx + 1) % viewPresets.length]
+    next?.onSelect()
+  }
+
+  const compassSvg = (
+    <svg
+      className={compact ? styles.compassCompact : styles.compass}
+      viewBox="0 0 68 68"
+      width={compact ? '38' : '68'}
+      height={compact ? '38' : '68'}
+      role="img"
+      aria-label={tr.viewport.compassAria}
+    >
+      <circle cx={COMPASS_CX} cy={COMPASS_CY} r={COMPASS_R + 1} className={styles.compassRing} />
+      <circle cx={COMPASS_CX} cy={COMPASS_CY} r="1.8" className={styles.compassOrigin} />
+      {AXIS_VECS.map((axis) => (
+        <g key={axis.id}>
+          <line
+            ref={(n) => {
+              lineRefs.current[axis.id] = n
+            }}
+            x1={COMPASS_CX}
+            y1={COMPASS_CY}
+            x2={COMPASS_CX}
+            y2={COMPASS_CY}
+            className={axis.id === 'y' ? styles.axisLineStrong : styles.axisLine}
+          />
+          <circle
+            ref={(n) => {
+              dotRefs.current[axis.id] = n
+            }}
+            cx={COMPASS_CX}
+            cy={COMPASS_CY}
+            r="2.2"
+            className={styles.axisDot}
+          />
+          <text
+            ref={(n) => {
+              textRefs.current[axis.id] = n
+            }}
+            x={COMPASS_CX}
+            y={COMPASS_CY}
+            className={styles.axisText}
+            textAnchor="middle"
+            dominantBaseline="central"
+          >
+            {labels[axis.id]}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+
+  if (compact) {
+    return (
+      <aside className={`${styles.hud} ${styles.hudCompact}`} aria-label={tr.viewport.regionLabel}>
+        {is3d && (
+          <button
+            type="button"
+            className={styles.compassBtn}
+            aria-label={tr.mobile.cycleViewAria}
+            onClick={handleCyclePreset}
+          >
+            {compassSvg}
+            {activePreset && <span className={styles.compactLabel}>{activePreset.label}</span>}
+          </button>
+        )}
+
+        <div className={styles.compactStack} role="group" aria-label={tr.viewport.zoomGroupLabel}>
+          <button type="button" className={styles.compactBtn} aria-label={tr.viewport.zoomIn} onClick={onZoomIn}>
+            +
+          </button>
+          <button type="button" className={styles.compactBtn} aria-label={tr.viewport.zoomOut} onClick={onZoomOut}>
+            −
+          </button>
+          {canReset && (
+            <button
+              type="button"
+              className={styles.compactResetBtn}
+              aria-label={tr.viewport.resetAll}
+              onClick={onResetAll}
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M3.2 5.4A4.5 4.5 0 1 1 3 8.8" strokeLinecap="round" />
+                <polyline points="2.5,2.8 3.1,5.6 5.8,4.9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+        </div>
+      </aside>
+    )
+  }
 
   return (
     <aside className={styles.hud} aria-label={tr.viewport.regionLabel}>
       {is3d && (
         <div className={styles.panel}>
-          <svg
-            className={styles.compass}
-            viewBox="0 0 68 68"
-            width="68"
-            height="68"
-            role="img"
-            aria-label={tr.viewport.compassAria}
-          >
-            <circle cx={COMPASS_CX} cy={COMPASS_CY} r={COMPASS_R + 1} className={styles.compassRing} />
-            <circle cx={COMPASS_CX} cy={COMPASS_CY} r="1.8" className={styles.compassOrigin} />
-            {AXIS_VECS.map((axis) => (
-              <g key={axis.id}>
-                <line
-                  ref={(n) => {
-                    lineRefs.current[axis.id] = n
-                  }}
-                  x1={COMPASS_CX}
-                  y1={COMPASS_CY}
-                  x2={COMPASS_CX}
-                  y2={COMPASS_CY}
-                  className={axis.id === 'y' ? styles.axisLineStrong : styles.axisLine}
-                />
-                <circle
-                  ref={(n) => {
-                    dotRefs.current[axis.id] = n
-                  }}
-                  cx={COMPASS_CX}
-                  cy={COMPASS_CY}
-                  r="2.2"
-                  className={styles.axisDot}
-                />
-                <text
-                  ref={(n) => {
-                    textRefs.current[axis.id] = n
-                  }}
-                  x={COMPASS_CX}
-                  y={COMPASS_CY}
-                  className={styles.axisText}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                >
-                  {labels[axis.id]}
-                </text>
-              </g>
-            ))}
-          </svg>
+          {compassSvg}
           {viewPresets && viewPresets.length > 0 && (
             <div className={styles.presetGrid} role="group" aria-label={tr.viewport.presetsLabel}>
               {viewPresets.map((p) => (

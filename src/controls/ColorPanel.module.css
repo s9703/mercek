@@ -186,12 +186,40 @@
   padding-left: var(--bosluk-2);
 }
 
-@media (max-width: 768px) {
+.embedded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  width: 100%;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+}
+
+.embedded .chips,
+.embedded .scale,
+.embedded .note,
+.embedded .label {
+  padding-left: 0;
+}
+
+.embedded .select {
+  max-width: 100%;
+  flex: 1;
+  min-width: 10rem;
+}
+
+@media (max-width: 860px) {
   .select {
-    min-height: 40px;
+    min-height: 38px;
+    font-size: var(--yazi-xs);
   }
 
   .range {
-    min-height: 32px;
+    min-height: 34px;
+  }
+
+  .chipBtn {
+    min-height: 34px;
+    padding: 0 var(--bosluk-2);
   }
 }

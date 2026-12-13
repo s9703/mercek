@@ -10,12 +10,15 @@ import {
   type CSSProperties,
 } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
+import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
+import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import searchStyles from './controls/SearchBar.module.css'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
 import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
+import { trSentence } from './lib/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
 import {
   TOWER_CAMERAS,
@@ -42,6 +45,7 @@ import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, classifyPhase, type Phase } from './lib/phase.ts'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
+import { MOBILE_BREAKPOINT } from './stage/responsive.ts'
 import { Stage, type StageHandle, type StageViewportInfo } from './stage/Stage.tsx'
 import stageStyles from './stage/Stage.module.css'
 import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
@@ -217,6 +221,8 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false)
+  const [mobileSheet, setMobileSheet] = useState<MobileSheet>(null)
+  const [touchLoupeActive, setTouchLoupeActive] = useState<boolean>(false)
   const [route, setRoute] = useState(readRoute)
   const [announcement, setAnnouncement] = useState<string>('')
   const [theme, setTheme] = useState<Theme>(readStoredTheme)
@@ -305,9 +311,10 @@ export function App() {
     window.addEventListener('resize', read)
     return () => window.removeEventListener('resize', read)
   }, [])
+  const isMobile = viewportWidth <= MOBILE_BREAKPOINT
   const overlayDrawer = viewportWidth <= 1320
   const compactTower = viewportWidth <= 1100
-  const rightInset = selectedZ !== null && !overlayDrawer ? drawerWidth : 0
+  const rightInset = !isMobile && selectedZ !== null && !overlayDrawer ? drawerWidth : 0
 
   useEffect(() => {
     if (lens !== 'similarity' || similarityReady) return
@@ -476,7 +483,7 @@ export function App() {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [rightInset])
+  }, [rightInset, isMobile])
 
   const colorDomain = useMemo(
     () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, showEstimates) : null),
@@ -658,6 +665,7 @@ export function App() {
   const handleSelect = useCallback(
     (z: number, shiftKey = false) => {
       setFocusedZ(z)
+      setMobileSheet(null)
       if (selectedZ !== null && z !== selectedZ && (comparePicking || shiftKey)) {
         setCompareZ(z)
         setComparePicking(false)
@@ -685,6 +693,22 @@ export function App() {
     },
     [selectedZ, comparePicking],
   )
+
+  const handleOpenSearch = useCallback(() => {
+    setMobileSheet(null)
+    setSearchOpen(true)
+  }, [])
+
+  const handleMobileSheetChange = useCallback((next: MobileSheet) => {
+    setMobileSheet(next)
+    if (next !== null) {
+      setSearchOpen(false)
+    }
+  }, [])
+
+  const handleCloseMobileSheet = useCallback(() => {
+    setMobileSheet(null)
+  }, [])
 
   const handleStartCompare = useCallback(() => {
     setComparePicking((prev) => !prev)
@@ -784,6 +808,9 @@ export function App() {
         } else if (searchOpen) {
           event.preventDefault()
           handleCloseSearch()
+        } else if (mobileSheet !== null) {
+          event.preventDefault()
+          setMobileSheet(null)
         } else if (comparePicking) {
           event.preventDefault()
           setComparePicking(false)
@@ -860,6 +887,7 @@ export function App() {
     route.page,
     shortcutsOpen,
     searchOpen,
+    mobileSheet,
     comparePicking,
     compareZ,
     selectedZ,
@@ -961,6 +989,104 @@ export function App() {
           ? tr.lines.dragHint
           : null
 
+  const mobileCaptionText =
+    lens === 'tower'
+      ? `${tr.tower.caption} ${tr.tower.anomalyLegend}`
+      : lens === 'property'
+        ? property3d
+          ? tr.propertySpace.caption3d
+          : tr.propertySpace.caption
+        : lens === 'similarity'
+          ? similarityReady
+            ? `${tr.similarity.caption} ${tr.similarity.captionTechnical}`
+            : tr.similarity.loading
+          : lens === 'lines'
+            ? lines3d
+              ? tr.lines.caption3d
+              : tr.lines.caption2d
+            : `${tr.layers.metricValuePrefix} ${trSentence(tr.properties[metricProperty])}`
+
+  const layersActive =
+    colorMode !== 'category' ||
+    timeOn ||
+    relativityOn ||
+    showEstimates ||
+    (bridgesAvailable && bridgesOn) ||
+    pinnedLegend !== null
+
+  const lensOptionsNode =
+    lens === 'property' ? (
+      <PropertyOptions
+        is3d={property3d}
+        x={axisX}
+        y={axisY}
+        z={axisZ}
+        xLog={axisXLog && logOk(axisX)}
+        yLog={axisYLog && logOk(axisY)}
+        zLog={axisZLog && logOk(axisZ)}
+        onMode3d={setProperty3d}
+        onX={setAxisX}
+        onY={setAxisY}
+        onZ={setAxisZ}
+        onXLog={setAxisXLog}
+        onYLog={setAxisYLog}
+        onZLog={setAxisZLog}
+        onApplyPreset={handleApplyPropertyPreset}
+        onResetCamera={handleResetPropertyCamera}
+      />
+    ) : lens === 'similarity' ? (
+      <SimilarityOptions value={vectors} onChange={setVectors} />
+    ) : lens === 'lines' ? (
+      <LinesOptions
+        is3d={lines3d}
+        elevationProp={elevationProp}
+        elevationLog={elevationLog && logOk(elevationProp)}
+        selectedFamilies={selectedFamilies}
+        onMode3d={setLines3d}
+        onElevationProp={setElevationProp}
+        onElevationLog={setElevationLog}
+        onToggleFamily={handleToggleFamily}
+        onClearFamilies={handleClearFamilies}
+        onResetCamera={handleResetLinesCamera}
+      />
+    ) : undefined
+
+  const colorPanelNode = (
+    <ColorPanel
+      ref={isMobile ? undefined : colorPanelRef}
+      embedded={isMobile}
+      stackBottom={isMobile ? null : panelStackBottom}
+      mode={colorMode}
+      property={colorProperty}
+      log={effectiveLog}
+      domain={colorDomain}
+      onModeChange={handleColorModeChange}
+      onPropertyChange={setColorProperty}
+      onLogChange={setColorLog}
+      timeOn={timeOn}
+      year={year}
+      range={TIME_RANGE}
+      onTimeOnChange={setTimeOn}
+      onYearChange={setYear}
+      relativityOn={relativityOn}
+      onRelativityOnChange={setRelativityOn}
+      showEstimates={showEstimates}
+      onShowEstimatesChange={setShowEstimates}
+      bridgesAvailable={bridgesAvailable}
+      bridgesOn={bridgesOn}
+      onBridgesOnChange={setBridgesOn}
+      phaseTempK={phaseTempK}
+      onPhaseTempChange={setPhaseTempK}
+      pinnedLegend={pinnedLegend}
+      onToggleLegend={handleToggleLegend}
+      onHoverLegend={setHoveredLegend}
+    />
+  )
+
+  const showInspector = selectedElement !== null && !(isMobile && comparePicking)
+  const stageBackgroundClick =
+    selectedZ !== null ? handleCloseInspector : mobileSheet !== null ? handleCloseMobileSheet : undefined
+
   return (
     <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
@@ -983,53 +1109,71 @@ export function App() {
         </div>
       ) : null}
 
-      <SearchBar
-        open={searchOpen}
-        query={searchQuery}
-        matchCount={searchResult ? searchResult.orderedIds.length : null}
-        onOpen={() => setSearchOpen(true)}
-        onChange={setSearchQuery}
-        onSubmitFirst={handleSubmitFirstMatch}
-        onClose={handleCloseSearch}
-        leading={
-          <>
-            <a
-              href={ABOUT_PATH}
-              className={searchStyles.utilBtn}
-              aria-label={tr.controls.aboutAria}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                event.preventDefault()
-                openAbout()
-              }}
-            >
-              {tr.controls.aboutLink}
-            </a>
-            <a
-              href={METHOD_PATH}
-              className={searchStyles.utilBtn}
-              aria-label={tr.controls.methodAria}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                event.preventDefault()
-                openMethod()
-              }}
-            >
-              {tr.controls.methodLink}
-            </a>
-            <button
-              type="button"
-              className={`${searchStyles.utilBtn} ${searchStyles.utilIcon}`}
-              aria-label={tr.controls.shortcutsAria}
-              aria-expanded={shortcutsOpen}
-              onClick={() => setShortcutsOpen((prev) => !prev)}
-            >
-              {tr.controls.shortcutsLabel}
-            </button>
-            <ThemeSwitch theme={theme} onChange={handleThemeChange} />
-          </>
-        }
-      />
+      {isMobile ? (
+        <MobileTopBar
+          lensLabel={tr.lenses[lens]}
+          searchOpen={searchOpen}
+          query={searchQuery}
+          orderedMatches={searchResult ? searchResult.orderedIds : null}
+          theme={theme}
+          onThemeChange={handleThemeChange}
+          onOpenSearch={handleOpenSearch}
+          onChangeQuery={setSearchQuery}
+          onCloseSearch={handleCloseSearch}
+          onSelectMatch={handleSelect}
+          onSubmitFirst={handleSubmitFirstMatch}
+          onOpenAbout={openAbout}
+          onOpenMethod={() => openMethod()}
+        />
+      ) : (
+        <SearchBar
+          open={searchOpen}
+          query={searchQuery}
+          matchCount={searchResult ? searchResult.orderedIds.length : null}
+          onOpen={handleOpenSearch}
+          onChange={setSearchQuery}
+          onSubmitFirst={handleSubmitFirstMatch}
+          onClose={handleCloseSearch}
+          leading={
+            <>
+              <a
+                href={ABOUT_PATH}
+                className={searchStyles.utilBtn}
+                aria-label={tr.controls.aboutAria}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                  event.preventDefault()
+                  openAbout()
+                }}
+              >
+                {tr.controls.aboutLink}
+              </a>
+              <a
+                href={METHOD_PATH}
+                className={searchStyles.utilBtn}
+                aria-label={tr.controls.methodAria}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                  event.preventDefault()
+                  openMethod()
+                }}
+              >
+                {tr.controls.methodLink}
+              </a>
+              <button
+                type="button"
+                className={`${searchStyles.utilBtn} ${searchStyles.utilIcon}`}
+                aria-label={tr.controls.shortcutsAria}
+                aria-expanded={shortcutsOpen}
+                onClick={() => setShortcutsOpen((prev) => !prev)}
+              >
+                {tr.controls.shortcutsLabel}
+              </button>
+              <ThemeSwitch theme={theme} onChange={handleThemeChange} />
+            </>
+          }
+        />
+      )}
 
       <Stage
         ref={stageRef}
@@ -1040,13 +1184,14 @@ export function App() {
         onCameraFrame={handleCameraFrame}
         onViewportInfo={setViewportInfo}
         onDoubleReset={handleResetAll}
+        onTouchLoupe={setTouchLoupeActive}
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
         phases={phases}
-        bottomInset={bottomInset}
+        bottomInset={isMobile ? 58 : bottomInset}
         rightInset={rightInset}
-        onBackgroundClick={selectedZ !== null ? handleCloseInspector : undefined}
+        onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={dashedIds}
@@ -1063,13 +1208,15 @@ export function App() {
         onHoverZ={setHoveredZ}
       />
 
-      <LensCaption
-        lens={lens}
-        metric={metricProperty}
-        property3d={property3d}
-        lines3d={lines3d}
-        similarityLoading={lens === 'similarity' && !similarityReady}
-      />
+      {!isMobile ? (
+        <LensCaption
+          lens={lens}
+          metric={metricProperty}
+          property3d={property3d}
+          lines3d={lines3d}
+          similarityLoading={lens === 'similarity' && !similarityReady}
+        />
+      ) : null}
 
       <HoverProbe
         element={hoveredElement}
@@ -1083,10 +1230,12 @@ export function App() {
         metricProperty={metricProperty}
         showEstimates={showEstimates}
         anomaly={hoveredElement !== null && ANOMALIES.has(hoveredElement.z)}
+        forceVisible={touchLoupeActive}
       />
 
       <ViewportHud
         ref={hudRef}
+        compact={isMobile}
         is3d={scene.rotatable}
         camera={scene.camera}
         compassLabels={scene.compassLabels}
@@ -1103,7 +1252,7 @@ export function App() {
         }}
       />
 
-      {selectedElement ? (
+      {showInspector ? (
         <Suspense fallback={null}>
           <LazyInspector
             ref={inspectorHeadingRef}
@@ -1112,6 +1261,7 @@ export function App() {
             lensName={tr.lenses[lens]}
             anomaly={ANOMALIES.has(selectedElement.z)}
             showEstimates={showEstimates}
+            mobileSheet={isMobile}
             neighbors={neighbors}
             bridges={isoBridges}
             comparison={comparison}
@@ -1125,88 +1275,50 @@ export function App() {
           />
         </Suspense>
       ) : null}
-      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
-      <ColorPanel
-        ref={colorPanelRef}
-        stackBottom={panelStackBottom}
-        mode={colorMode}
-        property={colorProperty}
-        log={effectiveLog}
-        domain={colorDomain}
-        onModeChange={handleColorModeChange}
-        onPropertyChange={setColorProperty}
-        onLogChange={setColorLog}
-        timeOn={timeOn}
-        year={year}
-        range={TIME_RANGE}
-        onTimeOnChange={setTimeOn}
-        onYearChange={setYear}
-        relativityOn={relativityOn}
-        onRelativityOnChange={setRelativityOn}
-        showEstimates={showEstimates}
-        onShowEstimatesChange={setShowEstimates}
-        bridgesAvailable={bridgesAvailable}
-        bridgesOn={bridgesOn}
-        onBridgesOnChange={setBridgesOn}
-        phaseTempK={phaseTempK}
-        onPhaseTempChange={setPhaseTempK}
-        pinnedLegend={pinnedLegend}
-        onToggleLegend={handleToggleLegend}
-        onHoverLegend={setHoveredLegend}
-      />
 
-      <CornerControl
-        lens={lens}
-        towerView={towerView}
-        towerBlockFocus={towerBlockFocus}
-        onLensChange={handleLensChange}
-        onTowerBlockFocus={handleTowerBlockFocus}
-        dragHint={dragHint}
-        lensOptions={
-          lens === 'property' ? (
-            <PropertyOptions
-              is3d={property3d}
-              x={axisX}
-              y={axisY}
-              z={axisZ}
-              xLog={axisXLog && logOk(axisX)}
-              yLog={axisYLog && logOk(axisY)}
-              zLog={axisZLog && logOk(axisZ)}
-              onMode3d={setProperty3d}
-              onX={setAxisX}
-              onY={setAxisY}
-              onZ={setAxisZ}
-              onXLog={setAxisXLog}
-              onYLog={setAxisYLog}
-              onZLog={setAxisZLog}
-              onApplyPreset={handleApplyPropertyPreset}
-              onResetCamera={handleResetPropertyCamera}
-            />
-          ) : lens === 'similarity' ? (
-            <SimilarityOptions value={vectors} onChange={setVectors} />
-          ) : lens === 'lines' ? (
-            <LinesOptions
-              is3d={lines3d}
-              elevationProp={elevationProp}
-              elevationLog={elevationLog && logOk(elevationProp)}
-              selectedFamilies={selectedFamilies}
-              onMode3d={setLines3d}
-              onElevationProp={setElevationProp}
-              onElevationLog={setElevationLog}
-              onToggleFamily={handleToggleFamily}
-              onClearFamilies={handleClearFamilies}
-              onResetCamera={handleResetLinesCamera}
-            />
-          ) : undefined
-        }
-        onViewChange={handleViewChange}
-        ref={dockRef}
-        columns={columns}
-        group3={group3}
-        iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-        onColumnsChange={handleColumnsChange}
-        onGroup3Change={handleGroup3Change}
-      />
+      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+
+      {isMobile ? (
+        <MobileBottomDock
+          lens={lens}
+          sheet={mobileSheet}
+          onSheetChange={handleMobileSheetChange}
+          onLensChange={handleLensChange}
+          captionText={mobileCaptionText}
+          layersActive={layersActive}
+          towerView={towerView}
+          towerBlockFocus={towerBlockFocus}
+          onViewChange={handleViewChange}
+          onTowerBlockFocus={handleTowerBlockFocus}
+          columns={columns}
+          group3={group3}
+          iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
+          onColumnsChange={handleColumnsChange}
+          onGroup3Change={handleGroup3Change}
+          lensOptions={lensOptionsNode}
+          layersContent={colorPanelNode}
+        />
+      ) : (
+        <>
+          {colorPanelNode}
+          <CornerControl
+            lens={lens}
+            towerView={towerView}
+            towerBlockFocus={towerBlockFocus}
+            onLensChange={handleLensChange}
+            onTowerBlockFocus={handleTowerBlockFocus}
+            dragHint={dragHint}
+            lensOptions={lensOptionsNode}
+            onViewChange={handleViewChange}
+            ref={dockRef}
+            columns={columns}
+            group3={group3}
+            iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
+            onColumnsChange={handleColumnsChange}
+            onGroup3Change={handleGroup3Change}
+          />
+        </>
+      )}
     </main>
   )
 }

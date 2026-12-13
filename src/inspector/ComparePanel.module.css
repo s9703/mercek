@@ -149,8 +149,16 @@
   font-weight: 700;
 }
 
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 .table {
   width: 100%;
+  min-width: 280px;
   border-collapse: collapse;
   font-size: var(--yazi-2xs);
   font-variant-numeric: tabular-nums;

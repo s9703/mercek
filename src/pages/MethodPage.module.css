@@ -294,6 +294,25 @@
 }
 
 @media (max-width: 600px) {
+  .page {
+    padding: calc(var(--bosluk-4) + env(safe-area-inset-top, 0px)) var(--bosluk-4)
+      calc(var(--bosluk-5) * 2 + env(safe-area-inset-bottom, 0px));
+  }
+
+  .topBar {
+    flex-wrap: wrap;
+    gap: var(--bosluk-3);
+  }
+
+  .topNav {
+    flex-wrap: wrap;
+    gap: var(--bosluk-3);
+  }
+
+  .backBtn {
+    min-height: 40px;
+  }
+
   .metaRow {
     grid-template-columns: 1fr;
     gap: 2px;

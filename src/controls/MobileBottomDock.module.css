@@ -1,0 +1,200 @@
+.dockWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40003;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.sheet {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: min(52dvh, 420px);
+  border-top: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+  box-shadow: 0 -8px 24px color-mix(in oklab, var(--zemin) 45%, transparent);
+  animation: sheetRise var(--hareket-cekmece) var(--egri-yavaslayan);
+}
+
+@keyframes sheetRise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.sheetClose {
+  min-height: 32px;
+  padding: 0 var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  cursor: pointer;
+}
+
+.sheetClose:hover,
+.sheetClose:active {
+  background-color: var(--yuzey-etkin);
+}
+
+.sheetBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--bosluk-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+}
+
+.caption {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  line-height: 1.45;
+  color: var(--metin-ikincil);
+}
+
+.optionsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.note {
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-ic);
+  background-color: var(--zemin);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+}
+
+/* Başparmak bölgesindeki sabit alt çubuk */
+.bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-1);
+  padding: var(--bosluk-2) var(--bosluk-2) calc(var(--bosluk-2) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+}
+
+.lensRail {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lensRail::-webkit-scrollbar {
+  display: none;
+}
+
+.lensBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 var(--bosluk-3);
+  border: 1px solid transparent;
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lensBtn[aria-pressed='true'] {
+  background-color: var(--yuzey-etkin);
+  border-color: var(--cizgi-guclu);
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.barDivider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--cizgi);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+.sheetTriggers {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.triggerBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 var(--bosluk-2);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.triggerBtn[aria-expanded='true'] {
+  background-color: var(--yuzey-etkin);
+  border-color: var(--odak);
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.activeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--odak);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

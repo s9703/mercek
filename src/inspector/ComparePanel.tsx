@@ -239,42 +239,44 @@ export function ComparePanel({
 
       <section className={inspectorStyles.section} aria-labelledby="karsilastir-ozellik">
         <h3 id="karsilastir-ozellik">{tr.inspector.properties}</h3>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">{tr.compare.propertyCol}</th>
-              <th scope="col" translate="no">
-                {a.symbol}
-              </th>
-              <th scope="col" translate="no">
-                {b.symbol}
-              </th>
-              <th scope="col">{tr.compare.deltaCol}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparison.rows.map((row) => (
-              <tr key={row.id}>
-                <th scope="row">{sentenceCase(tr.properties[row.id])}</th>
-                <td>
-                  {row.id === 'atomic_mass' && row.valA.value !== null
-                    ? formatNumber(row.valA.value, { maximumFractionDigits: row.precisionA ?? 4 })
-                    : formatPanelValue(row.valA, showEstimates, row.precisionA)}
-                </td>
-                <td>
-                  {row.id === 'atomic_mass' && row.valB.value !== null
-                    ? formatNumber(row.valB.value, { maximumFractionDigits: row.precisionB ?? 4 })
-                    : formatPanelValue(row.valB, showEstimates, row.precisionB)}
-                </td>
-                <td className={styles.deltaCell}>
-                  {row.unit === 'K' && row.delta !== null
-                    ? `${row.delta > 0 ? '+' : row.delta < 0 ? '−' : ''}${formatQuantity(Math.abs(row.delta), 'K', { maximumFractionDigits: 1 })}`
-                    : formatDelta(row.delta, row.unit)}
-                </td>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">{tr.compare.propertyCol}</th>
+                <th scope="col" translate="no">
+                  {a.symbol}
+                </th>
+                <th scope="col" translate="no">
+                  {b.symbol}
+                </th>
+                <th scope="col">{tr.compare.deltaCol}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={row.id}>
+                  <th scope="row">{sentenceCase(tr.properties[row.id])}</th>
+                  <td>
+                    {row.id === 'atomic_mass' && row.valA.value !== null
+                      ? formatNumber(row.valA.value, { maximumFractionDigits: row.precisionA ?? 4 })
+                      : formatPanelValue(row.valA, showEstimates, row.precisionA)}
+                  </td>
+                  <td>
+                    {row.id === 'atomic_mass' && row.valB.value !== null
+                      ? formatNumber(row.valB.value, { maximumFractionDigits: row.precisionB ?? 4 })
+                      : formatPanelValue(row.valB, showEstimates, row.precisionB)}
+                  </td>
+                  <td className={styles.deltaCell}>
+                    {row.unit === 'K' && row.delta !== null
+                      ? `${row.delta > 0 ? '+' : row.delta < 0 ? '−' : ''}${formatQuantity(Math.abs(row.delta), 'K', { maximumFractionDigits: 1 })}`
+                      : formatDelta(row.delta, row.unit)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   )

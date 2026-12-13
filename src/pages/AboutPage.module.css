@@ -672,7 +672,8 @@
 
 @media (max-width: 860px) {
   .page {
-    padding: var(--bosluk-4) var(--bosluk-4) calc(var(--bosluk-5) * 2);
+    padding: calc(var(--bosluk-4) + env(safe-area-inset-top, 0px)) var(--bosluk-4)
+      calc(var(--bosluk-5) * 2 + env(safe-area-inset-bottom, 0px));
   }
 
   .band {
@@ -688,6 +689,21 @@
 @media (max-width: 600px) {
   .topBar {
     flex-wrap: wrap;
+    gap: var(--bosluk-3);
+  }
+
+  .topNav {
+    flex-wrap: wrap;
+    gap: var(--bosluk-3);
+  }
+
+  .title {
+    font-size: var(--yazi-xl);
+  }
+
+  .pillarItem {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--bosluk-2);
   }
 
   .backBtn,

@@ -71,8 +71,24 @@
   line-height: 1.25;
 }
 
-@media (max-width: 768px) {
+.loupeHint {
+  margin-left: auto;
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+}
+
+@media (max-width: 860px) {
   .probe {
     display: none;
+  }
+
+  .probe[data-dokunmatik='true'] {
+    display: flex;
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    left: var(--bosluk-3);
+    right: var(--bosluk-3);
+    max-width: none;
+    z-index: 40010;
+    box-shadow: var(--golge-kutu);
   }
 }

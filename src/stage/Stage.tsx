@@ -33,6 +33,7 @@ import {
   type WorldPoint,
 } from './projection.ts'
 import { isArrowKey, screenNeighbor, type Guide, type NeighborLink, type SceneSpec } from './scene.ts'
+import { computePinnedRailMetrics, findNearestElement, getStagePad } from './responsive.ts'
 import styles from './Stage.module.css'
 
 export interface StageViewportInfo {
@@ -92,6 +93,8 @@ interface StageProps {
   onViewportInfo?: (info: StageViewportInfo) => void
   /** Boş sahneye çift tıklandığında tam görünüm sıfırlama */
   onDoubleReset?: () => void
+  /** Dokunmatik uzun basma büyüteci (optik nişangâh) etkinleşince / kapanınca */
+  onTouchLoupe?: (active: boolean) => void
 }
 
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
@@ -130,12 +133,10 @@ const MINI_EXPAND_ENTER = 1.95
 const MINI_EXPAND_EXIT = 1.78
 
 const MAX_STAGGER_MS = 120
-/** Kenar boşlukları: üstte arama/başlık, sağda 3B pusula/yakınlaştırma, altta kontroller */
-const PAD = { top: 68, right: 72, right3d: 124, bottom: 72, left: 44 }
-const PINNED_TILE_W = 30
-const PINNED_TILE_H = 22
-const PINNED_GAP = 4
-const PINNED_RAIL_PAD = 18
+const LOUPE_HOLD_MS = 230
+const LOUPE_CANCEL_PX = 7
+const LOUPE_SNAP_RADIUS = 72
+const TOUCH_TAP_SNAP_RADIUS = 22
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
@@ -180,22 +181,14 @@ function lerpVp(a: ViewportTransform, b: ViewportTransform, t: number): Viewport
   return { zoom: lerp(a.zoom, b.zoom, t), panX: lerp(a.panX, b.panX, t), panY: lerp(a.panY, b.panY, t) }
 }
 
-function computePinnedRailWidth(scene: SceneSpec, availH: number): number {
-  const count = scene.pinnedIds?.size ?? 0
-  if (count === 0) return 0
-  const usableH = Math.max(120, availH - 28)
-  const perCol = Math.max(4, Math.floor(usableH / (PINNED_TILE_H + PINNED_GAP)))
-  const cols = Math.min(3, Math.ceil(count / perCol))
-  return cols * (PINNED_TILE_W + PINNED_GAP) + PINNED_RAIL_PAD
-}
-
 function availableSize(size: { w: number; h: number; bottom: number; right: number }, scene: SceneSpec) {
-  const baseRight = scene.rotatable ? PAD.right3d : PAD.right
-  const totalW = Math.max(size.w - PAD.left - baseRight - size.right, 260)
-  const h = Math.max(size.h - PAD.top - size.bottom, 220)
-  const railW = computePinnedRailWidth(scene, h)
-  const plotW = Math.max(totalW - railW, 200)
-  return { w: plotW, h, totalW, railW, baseRight }
+  const pad = getStagePad(size.w, scene.rotatable)
+  const totalW = Math.max(size.w - pad.left - pad.right - size.right, 200)
+  const totalH = Math.max(size.h - pad.top - Math.max(pad.bottom, size.bottom), 180)
+  const rail = computePinnedRailMetrics(scene.pinnedIds?.size ?? 0, totalW, totalH, size.w)
+  const plotW = Math.max(totalW - rail.railW, 180)
+  const plotH = Math.max(totalH - rail.railH, 160)
+  return { w: plotW, h: plotH, totalW, totalH, pad, rail }
 }
 
 function guidePoints(guides: readonly Guide[]): WorldPoint[] {
@@ -448,6 +441,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     onCameraFrame,
     onViewportInfo,
     onDoubleReset,
+    onTouchLoupe,
   },
   ref,
 ) {
@@ -464,6 +458,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const floorDropDotRef = useRef<SVGCircleElement | null>(null)
   const pinnedDividerRef = useRef<SVGLineElement | null>(null)
   const pinnedTitleRef = useRef<SVGTextElement | null>(null)
+  const loupeGroupRef = useRef<SVGGElement | null>(null)
+  const loupeInnerRef = useRef<SVGCircleElement | null>(null)
+  const loupeOuterRef = useRef<SVGCircleElement | null>(null)
+  const loupeHRef = useRef<SVGLineElement | null>(null)
+  const loupeVRef = useRef<SVGLineElement | null>(null)
 
   const sceneRef = useRef<SceneSpec>(scene)
   const selectedRef = useRef<number | null>(selectedZ)
@@ -479,12 +478,24 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const comparePairRef = useRef<readonly [number, number] | null>(comparePair)
   const onCameraFrameRef = useRef(onCameraFrame)
   const onViewportInfoRef = useRef(onViewportInfo)
+  const onTouchLoupeRef = useRef(onTouchLoupe)
   const lastVpInfoRef = useRef<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
   useLayoutEffect(() => {
     onCameraFrameRef.current = onCameraFrame
     onViewportInfoRef.current = onViewportInfo
-  }, [onCameraFrame, onViewportInfo])
+    onTouchLoupeRef.current = onTouchLoupe
+  }, [onCameraFrame, onViewportInfo, onTouchLoupe])
+
+  // Dokunmatik uzun basma optik nişangâh (Dokunmatik Mercek)
+  const loupeTimerRef = useRef<number | null>(null)
+  const loupeStateRef = useRef<{
+    active: boolean
+    pointerId: number
+    startX: number
+    startY: number
+    lockedZ: number | null
+  } | null>(null)
 
   // Çoklu işaretçi (dokunmatik sıkıştırma) ve sürükleme / kaydırma durumu
   const pointersRef = useRef(new Map<number, { x: number; y: number }>())
@@ -546,7 +557,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       guideAlpha: 1,
       start: 0,
       raf: null,
-      size: { w: 1440, h: 900, bottom: PAD.bottom, right: 0 },
+      size: { w: 1440, h: 900, bottom: 72, right: 0 },
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
@@ -594,8 +605,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     if (!s || s.tilePx === 0) return
     const activeScene = sceneRef.current
     const avail = availableSize(s.size, activeScene)
-    const cx = PAD.left + avail.w / 2
-    const cy = PAD.top + avail.h / 2
+    const cx = avail.pad.left + avail.w / 2
+    const cy = avail.pad.top + avail.h / 2
     const unitZoom = s.fit.unit * s.vp.zoom
 
     const toScreen = (p: WorldPoint) => {
@@ -612,34 +623,61 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     const halfW = s.tilePx / 2
     const halfH = (s.tilePx * s.aspect) / 2
     const pinnedIds = activeScene.pinnedIds
+    const rail = avail.rail
 
-    // 1) Sabit 2B "Veri yok" kenar rayı koordinatları (3B Özellik uzayı)
+    // 1) Sabit 2B "Veri yok" kenar rayı koordinatları (genişte sağ dikey ray, darda alt yatay şerit)
     const pinnedScreen = new Map<number, { x: number; y: number }>()
     if (pinnedIds && pinnedIds.size > 0) {
       const sortedPinned = [...pinnedIds].sort((a, b) => a - b)
-      const railLeft = PAD.left + avail.w + 16
-      const usableH = Math.max(120, avail.h - 28)
-      const perCol = Math.max(4, Math.floor(usableH / (PINNED_TILE_H + PINNED_GAP)))
-      const railTop = PAD.top + 22
-      sortedPinned.forEach((z, idx) => {
-        const col = Math.floor(idx / perCol)
-        const row = idx % perCol
-        pinnedScreen.set(z, {
-          x: railLeft + col * (PINNED_TILE_W + PINNED_GAP) + PINNED_TILE_W / 2,
-          y: railTop + row * (PINNED_TILE_H + PINNED_GAP) + PINNED_TILE_H / 2,
+      if (rail.orientation === 'bottom') {
+        const railTop = avail.pad.top + avail.h + 18
+        const railLeft = avail.pad.left + 4
+        const usableW = Math.max(120, avail.totalW - 8)
+        const perRow = Math.max(4, Math.floor((usableW + rail.gap) / (rail.tileW + rail.gap)))
+        sortedPinned.forEach((z, idx) => {
+          const row = Math.floor(idx / perRow)
+          const col = idx % perRow
+          pinnedScreen.set(z, {
+            x: railLeft + col * (rail.tileW + rail.gap) + rail.tileW / 2,
+            y: railTop + row * (rail.tileH + rail.gap) + rail.tileH / 2,
+          })
         })
-      })
+        if (pinnedDividerRef.current) {
+          const divY = railTop - 13
+          pinnedDividerRef.current.setAttribute('x1', (avail.pad.left + 2).toFixed(1))
+          pinnedDividerRef.current.setAttribute('y1', divY.toFixed(1))
+          pinnedDividerRef.current.setAttribute('x2', (avail.pad.left + avail.totalW - 2).toFixed(1))
+          pinnedDividerRef.current.setAttribute('y2', divY.toFixed(1))
+        }
+        if (pinnedTitleRef.current) {
+          pinnedTitleRef.current.setAttribute('x', (avail.pad.left + 4).toFixed(1))
+          pinnedTitleRef.current.setAttribute('y', (railTop - 6).toFixed(1))
+        }
+      } else {
+        const railLeft = avail.pad.left + avail.w + 16
+        const usableH = Math.max(120, avail.h - 28)
+        const perCol = Math.max(4, Math.floor(usableH / (rail.tileH + rail.gap)))
+        const railTop = avail.pad.top + 22
+        sortedPinned.forEach((z, idx) => {
+          const col = Math.floor(idx / perCol)
+          const row = idx % perCol
+          pinnedScreen.set(z, {
+            x: railLeft + col * (rail.tileW + rail.gap) + rail.tileW / 2,
+            y: railTop + row * (rail.tileH + rail.gap) + rail.tileH / 2,
+          })
+        })
 
-      if (pinnedDividerRef.current) {
-        const divX = railLeft - 10
-        pinnedDividerRef.current.setAttribute('x1', divX.toFixed(1))
-        pinnedDividerRef.current.setAttribute('y1', (PAD.top + 4).toFixed(1))
-        pinnedDividerRef.current.setAttribute('x2', divX.toFixed(1))
-        pinnedDividerRef.current.setAttribute('y2', (PAD.top + avail.h - 4).toFixed(1))
-      }
-      if (pinnedTitleRef.current) {
-        pinnedTitleRef.current.setAttribute('x', (railLeft - 2).toFixed(1))
-        pinnedTitleRef.current.setAttribute('y', (PAD.top + 10).toFixed(1))
+        if (pinnedDividerRef.current) {
+          const divX = railLeft - 10
+          pinnedDividerRef.current.setAttribute('x1', divX.toFixed(1))
+          pinnedDividerRef.current.setAttribute('y1', (avail.pad.top + 4).toFixed(1))
+          pinnedDividerRef.current.setAttribute('x2', divX.toFixed(1))
+          pinnedDividerRef.current.setAttribute('y2', (avail.pad.top + avail.h - 4).toFixed(1))
+        }
+        if (pinnedTitleRef.current) {
+          pinnedTitleRef.current.setAttribute('x', (railLeft - 2).toFixed(1))
+          pinnedTitleRef.current.setAttribute('y', (avail.pad.top + 10).toFixed(1))
+        }
       }
     }
 
@@ -658,7 +696,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         projectedMap.set(z, {
           x: lerp(from.x, target.x, t),
           y: lerp(from.y, target.y, t),
-          scale: PINNED_TILE_W / s.tilePx,
+          scale: rail.tileW / s.tilePx,
           depth: 0,
           pinned: true,
         })
@@ -1062,7 +1100,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   useLayoutEffect(() => {
     const s = anim.current
     if (!s) return
-    const bottom = Math.max(PAD.bottom, bottomInset + 12)
+    const pad = getStagePad(s.size.w, sceneRef.current.rotatable)
+    const bottom = Math.max(pad.bottom, bottomInset + 10)
     if (s.size.bottom === bottom) return
     s.size = { ...s.size, bottom }
     const fit = computeFit(sceneRef.current, s.camTo, s.size)
@@ -1151,8 +1190,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       }
       const rect = el.getBoundingClientRect()
       const avail = availableSize(s.size, sceneRef.current)
-      const cx = PAD.left + avail.w / 2
-      const cy = PAD.top + avail.h / 2
+      const cx = avail.pad.left + avail.w / 2
+      const cy = avail.pad.top + avail.h / 2
       const relX = event.clientX - rect.left - cx
       const relY = event.clientY - rect.top - cy
 
@@ -1240,6 +1279,79 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     onUserRotate?.(cleanCam)
   }, [applyTileSize, renderFrame, setMoving, onUserRotate])
 
+  const clearLoupeTimer = useCallback(() => {
+    if (loupeTimerRef.current !== null) {
+      window.clearTimeout(loupeTimerRef.current)
+      loupeTimerRef.current = null
+    }
+  }, [])
+
+  const drawLoupeReticle = useCallback((x: number, y: number) => {
+    const g = loupeGroupRef.current
+    if (!g) return
+    g.style.display = ''
+    const sx = x.toFixed(1)
+    const sy = y.toFixed(1)
+    loupeInnerRef.current?.setAttribute('cx', sx)
+    loupeInnerRef.current?.setAttribute('cy', sy)
+    loupeOuterRef.current?.setAttribute('cx', sx)
+    loupeOuterRef.current?.setAttribute('cy', sy)
+    if (loupeHRef.current) {
+      loupeHRef.current.setAttribute('x1', (x - 24).toFixed(1))
+      loupeHRef.current.setAttribute('y1', sy)
+      loupeHRef.current.setAttribute('x2', (x + 24).toFixed(1))
+      loupeHRef.current.setAttribute('y2', sy)
+    }
+    if (loupeVRef.current) {
+      loupeVRef.current.setAttribute('x1', sx)
+      loupeVRef.current.setAttribute('y1', (y - 24).toFixed(1))
+      loupeVRef.current.setAttribute('x2', sx)
+      loupeVRef.current.setAttribute('y2', (y + 24).toFixed(1))
+    }
+  }, [])
+
+  const hideLoupeReticle = useCallback(() => {
+    if (loupeGroupRef.current) loupeGroupRef.current.style.display = 'none'
+  }, [])
+
+  const updateLoupeAt = useCallback(
+    (clientX: number, clientY: number) => {
+      const s = anim.current
+      const el = containerRef.current
+      const st = loupeStateRef.current
+      if (!s || !el || !st) return
+      const rect = el.getBoundingClientRect()
+      const localX = clientX - rect.left
+      const localY = clientY - rect.top
+      const hit = findNearestElement(s.screen, localX, localY, LOUPE_SNAP_RADIUS)
+      if (hit) {
+        drawLoupeReticle(hit.x, hit.y)
+        if (st.lockedZ !== hit.z) {
+          st.lockedZ = hit.z
+          handleHoverElement(hit.z)
+        }
+      } else {
+        drawLoupeReticle(localX, localY)
+        if (st.lockedZ !== null) {
+          st.lockedZ = null
+          handleHoverElement(null)
+        }
+      }
+    },
+    [drawLoupeReticle, handleHoverElement],
+  )
+
+  const dismissLoupe = useCallback(() => {
+    clearLoupeTimer()
+    const wasActive = loupeStateRef.current?.active ?? false
+    loupeStateRef.current = null
+    hideLoupeReticle()
+    if (wasActive) {
+      handleHoverElement(null)
+      onTouchLoupeRef.current?.(false)
+    }
+  }, [clearLoupeTimer, hideLoupeReticle, handleHoverElement])
+
   const onPointerDown = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       const s = anim.current
@@ -1248,6 +1360,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
 
       // İki parmakla sıkıştırma (pinch-to-zoom) ve kaydırma
       if (pointersRef.current.size === 2) {
+        dismissLoupe()
         stopInertia()
         dragRef.current = null
         const [p1, p2] = [...pointersRef.current.values()]
@@ -1259,6 +1372,33 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         }
         setMoving(true)
         return
+      }
+
+      // Tek parmak dokunmatik uzun basma: "Dokunmatik Mercek" optik nişangâhını hazırla
+      if (event.pointerType === 'touch' && pointersRef.current.size === 1) {
+        clearLoupeTimer()
+        const startX = event.clientX
+        const startY = event.clientY
+        const pointerId = event.pointerId
+        loupeStateRef.current = { active: false, pointerId, startX, startY, lockedZ: null }
+        loupeTimerRef.current = window.setTimeout(() => {
+          const st = loupeStateRef.current
+          if (!st || st.pointerId !== pointerId || pointersRef.current.size !== 1) return
+          st.active = true
+          dragRef.current = null
+          stopInertia()
+          setMoving(false)
+          containerRef.current?.setPointerCapture(pointerId)
+          if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+            try {
+              navigator.vibrate(8)
+            } catch {
+              // Titreşim desteklenmiyorsa sessizce geç
+            }
+          }
+          onTouchLoupeRef.current?.(true)
+          updateLoupeAt(st.startX, st.startY)
+        }, LOUPE_HOLD_MS)
       }
 
       const isPanGesture =
@@ -1292,7 +1432,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         onUserRotate?.({ ...s.cam, yaw: normalizeAngle(s.cam.yaw) })
       }
     },
-    [stopInertia, setMoving, onUserRotate],
+    [stopInertia, setMoving, onUserRotate, dismissLoupe, clearLoupeTimer, updateLoupeAt],
   )
 
   const onPointerMove = useCallback(
@@ -1303,14 +1443,27 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
       }
 
+      // Etkin dokunmatik büyüteç: parmağı sürüklerken en yakın elemente kilitlen
+      const loupe = loupeStateRef.current
+      if (loupe && loupe.pointerId === event.pointerId) {
+        if (loupe.active) {
+          updateLoupeAt(event.clientX, event.clientY)
+          return
+        }
+        if (Math.hypot(event.clientX - loupe.startX, event.clientY - loupe.startY) >= LOUPE_CANCEL_PX) {
+          clearLoupeTimer()
+          loupeStateRef.current = null
+        }
+      }
+
       // İki parmaklı pinch-zoom + pan
       if (pointersRef.current.size === 2 && pinchRef.current) {
         const el = containerRef.current
         if (!el) return
         const rect = el.getBoundingClientRect()
         const avail = availableSize(s.size, sceneRef.current)
-        const cx = PAD.left + avail.w / 2
-        const cy = PAD.top + avail.h / 2
+        const cx = avail.pad.left + avail.w / 2
+        const cy = avail.pad.top + avail.h / 2
         const [p1, p2] = [...pointersRef.current.values()]
         const dist = Math.max(10, Math.hypot(p2!.x - p1!.x, p2!.y - p1!.y))
         const midX = (p1!.x + p2!.x) / 2
@@ -1371,12 +1524,26 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         distance: s.cam.distance,
       })
     },
-    [setCamera, setMoving, renderFrame, emitViewportInfo, syncDetailThresholds],
+    [setCamera, setMoving, renderFrame, emitViewportInfo, syncDetailThresholds, updateLoupeAt, clearLoupeTimer],
   )
 
   const onPointerUp = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       pointersRef.current.delete(event.pointerId)
+
+      // Dokunmatik büyüteç bırakıldığında kilitli elementi seç
+      const loupe = loupeStateRef.current
+      if (loupe && loupe.pointerId === event.pointerId) {
+        const wasActive = loupe.active
+        const lockedZ = loupe.lockedZ
+        dismissLoupe()
+        if (wasActive) {
+          justDraggedRef.current = true
+          if (lockedZ !== null) onSelect(lockedZ, false)
+          return
+        }
+      }
+
       if (pinchRef.current && pointersRef.current.size < 2) {
         pinchRef.current = null
         justDraggedRef.current = true
@@ -1388,6 +1555,27 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       dragRef.current = null
       justDraggedRef.current = drag?.moved ?? false
       const s = anim.current
+
+      // Küçük kutularda dokunmatik boşluk toleransı: parmak iki küçük kutu arasına düşerse en yakını seç
+      if (
+        !drag?.moved &&
+        event.pointerType === 'touch' &&
+        s &&
+        s.tilePx * s.vp.zoom < 38 &&
+        !(event.target as Element).closest('button')
+      ) {
+        const el = containerRef.current
+        if (el) {
+          const rect = el.getBoundingClientRect()
+          const hit = findNearestElement(s.screen, event.clientX - rect.left, event.clientY - rect.top, TOUCH_TAP_SNAP_RADIUS)
+          if (hit) {
+            justDraggedRef.current = true
+            onSelect(hit.z, false)
+            return
+          }
+        }
+      }
+
       if (!drag?.moved || !s) return
 
       if (drag.mode === 'pan') {
@@ -1428,10 +1616,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       }
       inertiaRef.current = requestAnimationFrame(coast)
     },
-    [setCamera, settleRotation, setMoving],
+    [setCamera, settleRotation, setMoving, dismissLoupe, onSelect],
   )
 
-  useEffect(() => stopInertia, [stopInertia])
+  useEffect(() => {
+    return () => {
+      stopInertia()
+      clearLoupeTimer()
+    }
+  }, [stopInertia, clearLoupeTimer])
 
   const onClick = useCallback(
     (event: MouseEvent<HTMLDivElement>) => {
@@ -1579,6 +1772,14 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             data-karsilastir-cizgi={`${comparePair[0]}-${comparePair[1]}`}
           />
         )}
+
+        {/* Dokunmatik uzun basma optik nişangâhı (Dokunmatik Mercek) */}
+        <g ref={loupeGroupRef} style={{ display: 'none' }} data-dokunmatik-mercek="">
+          <circle ref={loupeOuterRef} className={styles.loupeOuter} r="22" />
+          <circle ref={loupeInnerRef} className={styles.loupeRing} r="13" />
+          <line ref={loupeHRef} className={styles.loupeCross} />
+          <line ref={loupeVRef} className={styles.loupeCross} />
+        </g>
       </svg>
 
       <div ref={layerRef} className={styles.tilesLayer}>

@@ -177,15 +177,84 @@
   color: var(--metin);
 }
 
-@media (max-width: 768px) {
-  .hud {
-    top: 54px;
-    width: 88px;
-  }
+/* Mobil ince sağ kenar rayı (44 px) */
+.hudCompact {
+  top: calc(54px + env(safe-area-inset-top, 0px));
+  right: var(--bosluk-2);
+  width: 44px;
+  gap: var(--bosluk-1);
+}
 
-  .zoomBtn,
-  .presetBtn,
-  .actionBtn {
-    min-height: 32px;
-  }
+.compassBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 44px;
+  padding: 3px 2px;
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+  color: var(--metin);
+  cursor: pointer;
+}
+
+.compassBtn:active {
+  background-color: var(--yuzey-etkin);
+}
+
+.compassCompact {
+  display: block;
+  width: 38px;
+  height: 38px;
+  user-select: none;
+}
+
+.compactLabel {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--metin-ikincil);
+  line-height: 1.1;
+}
+
+.compactStack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+}
+
+.compactBtn,
+.compactResetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin);
+  font-size: var(--yazi-md);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.compactResetBtn {
+  border-top: 1px solid var(--cizgi);
+  border-radius: 0 0 var(--yaricap-ic) var(--yaricap-ic);
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.compactBtn:active,
+.compactResetBtn:active {
+  background-color: var(--yuzey-etkin);
 }

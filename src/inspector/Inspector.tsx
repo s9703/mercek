@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { tr } from '../i18n/tr.ts'
 import type { IsoBridgeResult } from '../lib/bridges.ts'
 import type { ElementComparison } from '../lib/compare.ts'
@@ -15,12 +15,15 @@ import styles from './Inspector.module.css'
 
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
+type SheetDetent = 'peek' | 'full'
+
 interface InspectorProps {
   element: ElementRecord
   lens: InspectorLens
   lensName: string
   anomaly: boolean
   showEstimates?: boolean
+  mobileSheet?: boolean
   neighbors: NeighborView | null
   bridges?: IsoBridgeResult | null
   comparison?: ElementComparison | null
@@ -51,6 +54,22 @@ function sup(n: number): string {
     .split('')
     .map((c) => SUPERSCRIPT[c] ?? c)
     .join('')
+}
+
+function ChevronLeftIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <polyline points="7.5,2.5 4,6 7.5,9.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function ChevronRightIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <polyline points="4.5,2.5 8,6 4.5,9.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
 }
 
 function Configuration({ text }: { text: string }) {
@@ -90,8 +109,16 @@ function formatBridgeDelta(delta: number, unit: string | null): string {
   return unit ? `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}${NBSP}${unit}` : `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}`
 }
 
+interface SheetDragState {
+  pointerId: number
+  startY: number
+  startHeight: number
+  startTime: number
+  lastY: number
+}
+
 /**
- * Sağdan açılan inceleme paneli (tek teknik standart; karşılaştırma ve eş-değer köprüleri dahil).
+ * Sağdan açılan inceleme paneli (masaüstü) veya iki duraklı sürüklenebilir alt sayfa (mobil ≤ 860 px).
  * Panel başlığı odak alır (tabIndex -1); kapanınca odak sahnedeki kutuya döner (App).
  */
 export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function Inspector(
@@ -101,6 +128,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     lensName,
     anomaly,
     showEstimates = false,
+    mobileSheet = false,
     neighbors,
     bridges = null,
     comparison = null,
@@ -126,37 +154,171 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       ]
     : (diff?.kept ?? []).map((z) => ({ z, state: null }))
 
+  const [detent, setDetent] = useState<SheetDetent>('peek')
+  const [dragging, setDragging] = useState(false)
+  const drawerRef = useRef<HTMLElement | null>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const dragRef = useRef<SheetDragState | null>(null)
+
   const internalHeadingRef = useRef<HTMLHeadingElement | null>(null)
   useEffect(() => {
     internalHeadingRef.current?.focus({ preventScroll: true })
   }, [])
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0
+  }, [element.z, comparison])
+
   const setHeadingRef = (node: HTMLHeadingElement | null) => {
     internalHeadingRef.current = node
     if (typeof headingRef === 'function') headingRef(node)
     else if (headingRef) headingRef.current = node
   }
 
+  const handleDragStart = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!mobileSheet) return
+    if ((event.target as HTMLElement | null)?.closest('button')) return
+    const aside = drawerRef.current
+    if (!aside) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startHeight: aside.getBoundingClientRect().height,
+      startTime: performance.now(),
+      lastY: event.clientY,
+    }
+    setDragging(true)
+  }
+
+  const handleDragMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current
+    const aside = drawerRef.current
+    if (!d || d.pointerId !== event.pointerId || !aside) return
+    d.lastY = event.clientY
+    const dy = event.clientY - d.startY
+    const vh = window.innerHeight
+    const maxH = vh * 0.92
+    if (detent === 'peek' && dy > 0) {
+      // Kapatma sürüklemesi: yalnızca GPU transform ile aşağı kaydır.
+      aside.style.height = ''
+      aside.style.transform = `translate3d(0, ${Math.round(dy)}px, 0)`
+    } else {
+      aside.style.transform = ''
+      const nextH = Math.max(140, Math.min(maxH, d.startHeight - dy))
+      aside.style.height = `${Math.round(nextH)}px`
+    }
+  }
+
+  const handleDragEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current
+    const aside = drawerRef.current
+    if (!d || d.pointerId !== event.pointerId) return
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+    const dy = event.clientY - d.startY
+    const dt = Math.max(16, performance.now() - d.startTime)
+    const velocity = dy / dt
+    dragRef.current = null
+    setDragging(false)
+    if (aside) {
+      aside.style.height = ''
+      aside.style.transform = ''
+    }
+    if (detent === 'peek') {
+      if (dy < -52 || velocity < -0.45) {
+        setDetent('full')
+      } else if (dy > 84 || velocity > 0.55) {
+        onClose()
+      }
+    } else {
+      if (dy > 260 || (dy > 130 && velocity > 0.75)) {
+        onClose()
+      } else if (dy > 58 || velocity > 0.45) {
+        setDetent('peek')
+      }
+    }
+  }
+
+  const toggleDetent = () => {
+    setDetent((prev) => (prev === 'peek' ? 'full' : 'peek'))
+  }
+
+  const drawerClass = mobileSheet
+    ? `${styles.drawer} ${styles.sheet} ${detent === 'full' ? styles.sheetFull : styles.sheetPeek} ${dragging ? styles.sheetDragging : ''}`
+    : styles.drawer
+
+  const sheetHandleBar = mobileSheet ? (
+    <div
+      className={styles.sheetBar}
+      onPointerDown={handleDragStart}
+      onPointerMove={handleDragMove}
+      onPointerUp={handleDragEnd}
+      onPointerCancel={handleDragEnd}
+      aria-label={tr.mobile.dragSheetAria}
+    >
+      <div className={styles.sheetStepGroup}>
+        {!comparison ? (
+          <>
+            <button
+              type="button"
+              className={styles.sheetStepBtn}
+              aria-label={tr.mobile.prevElement}
+              disabled={element.z <= 1}
+              onClick={() => onSelect(element.z - 1)}
+            >
+              <ChevronLeftIcon />
+            </button>
+            <button
+              type="button"
+              className={styles.sheetStepBtn}
+              aria-label={tr.mobile.nextElement}
+              disabled={element.z >= 118}
+              onClick={() => onSelect(element.z + 1)}
+            >
+              <ChevronRightIcon />
+            </button>
+          </>
+        ) : null}
+      </div>
+      <span className={styles.sheetGrabber} aria-hidden="true" />
+      <button type="button" className={styles.sheetDetentBtn} onClick={toggleDetent}>
+        {detent === 'peek' ? tr.mobile.expandSheet : tr.mobile.collapseSheet}
+      </button>
+    </div>
+  ) : null
+
   if (comparison && onSwapCompare && onExitCompare) {
+    const compareContent = (
+      <ComparePanel
+        comparison={comparison}
+        showEstimates={showEstimates}
+        headingRef={setHeadingRef}
+        onSwap={onSwapCompare}
+        onExitCompare={onExitCompare}
+        onClose={onClose}
+        onSelectSingle={(z) => {
+          onExitCompare()
+          onSelect(z)
+        }}
+      />
+    )
     return (
-      <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
-        <ComparePanel
-          comparison={comparison}
-          showEstimates={showEstimates}
-          headingRef={setHeadingRef}
-          onSwap={onSwapCompare}
-          onExitCompare={onExitCompare}
-          onClose={onClose}
-          onSelectSingle={(z) => {
-            onExitCompare()
-            onSelect(z)
-          }}
-        />
+      <aside ref={drawerRef} className={drawerClass} aria-labelledby="inceleme-baslik" data-inceleme="">
+        {sheetHandleBar}
+        {mobileSheet ? (
+          <div ref={scrollRef} className={styles.sheetScroll}>
+            {compareContent}
+          </div>
+        ) : (
+          compareContent
+        )}
       </aside>
     )
   }
 
-  return (
-    <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
+  const singleContent = (
+    <>
       <header className={styles.header}>
         <div className={styles.title}>
           <span className={styles.symbol} translate="no">
@@ -439,6 +601,19 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       </section>
 
       <DiagonalSection element={element} onSelect={onSelect} onOpenSource={onOpenSource} />
+    </>
+  )
+
+  return (
+    <aside ref={drawerRef} className={drawerClass} aria-labelledby="inceleme-baslik" data-inceleme="">
+      {sheetHandleBar}
+      {mobileSheet ? (
+        <div ref={scrollRef} className={styles.sheetScroll}>
+          {singleContent}
+        </div>
+      ) : (
+        singleContent
+      )}
     </aside>
   )
 })

@@ -56,6 +56,8 @@ interface ColorPanelProps {
   onBridgesOnChange: (on: boolean) => void
   phaseTempK: number
   onPhaseTempChange: (tempK: number) => void
+  /** Mobil alt çekmece içinde gömülü çizim (sabit konumlandırma kapalı) */
+  embedded?: boolean
   /** Lejantta tıklanarak sabitlenmiş kategori/blok vurgusu */
   pinnedLegend?: LegendHighlight
   onToggleLegend?: (target: Exclude<LegendHighlight, null>) => void
@@ -70,6 +72,7 @@ interface ColorPanelProps {
 export function ColorPanel({
   ref,
   stackBottom,
+  embedded = false,
   mode,
   property,
   log,
@@ -103,9 +106,9 @@ export function ColorPanel({
   return (
     <section
       ref={ref}
-      className={styles.legend}
-      data-yigili={stackBottom !== null ? 'true' : undefined}
-      style={stackBottom !== null ? { bottom: `${stackBottom}px` } : undefined}
+      className={embedded ? styles.embedded : styles.legend}
+      data-yigili={!embedded && stackBottom !== null ? 'true' : undefined}
+      style={!embedded && stackBottom !== null ? { bottom: `${stackBottom}px` } : undefined}
       aria-label={tr.layers.legendLabel}
     >
       <div className={styles.head}>
