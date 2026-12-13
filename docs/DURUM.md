@@ -4,14 +4,14 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor. `main` üzerinde `v1.0` etiketi ve GitHub sürümü var.
+**Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor; Aşama 9 `main`'e birleştirildi (s9703/mercek#2). `v1.0` etiketi ve GitHub sürümü bu oturumdan oluşturulamadı: oturumun git vekili etiket gönderimini (HTTP 403), GitHub API'si de sürüm oluşturmayı bu oturum türü için reddediyor. İkisi kullanıcıya kaldı (aşağıdaki kontrol listesi); sürüm notları `docs/SURUM-NOTLARI-v1.0.md` içinde hazır.
 
 **Canlı yayın kullanıcıyı bekliyor.** GitHub Pages iş akışı (`.github/workflows/yayin.yml`) hazır, ama çalışamıyor. Nedenleri:
 
 1. GitHub hesabı ödeme sorunu nedeniyle kilitli; Actions iş akışları başlamıyor.
 2. Depo ayarlarında Pages kaynağı "GitHub Actions" seçilmeli (Settings → Pages → Source). Bu ortamdan değiştirilemiyor; Pages API'si vekil sunucuda kapalı.
 
-İki adım yapılınca Actions sekmesinden "Yayın" iş akışı `v1.0` etiketiyle elle başlatılır. Site `https://s9703.github.io/mercek/` adresinde açılır.
+İki adım yapılıp `v1.0` etiketi gönderilince "Yayın" iş akışı kendiliğinden başlar (ya da Actions sekmesinden elle başlatılır). Site `https://s9703.github.io/mercek/` adresinde açılır.
 
 ## Tamamlanan aşamalar
 
@@ -78,7 +78,8 @@ Aşama 9 denetimlerinde ertelenen ya da bilim denetimine (R2) devredilen maddele
 
 - [ ] GitHub hesabındaki ödeme kilidini kaldırmak (Actions ve CI bunu bekliyor).
 - [ ] Settings → Pages → Source: **GitHub Actions**.
-- [ ] Actions → "Yayın" iş akışını `v1.0` etiketiyle elle başlatmak; `https://s9703.github.io/mercek/` adresini açıp Yöntem ve Hakkında sayfalarına geçmek.
+- [ ] `main`'in son commit'i üzerinde `v1.0` etiketi ve "Mercek v1.0" GitHub sürümü: Releases → "Draft a new release" → yeni etiket `v1.0`, hedef `main`; açıklama `docs/SURUM-NOTLARI-v1.0.md`'den. (Ya da yerelde `git fetch origin`, `git tag v1.0 origin/main`, `git push origin v1.0`, ardından sürüm.)
+- [ ] "Yayın" iş akışının bittiğini görmek; `https://s9703.github.io/mercek/` adresini açıp Yöntem ve Hakkında sayfalarına geçmek.
 - [ ] CI'nin (`ci.yml`) ilk gerçek çalıştırmasını izlemek.
 
 ## Kullanıcının vereceği kararlar
