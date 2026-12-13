@@ -123,7 +123,7 @@ export const tr = {
     showEstimates: 'Tahminleri göster',
     strip: 'Veri yok',
     hiddenEstimate: 'tahmini (gizli)',
-    caption: 'Her element seçilen iki özelliğin değerine göre yerleşir; değeri olmayanlar alttaki şeritte.',
+    caption: 'Her element seçilen iki özelliğin değerine göre yerleşir; değeri olmayanlar sağdaki şeritte.',
   },
   /** Benzerlik haritası (3. mercek; prompts/04) */
   similarity: {
