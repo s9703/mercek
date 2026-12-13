@@ -32,4 +32,13 @@ test.describe('mercek geçiş özeti', () => {
     )
     expect(Math.min(...tops)).toBeGreaterThan(bottom)
   })
+
+  test('Yöntem sayfasındaki uyum tablosu sahnedeki özetle aynı sayıyı verir', async ({ page }) => {
+    await page.goto('/yontem')
+    const table = page.locator('table[data-mercek-uyumu]')
+    await expect(table).toBeVisible()
+    await expect(table.locator('td[data-satir="classic"][data-sutun="tower"]')).toHaveText('%98')
+    await expect(table.locator('td[data-satir="tower"][data-sutun="tower"]')).toHaveText('—')
+    await expect(table.locator('tbody tr')).toHaveCount(6)
+  })
 })

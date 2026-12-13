@@ -318,3 +318,52 @@
     gap: 2px;
   }
 }
+
+/* Merceklerin komşuluk uyumu tablosu: renksiz, sayılar sağa yaslı ve eşit genişlikte. */
+.matrixWrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--yazi-xs);
+  line-height: 1.35;
+}
+
+.matrixCaption {
+  caption-side: bottom;
+  padding-top: var(--bosluk-2);
+  text-align: left;
+  color: var(--metin-ikincil);
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--bosluk-2) var(--bosluk-2);
+  border-bottom: 1px solid var(--cizgi);
+  vertical-align: bottom;
+}
+
+.matrix thead th {
+  font-weight: 600;
+  text-align: right;
+  color: var(--metin-ikincil);
+}
+
+.matrix tbody th {
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.matrix td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix .matrixCorner {
+  text-align: left;
+  font-weight: 400;
+}
