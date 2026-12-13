@@ -1,0 +1,697 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--zemin);
+  color: var(--metin);
+  padding: var(--bosluk-4) var(--bosluk-5) calc(var(--bosluk-5) * 3);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-4);
+  max-width: 1020px;
+  margin: 0 auto calc(var(--bosluk-5) * 1.5);
+  padding-bottom: var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-4);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.backBtn:hover {
+  background-color: var(--yuzey-etkin);
+}
+
+.navLink {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.navLink:hover {
+  color: var(--metin);
+}
+
+.article {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bosluk-5) * 2);
+}
+
+/* Açılış monografi başlığı */
+.opening {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-5);
+}
+
+.openingText {
+  max-width: 66ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.title {
+  margin: 0;
+  font-size: calc(var(--yazi-xl) * 1.35);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 4px;
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--yazi-lg);
+  line-height: 1.55;
+  color: var(--metin-ikincil);
+}
+
+/* Asimetrik iki sütunlu editoryal bölümler */
+.band {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--bosluk-5);
+  padding-top: calc(var(--bosluk-5) * 1.5);
+  border-top: 1px solid var(--cizgi);
+  align-items: start;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--yazi-lg);
+  font-weight: 600;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.sideNote {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  line-height: 1.5;
+  color: var(--metin-ikincil);
+}
+
+.main {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.body {
+  margin: 0;
+  font-size: var(--yazi-md);
+  line-height: 1.68;
+  color: var(--metin);
+}
+
+.bodyStrong {
+  margin: 0;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--metin);
+}
+
+/* Özgünlük sütunları (kart değil, çizgiyle ayrılmış editoryal dizin) */
+.pillarList {
+  margin: var(--bosluk-2) 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.pillarItem {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-4) 0;
+  border-top: 1px solid var(--cizgi);
+  align-items: baseline;
+}
+
+.pillarItem:last-child {
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.pillarIndex {
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.pillarContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.pillarTitle {
+  margin: 0;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--metin);
+}
+
+/* Dört mercek etkileşimli dizini */
+.lensList {
+  margin: var(--bosluk-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.lensRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-4) 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.lensRow:last-child {
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.lensHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  flex-wrap: wrap;
+}
+
+.lensIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+}
+
+.lensKey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.miniSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.lensName {
+  margin: 0;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.lensAction {
+  min-height: 30px;
+  padding: 0 var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.lensAction:hover {
+  background-color: var(--yuzey-etkin);
+}
+
+.lensTradeOff {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  line-height: 1.55;
+  color: var(--metin-ikincil);
+}
+
+/* Diyagram çerçeveleri */
+.figure {
+  margin: var(--bosluk-2) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.diagramSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+}
+
+.figcaption {
+  font-size: var(--yazi-xs);
+  line-height: 1.5;
+  color: var(--metin-ikincil);
+}
+
+/* SVG diyagram token eşlemeleri */
+.diagSurface {
+  fill: var(--zemin);
+  stroke: var(--cizgi);
+  stroke-width: 1;
+}
+
+.diagRowBox {
+  fill: var(--zemin);
+  stroke: var(--cizgi);
+  stroke-width: 1;
+}
+
+.diagRay {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.25;
+}
+
+.diagAxis {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.25;
+}
+
+.diagAxisArrow {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagDashed {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.diagDrop {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.diagDot {
+  fill: var(--yuzey-etkin);
+  stroke: var(--cizgi);
+  stroke-width: 0.8;
+}
+
+.diagDotMuted {
+  fill: var(--metin-ikincil);
+}
+
+.diagDotActive {
+  fill: var(--metin);
+}
+
+.diagAbsentBox {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+  stroke-dasharray: 2 1.5;
+}
+
+.diagGridMini {
+  fill: var(--yuzey-etkin);
+  stroke: var(--cizgi-guclu);
+  stroke-width: 0.9;
+}
+
+.diagLabelStrong {
+  fill: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagLabelMuted {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.blockS {
+  fill: var(--blok-s-zemin);
+  stroke: var(--blok-s-cizgi);
+  stroke-width: 1.2;
+}
+
+.blockP {
+  fill: var(--blok-p-zemin);
+  stroke: var(--blok-p-cizgi);
+  stroke-width: 1.2;
+}
+
+.blockD {
+  fill: var(--blok-d-zemin);
+  stroke: var(--blok-d-cizgi);
+  stroke-width: 1.2;
+}
+
+.blockF {
+  fill: var(--blok-f-zemin);
+  stroke: var(--blok-f-cizgi);
+  stroke-width: 1.2;
+}
+
+.diagBlockText {
+  fill: var(--metin);
+  font-size: var(--yazi-2xs);
+  font-weight: 600;
+}
+
+.diagTileMini {
+  fill: var(--yuzey);
+  stroke: var(--odak);
+  stroke-width: 1;
+}
+
+.diagTinySymbol {
+  fill: var(--metin);
+  font-size: var(--yazi-2xs);
+  font-weight: 700;
+}
+
+.diagNode {
+  fill: var(--yuzey);
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.2;
+}
+
+.diagNodeSelected {
+  fill: var(--yuzey-etkin);
+  stroke: var(--odak);
+  stroke-width: 2;
+}
+
+.diagNodeMuted {
+  fill: transparent;
+  stroke: var(--cizgi);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.diagNodeText {
+  fill: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+}
+
+.diagNodeTextStrong {
+  fill: var(--metin);
+  font-size: var(--yazi-xs);
+  font-weight: 700;
+}
+
+/* Komşuluk çizgi dili (DESIGN.md §6.6 ile birebir aynı token'lar) */
+.lineKept {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-kalin);
+}
+
+.lineAdded {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-kesik);
+}
+
+.lineLost {
+  stroke: var(--metin-ikincil);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-nokta);
+  stroke-linecap: round;
+  opacity: var(--opaklik-kopan);
+}
+
+/* 4 veri durumu numune şeridi */
+.specimenGrid {
+  margin: 0;
+  padding: var(--bosluk-4);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--bosluk-4);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+}
+
+.specimenItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.specimenTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--bosluk-2);
+  height: 74px;
+  border-radius: var(--yaricap-kutu);
+  border: 1px solid var(--kat-transition_metal-cizgi);
+  background-color: var(--kat-transition_metal-zemin);
+  color: var(--metin);
+}
+
+.specimenTile[data-durum='estimated'] {
+  border-style: dashed;
+  border-color: var(--kat-halogen-cizgi);
+  background-color: var(--kat-halogen-zemin);
+}
+
+.specimenTile[data-durum='absent'] {
+  border-color: var(--cizgi-guclu);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--tarama) 4px 5px
+  );
+}
+
+.specimenZ {
+  align-self: flex-start;
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimenSymbol {
+  font-size: var(--yazi-lg);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.specimenName {
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+}
+
+.specimenMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.specimenState {
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.specimenNote {
+  font-size: var(--yazi-2xs);
+  line-height: 1.45;
+  color: var(--metin-ikincil);
+}
+
+/* Veri dürüstlüğü kuralları */
+.ruleList {
+  margin: var(--bosluk-2) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.ruleRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+}
+
+.ruleTerm {
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.ruleDesc {
+  margin: 0;
+  font-size: var(--yazi-md);
+  line-height: 1.62;
+  color: var(--metin-ikincil);
+}
+
+/* Gerçek veriden gelen kapsam özeti (düz iki sütunlu tanım listesi) */
+.factsBlock {
+  margin-top: var(--bosluk-2);
+  padding-top: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+}
+
+.factsHeading {
+  margin: 0;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.factsList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.factRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-2) 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.factLabel {
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.factValue {
+  margin: 0;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  color: var(--metin);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Alt bağlantı bandı */
+.footer {
+  padding-top: var(--bosluk-5);
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-4);
+}
+
+.footerText {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--yazi-xs);
+  line-height: 1.55;
+  color: var(--metin-ikincil);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-4);
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: var(--bosluk-4) var(--bosluk-4) calc(var(--bosluk-5) * 2);
+  }
+
+  .band {
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-4);
+  }
+
+  .specimenGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .topBar {
+    flex-wrap: wrap;
+  }
+
+  .backBtn,
+  .lensAction {
+    min-height: 40px;
+  }
+}

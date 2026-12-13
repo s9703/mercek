@@ -33,6 +33,7 @@ interface MethodPageProps {
   theme: Theme
   onThemeChange: (theme: Theme) => void
   onBack: () => void
+  onOpenAbout?: () => void
   focusSourceId: string | null
 }
 
@@ -40,7 +41,7 @@ interface MethodPageProps {
  * Yöntem ve kaynaklar sayfası (/yontem; PRODUCT.md "Yöntem ve kaynaklar"; DESIGN.md §6.7).
  * Tek sütunlu, renksiz okuma düzeni; kaynak tablosu doğrudan src/data/sources.json'dan üretilir.
  */
-export function MethodPage({ theme, onThemeChange, onBack, focusSourceId }: MethodPageProps) {
+export function MethodPage({ theme, onThemeChange, onBack, onOpenAbout, focusSourceId }: MethodPageProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null)
 
   useEffect(() => {
@@ -59,9 +60,24 @@ export function MethodPage({ theme, onThemeChange, onBack, focusSourceId }: Meth
   return (
     <div className={styles.page}>
       <header className={styles.topBar}>
-        <button type="button" className={styles.backBtn} onClick={onBack}>
-          {tr.method.backToStage}
-        </button>
+        <div className={styles.topNav}>
+          <button type="button" className={styles.backBtn} onClick={onBack}>
+            {tr.method.backToStage}
+          </button>
+          {onOpenAbout ? (
+            <a
+              href="/hakkinda"
+              className={styles.navLink}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                onOpenAbout()
+              }}
+            >
+              {tr.controls.aboutLink}
+            </a>
+          ) : null}
+        </div>
         <ThemeSwitch theme={theme} onChange={onThemeChange} />
       </header>
 

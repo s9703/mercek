@@ -51,12 +51,16 @@ import { useNeighbors } from './inspector/useNeighbors.ts'
 
 const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
 const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
+const LazyAboutPage = lazy(() => import('./pages/AboutPage.tsx'))
 
 const METHOD_PATH = '/yontem'
+const ABOUT_PATH = '/hakkinda'
 const SOURCE_HASH_PREFIX = '#kaynak-'
 const REDIRECT_KEY = 'mercek:redirect'
 
-function readRoute(): { page: 'stage' | 'method'; sourceId: string | null } {
+type AppPage = 'stage' | 'method' | 'about'
+
+function readRoute(): { page: AppPage; sourceId: string | null } {
   if (typeof window === 'undefined') return { page: 'stage', sourceId: null }
   try {
     const redirected = window.sessionStorage.getItem(REDIRECT_KEY)
@@ -69,7 +73,9 @@ function readRoute(): { page: 'stage' | 'method'; sourceId: string | null } {
   } catch {
     // Depolama erişimi kısıtlı ortamlarda sessizce geçilir.
   }
-  const isMethod = window.location.pathname.replace(/\/+$/, '') === METHOD_PATH
+  const pathname = window.location.pathname.replace(/\/+$/, '')
+  if (pathname === ABOUT_PATH) return { page: 'about', sourceId: null }
+  const isMethod = pathname === METHOD_PATH
   const hash = window.location.hash
   const sourceId = isMethod && hash.startsWith(SOURCE_HASH_PREFIX) ? decodeURIComponent(hash.slice(SOURCE_HASH_PREFIX.length)) : null
   return { page: isMethod ? 'method' : 'stage', sourceId }
@@ -177,7 +183,7 @@ export function App() {
     setTheme(next)
   }, [])
 
-  // Tarayıcı geri/ileri tuşlarıyla / ↔ /yontem senkronizasyonu ve belge başlığı
+  // Tarayıcı geri/ileri tuşlarıyla / ↔ /hakkinda ↔ /yontem senkronizasyonu ve belge başlığı
   useEffect(() => {
     const onPopState = () => setRoute(readRoute())
     window.addEventListener('popstate', onPopState)
@@ -185,7 +191,12 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    document.title = route.page === 'method' ? `${tr.method.pageTitle} — ${tr.app.title}` : tr.app.pageTitle
+    document.title =
+      route.page === 'method'
+        ? `${tr.method.pageTitle} — ${tr.app.title}`
+        : route.page === 'about'
+          ? `${tr.about.pageTitle} — ${tr.app.title}`
+          : tr.app.pageTitle
   }, [route.page])
 
   const openMethod = useCallback((sourceId?: string) => {
@@ -195,10 +206,23 @@ export function App() {
     setAnnouncement(tr.announce.methodOpened)
   }, [])
 
-  const closeMethod = useCallback(() => {
+  const openAbout = useCallback(() => {
+    window.history.pushState(null, '', ABOUT_PATH)
+    setRoute({ page: 'about', sourceId: null })
+    setAnnouncement(tr.announce.aboutOpened)
+  }, [])
+
+  const closeSubpage = useCallback(() => {
     window.history.pushState(null, '', '/')
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(tr.announce.stageOpened)
+  }, [])
+
+  const openLensFromAbout = useCallback((next: LensId) => {
+    setLens(next)
+    window.history.pushState(null, '', '/')
+    setRoute({ page: 'stage', sourceId: null })
+    setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
 
   // İnceleme çekmecesi ve dar ekran eşikleri (DESIGN.md §6.3, §6.4):
@@ -527,6 +551,25 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [route.page, shortcutsOpen, searchOpen, selectedZ, handleCloseSearch, handleLensChange])
 
+  if (route.page === 'about') {
+    return (
+      <main aria-label={tr.about.pageTitle}>
+        <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
+        <Suspense fallback={null}>
+          <LazyAboutPage
+            theme={theme}
+            onThemeChange={handleThemeChange}
+            onBack={closeSubpage}
+            onOpenLens={openLensFromAbout}
+            onOpenMethod={() => openMethod()}
+          />
+        </Suspense>
+      </main>
+    )
+  }
+
   if (route.page === 'method') {
     return (
       <main aria-label={tr.method.pageTitle}>
@@ -537,7 +580,8 @@ export function App() {
           <LazyMethodPage
             theme={theme}
             onThemeChange={handleThemeChange}
-            onBack={closeMethod}
+            onBack={closeSubpage}
+            onOpenAbout={openAbout}
             focusSourceId={route.sourceId}
           />
         </Suspense>
@@ -561,6 +605,18 @@ export function App() {
         onClose={handleCloseSearch}
         leading={
           <>
+            <a
+              href={ABOUT_PATH}
+              className={searchStyles.utilBtn}
+              aria-label={tr.controls.aboutAria}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                openAbout()
+              }}
+            >
+              {tr.controls.aboutLink}
+            </a>
             <a
               href={METHOD_PATH}
               className={searchStyles.utilBtn}
