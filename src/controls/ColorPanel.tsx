@@ -4,12 +4,13 @@ import { ELEMENTS, PROPERTIES, type CategoryCode, type PropertyId } from '../lib
 import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.ts'
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.ts'
 import type { TimeRange } from '../lib/time.ts'
+import type { BlockLetter } from '../lenses/tower.ts'
 import dock from './CornerControl.module.css'
 import { NBSP, formatNumber, formatQuantity, trLower, trSentence, trUpper } from '../lib/tr.ts'
 import styles from './ColorPanel.module.css'
 
 const CATEGORY_ORDER = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
-const BLOCKS = ['s', 'p', 'd', 'f'] as const
+const BLOCKS: readonly BlockLetter[] = ['s', 'p', 'd', 'f']
 const PHASES: readonly Phase[] = ['solid', 'liquid', 'gas']
 const PHASE_LABELS: Readonly<Record<Phase, string>> = {
   solid: tr.layers.phaseSolid,
@@ -18,6 +19,11 @@ const PHASE_LABELS: Readonly<Record<Phase, string>> = {
 }
 const COLOR_MODES: readonly ColorMode[] = ['category', 'block', 'property', 'phase']
 const AXIS_PROPERTIES = PROPERTIES.filter((p) => p.axis)
+
+export type LegendHighlight =
+  | { kind: 'category'; code: CategoryCode }
+  | { kind: 'block'; block: BlockLetter }
+  | null
 
 /** Lejant değeri (tek teknik standart: birimli ve tr-TR biçimli). */
 function formatLegendValue(value: number, unit: string | null): string {
@@ -50,10 +56,16 @@ interface ColorPanelProps {
   onBridgesOnChange: (on: boolean) => void
   phaseTempK: number
   onPhaseTempChange: (tempK: number) => void
+  /** Lejantta tıklanarak sabitlenmiş kategori/blok vurgusu */
+  pinnedLegend?: LegendHighlight
+  onToggleLegend?: (target: Exclude<LegendHighlight, null>) => void
+  onHoverLegend?: (target: LegendHighlight) => void
 }
 
 /**
  * Renk ve analiz katmanları paneli: sağ altta (DESIGN.md §3.2).
+ * Kategori ve blok lejant öğeleri etkileşimlidir: üzerine gelince sahnede öne çıkarır,
+ * tıklanınca o grubu sabitler.
  */
 export function ColorPanel({
   ref,
@@ -79,6 +91,9 @@ export function ColorPanel({
   onBridgesOnChange,
   phaseTempK,
   onPhaseTempChange,
+  pinnedLegend = null,
+  onToggleLegend,
+  onHoverLegend,
 }: ColorPanelProps) {
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
   const phaseCelsius = formatQuantity(Math.round(phaseTempK - 273.15), '°C', { maximumFractionDigits: 0 })
@@ -126,23 +141,49 @@ export function ColorPanel({
       </div>
       {mode === 'category' && (
         <ul className={styles.chips}>
-          {CATEGORY_ORDER.map((code) => (
-            <li key={code} className={styles.chip}>
-              <span className={styles.swatch} data-kategori={code} aria-hidden="true" />
-              {trSentence(tr.categories[code])}
-            </li>
-          ))}
+          {CATEGORY_ORDER.map((code) => {
+            const active = pinnedLegend?.kind === 'category' && pinnedLegend.code === code
+            return (
+              <li key={code}>
+                <button
+                  type="button"
+                  className={styles.chipBtn}
+                  aria-pressed={active}
+                  title={tr.layers.legendFilterHint}
+                  onClick={() => onToggleLegend?.({ kind: 'category', code })}
+                  onPointerEnter={() => onHoverLegend?.({ kind: 'category', code })}
+                  onPointerLeave={() => onHoverLegend?.(null)}
+                >
+                  <span className={styles.swatch} data-kategori={code} aria-hidden="true" />
+                  {trSentence(tr.categories[code])}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
       {mode === 'block' && (
         <ul className={styles.chips}>
-          {BLOCKS.map((b) => (
-            <li key={b} className={styles.chip}>
-              <span className={styles.swatch} data-blok={b} aria-hidden="true" />
-              {trUpper(b)}
-              {tr.tower.blockSuffix}
-            </li>
-          ))}
+          {BLOCKS.map((b) => {
+            const active = pinnedLegend?.kind === 'block' && pinnedLegend.block === b
+            return (
+              <li key={b}>
+                <button
+                  type="button"
+                  className={styles.chipBtn}
+                  aria-pressed={active}
+                  title={tr.layers.legendFilterHint}
+                  onClick={() => onToggleLegend?.({ kind: 'block', block: b })}
+                  onPointerEnter={() => onHoverLegend?.({ kind: 'block', block: b })}
+                  onPointerLeave={() => onHoverLegend?.(null)}
+                >
+                  <span className={styles.swatch} data-blok={b} aria-hidden="true" />
+                  {trUpper(b)}
+                  {tr.tower.blockSuffix}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
       {mode === 'property' && (

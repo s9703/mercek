@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { getPropertyScene } from '../../src/lenses/property.ts'
 import { getLinesScene } from '../../src/lenses/lines.ts'
+import { computeDynamicCube, computeDropLines } from '../../src/stage/cube3d.ts'
 import { computeIsoBridges } from '../../src/lib/bridges.ts'
 import { compareElements } from '../../src/lib/compare.ts'
 import { neighborsOf } from '../../src/lib/neighbors.ts'
 import { ELEMENTS_BY_Z } from '../../src/lib/data.ts'
 
 describe('3B özellik uzayı', () => {
-  it('118 elementi yerleştirir, döndürülebilir ve Z ekseni ile taban dikmesini üretir', () => {
+  it('118 elementi yerleştirir, dinamik 3B küpü, 3-duvar dikmelerini ve sabit veri-yok şeridini üretir', () => {
     const res = getPropertyScene({
       is3d: true,
       x: 'atomic_radius',
@@ -17,14 +18,22 @@ describe('3B özellik uzayı', () => {
       yLog: false,
       zLog: false,
       showEstimates: false,
-      selectedZ: 26,
     })
     expect(res.scene.positions.size).toBe(118)
     expect(res.scene.rotatable).toBe(true)
-    expect(res.scene.guides.some((g) => g.key === 'z-axis')).toBe(true)
-    expect(res.scene.guides.some((g) => g.key === 'selected-drop')).toBe(true)
-    // Helyumun Pauling elektronegatifliği tanımsız olduğu için not içerir (Veri yok şeridi)
+    expect(res.scene.foreshortenMode).toBe('volume')
+    expect(res.scene.cube3d).toBeDefined()
+    const cubeFrame = computeDynamicCube(res.scene.cube3d!, res.scene.camera)
+    expect(cubeFrame.walls).toHaveLength(3)
+    expect(cubeFrame.axes.map((a) => a.id)).toEqual(['x', 'y', 'z'])
+    const fePos = res.scene.positions.get(26)!
+    const drop = computeDropLines(fePos, cubeFrame)
+    expect(drop.footFloor.y).toBe(cubeFrame.backY)
+    expect(drop.footWallX.x).toBe(cubeFrame.backX)
+    expect(drop.footWallZ.depth).toBe(cubeFrame.backZ)
+    // Helyumun Pauling elektronegatifliği tanımsız olduğu için sabit 2B şeritte yer alır
     expect(res.notes.has(2)).toBe(true)
+    expect(res.scene.pinnedIds?.has(2)).toBe(true)
   })
 
   it('3B standartlaştırılmış uzayda komşuları hesaplar', () => {

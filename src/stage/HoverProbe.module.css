@@ -1,0 +1,78 @@
+.probe {
+  position: fixed;
+  top: 64px;
+  left: var(--bosluk-4);
+  z-index: 39980;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  max-width: min(32rem, calc(100vw - 14rem - var(--cekmece-payi, 0px)));
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-radius: var(--yaricap-panel);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bosluk-2);
+}
+
+.symbol {
+  font-size: var(--yazi-md);
+  font-weight: 700;
+  color: var(--metin);
+  line-height: 1.1;
+}
+
+.name {
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.z {
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2) var(--bosluk-4);
+  margin: 0;
+  padding-top: var(--bosluk-1);
+  border-top: 1px solid var(--cizgi);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.metricLabel {
+  margin: 0;
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  line-height: 1.2;
+}
+
+.metricValue {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+@media (max-width: 768px) {
+  .probe {
+    display: none;
+  }
+}

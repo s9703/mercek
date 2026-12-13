@@ -19,6 +19,50 @@ import {
  * Özellik uzayı (2. mercek): 2B (X–Y) ve 3B (X–Y–Z) dağılım.
  */
 
+export interface Property3DPreset {
+  id: string
+  label: string
+  x: PropertyId
+  y: PropertyId
+  z: PropertyId
+  xLog?: boolean
+  yLog?: boolean
+  zLog?: boolean
+}
+
+export const PROPERTY_3D_PRESETS: readonly Property3DPreset[] = [
+  {
+    id: 'periodic',
+    label: tr.propertySpace.presets.periodic,
+    x: 'atomic_radius',
+    y: 'ionization_energy_1',
+    z: 'en_pauling',
+  },
+  {
+    id: 'thermal',
+    label: tr.propertySpace.presets.thermal,
+    x: 'melting_point',
+    y: 'boiling_point',
+    z: 'density',
+    zLog: true,
+  },
+  {
+    id: 'bonding',
+    label: tr.propertySpace.presets.bonding,
+    x: 'covalent_radius',
+    y: 'en_allen',
+    z: 'electron_affinity',
+  },
+  {
+    id: 'mass_mendeleev',
+    label: tr.propertySpace.presets.massMendeleev,
+    x: 'mendeleev_number',
+    y: 'atomic_mass',
+    z: 'density',
+    zLog: true,
+  },
+]
+
 export interface PropertyLensOptions {
   is3d?: boolean
   x: PropertyId

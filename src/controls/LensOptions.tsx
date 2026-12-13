@@ -2,6 +2,7 @@ import { tr } from '../i18n/tr.ts'
 import { PROPERTIES, type CategoryCode, type PropertyId } from '../lib/data.ts'
 import { trSentence } from '../lib/tr.ts'
 import { FAMILY_ORDER } from '../lenses/lines.ts'
+import { PROPERTY_3D_PRESETS, type Property3DPreset } from '../lenses/property.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import dock from './CornerControl.module.css'
 import panel from './ColorPanel.module.css'
@@ -63,11 +64,15 @@ export interface PropertyOptionsProps {
   onXLog: (v: boolean) => void
   onYLog: (v: boolean) => void
   onZLog: (v: boolean) => void
+  onApplyPreset?: (preset: Property3DPreset) => void
   onResetCamera: () => void
 }
 
-/** Özellik uzayı seçenekleri: 2B / 3B geçişi, X, Y ve (3B'de) Z eksenleri. */
+/** Özellik uzayı seçenekleri: 2B / 3B geçişi, X, Y ve (3B'de) Z eksenleri + hazır 3B uzaylar. */
 export function PropertyOptions(p: PropertyOptionsProps) {
+  const activePreset =
+    PROPERTY_3D_PRESETS.find((pr) => pr.x === p.x && pr.y === p.y && pr.z === p.z)?.id ?? ''
+
   return (
     <>
       <div className={dock.group} role="group" aria-label={tr.propertySpace.modeLabel}>
@@ -94,6 +99,26 @@ export function PropertyOptions(p: PropertyOptionsProps) {
       {p.is3d ? (
         <>
           <AxisPicker label={tr.propertySpace.zLabel} value={p.z} log={p.zLog} onChange={p.onZ} onLogChange={p.onZLog} />
+          {p.onApplyPreset && (
+            <select
+              className={panel.select}
+              aria-label={tr.propertySpace.presetLabel}
+              value={activePreset}
+              onChange={(event) => {
+                const chosen = PROPERTY_3D_PRESETS.find((pr) => pr.id === event.target.value)
+                if (chosen) p.onApplyPreset?.(chosen)
+              }}
+            >
+              <option value="" disabled>
+                {tr.propertySpace.presetLabel}…
+              </option>
+              {PROPERTY_3D_PRESETS.map((pr) => (
+                <option key={pr.id} value={pr.id}>
+                  {pr.label}
+                </option>
+              ))}
+            </select>
+          )}
           <button type="button" className={dock.segment} onClick={p.onResetCamera}>
             {tr.propertySpace.resetView}
           </button>

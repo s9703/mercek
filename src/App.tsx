@@ -17,7 +17,13 @@ import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
 import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
-import { TOWER_CAMERAS, getTowerScene, madelungAnomalies, type TowerView } from './lenses/tower.ts'
+import {
+  TOWER_CAMERAS,
+  getTowerScene,
+  madelungAnomalies,
+  type BlockLetter,
+  type TowerView,
+} from './lenses/tower.ts'
 import { LensCaption } from './controls/LensCaption.tsx'
 import {
   DIAGONAL_BY_Z,
@@ -32,14 +38,17 @@ import {
 } from './lib/data.ts'
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
-import { ColorPanel } from './controls/ColorPanel.tsx'
+import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, classifyPhase, type Phase } from './lib/phase.ts'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
-import { Stage } from './stage/Stage.tsx'
-import { getPropertyScene } from './lenses/property.ts'
-import { SCATTER_3D_CAMERA } from './lenses/scatter.ts'
-import { LINES_3D_CAMERA, getLinesScene } from './lenses/lines.ts'
+import { Stage, type StageHandle, type StageViewportInfo } from './stage/Stage.tsx'
+import stageStyles from './stage/Stage.module.css'
+import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
+import { HoverProbe } from './stage/HoverProbe.tsx'
+import { getPropertyScene, type Property3DPreset } from './lenses/property.ts'
+import { SCATTER_3D_CAMERA, SCATTER_3D_CAMERAS, type Scatter3DView } from './lenses/scatter.ts'
+import { LINES_3D_CAMERA, LINES_3D_CAMERAS, getLinesScene, type Lines3DView } from './lenses/lines.ts'
 import {
   getSimilarityScene,
   isSimilarityLoaded,
@@ -47,7 +56,11 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import { LinesOptions, PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
+import {
+  LinesOptions,
+  PropertyOptions,
+  SimilarityOptions,
+} from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
 import { compareElements } from './lib/compare.ts'
@@ -147,7 +160,7 @@ function readInitialParams(): InitialParams {
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
     phaseTempK: Number.isFinite(sicaklik) && sicaklik >= PHASE_MIN_K && sicaklik <= PHASE_MAX_K ? sicaklik : ROOM_TEMP_K,
     lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
-    view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
+    view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : bakis === 'ustten' ? 'top' : 'oblique',
     columns: sutun === '32' ? 32 : 18,
     group3: grup3 === 'la_ac' || grup3 === 'lu_lr' ? grup3 : 'iupac',
   }
@@ -169,9 +182,13 @@ const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed
 export function App() {
   const initial = useMemo(() => readInitialParams(), [])
 
+  const stageRef = useRef<StageHandle | null>(null)
+  const hudRef = useRef<ViewportHudHandle | null>(null)
+
   const [lens, setLens] = useState<LensId>(initial.lens)
   const [towerView, setTowerView] = useState<TowerView | null>(initial.view)
   const [towerCamera, setTowerCamera] = useState<Camera>(TOWER_CAMERAS[initial.view])
+  const [towerBlockFocus, setTowerBlockFocus] = useState<BlockLetter | null>(null)
   const [colorMode, setColorMode] = useState<ColorMode>(initial.color)
   const [colorProperty, setColorProperty] = useState<PropertyId>('ionization_energy_1')
   const [colorLog, setColorLog] = useState<boolean>(false)
@@ -185,11 +202,17 @@ export function App() {
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
 
-  // Seçim ve iki element karşılaştırma durumu
+  // Etkileşimli lejant vurgusu (tıklanan sabitlenir, üzerine gelinen anlık öne çıkarır)
+  const [pinnedLegend, setPinnedLegend] = useState<LegendHighlight>(null)
+  const [hoveredLegend, setHoveredLegend] = useState<LegendHighlight>(null)
+
+  // Seçim, üzerine gelinen (canlı prob) ve iki element karşılaştırma durumu
   const [selectedZ, setSelectedZ] = useState<number | null>(null)
+  const [hoveredZ, setHoveredZ] = useState<number | null>(null)
   const [compareZ, setCompareZ] = useState<number | null>(null)
   const [comparePicking, setComparePicking] = useState<boolean>(false)
   const [focusedZ, setFocusedZ] = useState<number>(1)
+  const [viewportInfo, setViewportInfo] = useState<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -206,6 +229,7 @@ export function App() {
   const [axisXLog, setAxisXLog] = useState<boolean>(false)
   const [axisYLog, setAxisYLog] = useState<boolean>(false)
   const [axisZLog, setAxisZLog] = useState<boolean>(false)
+  const [propertyView, setPropertyView] = useState<Scatter3DView | null>('iso')
   const [propertyCamera, setPropertyCamera] = useState<Camera>(SCATTER_3D_CAMERA)
 
   // Benzerlik haritası (3)
@@ -217,6 +241,7 @@ export function App() {
   const [elevationProp, setElevationProp] = useState<PropertyId>('melting_point')
   const [elevationLog, setElevationLog] = useState<boolean>(false)
   const [selectedFamilies, setSelectedFamilies] = useState<ReadonlySet<CategoryCode>>(() => new Set())
+  const [linesView, setLinesView] = useState<Lines3DView | null>('oblique')
   const [linesCamera, setLinesCamera] = useState<Camera>(LINES_3D_CAMERA)
 
   const handleThemeChange = useCallback((next: Theme) => {
@@ -262,13 +287,12 @@ export function App() {
 
   const openLensFromAbout = useCallback((next: LensId) => {
     setLens(next)
+    setTowerBlockFocus(null)
     window.history.pushState(null, '', '/')
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
 
-  // İnceleme çekmecesi ve dar ekran eşikleri (DESIGN.md §6.3, §6.4):
-  // ≤ 1320 px çekmece sahnenin üstüne biner; ≤ 1100 px kulede f-bloğu alt bölüme iner.
   const [drawerWidth, setDrawerWidth] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(() => (typeof window === 'undefined' ? 1440 : window.innerWidth))
   useLayoutEffect(() => {
@@ -313,9 +337,8 @@ export function App() {
         zLog: axisZLog && logOk(axisZ),
         showEstimates,
         camera: propertyCamera,
-        selectedZ,
       }),
-    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, propertyCamera, selectedZ],
+    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, propertyCamera],
   )
   const similarityScene = useMemo(
     () => (similarityReady ? getSimilarityScene(vectors) : null),
@@ -375,6 +398,7 @@ export function App() {
   }, [neighbors, lens, selectedZ])
 
   const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
+  const hoveredElement = hoveredZ === null ? null : (ELEMENTS_BY_Z.get(hoveredZ) ?? null)
 
   // Eş-değer köprüleri (Klasik ve Kimyasal hatlar merceklerinde)
   const bridgesAvailable = lens === 'classic' || lens === 'lines'
@@ -480,8 +504,29 @@ export function App() {
   const metricProperty: PropertyId =
     lens === 'lines' && lines3d ? elevationProp : colorMode === 'property' ? colorProperty : DEFAULT_METRIC_PROPERTY
 
+  const handleColorModeChange = useCallback((next: ColorMode) => {
+    setColorMode(next)
+    setPinnedLegend(null)
+    setHoveredLegend(null)
+  }, [])
+
+  const handleToggleLegend = useCallback((target: Exclude<LegendHighlight, null>) => {
+    setPinnedLegend((prev) => {
+      if (
+        prev &&
+        prev.kind === target.kind &&
+        ((prev.kind === 'category' && target.kind === 'category' && prev.code === target.code) ||
+          (prev.kind === 'block' && target.kind === 'block' && prev.block === target.block))
+      ) {
+        return null
+      }
+      return target
+    })
+  }, [])
+
   const handleLensChange = useCallback((next: LensId) => {
     setLens(next)
+    setTowerBlockFocus(null)
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
 
@@ -492,19 +537,69 @@ export function App() {
     setAnnouncement(`${tr.announce.viewPrefix} ${tr.tower[next]}`)
   }, [])
 
+  const handleTowerBlockFocus = useCallback((block: BlockLetter | null) => {
+    setTowerBlockFocus(block)
+    if (block === null) {
+      stageRef.current?.resetViewport()
+    } else {
+      const zs = ELEMENTS.filter((e) => e.block === block).map((e) => e.z)
+      stageRef.current?.focusElements(zs)
+    }
+  }, [])
+
+  const handlePropertyViewChange = useCallback((next: Scatter3DView) => {
+    setPropertyView(next)
+    setPropertyCamera(SCATTER_3D_CAMERAS[next])
+  }, [])
+
+  const handleLinesViewChange = useCallback((next: Lines3DView) => {
+    setLinesView(next)
+    setLinesCamera(LINES_3D_CAMERAS[next])
+  }, [])
+
+  const handleApplyPropertyPreset = useCallback((preset: Property3DPreset) => {
+    setAxisX(preset.x)
+    setAxisY(preset.y)
+    setAxisZ(preset.z)
+    setAxisXLog(Boolean(preset.xLog))
+    setAxisYLog(Boolean(preset.yLog))
+    setAxisZLog(Boolean(preset.zLog))
+  }, [])
+
   const handleUserRotate = useCallback(
     (camera: Camera) => {
       if (lens === 'tower') {
         setTowerView(null)
         setTowerCamera(camera)
       } else if (lens === 'property') {
+        setPropertyView(null)
         setPropertyCamera(camera)
       } else if (lens === 'lines') {
+        setLinesView(null)
         setLinesCamera(camera)
       }
     },
     [lens],
   )
+
+  const handleCameraFrame = useCallback((camera: Camera) => {
+    hudRef.current?.updateCamera(camera)
+  }, [])
+
+  const handleResetAll = useCallback(() => {
+    stageRef.current?.resetViewport()
+    if (lens === 'tower') {
+      setTowerView('oblique')
+      setTowerCamera(TOWER_CAMERAS.oblique)
+      setTowerBlockFocus(null)
+    } else if (lens === 'property' && property3d) {
+      setPropertyView('iso')
+      setPropertyCamera(SCATTER_3D_CAMERA)
+    } else if (lens === 'lines' && lines3d) {
+      setLinesView('oblique')
+      setLinesCamera(LINES_3D_CAMERA)
+    }
+  }, [lens, property3d, lines3d])
 
   const handleToggleFamily = useCallback((code: CategoryCode) => {
     setSelectedFamilies((prev) => {
@@ -524,21 +619,32 @@ export function App() {
     [searchOpen, searchQuery],
   )
 
-  // Odak + Bağlam: arama eşleşmeleri ve Kimyasal hatlar aile filtresi birlikte çalışır
+  // Odak + Bağlam: arama, Kimyasal hatlar aile filtresi, Kuantum kulesi blok odağı ve etkileşimli lejant
   const effectiveMatchedIds = useMemo(() => {
-    const searchIds = searchResult ? searchResult.matchedIds : null
-    const familyActive = lens === 'lines' && selectedFamilies.size > 0
-    if (!searchIds && !familyActive) return null
-    const familyIds = familyActive
-      ? new Set(ELEMENTS.filter((e) => selectedFamilies.has(e.category.code)).map((e) => e.z))
-      : null
-    if (searchIds && familyIds) {
-      const inter = new Set<number>()
-      for (const z of searchIds) if (familyIds.has(z)) inter.add(z)
-      return inter
+    const sets: ReadonlySet<number>[] = []
+    if (searchResult) sets.push(searchResult.matchedIds)
+    if (lens === 'lines' && selectedFamilies.size > 0) {
+      sets.push(new Set(ELEMENTS.filter((e) => selectedFamilies.has(e.category.code)).map((e) => e.z)))
     }
-    return searchIds ?? familyIds
-  }, [searchResult, lens, selectedFamilies])
+    if (lens === 'tower' && towerBlockFocus !== null) {
+      sets.push(new Set(ELEMENTS.filter((e) => e.block === towerBlockFocus).map((e) => e.z)))
+    }
+    const activeLegend = hoveredLegend ?? pinnedLegend
+    if (activeLegend) {
+      if (activeLegend.kind === 'category') {
+        sets.push(new Set(ELEMENTS.filter((e) => e.category.code === activeLegend.code).map((e) => e.z)))
+      } else {
+        sets.push(new Set(ELEMENTS.filter((e) => e.block === activeLegend.block).map((e) => e.z)))
+      }
+    }
+    if (sets.length === 0) return null
+    if (sets.length === 1) return sets[0]!
+    const inter = new Set<number>()
+    for (const z of sets[0]!) {
+      if (sets.every((s) => s.has(z))) inter.add(z)
+    }
+    return inter
+  }, [searchResult, lens, selectedFamilies, towerBlockFocus, hoveredLegend, pinnedLegend])
 
   const handleColumnsChange = useCallback((next: ClassicColumns) => {
     setColumns(next)
@@ -595,6 +701,18 @@ export function App() {
     setComparePicking(false)
   }, [])
 
+  const handleResetPropertyCamera = useCallback(() => {
+    setPropertyView('iso')
+    setPropertyCamera(SCATTER_3D_CAMERA)
+    stageRef.current?.resetViewport()
+  }, [])
+
+  const handleResetLinesCamera = useCallback(() => {
+    setLinesView('oblique')
+    setLinesCamera(LINES_3D_CAMERA)
+    stageRef.current?.resetViewport()
+  }, [])
+
   const handleCloseInspector = useCallback(() => {
     setSelectedZ(null)
     setCompareZ(null)
@@ -602,7 +720,7 @@ export function App() {
     setAnnouncement(tr.announce.selectionCleared)
   }, [])
 
-  // Odak: panel açılınca başlığına, kapanınca elementin kutusuna (DESIGN.md §6.3; prompts/05).
+  // Odak: panel açılınca başlığına, kapanınca elementin kutusuna (DESIGN.md §6.3).
   const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const prevSelectedRef = useRef<number | null>(selectedZ)
   useEffect(() => {
@@ -616,7 +734,6 @@ export function App() {
     }
   }, [selectedZ])
 
-  // Paneldeki komşu/köprü listesinden seçim: seçim değişir, panel tek elemente döner.
   const handleSelectFromPanel = useCallback((z: number) => {
     setFocusedZ(z)
     setSelectedZ(z)
@@ -677,6 +794,12 @@ export function App() {
           event.preventDefault()
           setSelectedZ(null)
           setAnnouncement(tr.announce.selectionCleared)
+        } else if (towerBlockFocus !== null) {
+          event.preventDefault()
+          handleTowerBlockFocus(null)
+        } else if (pinnedLegend !== null) {
+          event.preventDefault()
+          setPinnedLegend(null)
         }
         return
       }
@@ -690,6 +813,25 @@ export function App() {
       }
 
       if (shortcutsOpen) return
+
+      // Görünüm kısayolları (arama kapalıyken; harf tuşlarıyla çakışmaz)
+      if (!searchOpen) {
+        if (event.key === '+' || event.key === '=') {
+          event.preventDefault()
+          stageRef.current?.zoomBy(1.28)
+          return
+        }
+        if (event.key === '-' || event.key === '_') {
+          event.preventDefault()
+          stageRef.current?.zoomBy(0.78)
+          return
+        }
+        if (event.key === '0') {
+          event.preventDefault()
+          handleResetAll()
+          return
+        }
+      }
 
       // Rakamlar (1–5) arama kapalıyken mercek değiştirir.
       const lensForKey = LENS_BY_KEY[event.key]
@@ -714,7 +856,63 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [route.page, shortcutsOpen, searchOpen, comparePicking, compareZ, selectedZ, handleCloseSearch, handleLensChange])
+  }, [
+    route.page,
+    shortcutsOpen,
+    searchOpen,
+    comparePicking,
+    compareZ,
+    selectedZ,
+    towerBlockFocus,
+    pinnedLegend,
+    handleCloseSearch,
+    handleLensChange,
+    handleTowerBlockFocus,
+    handleResetAll,
+  ])
+
+  const hudPresets: ViewPresetItem[] | undefined = useMemo(() => {
+    if (lens === 'tower') {
+      return [
+        { id: 'oblique', label: tr.tower.oblique, active: towerView === 'oblique', onSelect: () => handleViewChange('oblique') },
+        { id: 'front', label: tr.tower.front, active: towerView === 'front', onSelect: () => handleViewChange('front') },
+        { id: 'side', label: tr.tower.side, active: towerView === 'side', onSelect: () => handleViewChange('side') },
+        { id: 'top', label: tr.tower.top, active: towerView === 'top', onSelect: () => handleViewChange('top') },
+      ]
+    }
+    if (lens === 'property' && property3d) {
+      return [
+        { id: 'iso', label: tr.propertySpace.views.iso, active: propertyView === 'iso', onSelect: () => handlePropertyViewChange('iso') },
+        { id: 'xy', label: tr.propertySpace.views.xy, active: propertyView === 'xy', onSelect: () => handlePropertyViewChange('xy') },
+        { id: 'xz', label: tr.propertySpace.views.xz, active: propertyView === 'xz', onSelect: () => handlePropertyViewChange('xz') },
+        { id: 'yz', label: tr.propertySpace.views.yz, active: propertyView === 'yz', onSelect: () => handlePropertyViewChange('yz') },
+      ]
+    }
+    if (lens === 'lines' && lines3d) {
+      return [
+        { id: 'oblique', label: tr.lines.views.oblique, active: linesView === 'oblique', onSelect: () => handleLinesViewChange('oblique') },
+        { id: 'front', label: tr.lines.views.front, active: linesView === 'front', onSelect: () => handleLinesViewChange('front') },
+        { id: 'side', label: tr.lines.views.side, active: linesView === 'side', onSelect: () => handleLinesViewChange('side') },
+        { id: 'top', label: tr.lines.views.top, active: linesView === 'top', onSelect: () => handleLinesViewChange('top') },
+      ]
+    }
+    return undefined
+  }, [
+    lens,
+    towerView,
+    property3d,
+    propertyView,
+    lines3d,
+    linesView,
+    handleViewChange,
+    handlePropertyViewChange,
+    handleLinesViewChange,
+  ])
+
+  const isCameraRotatedCustom =
+    (lens === 'tower' && (towerView !== 'oblique' || towerBlockFocus !== null)) ||
+    (lens === 'property' && property3d && propertyView !== 'iso') ||
+    (lens === 'lines' && lines3d && linesView !== 'oblique')
 
   if (route.page === 'about') {
     return (
@@ -769,6 +967,22 @@ export function App() {
         {announcement}
       </div>
 
+      {comparePicking && selectedElement ? (
+        <div className={stageStyles.pickBanner} role="status">
+          <span>{tr.compare.pickHintPrefix}</span>
+          <span className={stageStyles.pickBannerText}>
+            {selectedElement.name_tr} — {tr.compare.pickHintSuffix}
+          </span>
+          <button
+            type="button"
+            className={stageStyles.pickBannerCancel}
+            onClick={() => setComparePicking(false)}
+          >
+            {tr.compare.cancelPick}
+          </button>
+        </div>
+      ) : null}
+
       <SearchBar
         open={searchOpen}
         query={searchQuery}
@@ -818,10 +1032,14 @@ export function App() {
       />
 
       <Stage
+        ref={stageRef}
         elements={ELEMENTS}
         scene={scene}
         markedIds={lens === 'tower' ? ANOMALIES : null}
         onUserRotate={handleUserRotate}
+        onCameraFrame={handleCameraFrame}
+        onViewportInfo={setViewportInfo}
+        onDoubleReset={handleResetAll}
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
@@ -842,6 +1060,7 @@ export function App() {
         matchedIds={effectiveMatchedIds}
         onSelect={handleSelect}
         onFocusZ={setFocusedZ}
+        onHoverZ={setHoveredZ}
       />
 
       <LensCaption
@@ -851,6 +1070,39 @@ export function App() {
         lines3d={lines3d}
         similarityLoading={lens === 'similarity' && !similarityReady}
       />
+
+      <HoverProbe
+        element={hoveredElement}
+        lens={lens}
+        property3d={property3d}
+        axisX={axisX}
+        axisY={axisY}
+        axisZ={axisZ}
+        lines3d={lines3d}
+        elevationProp={elevationProp}
+        metricProperty={metricProperty}
+        showEstimates={showEstimates}
+        anomaly={hoveredElement !== null && ANOMALIES.has(hoveredElement.z)}
+      />
+
+      <ViewportHud
+        ref={hudRef}
+        is3d={scene.rotatable}
+        camera={scene.camera}
+        compassLabels={scene.compassLabels}
+        viewPresets={hudPresets}
+        zoomPct={viewportInfo.zoomPct}
+        canReset={viewportInfo.transformed || isCameraRotatedCustom}
+        hasSelection={selectedZ !== null}
+        onZoomIn={() => stageRef.current?.zoomBy(1.28)}
+        onZoomOut={() => stageRef.current?.zoomBy(0.78)}
+        onResetZoom={() => stageRef.current?.resetViewport()}
+        onResetAll={handleResetAll}
+        onFocusSelection={() => {
+          if (selectedZ !== null) stageRef.current?.focusElement(selectedZ)
+        }}
+      />
+
       {selectedElement ? (
         <Suspense fallback={null}>
           <LazyInspector
@@ -881,7 +1133,7 @@ export function App() {
         property={colorProperty}
         log={effectiveLog}
         domain={colorDomain}
-        onModeChange={setColorMode}
+        onModeChange={handleColorModeChange}
         onPropertyChange={setColorProperty}
         onLogChange={setColorLog}
         timeOn={timeOn}
@@ -898,12 +1150,17 @@ export function App() {
         onBridgesOnChange={setBridgesOn}
         phaseTempK={phaseTempK}
         onPhaseTempChange={setPhaseTempK}
+        pinnedLegend={pinnedLegend}
+        onToggleLegend={handleToggleLegend}
+        onHoverLegend={setHoveredLegend}
       />
 
       <CornerControl
         lens={lens}
         towerView={towerView}
+        towerBlockFocus={towerBlockFocus}
         onLensChange={handleLensChange}
+        onTowerBlockFocus={handleTowerBlockFocus}
         dragHint={dragHint}
         lensOptions={
           lens === 'property' ? (
@@ -922,7 +1179,8 @@ export function App() {
               onXLog={setAxisXLog}
               onYLog={setAxisYLog}
               onZLog={setAxisZLog}
-              onResetCamera={() => setPropertyCamera(SCATTER_3D_CAMERA)}
+              onApplyPreset={handleApplyPropertyPreset}
+              onResetCamera={handleResetPropertyCamera}
             />
           ) : lens === 'similarity' ? (
             <SimilarityOptions value={vectors} onChange={setVectors} />
@@ -937,7 +1195,7 @@ export function App() {
               onElevationLog={setElevationLog}
               onToggleFamily={handleToggleFamily}
               onClearFamilies={handleClearFamilies}
-              onResetCamera={() => setLinesCamera(LINES_3D_CAMERA)}
+              onResetCamera={handleResetLinesCamera}
             />
           ) : undefined
         }

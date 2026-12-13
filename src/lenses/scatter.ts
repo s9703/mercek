@@ -1,3 +1,4 @@
+import type { Cube3DSpec } from '../stage/cube3d.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
 import { CLASSIC_CAMERA } from './classic.ts'
@@ -10,17 +11,25 @@ import { CLASSIC_CAMERA } from './classic.ts'
 /** 2B çizim alanı (dünya birimi). 0,04'lük kutu payı × 32 = 1,28 ≥ kutu genişliği; × 17,5 = 0,7 ≥ kutu yüksekliği. */
 export const PLOT_W = 32
 export const PLOT_H = 17.5
-/** 3B dağılım küpü boyutları (döndürürken dengeli oran) */
-export const PLOT_3D_W = 22
+/** 3B dağılım küpü boyutları (döndürürken dengeli hacim) */
+export const PLOT_3D_W = 20
 export const PLOT_3D_H = 16
 export const PLOT_3D_D = 16
+/** 3B Özellik uzayı hazır kamera açıları */
+export type Scatter3DView = 'iso' | 'xy' | 'xz' | 'yz'
+export const SCATTER_3D_CAMERAS: Readonly<Record<Scatter3DView, Camera>> = {
+  iso: { yaw: -0.56, pitch: 0.36, distance: 46 },
+  xy: { yaw: 0, pitch: 0, distance: 60 },
+  xz: { yaw: 0, pitch: 1.24, distance: 56 },
+  yz: { yaw: -Math.PI / 2, pitch: 0, distance: 60 },
+}
 /** 3B Özellik uzayı varsayılan eğik kamerası */
-export const SCATTER_3D_CAMERA: Camera = { yaw: -0.5, pitch: 0.34, distance: 46 }
+export const SCATTER_3D_CAMERA: Camera = SCATTER_3D_CAMERAS.iso
 /** Kutu yüksekliği / genişliği (mini kutu: yalnızca sembol) */
 export const SCATTER_ASPECT = 0.7
 /** Normalleştirilmiş uzayda kutu payı (similarity.json → box ile aynı) */
 export const SCATTER_BOX = 0.04
-const SCATTER_BOX_3D = 0.032
+const SCATTER_BOX_3D = 0.036
 
 const STRIP_LINE = 2.0
 const STRIP_COL_GAP = 1.1
@@ -79,9 +88,10 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
     }
   }
 
-  // "Veri yok" şeridi: çizim alanının sağında, atom numarası sırasıyla yukarıdan aşağı, gerekirse çok sütunlu.
+  // "Veri yok" şeridi: 2B'de çizim alanının sağında dünya koordinatında,
+  // 3B'de dünya dönüşünden ayrı sabit 2B kenar rayında gösterilir (küple birlikte dönmez).
   const perCol = Math.floor(plotH / STRIP_ROW_STEP) + 1
-  const stripLineX = plotW / 2 + (is3d ? STRIP_LINE + 1.4 : STRIP_LINE)
+  const stripLineX = plotW / 2 + STRIP_LINE
   const stripLeft = stripLineX + STRIP_COL_GAP
   missing.forEach((z, i) => {
     const col = Math.floor(i / perCol)
@@ -91,152 +101,33 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
 
   const guides: Guide[] = []
   const left = -plotW / 2 - 0.9
-  const right = plotW / 2 + 0.6
-  const top = -plotH / 2 - 0.6
-  const bottom = plotH / 2 + 0.6
+  const right = plotW / 2 + 0.9
+  const top = -plotH / 2 - 0.8
+  const bottom = plotH / 2 + 0.8
 
+  let cube3d: Cube3DSpec | undefined
   if (is3d) {
-    const back = PLOT_3D_D / 2 + 0.6
-    const front = -PLOT_3D_D / 2 - 0.6
-
-    // Taban ve arka çerçeve çizgileri (3B yönelim için hafif tel kafes)
-    guides.push({
-      kind: 'shape',
-      key: 'cube-floor',
-      tone: 'plane',
-      points: [
-        { x: left, y: bottom, depth: back },
-        { x: right, y: bottom, depth: back },
-        { x: right, y: bottom, depth: front },
-        { x: left, y: bottom, depth: front },
-      ],
-    })
-    guides.push({
-      kind: 'shape',
-      key: 'cube-back-top',
-      tone: 'line',
-      points: [
-        { x: left, y: top, depth: back },
-        { x: right, y: top, depth: back },
-      ],
-    })
-    guides.push({
-      kind: 'shape',
-      key: 'cube-back-right',
-      tone: 'line',
-      points: [
-        { x: right, y: top, depth: back },
-        { x: right, y: bottom, depth: back },
-      ],
-    })
-
-    // X ekseni (ön alt kenarda okunaklı)
-    if (input.xAxis) {
-      guides.push({
-        kind: 'shape',
-        key: 'x-axis',
-        tone: 'line',
-        points: [
-          { x: left, y: bottom, depth: front },
-          { x: right, y: bottom, depth: front },
-        ],
-      })
-      for (const t of input.xAxis.ticks) {
-        const p = plotToWorld3D(t.at, 0, 1)
-        guides.push({
-          kind: 'text',
-          key: `xt-${t.label}`,
-          at: { x: p.x, y: bottom + 0.65, depth: front },
-          text: t.label,
-          anchor: 'middle',
-          tone: 'axis',
-        })
-      }
-      guides.push({
-        kind: 'text',
-        key: 'x-title',
-        at: { x: right, y: bottom + 1.45, depth: front },
-        text: input.xAxis.title,
-        anchor: 'end',
-        tone: 'series',
-      })
-    }
-
-    // Y ekseni (arka sol dikme)
-    if (input.yAxis) {
-      guides.push({
-        kind: 'shape',
-        key: 'y-axis',
-        tone: 'line',
-        points: [
-          { x: left, y: top, depth: back },
-          { x: left, y: bottom, depth: back },
-        ],
-      })
-      for (const t of input.yAxis.ticks) {
-        const p = plotToWorld3D(0, t.at, 0)
-        guides.push({
-          kind: 'text',
-          key: `yt-${t.label}`,
-          at: { x: left - 0.45, y: p.y, depth: back },
-          text: t.label,
-          anchor: 'end',
-          tone: 'axis',
-        })
-      }
-      guides.push({
-        kind: 'text',
-        key: 'y-title',
-        at: { x: left, y: top - 0.75, depth: back },
-        text: input.yAxis.title,
-        anchor: 'start',
-        tone: 'series',
-      })
-    }
-
-    // Z ekseni (sol alt kenar: arkadan öne doğru artar)
-    if (input.zAxis) {
-      guides.push({
-        kind: 'shape',
-        key: 'z-axis',
-        tone: 'line',
-        points: [
-          { x: left, y: bottom, depth: back },
-          { x: left, y: bottom, depth: front },
-        ],
-      })
-      for (const t of input.zAxis.ticks) {
-        const p = plotToWorld3D(0, 0, t.at)
-        guides.push({
-          kind: 'text',
-          key: `zt-${t.label}`,
-          at: { x: left - 0.55, y: bottom + 0.4, depth: p.depth },
-          text: t.label,
-          anchor: 'end',
-          tone: 'axis',
-        })
-      }
-      guides.push({
-        kind: 'text',
-        key: 'z-title',
-        at: { x: left - 0.5, y: bottom + 1.35, depth: front },
-        text: input.zAxis.title,
-        anchor: 'end',
-        tone: 'series',
-      })
-    }
-
-    // Seçili element varsa tabana düşey izdüşüm çizgisi
-    if (input.selectedZ != null && input.points.get(input.selectedZ)) {
-      const selPos = positions.get(input.selectedZ)
-      if (selPos) {
-        guides.push({
-          kind: 'shape',
-          key: 'selected-drop',
-          tone: 'placeholder',
-          points: [selPos, { x: selPos.x, y: bottom, depth: selPos.depth }],
-        })
-      }
+    const back = PLOT_3D_D / 2 + 0.8
+    const front = -PLOT_3D_D / 2 - 0.8
+    cube3d = {
+      xMin: left,
+      xMax: right,
+      yMin: top,
+      yMax: bottom,
+      zFront: front,
+      zBack: back,
+      xTitle: input.xAxis?.title ?? '',
+      yTitle: input.yAxis?.title ?? '',
+      zTitle: input.zAxis?.title ?? '',
+      xTicks: input.xAxis?.ticks ?? [],
+      yTicks: input.yAxis?.ticks ?? [],
+      zTicks: input.zAxis?.ticks ?? [],
+      plotXMin: -PLOT_3D_W / 2,
+      plotXMax: PLOT_3D_W / 2,
+      plotYBottom: PLOT_3D_H / 2,
+      plotYTop: -PLOT_3D_H / 2,
+      plotZBack: PLOT_3D_D / 2,
+      plotZFront: -PLOT_3D_D / 2,
     }
   } else {
     if (input.xAxis) {
@@ -299,27 +190,27 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
         tone: 'series',
       })
     }
-  }
 
-  if (missing.length > 0) {
-    const x = stripLineX
-    guides.push({
-      kind: 'shape',
-      key: 'strip',
-      tone: 'placeholder',
-      points: [
-        { x, y: top, depth: 0 },
-        { x, y: bottom, depth: 0 },
-      ],
-    })
-    guides.push({
-      kind: 'text',
-      key: 'strip-label',
-      at: { x: stripLeft - 0.5, y: top - 0.6, depth: 0 },
-      text: input.stripLabel,
-      anchor: 'start',
-      tone: 'series',
-    })
+    if (missing.length > 0) {
+      const x = stripLineX
+      guides.push({
+        kind: 'shape',
+        key: 'strip',
+        tone: 'placeholder',
+        points: [
+          { x, y: top, depth: 0 },
+          { x, y: bottom, depth: 0 },
+        ],
+      })
+      guides.push({
+        kind: 'text',
+        key: 'strip-label',
+        at: { x: stripLeft - 0.5, y: top - 0.6, depth: 0 },
+        text: input.stripLabel,
+        anchor: 'start',
+        tone: 'series',
+      })
+    }
   }
 
   return {
@@ -330,6 +221,11 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
     rotatable: is3d,
     guides,
     tileContent: 'symbol',
+    foreshortenMode: is3d ? 'volume' : 'grid',
+    cube3d,
+    pinnedIds: is3d && missing.length > 0 ? new Set(missing) : undefined,
+    pinnedLabel: is3d && missing.length > 0 ? input.stripLabel : undefined,
+    compassLabels: is3d ? { x: 'X', y: 'Y', z: 'Z' } : undefined,
   }
 }
 

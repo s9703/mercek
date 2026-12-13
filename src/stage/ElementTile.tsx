@@ -23,6 +23,8 @@ interface ElementTileProps {
   compact: boolean
   /** Yalnızca sembol (dağılım mercekleri) */
   mini: boolean
+  /** Yakınlaştırıldığında mini kutuda atom numarası ve ad açılır */
+  expandedMini?: boolean
   selected: boolean
   /** Karşılaştırmadaki ikinci element */
   compareSelected?: boolean
@@ -45,6 +47,8 @@ interface ElementTileProps {
   tabIndex: number
   onSelect: (z: number, shiftKey?: boolean) => void
   onFocusElement: (z: number) => void
+  onHoverElement?: (z: number | null) => void
+  onDoubleClickElement?: (z: number) => void
   onKeyDown: (z: number, event: KeyboardEvent<HTMLButtonElement>) => void
 }
 
@@ -56,6 +60,7 @@ export const ElementTile = memo(
       metricProperty,
       compact,
       mini,
+      expandedMini = false,
       selected,
       compareSelected = false,
       dimmed,
@@ -70,6 +75,8 @@ export const ElementTile = memo(
       tabIndex,
       onSelect,
       onFocusElement,
+      onHoverElement,
+      onDoubleClickElement,
       onKeyDown,
     },
     ref,
@@ -106,11 +113,19 @@ export const ElementTile = memo(
               ? 'deger'
               : 'yok'
 
+    const tileClass = mini
+      ? expandedMini
+        ? `${styles.tile} ${styles.miniExpanded}`
+        : `${styles.tile} ${styles.mini}`
+      : compact
+        ? `${styles.tile} ${styles.compact}`
+        : styles.tile
+
     return (
       <button
         ref={ref}
         type="button"
-        className={mini ? `${styles.tile} ${styles.mini}` : compact ? `${styles.tile} ${styles.compact}` : styles.tile}
+        className={tileClass}
         data-z={element.z}
         data-symbol={element.symbol}
         data-kategori={element.category.code}
@@ -130,17 +145,27 @@ export const ElementTile = memo(
         title={tooltip}
         tabIndex={tabIndex}
         onClick={(event) => onSelect(element.z, event.shiftKey)}
+        onDoubleClick={(event) => {
+          event.stopPropagation()
+          onDoubleClickElement?.(element.z)
+        }}
+        onPointerEnter={() => onHoverElement?.(element.z)}
+        onPointerLeave={() => onHoverElement?.(null)}
         onFocus={() => onFocusElement(element.z)}
         onKeyDown={(event) => onKeyDown(element.z, event)}
       >
         <span className={styles.topRow}>
           <span className={styles.z}>{element.z}</span>
-          {!compact && <span className={styles.metric}>{metricText}</span>}
+          {!compact && !mini && <span className={styles.metric}>{metricText}</span>}
         </span>
         <span className={marked ? `${styles.symbol} ${styles.marked}` : styles.symbol} translate="no">
           {element.symbol}
         </span>
-        {compact ? (
+        {mini ? (
+          expandedMini ? (
+            <span className={styles.miniName}>{element.name_tr}</span>
+          ) : null
+        ) : compact ? (
           <span className={styles.compactMetric}>{metricText}</span>
         ) : (
           <span className={styles.name}>{element.name_tr}</span>

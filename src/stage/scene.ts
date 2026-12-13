@@ -1,3 +1,4 @@
+import type { Cube3DSpec } from './cube3d.ts'
 import type { Camera, WorldPoint } from './projection.ts'
 
 /**
@@ -15,6 +16,8 @@ export interface GuideShape {
   tone: 'plane' | 'slab' | 'placeholder' | 'line'
   /** Noktaların ekran izdüşümünün dışbükey örtüsü çizilir (ör. kalınlığı olan tepsinin silueti). */
   hull?: boolean
+  /** 3B ressam sırası (painter's algorithm) için derinlik grubu kimliği (ör. Kuantum kulesi blokları). */
+  depthGroup?: string
 }
 
 export interface GuideText {
@@ -24,9 +27,17 @@ export interface GuideText {
   text: string
   anchor: 'start' | 'middle' | 'end'
   tone: 'axis' | 'series' | 'blockLabel' | 'placeholderText'
+  /** 3B ressam sırası için derinlik grubu kimliği. */
+  depthGroup?: string
 }
 
 export type Guide = GuideShape | GuideText
+
+/** 3B sahnede ressam sırasıyla çizilecek düzlem grubunun merkez noktası. */
+export interface DepthGroup {
+  id: string
+  center: WorldPoint
+}
 
 /**
  * Seçili elementten bir komşuya çizgi (docs/plan/ASAMA-5.md M2). Durum çizgi biçimiyle ayrılır:
@@ -35,6 +46,13 @@ export type Guide = GuideShape | GuideText
 export interface NeighborLink {
   z: number
   state: 'plain' | 'kept' | 'added' | 'lost' | 'diagonal'
+}
+
+/** 3B sahnede yönelim pusulası eksen etiketleri */
+export interface CompassLabels {
+  x: string
+  y: string
+  z: string
 }
 
 export interface SceneSpec {
@@ -49,6 +67,23 @@ export interface SceneSpec {
   guides: readonly Guide[]
   /** 'symbol': mini kutu, yalnızca sembol (dağılım mercekleri); varsayılan 'full' */
   tileContent?: 'full' | 'symbol'
+  /**
+   * 'grid': düzlem üstündeki düzenli kutular (Kuantum kulesi — yumuşak perspektif daralması).
+   * 'volume': 3B uzayda serbest noktalar (3B Özellik uzayı, 3B Hatlar — açıdan dolayı küçülmez, derinlik ipucu taşır).
+   */
+  foreshortenMode?: 'grid' | 'volume'
+  /** 3B döndürmeden bağımsız, sağ kenarda sabit 2B "Veri yok" şeridine sabitlenen elementler */
+  pinnedIds?: ReadonlySet<number>
+  /** Sabit 2B "Veri yok" şeridi başlığı */
+  pinnedLabel?: string
+  /** Dinamik 3B eksen küpü (3B Özellik uzayı); her karede kameraya göre arka duvarlara yerleşir. */
+  cube3d?: Cube3DSpec
+  /** 3B Kimyasal hatlar gibi taban düzlemi olan sahnelerde hover/seçim düşey izi için taban Y değeri */
+  floorY?: number
+  /** 3B blok tepsilerini kameraya göre arkadan öne sıralamak için derinlik grupları */
+  depthGroups?: readonly DepthGroup[]
+  /** 3B yönelim pusulası eksen adları */
+  compassLabels?: CompassLabels
 }
 
 export type ArrowKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight'

@@ -27,7 +27,16 @@ export const FAMILY_ORDER: readonly CategoryCode[] = [
   'noble_gas',
 ]
 
-export const LINES_3D_CAMERA: Camera = { yaw: -0.34, pitch: 0.42, distance: 54 }
+export type Lines3DView = 'oblique' | 'front' | 'side' | 'top'
+
+export const LINES_3D_CAMERAS: Readonly<Record<Lines3DView, Camera>> = {
+  oblique: { yaw: -0.34, pitch: 0.42, distance: 54 },
+  front: { yaw: 0, pitch: 0.08, distance: 66 },
+  side: { yaw: -Math.PI / 2, pitch: 0.22, distance: 66 },
+  top: { yaw: 0, pitch: 1.22, distance: 58 },
+}
+
+export const LINES_3D_CAMERA: Camera = LINES_3D_CAMERAS.oblique
 
 const START_X = -15
 const STEP_X = 1.06
@@ -262,6 +271,9 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
       rotatable: true,
       guides,
       tileContent: 'symbol',
+      foreshortenMode: 'volume',
+      floorY: BASE_Y_3D,
+      compassLabels: { x: 'Sıra', y: 'İrtifa', z: 'Aile' },
     },
     estimatedIds,
     missingIds,

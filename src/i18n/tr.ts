@@ -87,6 +87,9 @@ export const tr = {
     front: 'Önden',
     oblique: 'Eğik',
     side: 'Yandan',
+    top: 'Üstten',
+    blockFocusLabel: 'Blok odağı',
+    blockAll: 'Tümü',
     blockSuffix: '-bloğu',
     lPrefix: 'ℓ = ',
     rowPrefix: 'n + ℓ = ',
@@ -94,7 +97,7 @@ export const tr = {
       'Satır n + ℓ, derinlik ℓ (s önde, f arkada), sütun alt kabuktaki sıra; konumlar ideal (Madelung) dolum sırasına göredir.',
     anomalyNote: 'gerçek dizilimi ideal dolum sırasından sapar',
     anomalyLegend: 'Altı noktalı sembol: dizilimi ideal dolum sırasından sapan element.',
-    dragHint: 'Sürüklenerek döndürülebilir.',
+    dragHint: 'Sürükleyerek döndürün, tekerlekle yakınlaştırın, Boşluk + sürükleme veya sağ tuşla kaydırın.',
   },
   classic: {
     columnsLabel: 'Sütun sayısı',
@@ -124,10 +127,23 @@ export const tr = {
     showEstimates: 'Tahminleri göster',
     strip: 'Veri yok',
     hiddenEstimate: 'tahmini (gizli)',
+    presetLabel: 'Hazır uzaylar',
+    presets: {
+      periodic: 'Periyodik temel (Yarıçap / İyonlaşma / EN)',
+      thermal: 'Isıl profil (Erime / Kaynama / Yoğunluk)',
+      bonding: 'Bağ eğilimi (Kovalent / Allen EN / İlgi)',
+      massMendeleev: 'Kütle ve Mendeleev sırası',
+    },
+    views: {
+      iso: '3B',
+      xy: 'XY',
+      xz: 'XZ',
+      yz: 'YZ',
+    },
     caption: 'Her element seçilen iki özelliğin değerine göre yerleşir; değeri olmayanlar sağdaki şeritte.',
     caption3d:
-      'Üç özellik eşzamanlı olarak X, Y ve Z eksenlerine yerleştirilir; komşuluklar üç boyutlu standartlaştırılmış uzayda hesaplanır.',
-    dragHint: '3B uzay sürüklenerek döndürülebilir.',
+      'Üç özellik dinamik 3B küpte konumlanır; eksenler bakış açısına göre dış kenarlara geçer, verisi olmayanlar sağda sabit kalır.',
+    dragHint: 'Sürükleyerek döndürün, tekerlekle yakınlaştırın, elemente çift tıklayarak odaklanın.',
   },
   /** Kimyasal hatlar (5. mercek; 2B aile hatları ve 3B özellik kabartması) */
   lines: {
@@ -138,11 +154,17 @@ export const tr = {
     resetView: 'Kamerayı sıfırla',
     filterLabel: 'Hat filtresi',
     allLines: 'Tüm hatlar',
+    views: {
+      oblique: 'Eğik',
+      front: 'Ön',
+      side: 'Yan',
+      top: 'Üst',
+    },
     caption2d: 'On kimyasal aile, atom numarası sırasıyla paralel yatay hatlar hâlinde dizilir.',
     caption3d:
       'Her element kendi aile hattı üzerinde seçili metriğe göre yükselir; verisi eksik elementler taban düzlemde ayrıştırılır.',
     noDataBaseline: 'veri yok (taban düzlem)',
-    dragHint: '3B kabartma sürüklenerek döndürülebilir.',
+    dragHint: 'Sürükleyerek döndürün, tekerlekle yakınlaştırın, Boşluk + sürükleme veya sağ tuşla kaydırın.',
   },
   /** Eş-değer köprüleri (farklı ailelerde yakın değer taşıyan elementler) */
   bridges: {
@@ -239,8 +261,23 @@ export const tr = {
     relativityMarkNote: 'görelilik vaka kartı var',
     estimatesLabel: 'Tahminler',
     estimatesNote: 'Tahmini değerler kesikli çerçeveyle açılır; varsayılan olarak gizlidir.',
+    legendFilterHint: 'Üzerine gelerek vurgulayın, tıklayarak sabitleyin.',
     metricValuePrefix: 'Gösterilen değer:',
     noData: 'veri yok',
+  },
+  viewport: {
+    regionLabel: 'Görünüm ve yakınlaştırma kontrolleri',
+    compassAria: '3B yönelim pusulası',
+    presetsLabel: 'Hazır bakış düzlemleri',
+    zoomGroupLabel: 'Yakınlaştırma',
+    zoomIn: 'Yakınlaştır',
+    zoomOut: 'Uzaklaştır',
+    resetZoom: 'Yakınlaştırmayı sıfırla (%100)',
+    focusSelected: 'Odaklan',
+    resetAll: 'Sıfırla',
+    probeZPrefix: 'Z =',
+    probeAnomalyLabel: 'Dolum',
+    probeAnomalyValue: 'İdeal sıradan sapar',
   },
   controls: {
     regionLabel: 'Sahne kontrolleri',
@@ -448,6 +485,9 @@ export const tr = {
     items: [
       { keys: '1 – 5', desc: 'Mercek değiştir (Kuantum kulesi, Özellik uzayı, Benzerlik, Klasik, Kimyasal hatlar)' },
       { keys: 'Sürükleme', desc: '3B mercekleri (Kuantum kulesi, 3B Özellik uzayı, 3B Hatlar) döndür' },
+      { keys: 'Tekerlek / + −', desc: 'İmleç odaklı yakınlaştır veya uzaklaştır; yakınlaştıkça ek detaylar açılır' },
+      { keys: 'Boşluk / Sağ tuş', desc: 'Sürükleyerek sahneyi kaydır' },
+      { keys: 'Çift tık / 0', desc: 'Elemente çift tıkla odaklan; boş alana çift tıkla veya 0 ile görünümü sıfırla' },
       { keys: 'Shift + tık', desc: 'Seçili elementi başka bir elementle doğrudan karşılaştır' },
       { keys: '/ veya harf', desc: 'Element aramasını aç' },
       { keys: 'Ok tuşları', desc: 'Odağı ekranda o yöndeki en yakın elemente taşı' },

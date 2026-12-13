@@ -194,14 +194,16 @@ export function madelungAnomalies(elements: readonly ElementRecord[] = ELEMENTS)
 
 // ---------------------------------------------------------------- sahne
 
-export type TowerView = 'front' | 'oblique' | 'side'
+export type TowerView = 'front' | 'oblique' | 'side' | 'top'
 
 /** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
 export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   front: { yaw: 0, pitch: 0, distance: 48 },
-  oblique: { yaw: -0.35, pitch: 0.5, distance: 36 },
+  oblique: { yaw: -0.35, pitch: 0.48, distance: 38 },
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
-  side: { yaw: 0.72, pitch: 0.2, distance: 80 },
+  side: { yaw: 0.72, pitch: 0.2, distance: 78 },
+  // Üstten eğik kat planı: dört ℓ bloğu (s, p, d, f) paralel basamaklar hâlinde ayrılır.
+  top: { yaw: 0, pitch: 1.18, distance: 44 },
 }
 
 export interface TowerLabels {
@@ -226,9 +228,19 @@ export function getTowerScene(
     ? (cachedCompactPositions ??= getTowerPositions(true))
     : (cachedWidePositions ??= getTowerPositions(false))
   const guides: Guide[] = []
+  const depthGroups: Array<{ id: string; center: WorldPoint }> = []
   for (const ext of getTowerBlockExtents(positions)) {
     const top = ext.yMin
     const bottom = ext.yMax
+    const groupId = `block-${ext.block}`
+    depthGroups.push({
+      id: groupId,
+      center: {
+        x: (ext.xMin + ext.xMax) / 2,
+        y: (top + bottom) / 2,
+        depth: ext.depth + TOWER_SLAB_THICKNESS / 2,
+      },
+    })
     // Tepsinin kalınlığı: düzlemin arkasındaki ikinci yüz; ikisinin örtüsü kutu gibi görünür.
     const back = ext.depth + TOWER_SLAB_THICKNESS
     guides.push({
@@ -236,6 +248,7 @@ export function getTowerScene(
       key: `slab-${ext.block}`,
       tone: 'slab',
       hull: true,
+      depthGroup: groupId,
       points: [
         { x: ext.xMin, y: top, depth: ext.depth },
         { x: ext.xMax, y: top, depth: ext.depth },
@@ -251,6 +264,7 @@ export function getTowerScene(
       kind: 'shape',
       key: `plane-${ext.block}`,
       tone: 'plane',
+      depthGroup: groupId,
       points: [
         { x: ext.xMin, y: top, depth: ext.depth },
         { x: ext.xMax, y: top, depth: ext.depth },
@@ -261,8 +275,9 @@ export function getTowerScene(
     guides.push({
       kind: 'text',
       key: `block-${ext.block}`,
+      depthGroup: groupId,
       // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
-      at: { x: ext.xMin, y: top - 1.1, depth: ext.depth },
+      at: { x: ext.xMin, y: top - 1.05, depth: ext.depth },
       text: `${trUpper(ext.block)}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
       anchor: 'start',
       tone: 'blockLabel',
@@ -301,5 +316,15 @@ export function getTowerScene(
       })
     }
   }
-  return { id: compact ? 'tower-compact' : 'tower', positions, camera, cellAspect: 1, rotatable: true, guides }
+  return {
+    id: compact ? 'tower-compact' : 'tower',
+    positions,
+    camera,
+    cellAspect: 1,
+    rotatable: true,
+    guides,
+    foreshortenMode: 'grid',
+    depthGroups,
+    compassLabels: { x: 'k', y: 'n+ℓ', z: 'ℓ' },
+  }
 }

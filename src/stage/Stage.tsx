@@ -1,7 +1,10 @@
 import {
+  forwardRef,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
@@ -13,10 +16,37 @@ import { tr } from '../i18n/tr.ts'
 import type { ColorMode } from '../lib/palette.ts'
 import type { Phase } from '../lib/phase.ts'
 import { SPRING_DONE, criticalSpringProgress, lerp } from '../lib/spring.ts'
+import { computeDropLines, computeDynamicCube, type CubeDropLines, type DynamicCubeFrame } from './cube3d.ts'
 import { ElementTile } from './ElementTile.tsx'
-import { fitToViewport, projectPoint, projectedBounds, type Camera, type WorldPoint } from './projection.ts'
+import {
+  DEFAULT_VIEWPORT,
+  clampZoom,
+  computeSphericalFit,
+  fitToViewport,
+  interpolateCamera,
+  normalizeAngle,
+  projectPoint,
+  projectedBounds,
+  zoomAroundPoint,
+  type Camera,
+  type ViewportTransform,
+  type WorldPoint,
+} from './projection.ts'
 import { isArrowKey, screenNeighbor, type Guide, type NeighborLink, type SceneSpec } from './scene.ts'
 import styles from './Stage.module.css'
+
+export interface StageViewportInfo {
+  zoomPct: number
+  /** Yakınlaştırma, kaydırma veya döndürme başlangıçtan farklı mı */
+  transformed: boolean
+}
+
+export interface StageHandle {
+  zoomBy: (factor: number) => void
+  resetViewport: () => void
+  focusElement: (z: number) => void
+  focusElements: (zs: readonly number[]) => void
+}
 
 interface StageProps {
   elements: readonly ElementRecord[]
@@ -52,60 +82,62 @@ interface StageProps {
   comparePair?: readonly [number, number] | null
   onSelect: (z: number, shiftKey?: boolean) => void
   onFocusZ: (z: number) => void
+  /** Fare bir elementin üzerine gelince veya ayrılınca (canlı okuma probu için) */
+  onHoverZ?: (z: number | null) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
   onUserRotate?: (camera: Camera) => void
+  /** Her karede canlı kamera açısı (3B yönelim pusulası için — React yeniden çizimi yapmaz) */
+  onCameraFrame?: (camera: Camera) => void
+  /** Yakınlaştırma / kaydırma yüzdesi değişince */
+  onViewportInfo?: (info: StageViewportInfo) => void
+  /** Boş sahneye çift tıklandığında tam görünüm sıfırlama */
+  onDoubleReset?: () => void
 }
 
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
 const TILE_FRACTION = 0.9
+const VOLUME_TILE_FRACTION = 0.92
+/** Kuantum kulesinde yan bakışta kutuların inebileceği en küçük oran (detay kaybını azaltır). */
+const MIN_FORESHORTEN = 0.68
 
-/** Yan bakışta kutuların inebileceği en küçük oran (daha küçüğü okunmaz). */
-const MIN_FORESHORTEN = 0.5
-
-/**
- * Kutular izleyiciye dönük olduğundan, kamera döndükçe komşu kutular arasındaki ekran
- * aralığı |cos(açı)| oranında daralır; kutu da aynı oranda küçültülür ki semboller
- * birbirini kapatmasın (DESIGN.md §6.4). Mutlak değer şarttır: 90°'yi geçen açıda
- * kosinüs negatif olur ve kutu (yazısıyla birlikte) aynalanırdı.
- */
 function foreshorten(angle: number): number {
-  return Math.max(MIN_FORESHORTEN, Math.abs(Math.cos(angle)) / 0.97)
+  const c = Math.abs(Math.cos(angle))
+  return Math.max(MIN_FORESHORTEN, MIN_FORESHORTEN + (1 - MIN_FORESHORTEN) * Math.min(1, c / 0.92))
 }
 
-function tileFraction(cam: Camera): number {
+function tileFraction(cam: Camera, mode: SceneSpec['foreshortenMode']): number {
+  if (mode === 'volume') return VOLUME_TILE_FRACTION
   return TILE_FRACTION * Math.min(1, foreshorten(cam.yaw), foreshorten(cam.pitch))
 }
 
 /** Sürükleme duyarlılığı (radyan/piksel) ve bırakınca süzülmenin sönümü (ms). */
-const DRAG_YAW_PER_PX = 0.006
-const DRAG_PITCH_PER_PX = 0.004
-const PITCH_MIN = -0.3
-const PITCH_MAX = 1.3
-const INERTIA_DECAY_MS = 220
-const INERTIA_MIN_SPEED = 0.00004 // radyan/ms
-/** Süzülme hızının üst sınırı (radyan/ms): hızlı bir savurma kuleyi en çok ≈ 0,9 rad döndürür. */
-const INERTIA_MAX_SPEED = 0.004
+const DRAG_YAW_PER_PX = 0.0062
+const DRAG_PITCH_PER_PX = 0.0048
+const PITCH_MIN = -1.25
+const PITCH_MAX = 1.35
+const INERTIA_DECAY_MS = 210
+const INERTIA_MIN_SPEED = 0.00004
+const INERTIA_MAX_SPEED = 0.0042
 
 function clampPitch(pitch: number): number {
   return Math.min(PITCH_MAX, Math.max(PITCH_MIN, pitch))
 }
 
-/**
- * Bırakınca sahne hâlâ ekrana rahatça sığıyorsa yeniden sığdırılmaz; zıplama hissi olmasın.
- * Taşma varsa ya da sahne belirgin biçimde küçük kaldıysa yeniden sığdırılır.
- */
-function needsRefit(current: Fit, target: Fit, avail: { w: number; h: number }): boolean {
-  const ratio = target.unit / current.unit
-  if (ratio < 0.97 || ratio > 1.4) return true
-  const shiftX = Math.abs(target.offsetX - current.offsetX) * current.unit
-  const shiftY = Math.abs(target.offsetY - current.offsetY) * current.unit
-  return shiftX > avail.w * 0.12 || shiftY > avail.h * 0.12
-}
-/** Bu genişliğin altında kutu sıkışık düzene geçer. */
-const COMPACT_BELOW = 48
+/** Histerezisli eşikler: yakınlaştırırken veya döndürürken titreme olmasın. */
+const COMPACT_ENTER = 45
+const COMPACT_EXIT = 49
+const MINI_EXPAND_ENTER = 1.95
+const MINI_EXPAND_EXIT = 1.78
+
 const MAX_STAGGER_MS = 120
-/** Kenar boşlukları: üstte arama ve eksen, altta köşe kontrolü, sağda satır etiketleri */
-const PAD = { top: 68, right: 72, bottom: 72, left: 44 }
+/** Kenar boşlukları: üstte arama/başlık, sağda 3B pusula/yakınlaştırma, altta kontroller */
+const PAD = { top: 68, right: 72, right3d: 124, bottom: 72, left: 44 }
+const PINNED_TILE_W = 30
+const PINNED_TILE_H = 22
+const PINNED_GAP = 4
+const PINNED_RAIL_PAD = 18
+
+const SVG_NS = 'http://www.w3.org/2000/svg'
 
 interface Fit {
   unit: number
@@ -118,12 +150,18 @@ interface AnimState {
   from: Map<number, WorldPoint>
   to: Map<number, WorldPoint>
   delay: Map<number, number>
+  /** Ekran sabitli "Veri yok" rayına yumuşak geçiş için önceki ekran konumları */
+  pinnedFromScreen: Map<number, { x: number; y: number }>
+  pinnedProgress: number
   cam: Camera
   camFrom: Camera
   camTo: Camera
   fit: Fit
   fitFrom: Fit
   fitTo: Fit
+  vp: ViewportTransform
+  vpFrom: ViewportTransform
+  vpTo: ViewportTransform
   guideAlpha: number
   start: number
   raf: number | null
@@ -131,38 +169,77 @@ interface AnimState {
   aspect: number
   tilePx: number
   screen: Map<number, { x: number; y: number }>
-}
-
-function lerpCamera(a: Camera, b: Camera, t: number): Camera {
-  return { yaw: lerp(a.yaw, b.yaw, t), pitch: lerp(a.pitch, b.pitch, t), distance: lerp(a.distance, b.distance, t) }
+  lastDepthOrder: string
 }
 
 function lerpFit(a: Fit, b: Fit, t: number): Fit {
   return { unit: lerp(a.unit, b.unit, t), offsetX: lerp(a.offsetX, b.offsetX, t), offsetY: lerp(a.offsetY, b.offsetY, t) }
 }
 
-function availableSize(size: { w: number; h: number; bottom: number; right: number }) {
-  return { w: Math.max(size.w - PAD.left - PAD.right - size.right, 240), h: Math.max(size.h - PAD.top - size.bottom, 200) }
+function lerpVp(a: ViewportTransform, b: ViewportTransform, t: number): ViewportTransform {
+  return { zoom: lerp(a.zoom, b.zoom, t), panX: lerp(a.panX, b.panX, t), panY: lerp(a.panY, b.panY, t) }
 }
 
-/** Sığdırmaya kılavuzlar da (eksen yazıları, şerit etiketi, blok düzlemleri) katılır; paneller altında kalmasın. */
+function computePinnedRailWidth(scene: SceneSpec, availH: number): number {
+  const count = scene.pinnedIds?.size ?? 0
+  if (count === 0) return 0
+  const usableH = Math.max(120, availH - 28)
+  const perCol = Math.max(4, Math.floor(usableH / (PINNED_TILE_H + PINNED_GAP)))
+  const cols = Math.min(3, Math.ceil(count / perCol))
+  return cols * (PINNED_TILE_W + PINNED_GAP) + PINNED_RAIL_PAD
+}
+
+function availableSize(size: { w: number; h: number; bottom: number; right: number }, scene: SceneSpec) {
+  const baseRight = scene.rotatable ? PAD.right3d : PAD.right
+  const totalW = Math.max(size.w - PAD.left - baseRight - size.right, 260)
+  const h = Math.max(size.h - PAD.top - size.bottom, 220)
+  const railW = computePinnedRailWidth(scene, h)
+  const plotW = Math.max(totalW - railW, 200)
+  return { w: plotW, h, totalW, railW, baseRight }
+}
+
 function guidePoints(guides: readonly Guide[]): WorldPoint[] {
   return guides.flatMap((g) => (g.kind === 'text' ? [g.at] : g.points))
 }
 
-function computeFit(
-  targets: ReadonlyMap<number, WorldPoint>,
-  cam: Camera,
-  aspect: number,
-  size: { w: number; h: number; bottom: number; right: number },
-  guides: readonly Guide[] = [],
-): Fit {
-  const avail = availableSize(size)
-  const points = [...targets.values(), ...guidePoints(guides)]
-  return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * aspect), avail.w, avail.h)
+function cubeCornerPoints(scene: SceneSpec): WorldPoint[] {
+  const c = scene.cube3d
+  if (!c) return []
+  const pad = 1.65
+  return [
+    { x: c.xMin - pad, y: c.yMin - pad, depth: c.zBack + pad },
+    { x: c.xMax + pad, y: c.yMin - pad, depth: c.zBack + pad },
+    { x: c.xMin - pad, y: c.yMax + pad, depth: c.zBack + pad },
+    { x: c.xMax + pad, y: c.yMax + pad, depth: c.zBack + pad },
+    { x: c.xMin - pad, y: c.yMin - pad, depth: c.zFront - pad },
+    { x: c.xMax + pad, y: c.yMin - pad, depth: c.zFront - pad },
+    { x: c.xMin - pad, y: c.yMax + pad, depth: c.zFront - pad },
+    { x: c.xMax + pad, y: c.yMax + pad, depth: c.zFront - pad },
+  ]
 }
 
-/** Ekran noktalarının dışbükey örtüsü (monoton zincir); birkaç noktalık tepsi siluetleri için. */
+function computeFit(
+  scene: SceneSpec,
+  cam: Camera,
+  size: { w: number; h: number; bottom: number; right: number },
+): Fit {
+  const avail = availableSize(size, scene)
+  const pinned = scene.pinnedIds
+  const activePositions: WorldPoint[] = []
+  for (const [z, p] of scene.positions) {
+    if (!pinned?.has(z)) activePositions.push(p)
+  }
+  const points = [...activePositions, ...guidePoints(scene.guides), ...cubeCornerPoints(scene)]
+
+  // 3B döndürülebilir sahnelerde dönüşten bağımsız kararlı sığdırma:
+  // Döndürme sonrası ani zıplamayı tamamen ortadan kaldırır.
+  if (scene.rotatable) {
+    return computeSphericalFit(points, cam, avail.w, avail.h, 0.5, 0.5 * scene.cellAspect)
+  }
+  return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * scene.cellAspect), avail.w, avail.h)
+}
+
+/** Ekran noktalarının dışbükey örtüsü (monoton zincir); kalınlıklı tepsi siluetleri için. */
 function convexHull<T extends { x: number; y: number }>(points: readonly T[]): T[] {
   const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y)
   if (sorted.length < 3) return sorted
@@ -185,77 +262,264 @@ function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+/** SVG öğesini anahtarlı havuzdan alır veya bir kez oluşturur (60 fps sırasında DOM tahsisi sıfır). */
+function acquireSvg<K extends keyof SVGElementTagNameMap>(
+  pool: Map<string, SVGElement>,
+  parent: SVGGElement,
+  key: string,
+  tag: K,
+  className: string | undefined,
+): SVGElementTagNameMap[K] {
+  let node = pool.get(key)
+  if (!node || node.localName !== tag) {
+    if (node) node.remove()
+    node = document.createElementNS(SVG_NS, tag)
+    if (className) node.setAttribute('class', className)
+    parent.appendChild(node)
+    pool.set(key, node)
+  }
+  return node as SVGElementTagNameMap[K]
+}
+
+function updateDynamicCubeSvg(
+  group: SVGGElement,
+  pool: Map<string, SVGElement>,
+  frame: DynamicCubeFrame,
+  toScreen: (p: WorldPoint) => { x: number; y: number },
+  drop: CubeDropLines | null,
+) {
+  const used = new Set<string>()
+
+  // 1) Üç arka duvar
+  for (const wall of frame.walls) {
+    const key = `w-${wall.id}`
+    used.add(key)
+    const poly = acquireSvg(pool, group, key, 'polygon', wall.id === 'y' ? styles.cubeWallFloor : styles.cubeWall)
+    const pts = wall.corners.map(toScreen)
+    poly.setAttribute('points', pts.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '))
+  }
+
+  // 2) Arka duvar kılavuz ızgaraları
+  for (const wall of frame.walls) {
+    wall.gridLines.forEach(([a, b], i) => {
+      const key = `g-${wall.id}-${i}`
+      used.add(key)
+      const line = acquireSvg(pool, group, key, 'line', styles.cubeGridLine)
+      const sa = toScreen(a)
+      const sb = toScreen(b)
+      line.setAttribute('x1', sa.x.toFixed(1))
+      line.setAttribute('y1', sa.y.toFixed(1))
+      line.setAttribute('x2', sb.x.toFixed(1))
+      line.setAttribute('y2', sb.y.toFixed(1))
+    })
+  }
+
+  // 3) Dış tel kafes kenarları
+  frame.frameEdges.forEach(([a, b], i) => {
+    const key = `e-${i}`
+    used.add(key)
+    const line = acquireSvg(pool, group, key, 'line', styles.cubeEdge)
+    const sa = toScreen(a)
+    const sb = toScreen(b)
+    line.setAttribute('x1', sa.x.toFixed(1))
+    line.setAttribute('y1', sa.y.toFixed(1))
+    line.setAttribute('x2', sb.x.toFixed(1))
+    line.setAttribute('y2', sb.y.toFixed(1))
+  })
+
+  // 4) Dinamik X, Y, Z eksenleri, tikleri ve başlıkları
+  for (const axis of frame.axes) {
+    const lKey = `al-${axis.id}`
+    used.add(lKey)
+    const axisLine = acquireSvg(pool, group, lKey, 'line', styles.cubeAxisLine)
+    const s0 = toScreen(axis.line[0])
+    const s1 = toScreen(axis.line[1])
+    axisLine.setAttribute('x1', s0.x.toFixed(1))
+    axisLine.setAttribute('y1', s0.y.toFixed(1))
+    axisLine.setAttribute('x2', s1.x.toFixed(1))
+    axisLine.setAttribute('y2', s1.y.toFixed(1))
+
+    axis.ticks.forEach((tk, i) => {
+      const mKey = `am-${axis.id}-${i}`
+      used.add(mKey)
+      const mark = acquireSvg(pool, group, mKey, 'line', styles.cubeTickMark)
+      const m0 = toScreen(tk.mark[0])
+      const m1 = toScreen(tk.mark[1])
+      mark.setAttribute('x1', m0.x.toFixed(1))
+      mark.setAttribute('y1', m0.y.toFixed(1))
+      mark.setAttribute('x2', m1.x.toFixed(1))
+      mark.setAttribute('y2', m1.y.toFixed(1))
+
+      const tKey = `at-${axis.id}-${i}`
+      used.add(tKey)
+      const txt = acquireSvg(pool, group, tKey, 'text', styles.axisLabel)
+      const sp = toScreen(tk.labelAt)
+      txt.setAttribute('x', sp.x.toFixed(1))
+      txt.setAttribute('y', sp.y.toFixed(1))
+      txt.setAttribute('text-anchor', tk.anchor)
+      txt.setAttribute('dominant-baseline', 'central')
+      if (txt.textContent !== tk.label) txt.textContent = tk.label
+    })
+
+    const titleKey = `ah-${axis.id}`
+    used.add(titleKey)
+    const title = acquireSvg(pool, group, titleKey, 'text', styles.seriesLabel)
+    const st = toScreen(axis.titleAt)
+    title.setAttribute('x', st.x.toFixed(1))
+    title.setAttribute('y', st.y.toFixed(1))
+    title.setAttribute('text-anchor', axis.titleAnchor)
+    title.setAttribute('dominant-baseline', 'central')
+    if (title.textContent !== axis.title) title.textContent = axis.title
+  }
+
+  // 5) Canlı 3-duvar koordinat izi (üzerine gelinen veya seçili element)
+  if (drop) {
+    const segments: ReadonlyArray<[string, readonly [WorldPoint, WorldPoint]]> = [
+      ['df', drop.toFloor],
+      ['dx', drop.toWallX],
+      ['dz', drop.toWallZ],
+    ]
+    for (const [key, [a, b]] of segments) {
+      used.add(key)
+      const line = acquireSvg(pool, group, key, 'line', styles.dropLine)
+      const sa = toScreen(a)
+      const sb = toScreen(b)
+      line.setAttribute('x1', sa.x.toFixed(1))
+      line.setAttribute('y1', sa.y.toFixed(1))
+      line.setAttribute('x2', sb.x.toFixed(1))
+      line.setAttribute('y2', sb.y.toFixed(1))
+    }
+    const feet: ReadonlyArray<[string, WorldPoint]> = [
+      ['ff', drop.footFloor],
+      ['fx', drop.footWallX],
+      ['fz', drop.footWallZ],
+    ]
+    for (const [key, pt] of feet) {
+      used.add(key)
+      const dot = acquireSvg(pool, group, key, 'circle', styles.dropFoot)
+      const sp = toScreen(pt)
+      dot.setAttribute('cx', sp.x.toFixed(1))
+      dot.setAttribute('cy', sp.y.toFixed(1))
+      dot.setAttribute('r', '2.6')
+    }
+  }
+
+  // Artık kullanılmayan havuz öğelerini temizle
+  for (const [key, node] of pool) {
+    if (!used.has(key)) {
+      node.remove()
+      pool.delete(key)
+    }
+  }
+}
+
 /**
- * Mercekten bağımsız 3B sahne (AGENTS.md §3.3, docs/plan/ASAMA-3.md M1–M2).
+ * Mercekten bağımsız 3B sahne (AGENTS.md §3.3).
  * 118 HTML kutusu her zaman DOM'da kalır ve izleyiciye dönüktür; konum, perspektif
- * ölçeği ve derinlik sırası her karede doğrudan DOM'a yazılır. Kılavuzlar altındaki
- * tek SVG katmanında aynı izdüşümle çizilir.
+ * ölçeği, yakınlaştırma, kaydırma ve derinlik sırası her karede doğrudan DOM'a yazılır.
  */
-export function Stage({
-  elements,
-  scene,
-  metricProperty,
-  selectedZ,
-  compareZ = null,
-  focusedZ,
-  matchedIds,
-  markedIds,
-  colorMode,
-  fills,
-  phases,
-  bottomInset,
-  rightInset,
-  onBackgroundClick,
-  undiscoveredIds,
-  tileNotes,
-  dashedIds,
-  relativityIds,
-  neighborLinks,
-  bridgeLinks = null,
-  comparePair = null,
-  onSelect,
-  onFocusZ,
-  onUserRotate,
-}: StageProps) {
+export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
+  {
+    elements,
+    scene,
+    metricProperty,
+    selectedZ,
+    compareZ = null,
+    focusedZ,
+    matchedIds,
+    markedIds,
+    colorMode,
+    fills,
+    phases,
+    bottomInset,
+    rightInset,
+    onBackgroundClick,
+    undiscoveredIds,
+    tileNotes,
+    dashedIds,
+    relativityIds,
+    neighborLinks,
+    bridgeLinks = null,
+    comparePair = null,
+    onSelect,
+    onFocusZ,
+    onHoverZ,
+    onUserRotate,
+    onCameraFrame,
+    onViewportInfo,
+    onDoubleReset,
+  },
+  ref,
+) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const layerRef = useRef<HTMLDivElement | null>(null)
   const tileRefs = useRef(new Map<number, HTMLButtonElement | null>())
   const guideRefs = useRef(new Map<string, SVGElement | null>())
+  const depthGroupRefs = useRef(new Map<string, SVGGElement | null>())
+  const depthContainerRef = useRef<SVGGElement | null>(null)
   const guideGroupRef = useRef<SVGGElement | null>(null)
+  const cubeGroupRef = useRef<SVGGElement | null>(null)
+  const cubePoolRef = useRef(new Map<string, SVGElement>())
+  const floorDropLineRef = useRef<SVGLineElement | null>(null)
+  const floorDropDotRef = useRef<SVGCircleElement | null>(null)
+  const pinnedDividerRef = useRef<SVGLineElement | null>(null)
+  const pinnedTitleRef = useRef<SVGTextElement | null>(null)
+
   const sceneRef = useRef<SceneSpec>(scene)
   const selectedRef = useRef<number | null>(selectedZ)
   const compareZRef = useRef<number | null>(compareZ)
+  const hoveredRef = useRef<number | null>(null)
+  const matchedIdsRef = useRef<ReadonlySet<number> | null>(matchedIds)
+  const undiscoveredRef = useRef<ReadonlySet<number> | null>(undiscoveredIds)
   const linkRefs = useRef(new Map<number, SVGLineElement | null>())
   const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
   const bridgeRefs = useRef(new Map<number, SVGPathElement | null>())
   const bridgesRef = useRef<readonly number[] | null>(bridgeLinks)
   const compareLineRef = useRef<SVGLineElement | null>(null)
   const comparePairRef = useRef<readonly [number, number] | null>(comparePair)
+  const onCameraFrameRef = useRef(onCameraFrame)
+  const onViewportInfoRef = useRef(onViewportInfo)
+  const lastVpInfoRef = useRef<StageViewportInfo>({ zoomPct: 100, transformed: false })
+
+  useLayoutEffect(() => {
+    onCameraFrameRef.current = onCameraFrame
+    onViewportInfoRef.current = onViewportInfo
+  }, [onCameraFrame, onViewportInfo])
+
+  // Çoklu işaretçi (dokunmatik sıkıştırma) ve sürükleme / kaydırma durumu
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<{ dist: number; midX: number; midY: number; vp: ViewportTransform } | null>(null)
+  const spaceDownRef = useRef(false)
+  const [spacePanning, setSpacePanning] = useState(false)
+
   const dragRef = useRef<{
+    mode: 'orbit' | 'pan'
     x: number
     y: number
     yaw: number
     pitch: number
+    panX: number
+    panY: number
     moved: boolean
     id: number
-    /** Son hareketlerden süzülen açısal hız (radyan/ms) */
     vYaw: number
     vPitch: number
     lastT: number
     lastX: number
     lastY: number
   } | null>(null)
+
   const inertiaRef = useRef<number | null>(null)
-  /** Son işaretçi bırakışı bir sürüklemeydi: ardından gelen tıklama "boş yere tıklama" sayılmaz. */
   const justDraggedRef = useRef(false)
   const [compact, setCompact] = useState(false)
-  // Tek ve sabit ref fonksiyonu: memo'lu kutular gereksiz yere yeniden çizilmesin.
-  // 118 kutu hiç kaldırılmaz (AGENTS.md §2.3); z, kutunun data-z özniteliğinden okunur.
+  const compactRef = useRef(false)
+  const [expandedMini, setExpandedMini] = useState(false)
+  const expandedMiniRef = useRef(false)
+
   const tileRef = useCallback((node: HTMLButtonElement | null) => {
     if (node) tileRefs.current.set(Number(node.dataset.z), node)
   }, [])
 
-  /** Sahne hareket ederken kutu gölgeleri kapanır (ElementTile.module.css, DESIGN.md §6.1). */
   const setMoving = useCallback((on: boolean) => {
     containerRef.current?.toggleAttribute('data-hareket', on)
   }, [])
@@ -268,12 +532,17 @@ export function Stage({
       from: new Map(scene.positions),
       to: new Map(scene.positions),
       delay: new Map(),
+      pinnedFromScreen: new Map(),
+      pinnedProgress: 1,
       cam: scene.camera,
       camFrom: scene.camera,
       camTo: scene.camera,
       fit,
       fitFrom: fit,
       fitTo: fit,
+      vp: { ...DEFAULT_VIEWPORT },
+      vpFrom: { ...DEFAULT_VIEWPORT },
+      vpTo: { ...DEFAULT_VIEWPORT },
       guideAlpha: 1,
       start: 0,
       raf: null,
@@ -281,54 +550,161 @@ export function Stage({
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
+      lastDepthOrder: '',
     }
   }
 
-  /** Kutu boyutunu hedef sığdırmaya göre bir kez yazar (her karede yerleşim hesabı olmasın). */
+  const syncDetailThresholds = useCallback((effectiveTilePx: number, zoom: number) => {
+    const nextCompact = compactRef.current ? effectiveTilePx < COMPACT_EXIT : effectiveTilePx < COMPACT_ENTER
+    if (nextCompact !== compactRef.current) {
+      compactRef.current = nextCompact
+      setCompact(nextCompact)
+    }
+    const nextExpanded = expandedMiniRef.current ? zoom >= MINI_EXPAND_EXIT : zoom >= MINI_EXPAND_ENTER
+    if (nextExpanded !== expandedMiniRef.current) {
+      expandedMiniRef.current = nextExpanded
+      setExpandedMini(nextExpanded)
+    }
+  }, [])
+
+  const emitViewportInfo = useCallback((vp: ViewportTransform) => {
+    const zoomPct = Math.round(vp.zoom * 100)
+    const transformed = Math.abs(vp.zoom - 1) > 0.015 || Math.hypot(vp.panX, vp.panY) > 2
+    const prev = lastVpInfoRef.current
+    if (prev.zoomPct !== zoomPct || prev.transformed !== transformed) {
+      lastVpInfoRef.current = { zoomPct, transformed }
+      onViewportInfoRef.current?.({ zoomPct, transformed })
+    }
+  }, [])
+
   const applyTileSize = useCallback(() => {
     const s = anim.current
     const layer = layerRef.current
     if (!s || !layer) return
-    const tilePx = Math.max(20, Math.round(s.fitTo.unit * tileFraction(s.camTo)))
+    const mode = sceneRef.current.foreshortenMode
+    const tilePx = Math.max(22, Math.round(s.fitTo.unit * tileFraction(s.camTo, mode)))
     layer.style.setProperty('--kutu-genislik', `${tilePx}px`)
     layer.style.setProperty('--kutu-yukseklik', `${Math.round(tilePx * s.aspect)}px`)
     s.tilePx = tilePx
-    setCompact(tilePx < COMPACT_BELOW)
-  }, [])
+    syncDetailThresholds(tilePx * s.vp.zoom, s.vp.zoom)
+  }, [syncDetailThresholds])
 
   const renderFrame = useCallback(() => {
     const s = anim.current
     if (!s || s.tilePx === 0) return
-    const avail = availableSize(s.size)
+    const activeScene = sceneRef.current
+    const avail = availableSize(s.size, activeScene)
     const cx = PAD.left + avail.w / 2
     const cy = PAD.top + avail.h / 2
+    const unitZoom = s.fit.unit * s.vp.zoom
+
     const toScreen = (p: WorldPoint) => {
       const q = projectPoint(p, s.cam)
       return {
-        x: cx + (q.x + s.fit.offsetX) * s.fit.unit,
-        y: cy + (q.y + s.fit.offsetY) * s.fit.unit,
+        x: cx + (q.x + s.fit.offsetX) * unitZoom + s.vp.panX,
+        y: cy + (q.y + s.fit.offsetY) * unitZoom + s.vp.panY,
         scale: q.scale,
         depth: q.viewDepth,
       }
     }
-    const fitScale = (s.fit.unit * tileFraction(s.cam)) / s.tilePx
+
+    const fitScale = (s.fit.unit * tileFraction(s.cam, activeScene.foreshortenMode) * s.vp.zoom) / s.tilePx
     const halfW = s.tilePx / 2
     const halfH = (s.tilePx * s.aspect) / 2
+    const pinnedIds = activeScene.pinnedIds
+
+    // 1) Sabit 2B "Veri yok" kenar rayı koordinatları (3B Özellik uzayı)
+    const pinnedScreen = new Map<number, { x: number; y: number }>()
+    if (pinnedIds && pinnedIds.size > 0) {
+      const sortedPinned = [...pinnedIds].sort((a, b) => a - b)
+      const railLeft = PAD.left + avail.w + 16
+      const usableH = Math.max(120, avail.h - 28)
+      const perCol = Math.max(4, Math.floor(usableH / (PINNED_TILE_H + PINNED_GAP)))
+      const railTop = PAD.top + 22
+      sortedPinned.forEach((z, idx) => {
+        const col = Math.floor(idx / perCol)
+        const row = idx % perCol
+        pinnedScreen.set(z, {
+          x: railLeft + col * (PINNED_TILE_W + PINNED_GAP) + PINNED_TILE_W / 2,
+          y: railTop + row * (PINNED_TILE_H + PINNED_GAP) + PINNED_TILE_H / 2,
+        })
+      })
+
+      if (pinnedDividerRef.current) {
+        const divX = railLeft - 10
+        pinnedDividerRef.current.setAttribute('x1', divX.toFixed(1))
+        pinnedDividerRef.current.setAttribute('y1', (PAD.top + 4).toFixed(1))
+        pinnedDividerRef.current.setAttribute('x2', divX.toFixed(1))
+        pinnedDividerRef.current.setAttribute('y2', (PAD.top + avail.h - 4).toFixed(1))
+      }
+      if (pinnedTitleRef.current) {
+        pinnedTitleRef.current.setAttribute('x', (railLeft - 2).toFixed(1))
+        pinnedTitleRef.current.setAttribute('y', (PAD.top + 10).toFixed(1))
+      }
+    }
+
+    // 2) Hacimsel 3B sahnelerde derinlik aralığını hesapla (hafif derinlik ipucu için)
+    const useDepthCue = activeScene.rotatable && activeScene.foreshortenMode === 'volume'
+    const projectedMap = new Map<number, { x: number; y: number; scale: number; depth: number; pinned: boolean }>()
+    let minDepth = Infinity
+    let maxDepth = -Infinity
 
     for (const [z, p] of s.cur) {
+      if (pinnedIds?.has(z)) {
+        const target = pinnedScreen.get(z)
+        if (!target) continue
+        const from = s.pinnedFromScreen.get(z) ?? target
+        const t = s.pinnedProgress
+        projectedMap.set(z, {
+          x: lerp(from.x, target.x, t),
+          y: lerp(from.y, target.y, t),
+          scale: PINNED_TILE_W / s.tilePx,
+          depth: 0,
+          pinned: true,
+        })
+      } else {
+        const q = toScreen(p)
+        projectedMap.set(z, { x: q.x, y: q.y, scale: q.scale * fitScale, depth: q.depth, pinned: false })
+        if (q.depth < minDepth) minDepth = q.depth
+        if (q.depth > maxDepth) maxDepth = q.depth
+      }
+    }
+
+    const depthSpan = Math.max(maxDepth - minDepth, 0.001)
+    const highlightSet = new Set<number>()
+    if (hoveredRef.current !== null) highlightSet.add(hoveredRef.current)
+    if (selectedRef.current !== null) highlightSet.add(selectedRef.current)
+    if (compareZRef.current !== null) highlightSet.add(compareZRef.current)
+    for (const l of linksRef.current ?? []) highlightSet.add(l.z)
+    for (const b of bridgesRef.current ?? []) highlightSet.add(b)
+
+    const matched = matchedIdsRef.current
+    const undiscovered = undiscoveredRef.current
+
+    for (const [z, q] of projectedMap) {
       const el = tileRefs.current.get(z)
       if (!el) continue
-      const q = toScreen(p)
-      el.style.transform = `translate3d(${(q.x - halfW).toFixed(2)}px, ${(q.y - halfH).toFixed(2)}px, 0) scale(${(q.scale * fitScale).toFixed(4)})`
-      // z-index doğrudan yazılır: CSS değişkeni iç öğelere miras kaldığı için her karede
-      // bütün kutu içeriğinin stilini yeniden hesaplatıyordu (2026-12-04 ölçümü).
-      const front = el === document.activeElement || z === selectedRef.current || z === compareZRef.current ? 20000 : 0
-      const order = String(10000 - Math.round(q.depth * 20) + front)
+      el.style.transform = `translate3d(${(q.x - halfW).toFixed(2)}px, ${(q.y - halfH).toFixed(2)}px, 0) scale(${q.scale.toFixed(4)})`
+      const isFocused = el === document.activeElement
+      const front =
+        isFocused || z === hoveredRef.current || z === selectedRef.current || z === compareZRef.current ? 20000 : 0
+      const order = q.pinned ? String(15000 + front) : String(10000 - Math.round(q.depth * 20) + front)
       if (el.style.zIndex !== order) el.style.zIndex = order
+
+      // Hacimsel 3B sahnelerde hafif derinlik ipucu (sönük/keşfedilmemiş CSS durumunu ezmez)
+      const isDimmed = (matched !== null && !matched.has(z)) || (undiscovered?.has(z) ?? false)
+      if (useDepthCue && !q.pinned && !isDimmed && !highlightSet.has(z) && !isFocused) {
+        const depthT = (q.depth - minDepth) / depthSpan
+        const op = (1 - 0.36 * depthT).toFixed(2)
+        if (el.style.opacity !== op) el.style.opacity = op
+      } else if (el.style.opacity !== '') {
+        el.style.opacity = ''
+      }
+
       s.screen.set(z, { x: q.x, y: q.y })
     }
 
-    // Komşuluk çizgileri kutu merkezlerine bağlıdır; geçiş boyunca elementlerle birlikte gider.
+    // 3) Komşuluk çizgileri
     const sel = selectedRef.current
     const from = sel === null ? undefined : s.screen.get(sel)
     for (const link of linksRef.current ?? []) {
@@ -341,7 +717,7 @@ export function Stage({
       node.setAttribute('y2', to.y.toFixed(1))
     }
 
-    // Eş-değer köprüleri: farklı aileler arasında hafif kavisli yaylar
+    // 4) Eş-değer köprüleri
     for (const targetZ of bridgesRef.current ?? []) {
       const node = bridgeRefs.current.get(targetZ)
       const to = s.screen.get(targetZ)
@@ -356,7 +732,7 @@ export function Stage({
       )
     }
 
-    // İki element karşılaştırma bağlantısı
+    // 5) Karşılaştırma çizgisi
     const pair = comparePairRef.current
     const cmpNode = compareLineRef.current
     if (pair && cmpNode) {
@@ -370,10 +746,72 @@ export function Stage({
       }
     }
 
+    // 6) Canlı yönelim pusulası bildirimi (React yeniden çizimi yok)
+    if (activeScene.rotatable) {
+      onCameraFrameRef.current?.(s.cam)
+    }
+
     if (guideGroupRef.current) guideGroupRef.current.style.opacity = s.guideAlpha.toFixed(3)
-    // Görünmez kılavuzlar güncellenmez (geçişin ilk yarısı); belirince yerlerine yazılır.
+    if (cubeGroupRef.current) cubeGroupRef.current.style.opacity = s.guideAlpha.toFixed(3)
+
+    // 7) Dinamik 3B eksen küpü ve 3-duvar canlı koordinat izi (3B Özellik uzayı)
+    if (activeScene.cube3d && cubeGroupRef.current && s.guideAlpha > 0) {
+      const cubeFrame = computeDynamicCube(activeScene.cube3d, s.cam)
+      const probeZ = hoveredRef.current ?? selectedRef.current
+      let drop: CubeDropLines | null = null
+      if (probeZ !== null && !pinnedIds?.has(probeZ)) {
+        const pt = s.cur.get(probeZ)
+        if (pt) drop = computeDropLines(pt, cubeFrame)
+      }
+      updateDynamicCubeSvg(cubeGroupRef.current, cubePoolRef.current, cubeFrame, toScreen, drop)
+    }
+
+    // 8) Taban düzlemli 3B sahnelerde (3B Kimyasal hatlar) canlı düşey iz
+    if (floorDropLineRef.current && floorDropDotRef.current) {
+      const probeZ = hoveredRef.current ?? selectedRef.current
+      if (activeScene.floorY !== undefined && probeZ !== null && s.guideAlpha > 0) {
+        const pt = s.cur.get(probeZ)
+        if (pt && Math.abs(pt.y - activeScene.floorY) > 0.05) {
+          const topSc = toScreen(pt)
+          const footSc = toScreen({ x: pt.x, y: activeScene.floorY, depth: pt.depth })
+          floorDropLineRef.current.style.display = ''
+          floorDropDotRef.current.style.display = ''
+          floorDropLineRef.current.setAttribute('x1', topSc.x.toFixed(1))
+          floorDropLineRef.current.setAttribute('y1', topSc.y.toFixed(1))
+          floorDropLineRef.current.setAttribute('x2', footSc.x.toFixed(1))
+          floorDropLineRef.current.setAttribute('y2', footSc.y.toFixed(1))
+          floorDropDotRef.current.setAttribute('cx', footSc.x.toFixed(1))
+          floorDropDotRef.current.setAttribute('cy', footSc.y.toFixed(1))
+        } else {
+          floorDropLineRef.current.style.display = 'none'
+          floorDropDotRef.current.style.display = 'none'
+        }
+      } else {
+        floorDropLineRef.current.style.display = 'none'
+        floorDropDotRef.current.style.display = 'none'
+      }
+    }
+
     if (s.guideAlpha === 0) return
-    for (const g of sceneRef.current.guides) {
+
+    // 9) Kuantum kulesi blok tepsilerini kameraya göre arkadan öne sırala (ressam sırası)
+    if (activeScene.depthGroups && activeScene.depthGroups.length > 0 && depthContainerRef.current) {
+      const sorted = activeScene.depthGroups
+        .map((g) => ({ id: g.id, depth: projectPoint(g.center, s.cam).viewDepth }))
+        .sort((a, b) => b.depth - a.depth)
+      const orderKey = sorted.map((x) => x.id).join(',')
+      if (orderKey !== s.lastDepthOrder) {
+        s.lastDepthOrder = orderKey
+        const container = depthContainerRef.current
+        for (const item of sorted) {
+          const gNode = depthGroupRefs.current.get(item.id)
+          if (gNode) container.appendChild(gNode)
+        }
+      }
+    }
+
+    // 10) Standart kılavuzlar
+    for (const g of activeScene.guides) {
       const node = guideRefs.current.get(g.key)
       if (!node) continue
       if (g.kind === 'text') {
@@ -409,26 +847,40 @@ export function Stage({
         if (ez < SPRING_DONE) done = false
         s.cur.set(z, { x: lerp(from.x, to.x, ez), y: lerp(from.y, to.y, ez), depth: lerp(from.depth, to.depth, ez) })
       }
-      s.cam = lerpCamera(s.camFrom, s.camTo, e)
+      s.pinnedProgress = e
+      s.cam = interpolateCamera(s.camFrom, s.camTo, e)
       s.fit = lerpFit(s.fitFrom, s.fitTo, e)
-      // Yeni merceğin kılavuzları geçişin ikinci yarısında belirir.
+      s.vp = lerpVp(s.vpFrom, s.vpTo, e)
       s.guideAlpha = Math.max(0, Math.min(1, (e - 0.5) * 2))
       renderFrame()
-      s.raf = done ? null : requestAnimationFrame((n) => tickRef.current(n))
-      if (done) setMoving(false)
+      emitViewportInfo(s.vp)
+      if (done) {
+        s.cam = { ...s.camTo, yaw: normalizeAngle(s.camTo.yaw) }
+        s.vp = { ...s.vpTo }
+        s.pinnedProgress = 1
+        s.raf = null
+        syncDetailThresholds(s.tilePx * s.vp.zoom, s.vp.zoom)
+        renderFrame()
+        emitViewportInfo(s.vp)
+        setMoving(false)
+      } else {
+        s.raf = requestAnimationFrame((n) => tickRef.current(n))
+      }
     },
-    [renderFrame, setMoving],
+    [renderFrame, emitViewportInfo, syncDetailThresholds, setMoving],
   )
   useEffect(() => {
     tickRef.current = tick
   }, [tick])
 
   const startTransition = useCallback(
-    (next: SceneSpec, camera: Camera, guidesChanged: boolean) => {
+    (next: SceneSpec, camera: Camera, guidesChanged: boolean, nextVp?: ViewportTransform) => {
       const s = anim.current
       if (!s) return
       s.from = new Map(s.cur)
       s.to = new Map(next.positions)
+      s.pinnedFromScreen = new Map(s.screen)
+      s.pinnedProgress = guidesChanged ? 0 : 1
       let maxDist = 0
       const dists = new Map<number, number>()
       for (const [z, to] of next.positions) {
@@ -439,50 +891,145 @@ export function Stage({
       }
       s.delay = new Map([...dists].map(([z, d]) => [z, maxDist > 0 ? (d / maxDist) * MAX_STAGGER_MS : 0]))
       s.camFrom = s.cam
-      s.camTo = camera
+      s.camTo = { ...camera, yaw: normalizeAngle(camera.yaw) }
       s.fitFrom = s.fit
       s.aspect = next.cellAspect
-      s.fitTo = computeFit(next.positions, camera, next.cellAspect, s.size, next.guides)
+      s.fitTo = computeFit(next, s.camTo, s.size)
+      s.vpFrom = { ...s.vp }
+      s.vpTo = nextVp ? { ...nextVp } : { ...s.vp }
       if (guidesChanged) s.guideAlpha = 0
       s.start = performance.now()
       applyTileSize()
 
       if (prefersReducedMotion()) {
         s.cur = new Map(next.positions)
-        s.cam = camera
+        s.cam = s.camTo
         s.fit = s.fitTo
+        s.vp = s.vpTo
+        s.pinnedProgress = 1
         s.guideAlpha = 1
+        syncDetailThresholds(s.tilePx * s.vp.zoom, s.vp.zoom)
         renderFrame()
+        emitViewportInfo(s.vp)
         return
       }
       setMoving(true)
       if (s.raf === null) s.raf = requestAnimationFrame((n) => tickRef.current(n))
     },
-    [applyTileSize, renderFrame, setMoving],
+    [applyTileSize, renderFrame, emitViewportInfo, syncDetailThresholds, setMoving],
   )
 
-  // Mercek, seçenek veya bakış değişince geçiş. Yalnızca kılavuz metni değiştiyse (ör. derinlik)
-  // geçiş başlamaz. Yeni kılavuzlar ilk boyamadan önce konumlansın diye layout effect.
+  const animateViewportTo = useCallback(
+    (targetVp: ViewportTransform) => {
+      const s = anim.current
+      if (!s) return
+      startTransition(sceneRef.current, s.cam, false, targetVp)
+    },
+    [startTransition],
+  )
+
+  const focusElementsImpl = useCallback(
+    (zs: readonly number[]) => {
+      const s = anim.current
+      if (!s || zs.length === 0) return
+      const activeScene = sceneRef.current
+      const avail = availableSize(s.size, activeScene)
+
+      // Hedef elementlerin varsayılan (zoom=1, pan=0) konumlarını hesapla
+      let minX = Infinity
+      let maxX = -Infinity
+      let minY = Infinity
+      let maxY = -Infinity
+      let count = 0
+      for (const z of zs) {
+        if (activeScene.pinnedIds?.has(z)) continue
+        const p = s.cur.get(z)
+        if (!p) continue
+        const q = projectPoint(p, s.cam)
+        const sx = (q.x + s.fit.offsetX) * s.fit.unit
+        const sy = (q.y + s.fit.offsetY) * s.fit.unit
+        if (sx < minX) minX = sx
+        if (sx > maxX) maxX = sx
+        if (sy < minY) minY = sy
+        if (sy > maxY) maxY = sy
+        count += 1
+      }
+      if (count === 0) return
+
+      const midX = (minX + maxX) / 2
+      const midY = (minY + maxY) / 2
+      let zoom: number
+      if (count === 1) {
+        zoom = clampZoom(Math.max(s.vp.zoom, 2.25))
+      } else {
+        const bw = Math.max(maxX - minX + s.tilePx * 2.2, 80)
+        const bh = Math.max(maxY - minY + s.tilePx * 2.2, 80)
+        zoom = clampZoom(Math.min((avail.w * 0.8) / bw, (avail.h * 0.8) / bh, 3.0))
+      }
+      animateViewportTo({ zoom, panX: -midX * zoom, panY: -midY * zoom })
+    },
+    [animateViewportTo],
+  )
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      zoomBy: (factor: number) => {
+        const s = anim.current
+        if (!s) return
+        const next = zoomAroundPoint(s.vp, s.vp.zoom * factor, 0, 0)
+        animateViewportTo(next)
+      },
+      resetViewport: () => {
+        animateViewportTo(DEFAULT_VIEWPORT)
+      },
+      focusElement: (z: number) => {
+        focusElementsImpl([z])
+      },
+      focusElements: (zs: readonly number[]) => {
+        focusElementsImpl(zs)
+      },
+    }),
+    [animateViewportTo, focusElementsImpl],
+  )
+
+  // Mercek, seçenek veya bakış değişince geçiş.
   useLayoutEffect(() => {
     const prev = sceneRef.current
     sceneRef.current = scene
     if (prev === scene) return
-    const samePositions = prev.positions === scene.positions && prev.cellAspect === scene.cellAspect
+    const samePositions = prev.positions === scene.positions && prev.cellAspect === scene.cellAspect && prev.id === scene.id
     const c0 = prev.camera
     const c1 = scene.camera
-    const sameCamera = c0.yaw === c1.yaw && c0.pitch === c1.pitch && c0.distance === c1.distance
+    const sameCamera =
+      Math.abs(normalizeAngle(c0.yaw) - normalizeAngle(c1.yaw)) < 1e-6 &&
+      Math.abs(c0.pitch - c1.pitch) < 1e-6 &&
+      Math.abs(c0.distance - c1.distance) < 1e-6
     const live = anim.current?.cam
-    const alreadyThere = live !== undefined && live.yaw === c1.yaw && live.pitch === c1.pitch && live.distance === c1.distance
+    const alreadyThere =
+      live !== undefined &&
+      Math.abs(normalizeAngle(live.yaw) - normalizeAngle(c1.yaw)) < 1e-4 &&
+      Math.abs(live.pitch - c1.pitch) < 1e-4 &&
+      Math.abs(live.distance - c1.distance) < 1e-4
+
+    // Küp havuzunu temizle (2B ↔ 3B geçişlerinde artık node kalmasın)
+    if (!scene.cube3d && cubePoolRef.current.size > 0) {
+      for (const node of cubePoolRef.current.values()) node.remove()
+      cubePoolRef.current.clear()
+    }
+    if (anim.current) anim.current.lastDepthOrder = ''
+
     if (samePositions && (sameCamera || alreadyThere)) {
       renderFrame()
       return
     }
-    // Yeni bakış ya da mercek: süzülen döndürme varsa bırakılır, geçiş onu ezmesin.
     if (inertiaRef.current !== null) {
       cancelAnimationFrame(inertiaRef.current)
       inertiaRef.current = null
     }
-    startTransition(scene, scene.camera, !samePositions)
+    // Mercek veya düzen değişince zoom/pan temiz başlangıca döner; yalnızca açı değişiminde korunur.
+    const nextVp = samePositions ? undefined : DEFAULT_VIEWPORT
+    startTransition(scene, scene.camera, !samePositions, nextVp)
   }, [scene, startTransition, renderFrame])
 
   // Boyut değişince geçişsiz yeniden sığdır.
@@ -494,7 +1041,7 @@ export function Stage({
       const rect = el.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
       s.size = { ...s.size, w: rect.width, h: rect.height }
-      const fit = computeFit(s.to, s.camTo, s.aspect, s.size, sceneRef.current.guides)
+      const fit = computeFit(sceneRef.current, s.camTo, s.size)
       s.fit = fit
       s.fitFrom = fit
       s.fitTo = fit
@@ -518,7 +1065,7 @@ export function Stage({
     const bottom = Math.max(PAD.bottom, bottomInset + 12)
     if (s.size.bottom === bottom) return
     s.size = { ...s.size, bottom }
-    const fit = computeFit(s.to, s.camTo, s.aspect, s.size, sceneRef.current.guides)
+    const fit = computeFit(sceneRef.current, s.camTo, s.size)
     s.fit = fit
     s.fitFrom = fit
     s.fitTo = fit
@@ -534,15 +1081,96 @@ export function Stage({
     startTransition(sceneRef.current, s.camTo, false)
   }, [rightInset, startTransition])
 
-  // Sıkışık düzen, odak, seçim, köprü veya karşılaştırma değişince konumları ve derinlik sırasını yeniden yaz.
+  // Sıkışık düzen, odak, seçim, köprü, filtre veya karşılaştırma değişince hemen yeniden çiz.
   useLayoutEffect(() => {
     selectedRef.current = selectedZ
     compareZRef.current = compareZ
+    matchedIdsRef.current = matchedIds
+    undiscoveredRef.current = undiscoveredIds
     linksRef.current = neighborLinks
     bridgesRef.current = bridgeLinks
     comparePairRef.current = comparePair
     renderFrame()
-  }, [compact, focusedZ, selectedZ, compareZ, neighborLinks, bridgeLinks, comparePair, renderFrame])
+  }, [
+    compact,
+    expandedMini,
+    focusedZ,
+    selectedZ,
+    compareZ,
+    matchedIds,
+    undiscoveredIds,
+    neighborLinks,
+    bridgeLinks,
+    comparePair,
+    renderFrame,
+  ])
+
+  // Boşluk tuşu basılıyken 3B sahnede pan kipi
+  useEffect(() => {
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.code !== 'Space' || e.repeat) return
+      const target = e.target as HTMLElement | null
+      if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.tagName === 'SELECT' || target?.tagName === 'BUTTON') {
+        return
+      }
+      spaceDownRef.current = true
+      setSpacePanning(true)
+    }
+    const onKeyUp = (e: globalThis.KeyboardEvent) => {
+      if (e.code !== 'Space') return
+      spaceDownRef.current = false
+      setSpacePanning(false)
+    }
+    const onBlur = () => {
+      spaceDownRef.current = false
+      setSpacePanning(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', onBlur)
+    }
+  }, [])
+
+  // Tekerlek ve dokunmatik yüzey sıkıştırmasıyla imleç odaklı yakınlaştırma
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const onWheel = (event: WheelEvent) => {
+      const s = anim.current
+      if (!s) return
+      event.preventDefault()
+      // Yürüyen bir kamera/vp geçişi varsa mevcut konumdan devam et
+      if (s.raf !== null) {
+        cancelAnimationFrame(s.raf)
+        s.raf = null
+        setMoving(false)
+      }
+      const rect = el.getBoundingClientRect()
+      const avail = availableSize(s.size, sceneRef.current)
+      const cx = PAD.left + avail.w / 2
+      const cy = PAD.top + avail.h / 2
+      const relX = event.clientX - rect.left - cx
+      const relY = event.clientY - rect.top - cy
+
+      // Trackpad pinch (ctrlKey) veya standart fare tekerleği
+      const sensitivity = event.ctrlKey ? 0.008 : 0.0018
+      const delta = Math.max(-180, Math.min(180, event.deltaY))
+      const factor = Math.exp(-delta * sensitivity)
+      const nextVp = zoomAroundPoint(s.vp, s.vp.zoom * factor, relX, relY)
+      s.vp = nextVp
+      s.vpFrom = nextVp
+      s.vpTo = nextVp
+      syncDetailThresholds(s.tilePx * nextVp.zoom, nextVp.zoom)
+      renderFrame()
+      emitViewportInfo(nextVp)
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [renderFrame, emitViewportInfo, syncDetailThresholds, setMoving])
 
   const handleTileKeyDown = useCallback(
     (z: number, event: KeyboardEvent<HTMLButtonElement>) => {
@@ -550,13 +1178,29 @@ export function Stage({
       event.preventDefault()
       const s = anim.current
       if (!s) return
-      const next = screenNeighbor(z, event.key, s.screen, s.fit.unit * 0.35)
+      const next = screenNeighbor(z, event.key, s.screen, s.fit.unit * s.vp.zoom * 0.35)
       if (next !== null) {
         onFocusZ(next)
         tileRefs.current.get(next)?.focus()
       }
     },
     [onFocusZ],
+  )
+
+  const handleHoverElement = useCallback(
+    (z: number | null) => {
+      hoveredRef.current = z
+      onHoverZ?.(z)
+      renderFrame()
+    },
+    [onHoverZ, renderFrame],
+  )
+
+  const handleDoubleClickElement = useCallback(
+    (z: number) => {
+      focusElementsImpl([z])
+    },
+    [focusElementsImpl],
   )
 
   const stopInertia = useCallback(() => {
@@ -576,35 +1220,65 @@ export function Stage({
     [renderFrame],
   )
 
-  /** Döndürme bittiğinde: gerekiyorsa yumuşakça yeniden sığdır, açıyı uygulamaya bildir. */
+  /** Döndürme bittiğinde: açıyı normalize et, detay eşiklerini güncelle — ani zıplama yok. */
   const settleRotation = useCallback(() => {
     const s = anim.current
     if (!s) return
-    const target = computeFit(s.to, s.cam, s.aspect, s.size, sceneRef.current.guides)
-    if (needsRefit(s.fit, target, availableSize(s.size))) {
-      startTransition(sceneRef.current, s.cam, false)
-    } else {
-      s.fitFrom = s.fit
-      s.fitTo = s.fit
-      applyTileSize()
-      renderFrame()
-      setMoving(false)
+    const cleanCam: Camera = {
+      yaw: normalizeAngle(s.cam.yaw),
+      pitch: clampPitch(s.cam.pitch),
+      distance: s.cam.distance,
     }
-    onUserRotate?.(s.cam)
-  }, [startTransition, applyTileSize, renderFrame, setMoving, onUserRotate])
+    s.cam = cleanCam
+    s.camFrom = cleanCam
+    s.camTo = cleanCam
+    s.fitFrom = s.fit
+    s.fitTo = s.fit
+    applyTileSize()
+    renderFrame()
+    setMoving(false)
+    onUserRotate?.(cleanCam)
+  }, [applyTileSize, renderFrame, setMoving, onUserRotate])
 
   const onPointerDown = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       const s = anim.current
-      if (!s || event.button !== 0 || !sceneRef.current.rotatable) return
+      if (!s) return
+      pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+
+      // İki parmakla sıkıştırma (pinch-to-zoom) ve kaydırma
+      if (pointersRef.current.size === 2) {
+        stopInertia()
+        dragRef.current = null
+        const [p1, p2] = [...pointersRef.current.values()]
+        pinchRef.current = {
+          dist: Math.max(10, Math.hypot(p2!.x - p1!.x, p2!.y - p1!.y)),
+          midX: (p1!.x + p2!.x) / 2,
+          midY: (p1!.y + p2!.y) / 2,
+          vp: { ...s.vp },
+        }
+        setMoving(true)
+        return
+      }
+
+      const isPanGesture =
+        event.button === 2 ||
+        event.button === 1 ||
+        (event.button === 0 && (spaceDownRef.current || (!sceneRef.current.rotatable && s.vp.zoom > 1.02)))
+
+      if (!isPanGesture && (event.button !== 0 || !sceneRef.current.rotatable)) return
+
       const wasCoasting = inertiaRef.current !== null
       stopInertia()
       const now = performance.now()
       dragRef.current = {
+        mode: isPanGesture ? 'pan' : 'orbit',
         x: event.clientX,
         y: event.clientY,
         yaw: s.cam.yaw,
         pitch: s.cam.pitch,
+        panX: s.vp.panX,
+        panY: s.vp.panY,
         moved: false,
         id: event.pointerId,
         vYaw: 0,
@@ -613,10 +1287,9 @@ export function Stage({
         lastX: event.clientX,
         lastY: event.clientY,
       }
-      // Süzülürken tıklamak onu yalnızca durdurur; açı yine de bildirilsin.
       if (wasCoasting) {
         setMoving(false)
-        onUserRotate?.(s.cam)
+        onUserRotate?.({ ...s.cam, yaw: normalizeAngle(s.cam.yaw) })
       }
     },
     [stopInertia, setMoving, onUserRotate],
@@ -624,21 +1297,69 @@ export function Stage({
 
   const onPointerMove = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current
       const s = anim.current
-      if (!drag || !s) return
+      if (!s) return
+      if (pointersRef.current.has(event.pointerId)) {
+        pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+      }
+
+      // İki parmaklı pinch-zoom + pan
+      if (pointersRef.current.size === 2 && pinchRef.current) {
+        const el = containerRef.current
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const avail = availableSize(s.size, sceneRef.current)
+        const cx = PAD.left + avail.w / 2
+        const cy = PAD.top + avail.h / 2
+        const [p1, p2] = [...pointersRef.current.values()]
+        const dist = Math.max(10, Math.hypot(p2!.x - p1!.x, p2!.y - p1!.y))
+        const midX = (p1!.x + p2!.x) / 2
+        const midY = (p1!.y + p2!.y) / 2
+        const relX = pinchRef.current.midX - rect.left - cx
+        const relY = pinchRef.current.midY - rect.top - cy
+        const zoomed = zoomAroundPoint(pinchRef.current.vp, pinchRef.current.vp.zoom * (dist / pinchRef.current.dist), relX, relY)
+        const nextVp: ViewportTransform = {
+          zoom: zoomed.zoom,
+          panX: zoomed.panX + (midX - pinchRef.current.midX),
+          panY: zoomed.panY + (midY - pinchRef.current.midY),
+        }
+        s.vp = nextVp
+        s.vpFrom = nextVp
+        s.vpTo = nextVp
+        syncDetailThresholds(s.tilePx * nextVp.zoom, nextVp.zoom)
+        renderFrame()
+        emitViewportInfo(nextVp)
+        return
+      }
+
+      const drag = dragRef.current
+      if (!drag) return
       const dx = event.clientX - drag.x
       const dy = event.clientY - drag.y
-      if (!drag.moved && Math.hypot(dx, dy) < 5) return
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return
       if (!drag.moved) {
         drag.moved = true
         containerRef.current?.setPointerCapture(drag.id)
         setMoving(true)
       }
-      // Sahne tutulup çevrilir: sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne gelir.
+
+      if (drag.mode === 'pan') {
+        const nextVp: ViewportTransform = {
+          zoom: s.vp.zoom,
+          panX: drag.panX + dx,
+          panY: drag.panY + dy,
+        }
+        s.vp = nextVp
+        s.vpFrom = nextVp
+        s.vpTo = nextVp
+        renderFrame()
+        emitViewportInfo(nextVp)
+        return
+      }
+
       const now = performance.now()
       const dt = Math.max(now - drag.lastT, 1)
-      const blend = Math.min(1, dt / 50)
+      const blend = Math.min(1, dt / 45)
       drag.vYaw = drag.vYaw * (1 - blend) + (((event.clientX - drag.lastX) * DRAG_YAW_PER_PX) / dt) * blend
       drag.vPitch = drag.vPitch * (1 - blend) + (((event.clientY - drag.lastY) * DRAG_PITCH_PER_PX) / dt) * blend
       drag.lastT = now
@@ -650,49 +1371,65 @@ export function Stage({
         distance: s.cam.distance,
       })
     },
-    [setCamera, setMoving],
+    [setCamera, setMoving, renderFrame, emitViewportInfo, syncDetailThresholds],
   )
 
-  const onPointerUp = useCallback(() => {
-    const drag = dragRef.current
-    dragRef.current = null
-    justDraggedRef.current = drag?.moved ?? false
-    const s = anim.current
-    if (!drag?.moved || !s) return
-    // Son hareketten bu yana bekleme olduysa hız sıfırlanır (tutup bırakınca süzülmez).
-    const idle = performance.now() - drag.lastT
-    let vYaw = idle > 80 ? 0 : drag.vYaw
-    let vPitch = idle > 80 ? 0 : drag.vPitch
-    const speed = Math.hypot(vYaw, vPitch)
-    if (speed > INERTIA_MAX_SPEED) {
-      vYaw *= INERTIA_MAX_SPEED / speed
-      vPitch *= INERTIA_MAX_SPEED / speed
-    }
-    if (prefersReducedMotion() || Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED * 4) {
-      settleRotation()
-      return
-    }
-    let last = performance.now()
-    const coast = (now: number) => {
-      const cur = anim.current
-      if (!cur) return
-      const dt = Math.min(now - last, 40)
-      last = now
-      const pitch = clampPitch(cur.cam.pitch + vPitch * dt)
-      if (pitch === PITCH_MIN || pitch === PITCH_MAX) vPitch = 0
-      setCamera({ yaw: cur.cam.yaw + vYaw * dt, pitch, distance: cur.cam.distance })
-      const decay = Math.exp(-dt / INERTIA_DECAY_MS)
-      vYaw *= decay
-      vPitch *= decay
-      if (Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED) {
-        inertiaRef.current = null
+  const onPointerUp = useCallback(
+    (event: PointerEvent<HTMLDivElement>) => {
+      pointersRef.current.delete(event.pointerId)
+      if (pinchRef.current && pointersRef.current.size < 2) {
+        pinchRef.current = null
+        justDraggedRef.current = true
+        setMoving(false)
+        return
+      }
+
+      const drag = dragRef.current
+      dragRef.current = null
+      justDraggedRef.current = drag?.moved ?? false
+      const s = anim.current
+      if (!drag?.moved || !s) return
+
+      if (drag.mode === 'pan') {
+        setMoving(false)
+        return
+      }
+
+      const idle = performance.now() - drag.lastT
+      let vYaw = idle > 80 ? 0 : drag.vYaw
+      let vPitch = idle > 80 ? 0 : drag.vPitch
+      const speed = Math.hypot(vYaw, vPitch)
+      if (speed > INERTIA_MAX_SPEED) {
+        vYaw *= INERTIA_MAX_SPEED / speed
+        vPitch *= INERTIA_MAX_SPEED / speed
+      }
+      if (prefersReducedMotion() || Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED * 4) {
         settleRotation()
         return
       }
+      let last = performance.now()
+      const coast = (now: number) => {
+        const cur = anim.current
+        if (!cur) return
+        const dt = Math.min(now - last, 40)
+        last = now
+        const pitch = clampPitch(cur.cam.pitch + vPitch * dt)
+        if (pitch === PITCH_MIN || pitch === PITCH_MAX) vPitch = 0
+        setCamera({ yaw: cur.cam.yaw + vYaw * dt, pitch, distance: cur.cam.distance })
+        const decay = Math.exp(-dt / INERTIA_DECAY_MS)
+        vYaw *= decay
+        vPitch *= decay
+        if (Math.hypot(vYaw, vPitch) < INERTIA_MIN_SPEED) {
+          inertiaRef.current = null
+          settleRotation()
+          return
+        }
+        inertiaRef.current = requestAnimationFrame(coast)
+      }
       inertiaRef.current = requestAnimationFrame(coast)
-    }
-    inertiaRef.current = requestAnimationFrame(coast)
-  }, [setCamera, settleRotation])
+    },
+    [setCamera, settleRotation, setMoving],
+  )
 
   useEffect(() => stopInertia, [stopInertia])
 
@@ -708,22 +1445,79 @@ export function Stage({
     [onBackgroundClick],
   )
 
+  const onDoubleClick = useCallback(
+    (event: MouseEvent<HTMLDivElement>) => {
+      if ((event.target as Element).closest('button')) return
+      animateViewportTo(DEFAULT_VIEWPORT)
+      onDoubleReset?.()
+    },
+    [animateViewportTo, onDoubleReset],
+  )
+
+  // Kılavuzları derinlik gruplarına (ressam sırası) ve serbest kılavuzlara ayır
+  const { groupedGuides, flatGuides } = useMemo(() => {
+    const grouped = new Map<string, Guide[]>()
+    const flat: Guide[] = []
+    for (const g of scene.guides) {
+      if (g.depthGroup) {
+        const list = grouped.get(g.depthGroup)
+        if (list) list.push(g)
+        else grouped.set(g.depthGroup, [g])
+      } else {
+        flat.push(g)
+      }
+    }
+    return { groupedGuides: grouped, flatGuides: flat }
+  }, [scene.guides])
+
+  const pinnedCount = scene.pinnedIds?.size ?? 0
+
   return (
     <div
       ref={containerRef}
       className={styles.stage}
       role="region"
       aria-label={tr.app.stageLabel}
-      data-dondurulebilir={scene.rotatable ? 'true' : undefined}
+      data-dondurulebilir={scene.rotatable && !spacePanning ? 'true' : undefined}
+      data-kaydir={spacePanning ? 'true' : undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onContextMenu={(event) => event.preventDefault()}
       onClick={onClick}
+      onDoubleClick={onDoubleClick}
     >
       <svg className={styles.svgLayer} aria-hidden="true">
+        {/* Dinamik 3B eksen küpü (3B Özellik uzayı) */}
+        <g ref={cubeGroupRef} />
+
+        {/* Standart ve derinlik-sıralı kılavuzlar (Kuantum kulesi blok tepsileri dahil) */}
         <g ref={guideGroupRef}>
-          {scene.guides.map((g) => (
+          {scene.depthGroups && scene.depthGroups.length > 0 ? (
+            <g ref={depthContainerRef}>
+              {scene.depthGroups.map((dg) => (
+                <g
+                  key={`${scene.id}-dg-${dg.id}`}
+                  ref={(node) => {
+                    depthGroupRefs.current.set(dg.id, node)
+                  }}
+                >
+                  {(groupedGuides.get(dg.id) ?? []).map((g) => (
+                    <GuideNode
+                      key={`${scene.id}-${g.key}`}
+                      guide={g}
+                      nodeRef={(node) => {
+                        guideRefs.current.set(g.key, node)
+                      }}
+                    />
+                  ))}
+                </g>
+              ))}
+            </g>
+          ) : null}
+
+          {flatGuides.map((g) => (
             <GuideNode
               key={`${scene.id}-${g.key}`}
               guide={g}
@@ -733,6 +1527,21 @@ export function Stage({
             />
           ))}
         </g>
+
+        {/* Taban düzlemli 3B sahnelerde (3B Hatlar) canlı düşey iz */}
+        <line ref={floorDropLineRef} className={styles.dropLine} style={{ display: 'none' }} />
+        <circle ref={floorDropDotRef} className={styles.dropFoot} r="2.6" style={{ display: 'none' }} />
+
+        {/* 3B Özellik uzayı sabit 2B "Veri yok" kenar rayı */}
+        {pinnedCount > 0 && (
+          <g data-veri-yok-ray="">
+            <line ref={pinnedDividerRef} className={styles.pinnedDivider} />
+            <text ref={pinnedTitleRef} className={styles.pinnedTitle} textAnchor="start" dominantBaseline="central">
+              {scene.pinnedLabel ?? tr.propertySpace.strip} ({pinnedCount})
+            </text>
+          </g>
+        )}
+
         {neighborLinks && neighborLinks.length > 0 && (
           <g className={styles.neighbors} data-komsuluk="">
             {neighborLinks.map((link) => (
@@ -748,6 +1557,7 @@ export function Stage({
             ))}
           </g>
         )}
+
         {bridgeLinks && bridgeLinks.length > 0 && (
           <g className={styles.bridges} data-kopruler="">
             {bridgeLinks.map((targetZ) => (
@@ -761,6 +1571,7 @@ export function Stage({
             ))}
           </g>
         )}
+
         {comparePair && (
           <line
             ref={compareLineRef}
@@ -779,6 +1590,7 @@ export function Stage({
             metricProperty={metricProperty}
             compact={compact}
             mini={scene.tileContent === 'symbol'}
+            expandedMini={expandedMini && !scene.pinnedIds?.has(element.z)}
             selected={selectedZ === element.z}
             compareSelected={compareZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
@@ -793,13 +1605,15 @@ export function Stage({
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}
+            onHoverElement={handleHoverElement}
+            onDoubleClickElement={handleDoubleClickElement}
             onKeyDown={handleTileKeyDown}
           />
         ))}
       </div>
     </div>
   )
-}
+})
 
 const TEXT_CLASS = {
   axis: styles.axisLabel,

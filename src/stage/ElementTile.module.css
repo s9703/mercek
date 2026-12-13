@@ -368,6 +368,36 @@
   line-height: 1;
 }
 
+/* Yakınlaştırılmış dağılım kutusu: sembol yanında atom numarası ve kısa Türkçe ad açılır */
+.miniExpanded {
+  padding: 1px 2px;
+  justify-content: center;
+  gap: 0;
+}
+
+.miniExpanded .topRow {
+  justify-content: center;
+}
+
+.miniExpanded .z {
+  font-size: max(6px, calc(var(--kutu-yukseklik) * 0.24));
+  line-height: 1;
+}
+
+.miniExpanded .symbol {
+  font-size: min(var(--yazi-md), calc(var(--kutu-yukseklik) * 0.42));
+  line-height: 1;
+}
+
+.miniName {
+  font-size: max(6px, calc(var(--kutu-yukseklik) * 0.22));
+  line-height: 1.05;
+  color: var(--metin-ikincil);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Sahne hareket ederken (geçiş, döndürme) gölge çizilmez: 118 bulanık gölgenin her karede
    yeniden boyanması 60 fps bütçesini aşıyor (DESIGN.md §6.1). Seçili kutunun halkası kalır. */
 :global([data-hareket]) .tile {

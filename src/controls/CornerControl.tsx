@@ -2,10 +2,12 @@ import type { LensId } from '../App.tsx'
 import type { ReactNode, Ref } from 'react'
 import type { ClassicColumns, Group3Option } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
-import type { TowerView } from '../lenses/tower.ts'
+import { trUpper } from '../lib/tr.ts'
+import type { BlockLetter, TowerView } from '../lenses/tower.ts'
 import styles from './CornerControl.module.css'
 
-const TOWER_VIEWS: readonly TowerView[] = ['front', 'oblique', 'side']
+const TOWER_VIEWS: readonly TowerView[] = ['front', 'oblique', 'side', 'top']
+const TOWER_BLOCKS: readonly BlockLetter[] = ['s', 'p', 'd', 'f']
 const LENSES: ReadonlyArray<{ id: LensId; key: string; label: string }> = [
   { id: 'tower', key: tr.lenses.towerKey, label: tr.lenses.tower },
   { id: 'property', key: tr.lenses.propertyKey, label: tr.lenses.property },
@@ -18,12 +20,15 @@ interface CornerControlProps {
   lens: LensId
   /** Seçili hazır bakış; kullanıcı serbestçe döndürdüyse null */
   towerView: TowerView | null
+  /** Kuantum kulesinde odaklanılmış blok (null = tüm bloklar) */
+  towerBlockFocus?: BlockLetter | null
   onLensChange: (lens: LensId) => void
   onViewChange: (view: TowerView) => void
+  onTowerBlockFocus?: (block: BlockLetter | null) => void
   ref?: Ref<HTMLElement>
   /** Özellik uzayı, Benzerlik haritası ve Kimyasal hatlar için merceğe özgü seçenekler */
   lensOptions?: ReactNode
-  /** Alt satırda gösterilecek kısa sürükleme ipucu (3B sahneler için) */
+  /** Alt satırda gösterilecek kısa sürükleme/yakınlaştırma ipucu */
   dragHint?: string | null
   columns: ClassicColumns
   group3: Group3Option
@@ -39,8 +44,10 @@ interface CornerControlProps {
 export function CornerControl({
   lens,
   towerView,
+  towerBlockFocus = null,
   onLensChange,
   onViewChange,
+  onTowerBlockFocus,
   ref,
   lensOptions,
   dragHint,
@@ -58,24 +65,52 @@ export function CornerControl({
         </div>
       )}
 
-      {/* Üst satır: merceğe özgü seçenekler (bakış, sütun ve 3. grup, eksenler, vektör, hatlar) */}
+      {/* Üst satır: merceğe özgü seçenekler (bakış, blok odağı, sütun ve 3. grup, eksenler, vektör, hatlar) */}
       <div className={styles.bar}>
         {lensOptions ? (
           <>{lensOptions}</>
         ) : lens === 'tower' ? (
-          <div className={styles.group} role="group" aria-label={tr.tower.viewLabel}>
-            {TOWER_VIEWS.map((view) => (
-              <button
-                key={view}
-                type="button"
-                className={styles.segment}
-                aria-pressed={towerView === view}
-                onClick={() => onViewChange(view)}
-              >
-                {tr.tower[view]}
-              </button>
-            ))}
-          </div>
+          <>
+            <div className={styles.group} role="group" aria-label={tr.tower.viewLabel}>
+              {TOWER_VIEWS.map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  className={styles.segment}
+                  aria-pressed={towerView === view}
+                  onClick={() => onViewChange(view)}
+                >
+                  {tr.tower[view]}
+                </button>
+              ))}
+            </div>
+            {onTowerBlockFocus && (
+              <>
+                <span className={styles.divider} aria-hidden="true" />
+                <div className={styles.group} role="group" aria-label={tr.tower.blockFocusLabel}>
+                  <button
+                    type="button"
+                    className={styles.segment}
+                    aria-pressed={towerBlockFocus === null}
+                    onClick={() => onTowerBlockFocus(null)}
+                  >
+                    {tr.tower.blockAll}
+                  </button>
+                  {TOWER_BLOCKS.map((b) => (
+                    <button
+                      key={b}
+                      type="button"
+                      className={styles.segment}
+                      aria-pressed={towerBlockFocus === b}
+                      onClick={() => onTowerBlockFocus(towerBlockFocus === b ? null : b)}
+                    >
+                      {trUpper(b)}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         ) : (
           <>
             <div className={styles.group} role="group" aria-label={tr.classic.columnsLabel}>
