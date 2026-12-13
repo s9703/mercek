@@ -8,6 +8,15 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Tamamlanan aşamalar
 
+- **Aşama 8 sonrası — 1280×720 düzeni ve mobil alt sayfa** (2026-12-13, kullanıcı talebi; Stitch karşılaştırmasıyla seçilen panel yerleşimi):
+  - **Panel kalan alana sığar:** İnceleme çekmecesi her masaüstü genişliğinde sahneyi daraltır; sahne kalan genişliğe yumuşakça yeniden sığar ve ortalanır (önceki "≤ 1320 px'te üstüne biner" kuralı kalktı). 1280 + Fe'de çekmecenin örttüğü sembol 15–44 → 0.
+  - **Tek ince alt çubuk:** Mercekler, bakış/seçenekler, Renk, Zaman, Görelilik, Tahminler ve Köprüler ekranın altında tek satırda; renk lejantı açılır panelde (`BottomBar`). Sığmazsa önce kısa mercek adları, sonra seçenekler açılır panele geçer, en son ikinci satıra kayar. Sol alttaki renk kutusu ve sağ alttaki köşe kontrolü (`CornerControl`) kaldırıldı. `DESIGN.md` §6.2 yeniden yazıldı.
+  - **İnceleme paneli:** 320 px sabit sütun; sıra başlık (Kategori, Blok, Periyot ayrı etiketli satırlarda) → Elektron dizilimi (yanında küçük kabuk diyagramı) → Orbital kutuları → Komşular → Temel özellikler → Kimlik. İlk dört bölüm katlanabilir; katlanan bölüm element değişince kapalı kalır. `DESIGN.md` §6.3.
+  - **Mobil alt sayfa:** Sayfa mobil alt çubuğun üstünde durur; yarı açıkta başlık ve üç temel özellik (atom yarıçapı, birinci iyonlaşma enerjisi, Pauling elektronegatifliği). Sahne sayfanın üstüne yeniden sığar; yakınlaştırılmışsa seçili kutu sayfanın üstüne kaydırılır. 390 + Fe'de sayfanın örttüğü sembol 15 → 0.
+  - **Türkçe:** Blok adları `TERIMLER.md`'ye uygun olarak küçük harfle yazılıyor ("s-bloğu"); alt çubuktaki blok odağı düğmeleri s, p, d, f.
+  - **Ölçüm:** Örtülen sembol ölçümü (1440, 1280, 1024, 390 ve 360 px; dört bakış, Klasik, Özellik, Benzerlik, Hatlar, Zaman; seçimli ve seçimsiz 21 durum) hepsinde 0.
+  - **Testler:** 107 Vitest, 39 Playwright e2e, 184 pytest (+1 atlanan); 40 standart ekran görüntüsü (iki yeni mobil görüntü, 390×844).
+
 - **Aşama 8 — Toparlama, geçiş özeti ve paylaşılabilir bağlantı** (2026-12-13; kararları kullanıcı inşa rolüne bıraktı):
   - **Kule onarımı:** Açılış bakışı v1 boyutuna döndü (hedef bakışın izdüşümüne göre sığdırma); kapanan semboller Yandan 37 → 0, Üstten 86 → 0; dar ekranda p/d düzlemlerinin arkasında kalan f-bloğu ayrıldı; sağ üstteki ikinci hazır bakış grubu kaldırıldı; açıklama üst çubuğa binmiyor.
   - **Veri uydurma düzeltmesi:** Karşılaştırma panelindeki Van Arkel–Ketelaar bağ türü etiketi kaynaksız eşiklerle veriliyordu; kaldırıldı (konum ve başvuru noktaları kaldı).
@@ -40,7 +49,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 ## Açık denetim maddeleri
 
 - **Canlı sayfa taraması (ilk kez çalıştırıldı, 2026-12-13):** `npx impeccable detect http://localhost:5174` tek bulgu verdi: `monotonous-spacing` (açılış sayfasında ölçülen 21 boşluk değerinin 16'sı ≈ 4 px). Kaynak taraması (`src/`) temiz. Bulgunun Aşama 8'den önce de var olup olmadığı karşılaştırılmadı; R3'te ele alınmalı ya da gerekçesiyle `DESIGN.md`'ye istisna yazılmalı.
-- **Aşama 8 sonrası R3/R4:** Geçiş özeti, komşuluk uyumu tablosu ve Aşama 8 öncesi gelen yeni arayüz (karşılaştırma, köprüler, Kimyasal hatlar, mobil çubuklar, Hakkında sayfası) görsel ve Türkçe denetimden geçmedi.
+- **Klasik + özellik rengi, 1280 px:** Kutunun üst satırında atom numarası ile değer yan yana sığmıyor ("1 13,6 …" kesiliyor; `docs/shots/lejant-ozellik-klasik-1280x720.png`). 1280×720 düzen işinden önce de var olup olmadığı karşılaştırılmadı; R3'te ele alınmalı.
+- **Aşama 8 sonrası R3/R4:** Geçiş özeti, komşuluk uyumu tablosu, Aşama 8 öncesi gelen yeni arayüz (karşılaştırma, köprüler, Kimyasal hatlar, mobil çubuklar, Hakkında sayfası) ve 1280×720 düzen işi (alt çubuk, yeni inceleme paneli sırası, mobil alt sayfa) görsel ve Türkçe denetimden geçmedi.
 
 *(Aşama 7 ve öncesi için kod ve veri düzeyinde açık madde yok — `ASAMA-1-plan.md`, `ASAMA-1-bilim.md`, `ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` bulgularının tamamı uygulandı. Yalnızca Chromium ortamına bağlı canlı tarayıcı kontrolü aşağıda kayıtlıdır.)*
 
