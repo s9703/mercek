@@ -21,7 +21,6 @@ import { ElementTile } from './ElementTile.tsx'
 import {
   DEFAULT_VIEWPORT,
   clampZoom,
-  computeSphericalFit,
   fitToViewport,
   interpolateCamera,
   normalizeAngle,
@@ -100,12 +99,15 @@ interface StageProps {
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
 const TILE_FRACTION = 0.9
 const VOLUME_TILE_FRACTION = 0.92
-/** Kuantum kulesinde yan bakışta kutuların inebileceği en küçük oran (detay kaybını azaltır). */
-const MIN_FORESHORTEN = 0.68
+/**
+ * Kutular izleyiciye dönük olduğundan, kamera döndükçe komşu kutular arasındaki ekran aralığı
+ * cos(açı) ile daralır; kutu da aynı oranda küçülmezse yan ve üst bakışta semboller üst üste biner.
+ * Bu alt sınırın altındaki kutu okunmaz.
+ */
+const MIN_FORESHORTEN = 0.5
 
 function foreshorten(angle: number): number {
-  const c = Math.abs(Math.cos(angle))
-  return Math.max(MIN_FORESHORTEN, MIN_FORESHORTEN + (1 - MIN_FORESHORTEN) * Math.min(1, c / 0.92))
+  return Math.max(MIN_FORESHORTEN, Math.abs(Math.cos(angle)) / 0.97)
 }
 
 function tileFraction(cam: Camera, mode: SceneSpec['foreshortenMode']): number {
@@ -191,8 +193,19 @@ function availableSize(size: { w: number; h: number; bottom: number; right: numb
   return { w: plotW, h: plotH, totalW, totalH, pad, rail }
 }
 
+/** Kılavuz yazısının yaklaşık genişliği (dünya birimi / karakter); sığdırmada yazının ucu da hesaba katılır. */
+const TEXT_WORLD_PER_CHAR = 0.13
+
 function guidePoints(guides: readonly Guide[]): WorldPoint[] {
-  return guides.flatMap((g) => (g.kind === 'text' ? [g.at] : g.points))
+  return guides.flatMap((g) => {
+    if (g.kind !== 'text') return g.points
+    const w = g.text.length * TEXT_WORLD_PER_CHAR
+    const x0 = g.anchor === 'start' ? g.at.x : g.anchor === 'end' ? g.at.x - w : g.at.x - w / 2
+    return [
+      { ...g.at, x: x0 },
+      { ...g.at, x: x0 + w },
+    ]
+  })
 }
 
 function cubeCornerPoints(scene: SceneSpec): WorldPoint[] {
@@ -224,11 +237,8 @@ function computeFit(
   }
   const points = [...activePositions, ...guidePoints(scene.guides), ...cubeCornerPoints(scene)]
 
-  // 3B döndürülebilir sahnelerde dönüşten bağımsız kararlı sığdırma:
-  // Döndürme sonrası ani zıplamayı tamamen ortadan kaldırır.
-  if (scene.rotatable) {
-    return computeSphericalFit(points, cam, avail.w, avail.h, 0.5, 0.5 * scene.cellAspect)
-  }
+  // Sığdırma hedef bakışın gerçek izdüşümüne göre yapılır (hazır bakışlar ekranı doldurur).
+  // Serbest sürüklemede sığdırma sabit kalır (settleRotation), bu yüzden döndürürken zıplama olmaz.
   return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * scene.cellAspect), avail.w, avail.h)
 }
 

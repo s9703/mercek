@@ -49,7 +49,7 @@ const AXIS_VECS: ReadonlyArray<{ id: 'x' | 'y' | 'z'; vec: WorldPoint }> = [
 
 /**
  * Sağ kenar görünüm araç çubuğu:
- * - 3B sahnelerde 60 fps canlı dönen yönelim pusulası ve hızlı bakış düzlemleri
+ * - 3B sahnelerde 60 fps canlı dönen yönelim pusulası (hazır bakışlar sol alttaki kontrolde; ikinci kopya yok)
  * - Küçük ekranlarda 44 px ince ray; pusulaya dokunmak bakış düzlemlerini sırayla döndürür
  */
 export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(function ViewportHud(
@@ -218,21 +218,6 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
       {is3d && (
         <div className={styles.panel}>
           {compassSvg}
-          {viewPresets && viewPresets.length > 0 && (
-            <div className={styles.presetGrid} role="group" aria-label={tr.viewport.presetsLabel}>
-              {viewPresets.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className={styles.presetBtn}
-                  aria-pressed={p.active}
-                  onClick={p.onSelect}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       )}
 
