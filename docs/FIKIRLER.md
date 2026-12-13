@@ -13,12 +13,10 @@ v1 sırasında ortaya çıkan ama kapsam dışı kalan fikirler buraya yazılır
 - **Tasarım kurallarımızın dışında:** WebGL (three.js), Google Fonts ve monospace yazı tipi, ikon paketi, turuncu arayüz rengi, orta noktalı etiket dizileri.
 - **Kullanılabilecek kısım:** `src/science/quantumMath.ts` içindeki reel küresel harmonikler ve hidrojen benzeri radyal fonksiyonlar matematiksel olarak doğru (formüller 2026-12-13'te tek tek denetlendi). Aşama 5'te kendi orbital çizimimizi yazarken sonuçları karşılaştırmak için başvuru olarak kullanılabilir.
 
+**v1'e alınanlar (kullanıcı onayı, 2026-12-13):** görelilikli / göreliliksiz karşılaştırma, orbital kutuları (Aufbau ve Hund), çapraz ilişkiler (Li–Mg, Be–Al, B–Si; kaynak bulunursa) ve faz katmanı. Bunlar `PRODUCT.md` v1 kapsamına taşındı ve aşağıdaki tablodan çıkarıldı.
+
 | Fikir | Mercek'e uyarlanmış hâli | Gereken veri | Öneri |
 |---|---|---|---|
-| Göreliliksiz karşılaştırma ("Einstein'ı kapat") | Görelilik kartında, yalnızca kaynağı doğrulanmış elementler için "görelilikle / göreliliksiz" değerlerinin yan yana gösterilmesi. Genel formül yok. | Kartlardaki doğrulanmış sayılar (Hg: Mewes ve Schwerdtfeger 2021; Au: Glantschnig ve Ambrosch-Draxl 2010; Og, Cn mevcut) | **v1, Aşama 5** (görelilik kartlarının sunuluşu) |
-| Orbital kutuları (Aufbau ve Hund) | İnceleme panelinde, elektron diziliminden hesaplanan alt kabuk kutuları ve oklar | `elements.json` alt kabuk dizilimi (var) | **v1, Aşama 5** (panel) |
-| Çapraz ilişki köprüleri (Li–Mg, Be–Al, B–Si) | Komşuluk panelinde ayrı bir "çapraz ilişki" notu | Kaynaklı küçük bir `curated` listesi | **v1 adayı, Aşama 5**; kaynak bulunursa |
-| Faz durumu ve sıcaklık kaydırıcısı (1 atm) | Yeni katman: seçilen sıcaklıkta katı, sıvı, gaz; verisi olmayan "veri yok" | Erime ve kaynama noktası, süblimleşme (var) | **v1 adayı**, Aşama 6'dan önce karar |
 | Pettifor (Mendeleev numarası) dizisi | Yeni mercek: elementler kimyasal benzerlik ölçeğinde tek bir çizgide | `mendeleev_number` (var) | v2 |
 | Alexander–Chancourtois silindiri | Sarmal merceğiyle birlikte değerlendirilir | Yeni veri gerekmez | v2 (Sarmal kararıyla) |
 | Radyal olasılık grafiği, 3B orbital bulutu | Teknik modda; "hidrojen benzeri yaklaşım" etiketiyle | Hesaplanır | v2 |

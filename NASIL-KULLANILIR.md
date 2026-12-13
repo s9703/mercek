@@ -29,29 +29,35 @@ Bu klasör, Mercek'i Claude Code ve Google Antigravity ile kurman için gereken 
 ## 3. Her aşamanın döngüsü
 
 ```
-A. Plan        Claude Code, Opus 5.5 High, plan modu → docs/plan/ASAMA-N.md
-B. Eleştiri    Antigravity, Neon High, R1          → docs/review/ASAMA-N-plan.md
-C. Uygulama    Claude Code, Opus 5.5 Medium        → kod, testler, commit'ler
-D. Kontrol     Antigravity, Neon High, R3 (+ R2 ya da R4 gerekiyorsa)
-E. Düzeltme    Claude Code, Opus 5.5 Medium (iki kez takılırsa High)
-F. Kapanış     Claude Code, Opus 5.5 High           → docs/DURUM.md
+A. Plan        Claude Code (kısa, yazılı)          → docs/plan/ASAMA-N.md
+B. Uygulama    Claude Code                         → kod, testler, commit'ler
+C. Denetim     Antigravity, Neon High              → yalnızca takvimdeki aşamalarda
+D. Düzeltme    Claude Code                         → rapora yanıt, düzeltmeler
+E. Kapanış     Claude Code                         → docs/DURUM.md
 ```
+
+Model ve düşünme seviyesi senin seçimin; plan modu gerekmez (2026-12-13 kararı).
+
+**Denetim takvimi** (`AGENTS.md` §7):
+- **R2 (bilim):** Yeni bilimsel veri giren aşamadan sonra (Aşama 5).
+- **R3 (görsel) ve R4 (Türkçe):** Aşama 5'ten sonra ve yayından önce (Aşama 6–7).
+- **R1 (plan eleştirisi) ve R5 (ikinci görüş):** İstersen ya da Claude Code aynı sorunda iki kez takılırsa.
 
 **Somut olarak:**
 
-- **A:** Claude Code'da `/model` ile Opus 5.5'i ve High düşünme seviyesini seç, plan moduna geç ve şunu yaz: *"prompts/0N-....md dosyasını oku. A. Plan adımını uygula."*
-- **B:** Antigravity'de şunu yaz: *"prompts/R1-plan-elestirisi.md dosyasını oku ve Aşama N için uygula."*
-- **C:** Claude Code'da `/model` ile Opus 5.5'i ve Medium düşünme seviyesini seç ve şunu yaz: *"prompts/0N-....md dosyasını oku. B. Uygulama adımını uygula. Önce docs/review/ASAMA-N-plan.md raporuna yanıt yaz."*
-- **D:** Antigravity'de R3 (ve gerekiyorsa R2 veya R4).
-- **E:** Claude Code'da: *"docs/review/ASAMA-N-gorsel.md raporunu oku, maddelere yanıt yaz ve kritikleri düzelt."*
-- **F:** Claude Code'da Opus 5.5 High ile: *"Aşama N'nin C. Kapanış adımını uygula."*
+- **A–B:** Claude Code'da şunu yaz: *"prompts/0N-....md dosyasını oku ve uygula."*
+- **C:** Antigravity'de şunu yaz: *"prompts/R3-gorsel-kontrol.md dosyasını oku ve Aşama N için uygula."* (R2 veya R4 için ilgili dosya.)
+- **D:** Claude Code'da: *"docs/review/ASAMA-N-gorsel.md raporunu oku, maddelere yanıt yaz ve kritikleri düzelt."*
+- **E:** Claude Code'da: *"Aşama N'nin kapanış adımını uygula."*
 
 ## 4. Hangi model, ne zaman?
 
+Claude Code'da hangi modeli ve düşünme seviyesini kullanacağın senin kararın (`/model`). Aşağıdaki satırlar yalnızca öneridir.
+
 | İş | Araç ve model | Neden |
 |---|---|---|
-| Aşama planı, mimari, iki kez takılınan hatalar, kapanış | Claude Code, Opus 5.5 **High** | En güçlü Claude modeli, derin düşünme gereken işler için |
-| Günlük uygulama ve düzeltmeler | Claude Code, Opus 5.5 **Medium** | Aynı model; daha kısa düşündüğü için kotayı daha yavaş tüketir |
+| Aşama planı, mimari, iki kez takılınan hatalar, kapanış | Claude Code, Opus 5.5 **High** (öneri) | Derin düşünme gereken işler için |
+| Günlük uygulama ve düzeltmeler | Claude Code, Opus 5.5 **Medium** (öneri) | Daha kısa düşündüğü için kotayı daha yavaş tüketir |
 | Plan eleştirisi, görsel kontrol, Türkçe, ikinci görüş | Antigravity, Neon **High** | Farklı model, farklı bakış; görsel muhakemede güçlü |
 | Bilimsel denetim (Aşama 1 ve 5'te iki kez) | Antigravity, Neon **Extra (xhigh)** | Bilim testlerinde önde; kotayı çok harcar, o yüzden yalnızca burada |
 | Fable 5.2 | Kullanma (Pro'da ayrıca ücretli) | İstersen yalnızca Aşama 2'deki yön seçiminde, tek bir ücretli eleştiri oturumu |

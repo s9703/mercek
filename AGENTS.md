@@ -43,7 +43,8 @@ Hedef kitle aynı anda hem lise öğrencisi hem kimya bilen biridir. Bu, **Derin
 - **Stil: CSS Modules + tek merkezi `src/styles/tokens.css`.** Tailwind, shadcn/ui, hazır bileşen kitleri ve hazır tema paketleri kullanılmaz.
 - **d3:** Yalnızca gerekli alt paketler (`d3-scale`, `d3-interpolate` vb.). `d3-force` yalnızca gerekirse, hafif çakışma önleyici olarak kullanılır; düzen hesaplamaz.
 - **Hareket:** Kritik sönümlü (sıçramasız) yay animasyonu. Küçük bir yardımcı kütüphane (ör. `motion` içindeki `animate`) ya da tek dosyalık kendi yay fonksiyonumuz kullanılabilir; ikisi birden kullanılmaz.
-- **3B izdüşüm, WebGL yok.** 3B mercekler (Kuantum kulesi) kendi küçük perspektif izdüşümümüzle (`src/stage/projection.ts`) çizilir; three.js, WebGL ve CSS `preserve-3d` sahneleri kullanılmaz. Orbital şekilleri dahil her şey HTML, CSS ve SVG ile çizilir. Üçüncü boyut yalnızca gerçek bir bilgiyi kodladığında kullanılır (`PRODUCT.md`).
+- **Sahne HTML'dir, WebGL değildir.** 3B mercekler (Kuantum kulesi) kendi küçük perspektif izdüşümümüzle (`src/stage/projection.ts`) çizilir; sahnede three.js, WebGL ve CSS `preserve-3d` kullanılmaz. Gerekçe: 118 kutunun gerçek sayfa öğesi olması ekran okuyucuyu, klavyeyle gezinmeyi, Türkçe aramayı, keskin yazıyı ve testleri mümkün kılar. Üçüncü boyut yalnızca gerçek bir bilgiyi kodladığında kullanılır (`PRODUCT.md`).
+- **Ayrı, küçük görseller Canvas veya WebGL ile çizilebilir** (kullanıcı kararı, 2026-12-13), ör. inceleme panelindeki 3B orbital bulutu. Koşullar: görselin yazılı bir karşılığı vardır (aynı bilgiyi veren metin veya erişilebilir açıklama); görsel ve kütüphanesi yalnızca görsel açılınca yüklenir, ana sayfanın yükünü büyütmez; `DESIGN.md` renk ve hareket kuralları aynen geçerlidir.
 - **Backend yok.** Statik site. Veri, derleme öncesinde Python veri hattıyla üretilen JSON dosyalarından okunur.
 - **Testler:** Vitest (birim), Playwright (ekran görüntüsü ve akış), pytest (veri).
 
@@ -149,6 +150,8 @@ Her bilimsel değer bu yapıda tutulur:
 
 Lisans ve kullanım koşulları her kaynak için `sources.json` içine yazılır. Lisansı belirsiz kaynak kullanılmaz.
 
+**Açık lisansı olmayan hakemli makaleler** (kullanıcı kararı, 2026-12-13): Herkesin ücretsiz okuyabildiği hakemli bir makaleden sayı veya iddia alınabilir. Kaydında DOI, sayfa (veya tablo/bölüm) ve sayının geçtiği birebir alıntı bulunur; makalenin tam metni depoya konmaz. Kullanıcının indirip verdiği kopyalar da depoya konmaz. Açık lisanslı makalelerde olduğu gibi alıntı otomatik denetlenemediği için bu değerler bilim denetiminde (R2) ayrıca kontrol edilir.
+
 ### 4.4 Hesaplama kuralları
 
 - **Klasik düzen:** Grup ve periyot verisinden hesaplanır. 3. grup için üç seçenek bulunur: varsayılan (IUPAC'ın yayımladığı güncel tablodaki gösterim, derleme sırasında doğrulanır), La–Ac ve Lu–Lr.
@@ -204,14 +207,21 @@ Her aşamanın sonunda `npx impeccable detect src/` çalıştırılır; bulgular
 
 | Rol | Araç ve model | Yazma yetkisi |
 |---|---|---|
-| **Planlayıcı ve aşama kapanışı** | Claude Code, Opus 5.5 High (plan modu) | `docs/plan/`, `docs/DURUM.md` |
-| **İnşa** | Claude Code, Opus 5.5 Medium (iki kez takılınan hatada High) | Bütün kod, testler, `pipeline/`, belgeler |
+| **Planlayıcı ve aşama kapanışı** | Claude Code (model ve düşünme seviyesini kullanıcı seçer) | `docs/plan/`, `docs/DURUM.md` |
+| **İnşa** | Claude Code | Bütün kod, testler, `pipeline/`, belgeler |
 | **Denetçi** | Antigravity, Gemini 4 Neon (High) | **Yalnızca** `docs/review/` |
 
 - İki ajan aynı anda çalışmaz. Aralarındaki iletişim yalnızca dosyalar ve git commit'leri üzerinden olur.
 - Her yeni oturum işe `docs/DURUM.md` dosyasını okuyarak başlar.
 - Denetçinin raporu bir öneridir; inşa rolü her maddeye `docs/review/` içindeki rapora "uygulandı", "reddedildi (gerekçe)" veya "ertelendi" diye yanıt yazar.
-- Antigravity kotası bittiğinde denetim, Claude Code'da **yeni bir oturumda** Opus 5.5 ile aynı denetim prompt'u kullanılarak yapılır.
+- Antigravity kotası bittiğinde denetim, Claude Code'da **yeni bir oturumda** aynı denetim prompt'u kullanılarak yapılır.
+- Büyük bir aşamaya başlamadan önce kısa bir yazılı plan (`docs/plan/ASAMA-N.md`, §7.1 şablonu) yeterlidir; plan modu zorunlu değildir.
+
+**Denetim takvimi** (kullanıcı kararı, 2026-12-13; her aşamada her denetim yapılmaz):
+
+- **Bilim denetimi (R2):** Arayüze yeni bilimsel veri veya yeni kaynak giren her aşamadan sonra.
+- **Görsel ve Türkçe denetim (R3, R4):** Kilometre taşlarında: Aşama 5 bittikten sonra (inceleme paneli dahil, önceki aşamaların görünümü de kapsanır) ve yayından önce.
+- **Plan eleştirisi (R1) ve ikinci görüş (R5):** İsteğe bağlı; kullanıcı isterse ya da aynı sorunda iki kez takılınırsa.
 
 ### 7.1 Aşama planı şablonu (`docs/plan/ASAMA-N.md`)
 

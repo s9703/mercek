@@ -4,13 +4,11 @@
 
 Bütün ortak kurallar yukarıda içe aktarılan `AGENTS.md` dosyasındadır. Bu dosya yalnızca Claude Code'a özgü çalışma biçimini anlatır.
 
-## Model kullanımı (Claude Pro planı)
+## Model kullanımı
 
-Bu projede yalnızca Opus 5.5 kullanılır; Sonnet kullanılmaz. İşe göre değişen yalnızca düşünme seviyesidir (effort):
-
-- **Opus 5.5 High:** Aşama planı (plan modunda), mimari kararlar, aynı hatada iki kez takılınan sorunlar ve aşama kapanışı.
-- **Opus 5.5 Medium:** Planı yazılmış görevlerin uygulanması ve denetim sonrası düzeltmeler. Varsayılan uygulayıcıdır.
-- Model ve düşünme seviyesi `/model` menüsünden değiştirilir. Kullanıcı açıkça istemedikçe Fable modelleri kullanılmaz (Pro planında ayrıca ücretlendirilir).
+- Model ve düşünme seviyesini kullanıcı seçer (`/model`); ajan bunun için işi durdurmaz ya da kullanıcıdan değiştirmesini istemez (kullanıcı kararı, 2026-12-13).
+- Plan modu zorunlu değildir. Büyük bir aşamadan önce kısa bir yazılı plan yeterlidir (`AGENTS.md` §7).
+- Kullanıcı açıkça istemedikçe Fable modelleri kullanılmaz (Pro planında ayrıca ücretlendirilir).
 
 ## Oturum düzeni
 

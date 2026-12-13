@@ -1,12 +1,9 @@
 # Aşama 6 — Derinlik, erişilebilirlik, Yöntem sayfası, performans ve Türkçe
 
-**Kim:**
-- **A. Plan:** Opus 5.5 High (plan modu)
-- **B. Uygulama:** Opus 5.5 Medium
-- **C. Kapanış:** Opus 5.5 High
+**Kim:** Claude Code; model ve düşünme seviyesini kullanıcı seçer (AGENTS.md §7). A. Plan kısa ve yazılıdır, plan modu gerekmez.
 
 **Önce oku:** `AGENTS.md`, `PRODUCT.md`, `DESIGN.md` (§8), `TERIMLER.md`, `docs/KAYNAKLAR.md`, `docs/DURUM.md`
-**Denetim:** Planın ardından R1; uygulamanın ardından R4 (Türkçe) ve R3.
+**Denetim:** Uygulamanın ardından R4 (Türkçe; yayın öncesi kilometre taşı). Görsel denetim (R3) Aşama 7'dedir.
 
 ---
 
@@ -36,7 +33,8 @@ Siteyi iki kitle için tam, herkes için erişilebilir ve bilimsel olarak hesap 
    - Benzerlik verileri ilk açılışta değil, ihtiyaç duyulunca yüklenir.
    - Başlangıç JavaScript boyutu ölçülür ve `docs/DURUM.md` dosyasına yazılır.
    - Dört mercek arasındaki geçişler yeniden ölçülür.
-6. **Türkçe temizliği.**
+6. **Faz katmanı (v1'e 2026-12-13'te alındı; PRODUCT.md).** Sıcaklık kaydırıcısı (1 atm), erime ve kaynama noktalarından katı / sıvı / gaz; değeri olmayan element "veri yok".
+7. **Türkçe temizliği.**
    - Bütün görünen metinler `tr.ts`'te; lint uyarısı sıfır.
    - `TERIMLER.md` ile tutarlılık taraması.
    - Uygulamanın ardından R4 çalıştırılır.

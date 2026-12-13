@@ -38,7 +38,8 @@ Mercek 3B kullanır, ama tabloyu süs olsun diye bir şekle sarmaz. Üçüncü b
 
 - **Renk:** Kategori (varsayılan), blok veya seçilen bir özellik (sıralı renk ölçeği).
 - **Zaman:** Keşif yılı kaydırıcısı. Seçilen yıldan sonra keşfedilen elementler silinmez, yalnızca dış çizgiyle gösterilir. Antik çağdan beri bilinen elementler ayrı bir dilimdedir.
-- **Görelilik:** Vaka kartları (hedef: Au, Hg, Og, Cn; şu an kaynağı doğrulanmış olanlar Og ve Cn, bkz. `docs/DURUM.md`). Bu elementler küçük bir işaretle vurgulanır; kart inceleme panelinde açılır. Her kartta "ölçüm" ya da "hesap" etiketi ve kaynak bulunur.
+- **Görelilik:** Vaka kartları (hedef: Au, Hg, Og, Cn; şu an kaynağı doğrulanmış olanlar Og, Cn ve Hg, bkz. `docs/DURUM.md`). Bu elementler küçük bir işaretle vurgulanır; kart inceleme panelinde açılır. Her kartta "ölçüm" ya da "hesap" etiketi ve kaynak bulunur. Kaynağında hem görelilikli hem göreliliksiz değer olan büyüklükler **yan yana karşılaştırılır** (ör. cıvanın erime noktası: ölçüm 234 K, göreliliksiz hesap 648 K). Karşılaştırma yalnızca kaynaktaki sayılarla yapılır; genel bir formülle tahmin üretilmez (2026-12-13, Atom Atlası'ndaki fikrin doğrulanmış verili hâli).
+- **Faz:** Sıcaklık kaydırıcısı (1 atm): seçilen sıcaklıkta her elementin katı, sıvı ya da gaz olduğu, ölçülmüş erime ve kaynama noktalarından hesaplanır. Bu değerlerden biri olmayan element "veri yok" görünümünü alır; tahmini değerler yalnızca "Tahminleri göster" açıkken kullanılır (2026-12-13).
 
 ### Derinlik (Öğrenci ↔ Teknik)
 
@@ -55,10 +56,13 @@ Seçili bir elementin o merceğe göre en yakın komşuları ince çizgilerle i�
 
 olarak gösterilir. Panelde iki mercek arasındaki komşuluk örtüşmesi tek bir sayıyla özetlenir.
 
+**Çapraz ilişkiler** (Li–Mg, Be–Al, B–Si): Kaynağı bulunursa panelde komşuluktan ayrı bir not olarak gösterilir; kaynağı olmayan çift eklenmez (2026-12-13).
+
 ### İnceleme paneli (sağdan açılan çekmece)
 
 - Ad, sembol, atom numarası, atom kütlesi, elektron dizilimi
 - Kabuk diyagramı (2B SVG)
+- Orbital kutuları (Aufbau ve Hund kuralı): elektron diziliminden hesaplanan alt kabuk kutuları ve spin okları; ideal sıradan sapan elementlerde gerçek dizilim kullanılır (2026-12-13)
 - Orbital tipinin şekli (2B kesit SVG). Etiketi: "Orbital tipinin şekli (açısal kısım; elemente özgü değildir)"
 - İzotop şeridi (kararlı / radyoaktif)
 - Temel özellikler, durum ve kaynaklarıyla
