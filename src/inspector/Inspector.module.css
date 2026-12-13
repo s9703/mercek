@@ -25,11 +25,44 @@
 
 .header {
   display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  padding-bottom: var(--bosluk-3);
+}
+
+.headerTop,
+.headerFacts {
+  display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--bosluk-3);
-  padding-bottom: var(--bosluk-3);
-  border-bottom: 1px solid var(--cizgi);
+}
+
+.headerFacts {
+  align-items: flex-end;
+}
+
+/* Kategori, blok, periyot: ayrı etiketli satırlar (DESIGN.md §6.3) */
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--bosluk-3);
+  margin: 0;
+  font-size: var(--yazi-xs);
+  line-height: 1.35;
+}
+
+.facts > div {
+  display: contents;
+}
+
+.facts dt {
+  color: var(--metin-ikincil);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--metin);
 }
 
 .title {
@@ -107,13 +140,72 @@
 }
 
 .section {
-  padding-top: var(--bosluk-4);
+  padding: var(--bosluk-3) 0;
+  border-top: 1px solid var(--cizgi);
 }
 
 .section h3 {
   margin: 0 0 var(--bosluk-2);
   font-size: var(--yazi-md);
   font-weight: 600;
+}
+
+/* Katlanabilir bölüm başlığı: tam genişlik düğme, sağda yön işareti; üzerine gelince yalnızca ton değişir. */
+.section h3.sectionHeading {
+  margin: 0;
+}
+
+.sectionToggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--metin);
+  font: inherit;
+  font-size: var(--yazi-md);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sectionToggle:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.sectionChevron {
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--metin-ikincil);
+  transition: color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.sectionToggle:hover .sectionChevron {
+  color: var(--metin);
+}
+
+.sectionHeading + div:not([hidden]) {
+  margin-top: var(--bosluk-2);
+}
+
+/* Elektron dizilimi ve yanında küçük kabuk diyagramı */
+.configGrid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.configText {
+  min-width: 0;
+}
+
+.configText .remark {
+  margin-top: var(--bosluk-1);
 }
 
 .headingNote {

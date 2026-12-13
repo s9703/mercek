@@ -41,7 +41,7 @@
   --hareket-cekmece: 220ms;
 
   /* İnceleme çekmecesi (DESIGN.md §6.3) */
-  --cekmece-genislik: 380px;
+  --cekmece-genislik: 320px;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }
 

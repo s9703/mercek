@@ -52,7 +52,7 @@ test.describe('faz katmanı, yöntem sayfası, kısayollar ve dar ekran', () => 
       const drawer = page.locator('[data-inceleme]')
       await expect(drawer).toBeVisible()
       const inset = await page.locator('main').evaluate((el) => getComputedStyle(el).getPropertyValue('--cekmece-payi').trim())
-      expect(inset).toBe('380px')
+      expect(inset).toBe('320px')
       // Yeniden sığdırma yayı bitsin.
       await page.waitForTimeout(900)
       const drawerLeft = (await drawer.boundingBox())!.x

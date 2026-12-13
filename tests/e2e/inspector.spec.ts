@@ -18,6 +18,40 @@ test.describe('inceleme paneli', () => {
     await expect(page.locator('button[data-z="26"]')).toBeFocused()
   })
 
+  test('bölüm sırası: başlık satırları, dizilim, orbital kutuları, komşular, temel özellikler, kimlik; bölümler katlanır', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.goto('/?mercek=klasik')
+    await page.locator('button[data-z="26"]').click()
+    const panel = page.locator('[data-inceleme]')
+    // Sağda 320 px sabit sütun.
+    await expect.poll(async () => (await panel.boundingBox())?.width).toBe(320)
+
+    // Kategori, blok ve periyot başlığın altında ayrı etiketli satırlarda.
+    const facts = panel.locator('[data-ozet-satirlari] dt')
+    await expect(facts).toHaveText(['Kategori', 'Blok', 'Periyot'])
+    await expect(panel.locator('[data-ozet-satirlari] dd')).toHaveText(['Geçiş metali', 'd', '4'])
+
+    const headings = await panel.locator('h3').allTextContents()
+    const order = ['Elektron dizilimi', 'Orbital kutuları', 'Komşular', 'Temel özellikler', 'Kimlik'].map((t) =>
+      headings.findIndex((h) => h.startsWith(t)),
+    )
+    expect(order.every((i) => i >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+    await expect(panel.locator('[data-kabuk-sayilari]')).toHaveText('Kabuklardaki elektron sayısı, içten dışa: 2, 8, 14, 2')
+
+    // Komşular katlanır; başka bir element seçilince de kapalı kalır.
+    const toggle = panel.getByRole('button', { name: /^Komşular/ })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(panel.locator('[data-komsu-liste]').first()).toBeHidden()
+    await page.locator('button[data-z="29"]').click()
+    await expect(panel.getByRole('heading', { level: 2, name: 'Bakır' })).toBeVisible()
+    await expect(panel.getByRole('button', { name: /^Komşular/ })).toHaveAttribute('aria-expanded', 'false')
+    await panel.getByRole('button', { name: /^Komşular/ }).click()
+    await expect(panel.locator('[data-komsu-liste]').first()).toBeVisible()
+  })
+
   test('klavyeyle: kutuda Enter paneli açar, Kapat düğmesi kapatır', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik')
