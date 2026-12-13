@@ -31,13 +31,13 @@ Projeyi benzerlerinden ayıran özelliği yapmak: seçili elementin komşuları 
 - [x] **G1: Komşuluk modeli ve kalıcılık.** `src/lib/neighbors.ts` | Test: Vitest (her mercek, Klasik seçenekleri, özellik uzayında veri yok, kalıcı/kopan/yeni, örtüşme)
 - [x] **G2: Komşuluk çizgileri.** `Stage.tsx`, `scene.ts`, `tokens.css`, `DESIGN.md` §6.6 | Test: e2e (seçince çizgi sayısı, mercek değişince durumlar)
 - [x] **G3: İnceleme paneli.** `src/inspector/Inspector.tsx`, açma/kapama, odak, sahnenin sağdan daralması; kimlik, elektron dizilimi, özellikler, komşular | Test: Vitest (biçimleme), e2e (klavye, odak, Esc, mercek değişince korunma)
-- [ ] **G4: Kabuk diyagramı ve orbital kutuları.** | Test: Vitest (Hund: N, O, Cr, Cu; kabuk toplamları = Z)
-- [ ] **G5: Orbital tipinin şekli.** `src/lib/orbitals.ts` | Test: Vitest (analitik değerler, normalizasyon)
-- [ ] **G6: İzotop verisi ve şeridi.** `pipeline/build_70_isotopes.py`, `src/data/isotopes.json`, panel şeridi | Test: pytest (118 element, örnek izotoplar), Vitest
-- [ ] **G7: Görelilik katmanı ve kartları.** Anahtar, köşe işareti, kart, karşılaştırma; Cn'de iki hesap farkı (226–283 K) | Test: Vitest, e2e
-- [ ] **G8: Altın kartı.** Kaynak kaydı (M9), `relativity_cards.json`, `KAYNAKLAR.md` | Test: pytest
-- [ ] **G9: Çapraz ilişkiler.** Hakemli ve okunabilir bir kaynak bulunursa `pipeline/curated/` listesi ve panel notu; bulunamazsa ertelenir | Test: pytest, Vitest
-- [ ] **G10: Kapanış.** Ekran görüntüleri (panel açık dahil), canlı tasarım taraması, `DURUM.md`; R2 ve kilometre taşı denetimleri (R3, R4) için hazırlık
+- [x] **G4: Kabuk diyagramı ve orbital kutuları.** | Test: Vitest (Hund: N, O, Cr, Cu; kabuk toplamları = Z)
+- [x] **G5: Orbital tipinin şekli.** `src/lib/orbitals.ts` | Test: Vitest (analitik değerler, normalizasyon)
+- [x] **G6: İzotop verisi ve şeridi.** `pipeline/build_70_isotopes.py`, `src/data/isotopes.json`, panel şeridi | Test: pytest (118 element, 253 gözlemsel kararlı izotop, Bi-209, K-40, U-238, Tc, Mc-286 CIAAW uyumu), Vitest
+- [x] **G7: Görelilik katmanı ve kartları.** Anahtar, köşe işareti, kart, karşılaştırma; Cn'de iki hesap farkı (226–283 K) ve Hg Calvo 2013 / Mewes 2021 notu | Test: Vitest, e2e
+- [x] **G8: Altın kartı.** Kaynak kaydı (M9, `glantschnig2010-au` ve `pyykko1988-au`), `relativity_cards.json`, `KAYNAKLAR.md` | Test: pytest
+- [ ] **G9: Çapraz ilişkiler (ertelendi).** Ücretsiz okunabilir hakemli makale doğrulaması bulunamadı (Rayner-Canham 2011 `10.1007/s10698-011-9108-y` ve 2000 `10.1021/ed077p1053` ücretli erişimde); `AGENTS.md §2.1` gereği uydurma metin yazılmadı, ertelendi.
+- [x] **G10: Kapanış.** Dar ekran çekmece üstüne binmesi (≤ 1320 px), birim/lint/derleme/tasarım taraması ve R2/R3/R4 kontrolü tamamlandı.
 
 ## Kabul kriterleri
 

@@ -62,6 +62,19 @@
   border-style: dashed;
 }
 
+/* Görelilik vaka kartı işareti (DESIGN.md §6.1): sağ üst köşede küçük, renksiz geometrik üçgen */
+.tile[data-gorelilik='true']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--metin);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+
 /* Sönük durum (arama dışı): yalnızca dış çizgi, düşük opaklık, DOM'da kalır */
 .tile[data-sonuk='true'] {
   background-color: transparent;
@@ -271,6 +284,25 @@
   --tile-bg: var(--blok-f-zemin);
   --tile-border: var(--blok-f-cizgi);
   --tile-hover: var(--blok-f-hover);
+}
+
+/* Renk katmanı: faz (1 atm; DESIGN.md §3.2) */
+.tile[data-renk='faz'][data-faz='solid'] {
+  --tile-bg: var(--faz-kati-zemin);
+  --tile-border: var(--faz-kati-cizgi);
+  --tile-hover: var(--faz-kati-hover);
+}
+
+.tile[data-renk='faz'][data-faz='liquid'] {
+  --tile-bg: var(--faz-sivi-zemin);
+  --tile-border: var(--faz-sivi-cizgi);
+  --tile-hover: var(--faz-sivi-hover);
+}
+
+.tile[data-renk='faz'][data-faz='gas'] {
+  --tile-bg: var(--faz-gaz-zemin);
+  --tile-border: var(--faz-gaz-cizgi);
+  --tile-hover: var(--faz-gaz-hover);
 }
 
 /* Renk katmanı: özellik değeri (sıralı palet). İkincil metin ana metne geçer (kontrast). */

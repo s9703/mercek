@@ -62,6 +62,18 @@ describe('Kuantum kulesi konumları', () => {
     const lu = pos.get(bySymbol('Lu'))!
     expect([lu.block, lu.k]).toEqual(['d', 1])
   })
+
+  it('dar ekran sıkışık kule düzeninde 118 benzersiz konum ve alt bölümde f-bloğu yer alır', () => {
+    const compact = getTowerPositions(true)
+    expect(compact.size).toBe(118)
+    const keys = new Set([...compact.values()].map((p) => `${p.x.toFixed(3)},${p.y.toFixed(3)},${p.depth}`))
+    expect(keys.size).toBe(118)
+    const xs = [...compact.values()].map((p) => p.x)
+    expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(21)
+    const fYs = [...compact.values()].filter((p) => p.block === 'f').map((p) => p.y)
+    const upperYs = [...compact.values()].filter((p) => p.block !== 'f').map((p) => p.y)
+    expect(Math.min(...fYs)).toBeGreaterThan(Math.max(...upperYs))
+  })
 })
 
 describe('İdeal dolum sırasından sapan elementler', () => {

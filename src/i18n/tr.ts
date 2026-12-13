@@ -134,6 +134,7 @@ export const tr = {
     captionTechnical:
       'Element vektörleri UMAP ile iki boyuta indirgendi; komşuluklar özgün çok boyutlu uzayda hesaplanır.',
     notInSource: 'vektör yok (kaynakta bulunmuyor)',
+    loading: 'Benzerlik haritası yükleniyor…',
     /** Yöntem sayfası (Aşama 6) için açıklama */
     method:
       'Benzerlik haritası, her elementi özelliklerinden oluşan bir sayı dizisiyle (vektör) temsil eder. Magpie vektörleri ölçülmüş fiziksel ve kimyasal özelliklerden, Mat2Vec vektörleri bilimsel makalelerdeki kelime kullanımından türetilmiştir. Bu çok boyutlu vektörler UMAP yöntemiyle iki boyuta indirgenir; indirgeme sırasında mesafeler bozulur, bu yüzden haritadaki uzaklıklar yaklaşıktır. Rastgelelik tohumu sabittir; her çalıştırmada aynı harita çıkar. Magpie\'de vektörü olmayan elementler "Veri yok" şeridinde gösterilir.',
@@ -144,6 +145,13 @@ export const tr = {
     category: 'Kategori',
     block: 'Blok',
     property: 'Özellik',
+    phase: 'Faz',
+    phaseSolid: 'katı',
+    phaseLiquid: 'sıvı',
+    phaseGas: 'gaz',
+    phaseTempLabel: 'Sıcaklık (1 atm)',
+    phaseRoomTemp: 'Oda sıcaklığı',
+    phaseNote: '1 atm basınçta; faz verisi olmayanlar taramalıdır.',
     propertySelect: 'Renklendirilen özellik',
     log: 'Logaritmik',
     legendLabel: 'Katmanlar',
@@ -151,10 +159,17 @@ export const tr = {
     timeSlider: 'Keşif yılı',
     ancient: 'Antik çağ',
     timeNote: 'Bu yıldan sonra keşfedilenler yalnızca dış çizgiyle gösterilir.',
+    relativityLabel: 'Görelilik',
+    relativityNote: 'Doğrulanmış görelilik vaka kartı bulunan elementler (Au, Hg, Cn, Og) sağ üst köşeden işaretlenir.',
+    relativityMarkNote: 'görelilik vaka kartı var',
     noData: 'veri yok',
   },
   controls: {
     regionLabel: 'Sahne kontrolleri',
+    methodLink: 'Yöntem',
+    methodAria: 'Yöntem ve kaynaklar sayfasını aç',
+    shortcutsLabel: '?',
+    shortcutsAria: 'Klavye kısayollarını göster',
   },
   theme: {
     groupLabel: 'Zemin rengi',
@@ -181,6 +196,8 @@ export const tr = {
     'mewes2019-cn': 'Mewes ve ark. 2019',
     'mewes2019-og': 'Mewes ve ark. 2019',
     'smits2020-og': 'Smits ve ark. 2020',
+    'glantschnig2010-au': 'Glantschnig ve Ambrosch-Draxl 2010',
+    'pyykko1988-au': 'Pyykkö 1988',
   },
   /** İnceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4) */
   inspector: {
@@ -200,6 +217,7 @@ export const tr = {
     configuration: 'Elektron dizilimi',
     configurationFull: 'Açık yazım',
     configurationCalculated: 'Dizilim ölçülmedi; hesaba dayanır.',
+    lrConfigNote: 'Görelilik etkisiyle kararlılaşan 7p¹ temel durumu iyonlaşma enerjisi ölçümü (Sato ve ark. 2015) ve hesapla desteklenir.',
     anomaly: 'Gerçek dizilim ideal (Madelung) dolum sırasından sapar.',
     shells: 'Kabuk diyagramı',
     shellsStudent: 'Elektronların kabuklara (katmanlara) dağılımı.',
@@ -210,6 +228,87 @@ export const tr = {
     boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar gösterilir.',
     boxesElectrons: 'elektron',
     boxesOrbitals: 'orbital',
+    orbitalShape: 'Orbital tipinin şekli (açısal kısım; elemente özgü değildir)',
+    orbitalShapeNote: 'Dalga fonksiyonunun açısal olasılık yoğunluğunun 2B kesitidir; dolu ve taramalı loplar zıt işaretlidir.',
+    orbitalShapePositive: 'artı işaret (+)',
+    orbitalShapeNegative: 'eksi işaret (−)',
+    orbitalShapeAriaPrefix: 'orbitalinin iki boyutlu açısal olasılık kesiti',
+    orbitalQuantumPrefix: 'ℓ =',
+    orbitalMagneticPrefix: 'm =',
+    isotopes: 'İzotoplar',
+    stableIsotopes: 'Kararlı izotoplar',
+    naturalRadioactive: 'Doğal radyoaktif izotoplar',
+    noStableIsotopes: 'Kararlı izotopu yok.',
+    longestLived: 'En uzun yarılanma süreli radyoaktif izotop',
+    referenceIsotopeLabel: 'Başvuru izotopu (CIAAW)',
+    ciaawCandidatesPrefix: 'CIAAW adayları:',
+    knownIsotopesPrefix: 'Bilinen izotop sayısı:',
+    halfLifePrefix: 'yarılanma süresi',
+    halfLifeUnits: {
+      ysec: 'ys',
+      zsec: 'zs',
+      asec: 'as',
+      psec: 'ps',
+      nsec: 'ns',
+      usec: 'µs',
+      msec: 'ms',
+      sec: 's',
+      minute: 'dk',
+      hour: 'sa',
+      day: 'gün',
+      year: 'yıl',
+      kyear: 'bin yıl',
+      Myear: 'milyon yıl',
+      Gyear: 'milyar yıl',
+      Tyear: 'trilyon yıl',
+      Pyear: 'katrilyon yıl',
+      Eyear: 'kentilyon yıl',
+      Zyear: 'sekstilyon yıl',
+      Yyear: 'septilyon yıl',
+    },
+    relativity: 'Görelilik etkisi',
+    relativityNoMeasurement: 'Bu elementin dökme hâli ölçülmedi; verilen değerler kuramsal hesaptır.',
+    relativityDoiPrefix: 'DOI:',
+    relativitySummaries: {
+      79: {
+        student:
+          'Altının sarı rengi görelilik etkisinden gelir. Görelilik olmasaydı altın görünür ışığı soğurmaz, gümüş gibi beyaz görünürdü.',
+        technical:
+          '6s kabuğunun görelilikli daralması ve 5d kabuğunun genişlemesi 5d→6s bant arası geçişini morötesinden görünür mavi bölgeye çeker.',
+      },
+      80: {
+        student:
+          'Cıvanın oda sıcaklığında sıvı olmasının nedeni görelilik etkisidir. Görelilik hesaba katılmazsa erime noktası çok daha yüksek hesaplanır.',
+        technical:
+          '6s² elektronlarının görelilikli büzülmesi atomlar arası bağı zayıflatır. Calvo ve ark. (2013) göreliliksiz erime noktasını ≈355 K bulurken, Mewes ve Schwerdtfeger (2021) daha güncel serbest enerji hesabıyla 648 K vermektedir.',
+      },
+      112: {
+        student:
+          'Kopernikyumun oda sıcaklığına yakın sıcaklıklarda sıvı ya da çok uçucu olacağı hesaplanır. Dökme hâli hiç ölçülmedi; farklı hesap yöntemleri 226–283 K aralığında erime noktası verir.',
+        technical:
+          'Güçlü görelilikli 7s² büzülmesi ve spin–yörünge etkileşimi kopernikyumu soy gaz benzeri bağ yapısına yaklaştırır. PBEsol (283±11 K) ve PBE-D3 (226±10 K) hesapları yöntem duyarlılığını gösterir.',
+      },
+      118: {
+        student:
+          'Oganesson soy gazlar sütununda yer alsa da görelilik etkisi yüzünden oda sıcaklığında katı ve yarı iletken olacağı hesaplanır.',
+        technical:
+          'Büyük spin–yörünge yarılması 7p alt kabuğunu ayırır, kutuplanabilirliği artırır; katı hâlde bant aralığının daralması ve erime noktasının ≈100 K yükselmesi öngörülür.',
+      },
+    },
+    relativityClaims: {
+      absorption_onset_measured: 'Ölçülen soğurma başlangıcı',
+      absorption_edge_relativistic_pyykko: 'Görelilikli bant arası eşik',
+      absorption_edge_relativistic: 'Skaler görelilikli soğurma eşiği',
+      absorption_edge_nonrelativistic: 'Göreliliksiz soğurma eşiği',
+      melting_point_measured: 'Ölçülen erime noktası',
+      melting_point_relativistic: 'Görelilikli erime noktası',
+      melting_point_nonrelativistic: 'Göreliliksiz erime noktası',
+      group12_nonrelativistic_melting: '12. grup göreliliksiz ortalama erime noktası',
+      boiling_point_relativistic: 'Görelilikli kaynama noktası',
+      melting_point_pbed3: 'Erime noktası (PBE-D3)',
+      boiling_point_pbed3: 'Kaynama noktası (PBE-D3)',
+      band_gap_solid: 'Katı hâl bant aralığı',
+    },
     properties: 'Özellikler',
     sourcePrefix: 'Kaynak:',
     neighbors: 'Komşular',
@@ -242,6 +341,108 @@ export const tr = {
     selectedPrefix: 'Seçili element:',
     selectionCleared: 'Seçim kaldırıldı.',
     overlapPrefix: 'Komşuluk örtüşmesi:',
+    methodOpened: 'Yöntem ve kaynaklar sayfası açıldı.',
+    stageOpened: 'Periyodik sistem sahnesine dönüldü.',
+  },
+  shortcuts: {
+    title: 'Klavye kısayolları',
+    close: 'Kapat',
+    items: [
+      { keys: '1 – 4', desc: 'Mercek değiştir (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik)' },
+      { keys: 'Sürükleme', desc: 'Kuantum kulesini fare veya dokunmayla döndür' },
+      { keys: '/ veya harf', desc: 'Element aramasını aç' },
+      { keys: 'Ok tuşları', desc: 'Odağı ekranda o yöndeki en yakın elemente taşı' },
+      { keys: 'Enter', desc: 'Seçili elementin inceleme panelini aç veya kapat' },
+      { keys: 'Esc', desc: 'Aramayı, inceleme panelini veya bu pencereyi kapat' },
+      { keys: 'D', desc: 'Derinliği değiştir (Öğrenci ↔ Teknik)' },
+      { keys: '?', desc: 'Bu kısayol listesini aç veya kapat' },
+    ],
+  },
+  method: {
+    pageTitle: 'Yöntem ve kaynaklar',
+    backToStage: 'Sahneye dön',
+    subtitle:
+      'Mercek, 118 elementin tek bir sabit çizimini değil, belgelenmiş bilimsel verilerden hesaplanan farklı izdüşümlerini gösterir.',
+    systemTitle: 'Periyodik sistem ve periyodik tablo ayrımı',
+    systemBody:
+      'Periyodik sistem, kimyasal elementler arasındaki atom numarası sırası ve özellik benzerliği ilişkileridir. Periyodik tablo ise bu ilişkilerin düzleme ya da üç boyuta düşürülmüş tek bir temsilidir. Her izdüşüm bazı ilişkileri öne çıkarırken diğerlerini koparır; Mercek, elementleri ekranda sabit nesneler olarak tutup mercek değiştikçe komşulukların nasıl korunduğunu veya koptuğunu görünür kılar.',
+    referencesTitle: 'Kavramsal kaynaklar',
+    references: [
+      {
+        label: 'Leal, W. ve Restrepo, G. (2019)',
+        detail: 'Formal structure of periodic system of elements. Proc. R. Soc. A 475, 20180581.',
+        url: 'https://doi.org/10.1098/rspa.2018.0581',
+      },
+      {
+        label: 'Janet, C. (1929)',
+        detail: 'La classification hélicoïdale des éléments chimiques — sol basamak (n + ℓ) düzeninin kökeni.',
+        url: null,
+      },
+      {
+        label: 'Pettifor, D. G. (1984)',
+        detail: 'A chemical scale for crystal-structure maps. Solid State Commun. 51, 31–34.',
+        url: 'https://doi.org/10.1016/0038-1098(84)90765-8',
+      },
+      {
+        label: 'Allahyari, Z. ve Oganov, A. R. (2020)',
+        detail: 'Nonempirical definition of the Mendeleev numbers. J. Phys. Chem. C 124, 23867–23878.',
+        url: 'https://doi.org/10.1021/acs.jpcc.0c07857',
+      },
+      {
+        label: 'Onwuli, A. ve ark. (2023)',
+        detail: 'Element similarity in high-dimensional materials representations. Digital Discovery 2, 1558–1569.',
+        url: 'https://doi.org/10.1039/D3DD00121K',
+      },
+    ],
+    lensesTitle: 'Mercekler ve katmanlar nasıl hesaplanır',
+    lensesList: [
+      {
+        title: 'Kuantum kulesi (varsayılan mercek)',
+        body: 'Janet sol basamak düzeni, elektron dolum kuralından (n + ℓ) algoritmik olarak hesaplanır; elle koordinat yazılmaz. Satır n + ℓ değerini, derinlik açısal momentum kuantum sayısını (ℓ: s önde, p, d, f arkada), yatay eksen alt kabuktaki sırayı gösterir. Konumlar ideal (Madelung) dolum sırasına göredir; gerçek temel durum dizilimi bundan sapan 20 element sembollerinin altında noktalı çizgiyle işaretlenir. Dar ekranlarda (≤ 1100 px) f-bloğu okunabilirlik için alt bölümde gösterilir.',
+      },
+      {
+        title: 'Özellik uzayı',
+        body: 'Her element, seçilen iki özelliğin ölçülmüş ya da hesaplanmış değerine göre iki boyutlu koordinat düzlemine yerleşir. Doğrusal ve logaritmik eksen desteklenir. Eksenlerden biri eksik olan elementler gizlenmez, sağdaki "Veri yok" şeridine taşınır. Tahmini değerler varsayılan olarak gizlidir; Teknik derinlikte "Tahminleri göster" anahtarıyla kesikli çerçeveli olarak açılır. Komşular, seçili iki eksenin standartlaştırılmış değerleriyle tarayıcıda hesaplanır.',
+      },
+      {
+        title: 'Benzerlik haritası',
+        body: 'ElementEmbeddings deposundaki Magpie (fiziksel-kimyasal özellik vektörleri, 103 element) ve Mat2Vec (malzeme bilimi literatüründen öğrenilen 200 boyutlu vektörler, 102 element) temsilleri sabit rastgelelik tohumlu UMAP ile iki boyuta indirgenir. İki boyutlu düzlem uzaklıkları bozduğundan komşuluklar özgün çok boyutlu uzayda kosinüs/Öklid uzaklığıyla hesaplanır. Vektörü olmayan elementler "Veri yok" şeridinde kalır.',
+      },
+      {
+        title: 'Klasik tablo',
+        body: '18 ve 32 sütunlu standart düzenler atom numarası, grup ve periyot verisinden hesaplanır. 3. grup için üç seçenek sunulur: IUPAC 2022 tablosundaki yer tutuculu gösterim (32 sütunda Lu–Lr kullanılır), La–Ac ve Lu–Lr.',
+      },
+      {
+        title: 'Katmanlar (Renk, Faz, Zaman, Görelilik)',
+        body: 'Kategori, Blok, Özellik (sıralı OKLab paleti) ve Faz (1 atm basınçta 0–6.000 K sıcaklık sürgüsü) renk katmanları bütün merceklerde çalışır. Zaman katmanı keşif yılına göre henüz keşfedilmemiş elementleri yalnızca dış çizgiyle gösterir. Görelilik katmanı, kaynakları doğrulanmış görelilik vaka kartı bulunan elementleri (Au, Hg, Cn, Og) sağ üst köşeden işaretler.',
+      },
+    ],
+    sourcesTitle: 'Veri kaynakları ve lisanslar',
+    sourcesIntro:
+      'Aşağıdaki liste, uygulamanın veri hattı tarafından üretilen kaynak kaydından (sources.json) doğrudan okunur. Hiçbir bilimsel sayı elle uydurulmaz; kaynağı bulunamayan değerler "veri yok" olarak işaretlenir. Veri dosyalarında "derived:" öneki taşıyan alanlar, ham kaynaklardaki birincil alanlardan (ör. atom numarası veya elektron dizilimi) deterministik olarak türetilen hesapları gösterir.',
+    sourceColName: 'Kaynak',
+    sourceColVersion: 'Sürüm / tarih',
+    sourceColLicense: 'Lisans',
+    sourceColStorage: 'Depo kaydı',
+    sourceStoredYes: 'Ham dosya depoda (SHA-256 doğrulamalı)',
+    sourceStoredNo: 'Depoda yok (DOI / URL ve alıntı kaydı)',
+    sourceUpstreamLabel: 'Üst kaynaklar:',
+    sourceLinkLabel: 'Kaynağa git',
+    limitationsTitle: 'Bilinen sınırlamalar ve yöntem notları',
+    limitations: [
+      'Magpie vektörleri yalnızca Z = 1–103 aralığını kapsar ve üst kaynak (Ward ve ark. 2016) bazı eksik özelliklerde medyan doldurma içerir; Z = 104–118 "Veri yok" şeridinde gösterilir.',
+      'Mat2Vec vektörleri bilimsel makalelerdeki kelime birlikte-geçişlerinden öğrenildiği için nadir veya kısa ömürlü radyoaktif elementlerde metin sıklığına bağlı gürültü içerebilir.',
+      'Yoğunluk değerleri PubChem\'den alınır: gazlar için standart sıcaklık ve basınç (0 °C, 1 atm), katı ve sıvılar için çoğunlukla 25 °C değerleridir. Astatin yoğunluğu kuramsal tahmin olduğu için "tahmini" olarak işaretlidir.',
+      'Pauling elektronegatifliği soy gazlarda tanımsızdır; yalnızca bileşikleri bilinen ksenon ve kripton değerleri üst kaynakta (CRC / Allred 1961) yer alır. Allen elektronegatifliği alternatif ölçek olarak sunulur.',
+      'Hidrojenin birinci iyonlaşma enerjisi QED kuramsal hesabı olduğu için "hesap", Rahm ve ark. (2016/2017) serbest atom yarıçapları "hesap", yarı-deneysel doldurmalar "tahmini" durumundadır.',
+      'Cordero ve ark. (2008) kovalent yarıçaplarında karbon için sp/sp²/sp³ ortalaması, Mn, Fe ve Co için düşük/yüksek spin ortalaması kullanılır.',
+      'Kategori sınıflaması PubChem\'in 10 sınıfına dayanır; altı yarı metal (B, Si, Ge, As, Sb, Te) kullanılır, polonyum geçiş sonrası metal olarak sınıflandırılır, 12. grup geçiş metalleri içindedir. Z ≥ 104 elementlerinde kategori gruptan çıkarım olduğundan kutular diyagonal taramalıdır.',
+      'Görelilik vaka kartları (Au, Hg, Cn, Og) yalnızca doğrulanmış hakemli kaynaklara dayanır. Kopernikyum ve oganessonun dökme hâli ölçülmemiştir; tüm değerler kuramsal hesaptır. Kopernikyum erime noktası yönteme duyarlıdır (PBEsol 283±11 K; PBE-D3 226±10 K). Cıvanın göreliliksiz erime noktası için Mewes ve Schwerdtfeger (2021) 648 K verirken daha eski Calvo ve ark. (2013) çalışması ≈355 K bulmuştur.',
+      'İzotop şeridi NUBASE2020 (mendeleev) ve CIAAW 2026 başvuru izotoplarını birleştirir: 253 gözlemsel kararlı ve 35 doğal radyoaktif izotop listelenir. Doğada bulunan uzun ömürlü Ta-180m bir nükleer izomer olduğundan temel durum kararlı listesinde ayrı yer almaz.',
+      'Lavrensiyumun (Z = 103) temel durum dizilimi [Rn] 5f¹⁴ 7s² 7p¹ olarak verilir; görelilikli kararlılaştırma Sato ve ark. (2015) iyonlaşma enerjisi ölçümüyle desteklenir.',
+      'Keşif yılları mendeleev paketindeki yalıtım yıllarına dayanır (ör. alüminyum 1825, kalsiyum 1808, silisyum 1824, flor 1886).',
+      'Faz katmanı 1 atm basıncı esas alır: karbon (4.098 K) ve arsenik (889 K) sıvı faz olmadan süblimleşir; helyum 1 atm\'de 0 K\'ye kadar sıvı kalır; kaynama noktası ölçülmemiş elementler erime sıcaklığının üstünde "veri yok" olarak taramalı gösterilir.',
+    ],
   },
 } as const
 

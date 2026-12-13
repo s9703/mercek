@@ -2,6 +2,7 @@ import type { Ref } from 'react'
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, type CategoryCode, type DepthMode, type PropertyId } from '../lib/data.ts'
 import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.ts'
+import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.ts'
 import type { TimeRange } from '../lib/time.ts'
 import dock from './CornerControl.module.css'
 import { NBSP, formatNumber, formatQuantity, trLower } from '../lib/tr.ts'
@@ -9,7 +10,13 @@ import styles from './ColorPanel.module.css'
 
 const CATEGORY_ORDER = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
 const BLOCKS = ['s', 'p', 'd', 'f'] as const
-const COLOR_MODES: readonly ColorMode[] = ['category', 'block', 'property']
+const PHASES: readonly Phase[] = ['solid', 'liquid', 'gas']
+const PHASE_LABELS: Readonly<Record<Phase, string>> = {
+  solid: tr.layers.phaseSolid,
+  liquid: tr.layers.phaseLiquid,
+  gas: tr.layers.phaseGas,
+}
+const COLOR_MODES: readonly ColorMode[] = ['category', 'block', 'property', 'phase']
 const AXIS_PROPERTIES = PROPERTIES.filter((p) => p.axis)
 
 /** Lejant değeri: Öğrenci modunda sıcaklık °C, Teknik'te K (TERIMLER.md §5). */
@@ -36,6 +43,10 @@ interface ColorPanelProps {
   range: TimeRange
   onTimeOnChange: (on: boolean) => void
   onYearChange: (year: number) => void
+  relativityOn: boolean
+  onRelativityOnChange: (on: boolean) => void
+  phaseTempK: number
+  onPhaseTempChange: (tempK: number) => void
 }
 
 /**
@@ -58,8 +69,18 @@ export function ColorPanel({
   range,
   onTimeOnChange,
   onYearChange,
+  relativityOn,
+  onRelativityOnChange,
+  phaseTempK,
+  onPhaseTempChange,
 }: ColorPanelProps) {
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
+  const phaseCelsius = formatQuantity(Math.round(phaseTempK - 273.15), '°C', { maximumFractionDigits: 0 })
+  const phaseTempText =
+    depth === 'technical'
+      ? `${formatQuantity(Math.round(phaseTempK), 'K', { maximumFractionDigits: 0 })} (${phaseCelsius})`
+      : phaseCelsius
+  const isRoomTemp = Math.abs(phaseTempK - ROOM_TEMP_K) < 0.6
   const meta = PROPERTIES.find((p) => p.id === property)
   return (
     <section
@@ -140,6 +161,45 @@ export function ColorPanel({
           </p>
         </div>
       )}
+      {mode === 'phase' && (
+        <div className={styles.scale}>
+          <div className={styles.head}>
+            <input
+              type="range"
+              className={styles.range}
+              aria-label={tr.layers.phaseTempLabel}
+              aria-valuetext={phaseTempText}
+              min={PHASE_MIN_K}
+              max={PHASE_MAX_K}
+              step={1}
+              value={Math.round(phaseTempK)}
+              onChange={(event) => onPhaseTempChange(Number(event.target.value))}
+            />
+            <span className={styles.temp}>{phaseTempText}</span>
+            <button
+              type="button"
+              className={dock.segment}
+              aria-pressed={isRoomTemp}
+              onClick={() => onPhaseTempChange(ROOM_TEMP_K)}
+            >
+              {tr.layers.phaseRoomTemp}
+            </button>
+          </div>
+          <ul className={styles.chips}>
+            {PHASES.map((ph) => (
+              <li key={ph} className={styles.chip}>
+                <span className={styles.swatch} data-faz={ph} aria-hidden="true" />
+                {PHASE_LABELS[ph]}
+              </li>
+            ))}
+            <li className={styles.chip}>
+              <span className={styles.swatch} data-yok="true" aria-hidden="true" />
+              {tr.layers.noData}
+            </li>
+          </ul>
+          <p className={styles.note}>{tr.layers.phaseNote}</p>
+        </div>
+      )}
       <div className={styles.head}>
         <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
           {tr.layers.timeLabel}
@@ -160,8 +220,17 @@ export function ColorPanel({
             <span className={styles.year}>{yearText}</span>
           </>
         )}
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={relativityOn}
+          onClick={() => onRelativityOnChange(!relativityOn)}
+        >
+          {tr.layers.relativityLabel}
+        </button>
       </div>
       {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
+      {relativityOn && <p className={styles.note}>{tr.layers.relativityNote}</p>}
     </section>
   )
 }

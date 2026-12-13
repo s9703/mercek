@@ -28,6 +28,10 @@
     "group": 1,
     "name_tr": "Hidrojen",
     "period": 1,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 8
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -126,6 +130,7 @@
     "sublimes": {
       "locator": "phasetransitions id=40",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -161,6 +166,10 @@
     "group": 18,
     "name_tr": "Helyum",
     "period": 1,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 7
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -259,6 +268,7 @@
     "sublimes": {
       "locator": "phasetransitions id=38",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -299,6 +309,10 @@
     "group": 1,
     "name_tr": "Lityum",
     "period": 2,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -397,6 +411,7 @@
     "sublimes": {
       "locator": "phasetransitions id=49",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -437,6 +452,10 @@
     "group": 2,
     "name_tr": "Berilyum",
     "period": 2,
+    "precision": {
+      "atomic_mass": 7,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -535,6 +554,7 @@
     "sublimes": {
       "locator": "phasetransitions id=10",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -580,6 +600,10 @@
     "group": 13,
     "name_tr": "Bor",
     "period": 2,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -678,6 +702,7 @@
     "sublimes": {
       "locator": "phasetransitions id=12",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -723,6 +748,10 @@
     "group": 14,
     "name_tr": "Karbon",
     "period": 2,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 4
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -821,6 +850,7 @@
     "sublimes": {
       "locator": "phasetransitions id=17",
       "source": "mendeleev",
+      "temperature_k": 4098.15,
       "value": true
     },
     "superheavy": false,
@@ -866,6 +896,10 @@
     "group": 15,
     "name_tr": "Azot",
     "period": 2,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 7
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -964,6 +998,7 @@
     "sublimes": {
       "locator": "phasetransitions id=61",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1009,6 +1044,10 @@
     "group": 16,
     "name_tr": "Oksijen",
     "period": 2,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 6
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1107,6 +1146,7 @@
     "sublimes": {
       "locator": "phasetransitions id=64",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1152,6 +1192,10 @@
     "group": 17,
     "name_tr": "Flor",
     "period": 2,
+    "precision": {
+      "atomic_mass": 9,
+      "density": 6
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1250,6 +1294,7 @@
     "sublimes": {
       "locator": "phasetransitions id=31",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1295,6 +1340,10 @@
     "group": 18,
     "name_tr": "Neon",
     "period": 2,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 7
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1393,6 +1442,7 @@
     "sublimes": {
       "locator": "phasetransitions id=57",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1443,6 +1493,10 @@
     "group": 1,
     "name_tr": "Sodyum",
     "period": 3,
+    "precision": {
+      "atomic_mass": 8,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1541,6 +1595,7 @@
     "sublimes": {
       "locator": "phasetransitions id=87",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1591,6 +1646,10 @@
     "group": 2,
     "name_tr": "Magnezyum",
     "period": 3,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1689,6 +1748,7 @@
     "sublimes": {
       "locator": "phasetransitions id=51",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1744,6 +1804,10 @@
     "group": 13,
     "name_tr": "Alüminyum",
     "period": 3,
+    "precision": {
+      "atomic_mass": 7,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1842,6 +1906,7 @@
     "sublimes": {
       "locator": "phasetransitions id=2",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -1897,6 +1962,10 @@
     "group": 14,
     "name_tr": "Silisyum",
     "period": 3,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 4
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -1995,6 +2064,7 @@
     "sublimes": {
       "locator": "phasetransitions id=85",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2050,6 +2120,10 @@
     "group": 15,
     "name_tr": "Fosfor",
     "period": 3,
+    "precision": {
+      "atomic_mass": 9,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2148,6 +2222,7 @@
     "sublimes": {
       "locator": "phasetransitions id=66",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2203,6 +2278,10 @@
     "group": 16,
     "name_tr": "Kükürt",
     "period": 3,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2301,6 +2380,7 @@
     "sublimes": {
       "locator": "phasetransitions id=90",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2356,6 +2436,10 @@
     "group": 17,
     "name_tr": "Klor",
     "period": 3,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 6
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2454,6 +2538,7 @@
     "sublimes": {
       "locator": "phasetransitions id=21",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2509,6 +2594,10 @@
     "group": 18,
     "name_tr": "Argon",
     "period": 3,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 7
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2607,6 +2696,7 @@
     "sublimes": {
       "locator": "phasetransitions id=5",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2667,6 +2757,10 @@
     "group": 1,
     "name_tr": "Potasyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2765,6 +2859,7 @@
     "sublimes": {
       "locator": "phasetransitions id=71",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2825,6 +2920,10 @@
     "group": 2,
     "name_tr": "Kalsiyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -2923,6 +3022,7 @@
     "sublimes": {
       "locator": "phasetransitions id=15",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -2988,6 +3088,10 @@
     "group": 3,
     "name_tr": "Skandiyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3086,6 +3190,7 @@
     "sublimes": {
       "locator": "phasetransitions id=82",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3151,6 +3256,10 @@
     "group": 4,
     "name_tr": "Titanyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3249,6 +3358,7 @@
     "sublimes": {
       "locator": "phasetransitions id=100",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3314,6 +3424,10 @@
     "group": 5,
     "name_tr": "Vanadyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3412,6 +3526,7 @@
     "sublimes": {
       "locator": "phasetransitions id=103",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3477,6 +3592,10 @@
     "group": 6,
     "name_tr": "Krom",
     "period": 4,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3575,6 +3694,7 @@
     "sublimes": {
       "locator": "phasetransitions id=22",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3640,6 +3760,10 @@
     "group": 7,
     "name_tr": "Mangan",
     "period": 4,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3738,6 +3862,7 @@
     "sublimes": {
       "locator": "phasetransitions id=52",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3803,6 +3928,10 @@
     "group": 8,
     "name_tr": "Demir",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -3901,6 +4030,7 @@
     "sublimes": {
       "locator": "phasetransitions id=44",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -3966,6 +4096,10 @@
     "group": 9,
     "name_tr": "Kobalt",
     "period": 4,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4064,6 +4198,7 @@
     "sublimes": {
       "locator": "phasetransitions id=23",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4129,6 +4264,10 @@
     "group": 10,
     "name_tr": "Nikel",
     "period": 4,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4227,6 +4366,7 @@
     "sublimes": {
       "locator": "phasetransitions id=59",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4292,6 +4432,10 @@
     "group": 11,
     "name_tr": "Bakır",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4390,6 +4534,7 @@
     "sublimes": {
       "locator": "phasetransitions id=24",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4455,6 +4600,10 @@
     "group": 12,
     "name_tr": "Çinko",
     "period": 4,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4553,6 +4702,7 @@
     "sublimes": {
       "locator": "phasetransitions id=107",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4623,6 +4773,10 @@
     "group": 13,
     "name_tr": "Galyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4721,6 +4875,7 @@
     "sublimes": {
       "locator": "phasetransitions id=34",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4791,6 +4946,10 @@
     "group": 14,
     "name_tr": "Germanyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -4889,6 +5048,7 @@
     "sublimes": {
       "locator": "phasetransitions id=35",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -4959,6 +5119,10 @@
     "group": 15,
     "name_tr": "Arsenik",
     "period": 4,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5057,6 +5221,7 @@
     "sublimes": {
       "locator": "phasetransitions id=6",
       "source": "mendeleev",
+      "temperature_k": 889.15,
       "value": true
     },
     "superheavy": false,
@@ -5127,6 +5292,10 @@
     "group": 16,
     "name_tr": "Selenyum",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5225,6 +5394,7 @@
     "sublimes": {
       "locator": "phasetransitions id=84",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -5295,6 +5465,10 @@
     "group": 17,
     "name_tr": "Brom",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5393,6 +5567,7 @@
     "sublimes": {
       "locator": "phasetransitions id=13",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -5463,6 +5638,10 @@
     "group": 18,
     "name_tr": "Kripton",
     "period": 4,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 6
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5561,6 +5740,7 @@
     "sublimes": {
       "locator": "phasetransitions id=45",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -5636,6 +5816,10 @@
     "group": 1,
     "name_tr": "Rubidyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5734,6 +5918,7 @@
     "sublimes": {
       "locator": "phasetransitions id=79",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -5809,6 +5994,10 @@
     "group": 2,
     "name_tr": "Stronsiyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -5907,6 +6096,7 @@
     "sublimes": {
       "locator": "phasetransitions id=88",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -5987,6 +6177,10 @@
     "group": 3,
     "name_tr": "İtriyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -6085,6 +6279,7 @@
     "sublimes": {
       "locator": "phasetransitions id=106",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -6165,6 +6360,10 @@
     "group": 4,
     "name_tr": "Zirkonyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -6263,6 +6462,7 @@
     "sublimes": {
       "locator": "phasetransitions id=108",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -6343,6 +6543,10 @@
     "group": 5,
     "name_tr": "Niyobyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -6441,6 +6645,7 @@
     "sublimes": {
       "locator": "phasetransitions id=60",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -6521,6 +6726,10 @@
     "group": 6,
     "name_tr": "Molibden",
     "period": 5,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -6619,6 +6828,7 @@
     "sublimes": {
       "locator": "phasetransitions id=55",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -6699,6 +6909,9 @@
     "group": 7,
     "name_tr": "Teknetyum",
     "period": 5,
+    "precision": {
+      "density": 0
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -6805,6 +7018,7 @@
     "sublimes": {
       "locator": "phasetransitions id=92",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -6885,6 +7099,10 @@
     "group": 8,
     "name_tr": "Rutenyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -6983,6 +7201,7 @@
     "sublimes": {
       "locator": "phasetransitions id=80",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7063,6 +7282,10 @@
     "group": 9,
     "name_tr": "Rodyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -7161,6 +7384,7 @@
     "sublimes": {
       "locator": "phasetransitions id=78",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7236,6 +7460,10 @@
     "group": 10,
     "name_tr": "Paladyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -7334,6 +7562,7 @@
     "sublimes": {
       "locator": "phasetransitions id=65",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7414,6 +7643,10 @@
     "group": 11,
     "name_tr": "Gümüş",
     "period": 5,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -7512,6 +7745,7 @@
     "sublimes": {
       "locator": "phasetransitions id=86",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7592,6 +7826,10 @@
     "group": 12,
     "name_tr": "Kadmiyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -7690,6 +7928,7 @@
     "sublimes": {
       "locator": "phasetransitions id=14",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7775,6 +8014,10 @@
     "group": 13,
     "name_tr": "İndiyum",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -7873,6 +8116,7 @@
     "sublimes": {
       "locator": "phasetransitions id=41",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -7958,6 +8202,10 @@
     "group": 14,
     "name_tr": "Kalay",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8056,6 +8304,7 @@
     "sublimes": {
       "locator": "phasetransitions id=99",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -8141,6 +8390,10 @@
     "group": 15,
     "name_tr": "Antimon",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8239,6 +8492,7 @@
     "sublimes": {
       "locator": "phasetransitions id=4",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -8324,6 +8578,10 @@
     "group": 16,
     "name_tr": "Tellür",
     "period": 5,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8422,6 +8680,7 @@
     "sublimes": {
       "locator": "phasetransitions id=93",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -8507,6 +8766,10 @@
     "group": 17,
     "name_tr": "İyot",
     "period": 5,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8605,6 +8868,7 @@
     "sublimes": {
       "locator": "phasetransitions id=42",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -8690,6 +8954,10 @@
     "group": 18,
     "name_tr": "Ksenon",
     "period": 5,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 6
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8788,6 +9056,7 @@
     "sublimes": {
       "locator": "phasetransitions id=104",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -8878,6 +9147,10 @@
     "group": 1,
     "name_tr": "Sezyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 8,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -8976,6 +9249,7 @@
     "sublimes": {
       "locator": "phasetransitions id=20",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -9066,6 +9340,10 @@
     "group": 2,
     "name_tr": "Baryum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -9164,6 +9442,7 @@
     "sublimes": {
       "locator": "phasetransitions id=8",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -9259,6 +9538,10 @@
     "group": null,
     "name_tr": "Lantan",
     "period": 6,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -9357,6 +9640,7 @@
     "sublimes": {
       "locator": "phasetransitions id=46",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -9457,6 +9741,10 @@
     "group": null,
     "name_tr": "Seryum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -9555,6 +9843,7 @@
     "sublimes": {
       "locator": "phasetransitions id=19",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -9650,6 +9939,10 @@
     "group": null,
     "name_tr": "Praseodim",
     "period": 6,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -9748,6 +10041,7 @@
     "sublimes": {
       "locator": "phasetransitions id=72",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -9843,6 +10137,10 @@
     "group": null,
     "name_tr": "Neodim",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -9941,6 +10239,7 @@
     "sublimes": {
       "locator": "phasetransitions id=56",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -10036,6 +10335,9 @@
     "group": null,
     "name_tr": "Prometyum",
     "period": 6,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -10141,6 +10443,7 @@
     "sublimes": {
       "locator": "phasetransitions id=73",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -10236,6 +10539,10 @@
     "group": null,
     "name_tr": "Samaryum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -10334,6 +10641,7 @@
     "sublimes": {
       "locator": "phasetransitions id=81",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -10429,6 +10737,10 @@
     "group": null,
     "name_tr": "Evropiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -10527,6 +10839,7 @@
     "sublimes": {
       "locator": "phasetransitions id=29",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -10627,6 +10940,10 @@
     "group": null,
     "name_tr": "Gadolinyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -10725,6 +11042,7 @@
     "sublimes": {
       "locator": "phasetransitions id=33",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -10820,6 +11138,10 @@
     "group": null,
     "name_tr": "Terbiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -10918,6 +11240,7 @@
     "sublimes": {
       "locator": "phasetransitions id=94",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11013,6 +11336,10 @@
     "group": null,
     "name_tr": "Disprosyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -11111,6 +11438,7 @@
     "sublimes": {
       "locator": "phasetransitions id=26",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11206,6 +11534,10 @@
     "group": null,
     "name_tr": "Holmiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -11304,6 +11636,7 @@
     "sublimes": {
       "locator": "phasetransitions id=39",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11399,6 +11732,10 @@
     "group": null,
     "name_tr": "Erbiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -11497,6 +11834,7 @@
     "sublimes": {
       "locator": "phasetransitions id=28",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11592,6 +11930,10 @@
     "group": null,
     "name_tr": "Tulyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -11690,6 +12032,7 @@
     "sublimes": {
       "locator": "phasetransitions id=97",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11785,6 +12128,10 @@
     "group": null,
     "name_tr": "İterbiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -11883,6 +12230,7 @@
     "sublimes": {
       "locator": "phasetransitions id=105",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -11983,6 +12331,10 @@
     "group": null,
     "name_tr": "Lütesyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -12081,6 +12433,7 @@
     "sublimes": {
       "locator": "phasetransitions id=50",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -12181,6 +12534,10 @@
     "group": 4,
     "name_tr": "Hafniyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -12279,6 +12636,7 @@
     "sublimes": {
       "locator": "phasetransitions id=37",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -12379,6 +12737,10 @@
     "group": 5,
     "name_tr": "Tantal",
     "period": 6,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -12477,6 +12839,7 @@
     "sublimes": {
       "locator": "phasetransitions id=91",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -12577,6 +12940,10 @@
     "group": 6,
     "name_tr": "Tungsten",
     "period": 6,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -12675,6 +13042,7 @@
     "sublimes": {
       "locator": "phasetransitions id=101",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -12775,6 +13143,10 @@
     "group": 7,
     "name_tr": "Renyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -12873,6 +13245,7 @@
     "sublimes": {
       "locator": "phasetransitions id=77",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -12973,6 +13346,10 @@
     "group": 8,
     "name_tr": "Osmiyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -13071,6 +13448,7 @@
     "sublimes": {
       "locator": "phasetransitions id=63",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -13171,6 +13549,10 @@
     "group": 9,
     "name_tr": "İridyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -13269,6 +13651,7 @@
     "sublimes": {
       "locator": "phasetransitions id=43",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -13369,6 +13752,10 @@
     "group": 10,
     "name_tr": "Platin",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -13467,6 +13854,7 @@
     "sublimes": {
       "locator": "phasetransitions id=68",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -13567,6 +13955,10 @@
     "group": 11,
     "name_tr": "Altın",
     "period": 6,
+    "precision": {
+      "atomic_mass": 6,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -13665,6 +14057,7 @@
     "sublimes": {
       "locator": "phasetransitions id=36",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -13765,6 +14158,10 @@
     "group": 12,
     "name_tr": "Cıva",
     "period": 6,
+    "precision": {
+      "atomic_mass": 3,
+      "density": 4
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -13863,6 +14260,7 @@
     "sublimes": {
       "locator": "phasetransitions id=54",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -13968,6 +14366,10 @@
     "group": 13,
     "name_tr": "Talyum",
     "period": 6,
+    "precision": {
+      "atomic_mass": 2,
+      "density": 1
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -14066,6 +14468,7 @@
     "sublimes": {
       "locator": "phasetransitions id=95",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -14171,6 +14574,10 @@
     "group": 14,
     "name_tr": "Kurşun",
     "period": 6,
+    "precision": {
+      "atomic_mass": 1,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -14269,6 +14676,7 @@
     "sublimes": {
       "locator": "phasetransitions id=48",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -14374,6 +14782,10 @@
     "group": 15,
     "name_tr": "Bizmut",
     "period": 6,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 3
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -14472,6 +14884,7 @@
     "sublimes": {
       "locator": "phasetransitions id=11",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -14580,6 +14993,9 @@
     "group": 16,
     "name_tr": "Polonyum",
     "period": 6,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -14685,6 +15101,7 @@
     "sublimes": {
       "locator": "phasetransitions id=70",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -14790,6 +15207,9 @@
     "group": 17,
     "name_tr": "Astatin",
     "period": 6,
+    "precision": {
+      "density": 0
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -14895,6 +15315,7 @@
     "sublimes": {
       "locator": "phasetransitions id=7",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -15000,6 +15421,9 @@
     "group": 18,
     "name_tr": "Radon",
     "period": 6,
+    "precision": {
+      "density": 5
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -15105,6 +15529,7 @@
     "sublimes": {
       "locator": "phasetransitions id=76",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -15215,6 +15640,7 @@
     "group": 1,
     "name_tr": "Fransiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -15320,6 +15746,7 @@
     "sublimes": {
       "locator": "phasetransitions id=32",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -15430,6 +15857,9 @@
     "group": 2,
     "name_tr": "Radyum",
     "period": 7,
+    "precision": {
+      "density": 0
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -15535,6 +15965,7 @@
     "sublimes": {
       "locator": "phasetransitions id=75",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -15650,6 +16081,9 @@
     "group": null,
     "name_tr": "Aktinyum",
     "period": 7,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -15755,6 +16189,7 @@
     "sublimes": {
       "locator": "phasetransitions id=1",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -15870,6 +16305,10 @@
     "group": null,
     "name_tr": "Toryum",
     "period": 7,
+    "precision": {
+      "atomic_mass": 4,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -15968,6 +16407,7 @@
     "sublimes": {
       "locator": "phasetransitions id=96",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -16088,6 +16528,10 @@
     "group": null,
     "name_tr": "Protaktinyum",
     "period": 7,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -16186,6 +16630,7 @@
     "sublimes": {
       "locator": "phasetransitions id=74",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -16306,6 +16751,10 @@
     "group": null,
     "name_tr": "Uranyum",
     "period": 7,
+    "precision": {
+      "atomic_mass": 5,
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": null,
@@ -16404,6 +16853,7 @@
     "sublimes": {
       "locator": "phasetransitions id=102",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -16524,6 +16974,9 @@
     "group": null,
     "name_tr": "Neptünyum",
     "period": 7,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -16629,6 +17082,7 @@
     "sublimes": {
       "locator": "phasetransitions id=58",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -16744,6 +17198,9 @@
     "group": null,
     "name_tr": "Plütonyum",
     "period": 7,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -16849,6 +17306,7 @@
     "sublimes": {
       "locator": "phasetransitions id=69",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -16964,6 +17422,9 @@
     "group": null,
     "name_tr": "Amerikyum",
     "period": 7,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -17069,6 +17530,7 @@
     "sublimes": {
       "locator": "phasetransitions id=3",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -17189,6 +17651,9 @@
     "group": null,
     "name_tr": "Küriyum",
     "period": 7,
+    "precision": {
+      "density": 2
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -17294,6 +17759,7 @@
     "sublimes": {
       "locator": "phasetransitions id=25",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -17409,6 +17875,9 @@
     "group": null,
     "name_tr": "Berkelyum",
     "period": 7,
+    "precision": {
+      "density": 0
+    },
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -17514,6 +17983,7 @@
     "sublimes": {
       "locator": "phasetransitions id=9",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -17629,6 +18099,7 @@
     "group": null,
     "name_tr": "Kaliforniyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -17734,6 +18205,7 @@
     "sublimes": {
       "locator": "phasetransitions id=16",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -17849,6 +18321,7 @@
     "group": null,
     "name_tr": "Aynştaynyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -17954,6 +18427,7 @@
     "sublimes": {
       "locator": "phasetransitions id=27",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -18069,6 +18543,7 @@
     "group": null,
     "name_tr": "Fermiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -18174,6 +18649,7 @@
     "sublimes": {
       "locator": "phasetransitions id=30",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -18289,6 +18765,7 @@
     "group": null,
     "name_tr": "Mendelevyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -18394,6 +18871,7 @@
     "sublimes": {
       "locator": "phasetransitions id=53",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -18509,6 +18987,7 @@
     "group": null,
     "name_tr": "Nobelyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -18614,6 +19093,7 @@
     "sublimes": {
       "locator": "phasetransitions id=62",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -18634,7 +19114,7 @@
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 7s2 7p1",
-      "note": null,
+      "note": "sato2015_relativistic_7p1",
       "shorthand": "[Rn] 5f14 7s2 7p1",
       "source": "mendeleev",
       "status": "measured",
@@ -18734,6 +19214,7 @@
     "group": null,
     "name_tr": "Lavrensiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -18841,6 +19322,7 @@
     "sublimes": {
       "locator": "phasetransitions id=47",
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": false,
@@ -18961,6 +19443,7 @@
     "group": 4,
     "name_tr": "Rutherfordiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -19065,6 +19548,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -19185,6 +19669,7 @@
     "group": 5,
     "name_tr": "Dubniyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -19290,6 +19775,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -19410,6 +19896,7 @@
     "group": 6,
     "name_tr": "Siborgiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -19516,6 +20003,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -19636,6 +20124,7 @@
     "group": 7,
     "name_tr": "Bohriyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -19742,6 +20231,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -19862,6 +20352,7 @@
     "group": 8,
     "name_tr": "Hassiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -19969,6 +20460,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -20089,6 +20581,7 @@
     "group": 9,
     "name_tr": "Metneryum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -20195,6 +20688,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -20315,6 +20809,7 @@
     "group": 10,
     "name_tr": "Darmstadtiyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -20421,6 +20916,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -20541,6 +21037,7 @@
     "group": 11,
     "name_tr": "Röntgenyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -20646,6 +21143,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -20766,6 +21264,7 @@
     "group": 12,
     "name_tr": "Kopernikyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -20873,6 +21372,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -20998,6 +21498,7 @@
     "group": 13,
     "name_tr": "Nihonyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -21104,6 +21605,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -21229,6 +21731,7 @@
     "group": 14,
     "name_tr": "Flerovyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -21335,6 +21838,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -21460,6 +21964,7 @@
     "group": 15,
     "name_tr": "Moskovyum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -21564,6 +22069,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -21689,6 +22195,7 @@
     "group": 16,
     "name_tr": "Livermoryum",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -21795,6 +22302,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -21920,6 +22428,7 @@
     "group": 17,
     "name_tr": "Tennesin",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -22025,6 +22534,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,
@@ -22150,6 +22660,7 @@
     "group": 18,
     "name_tr": "Oganesson",
     "period": 7,
+    "precision": {},
     "properties": {
       "atomic_mass": {
         "note": "undefined",
@@ -22255,6 +22766,7 @@
     "sublimes": {
       "locator": null,
       "source": "mendeleev",
+      "temperature_k": null,
       "value": false
     },
     "superheavy": true,

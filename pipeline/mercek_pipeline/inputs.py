@@ -56,10 +56,10 @@ def ciaaw_standard_weights() -> dict[int, str | None]:
 
 
 @cache
-def ciaaw_abridged_weights() -> dict[int, float | None]:
-    """CIAAW 2024 kısaltılmış (abridged) atom kütleleri: aralık biçimli 14 elementin geleneksel değerleri için."""
+def ciaaw_abridged_weight_strings() -> dict[int, str | None]:
+    """CIAAW 2024 kısaltılmış atom kütlelerinin ham sayı metinleri (sondaki sıfırlar korunur)."""
     text = source_path("ciaaw", "abridged-atomic-weights.htm").read_text(encoding="utf-8", errors="replace")
-    out: dict[int, float | None] = {}
+    out: dict[int, str | None] = {}
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.S | re.I):
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S | re.I)]
         if len(cells) >= 4 and cells[0].isdigit():
@@ -67,11 +67,16 @@ def ciaaw_abridged_weights() -> dict[int, float | None]:
             if value in {"—", "-", "–", ""}:
                 out[int(cells[0])] = None
             else:
-                num = value.split("±")[0].replace(" ", "").strip()
-                out[int(cells[0])] = float(num)
+                out[int(cells[0])] = value.split("±")[0].replace(" ", "").strip()
     if sorted(out) != list(range(1, 119)):
         raise ValueError(f"CIAAW kısaltılmış tablosu eksik ayrıştırıldı: {len(out)} satır.")
     return out
+
+
+@cache
+def ciaaw_abridged_weights() -> dict[int, float | None]:
+    """CIAAW 2024 kısaltılmış (abridged) atom kütleleri: aralık biçimli 14 elementin geleneksel değerleri için."""
+    return {z: (float(s) if s is not None else None) for z, s in ciaaw_abridged_weight_strings().items()}
 
 
 @cache
@@ -91,6 +96,25 @@ def ciaaw_atomic_weights() -> dict[int, float | None]:
             out[z] = val
         else:
             out[z] = float(re.sub(r"\(.*?\)", "", raw).replace(" ", ""))
+    return out
+
+
+@cache
+def ciaaw_atomic_weight_decimals() -> dict[int, int | None]:
+    """CIAAW 2024 atom kütlesi metnindeki ondalık basamak sayısı (sondaki anlamlı sıfırlar için)."""
+    std = ciaaw_standard_weights()
+    abr = ciaaw_abridged_weight_strings()
+    out: dict[int, int | None] = {}
+    for z in range(1, 119):
+        raw = std[z]
+        if raw is None:
+            out[z] = None
+            continue
+        text = abr[z] if raw.startswith("[") else re.sub(r"\(.*?\)", "", raw).replace(" ", "")
+        if text is None or "." not in text:
+            out[z] = 0 if text is not None else None
+        else:
+            out[z] = len(text.split(".", 1)[1])
     return out
 
 

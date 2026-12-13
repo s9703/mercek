@@ -24,7 +24,7 @@ Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Y
 | `--yuzey` | `#1F2226` | Panel ve çekmece zemini |
 | `--yuzey-etkin` | `#2A2E34` | Etkin sekme, hover yüzeyi |
 | `--cizgi` | `#30343A` | Ayırıcı ve kılavuz çizgileri |
-| `--cizgi-guclu` | `#555C66` | Kontrollerde belirgin kenarlık (kontrast ≥ 3:1) |
+| `--cizgi-guclu` | `#68717D` | Kontrollerde belirgin kenarlık (kontrast ≥ 3:1; `--zemin` 3,56:1, `--yuzey` 3,23:1) |
 | `--metin` | `#E7E6E3` | Ana metin |
 | `--metin-ikincil` | `#B5BAC1` | Kontrast ≥ 4,5:1 (taramalı ve hover kategori yüzeyleri dahil) |
 | `--odak` | `#E7E6E3` | Seçim ve odak çerçevesi. Renk değil, parlaklık farkı. |
@@ -102,6 +102,14 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | d | `#333947` | `#7D8798` | `#3C4251` | `#D9DEE9` | `#60697A` | `#CED3DD` |
 | f | `#413A06` | `#908853` | `#4A4312` | `#E3DFC1` | `#726A36` | `#D8D4B6` |
 
+- **Faz paleti (renk katmanı "Faz", 1 atm):** Üç fiziksel hâl (katı, sıvı, gaz); kategori ve blok paletleriyle aynı pigment dilinde, renk körlüğünde de ayrılabilir üç ton. Koyu temada ana metin ≥ 8,7:1, ikincil metin (hover dahil) ≥ 4,8:1, çerçeve sahne zeminine karşı ≥ 4,9:1; açık temada ana metin ≥ 11,4:1, ikincil metin ≥ 6,1:1, çerçeve ≥ 4,2:1. Verisi olmayan elementler nötr taramalı "veri yok" görünümündedir.
+
+| Faz | Koyu: zemin | Koyu: çerçeve | Koyu: hover | Açık: zemin | Açık: çerçeve | Açık: hover |
+|---|---|---|---|---|---|---|
+| katı | `#363B42` | `#7E8896` | `#40464E` | `#DCDFE4` | `#66707E` | `#D1D5DB` |
+| sıvı | `#1F414E` | `#5894AA` | `#284B59` | `#C7E2EC` | `#397489` | `#BBD7E2` |
+| gaz | `#4C3820` | `#AE8755` | `#564128` | `#EFE1C6` | `#8C6B3A` | `#E3D5B9` |
+
 - **Sıralı palet (özellik değerleri):** Cividis'ten türetilmiş beş durak (`--palet-1` … `--palet-5`). Ton ve doygunluk cividis'ten alınır. Koyu temada OKLab açıklığı 0,29–0,50 aralığına sıkıştırılır ki açık metin her tonda okunsun (ana metin ≥ 4,7:1); açık temada 0,80–0,94 aralığındadır (koyu metin ≥ 9,2:1). Aradaki değerler `color-mix(in oklab, …)` ile iki durak arasında karıştırılır. Bu katmanda kutu içindeki ikincil metin ana metin rengine geçer. Gökkuşağı (jet) paleti yasaktır.
 
 | Durak | Değer | Ana metin kontrastı |
@@ -164,6 +172,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | Sönük | Zaman filtresi veya arama dışı kalan: yalnızca dış çizgi, düşük opaklık, gölgesiz |
 | Tahmini değer | Kesikli çerçeve |
 | Veri yok | "Veri yok" şeridinde, nötr görünüm, gölgesiz |
+| Görelilik kartı var | Görelilik katmanı açıkken sağ üst köşede küçük, renksiz geometrik köşe işareti (`--metin`) |
 
 Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli durumlarda (sönük, veri yok, henüz keşfedilmemiş) gölge yoktur, çünkü gölge içi boş bir çerçeveyi dolu gösterirdi.
 
@@ -181,8 +190,11 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 - Sağdan açılır, `--cekmece-genislik` (380 px; dar ekranda ekran genişliği) genişliktedir. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
 - Element seçilince (tıklama ya da `Enter`) açılır; `Esc`, "Kapat" düğmesi ya da sahnenin boş yerine tıklama kapatır ve seçimi kaldırır. Odak açılınca panel başlığına, kapanınca elementin kutusuna döner. Seçim ve panel mercek değişince korunur.
-- Açıkken sahne kalan alana yumuşakça yeniden sığdırılır; sağ üstteki tema ve arama grubu ile renk paneli çekmece genişliği kadar sola kayar (`translate`). Renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
-- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum (Öğrenci modunda yalnızca ölçüm olmayanlar) ve Teknik modda kaynağın kısa adı (bağlantı) yazılır.
+- Geniş ekranda (> 1320 px) açıkken sahne kalan alana yumuşakça yeniden sığdırılır; sağ üstteki tema ve arama grubu ile renk paneli çekmece genişliği kadar sola kayar (`translate`). Dar ekranda (≤ 1320 px, ör. 1280×720) çekmece sahneyi daraltmaz, üstüne biner (kullanıcı kararı, 2026-12-13). Renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
+- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum (Öğrenci modunda yalnızca ölçüm olmayanlar) ve Teknik modda kaynağın kısa adı (`/yontem#kaynak-<id>` bağlantısı) yazılır.
+- **Orbital tipinin şekli:** En dış alt kabuğun açısal olasılık yoğunluğunun (`|Y_ℓm(θ)|²`) 2B kesitidir; işaret farkı renk yerine dolu dolgu ve tarama deseniyle gösterilir. Başlık açıkça "Orbital tipinin şekli (açısal kısım; elemente özgü değildir)" yazar.
+- **İzotop şeridi:** Yatay, renksiz bir özet şerididir; kararlı izotoplar doğal bolluk yüzdesiyle, doğal radyoaktif ve en uzun ömürlü radyoaktif izotoplar yarılanma süresiyle yazılır.
+- **Görelilik kartı:** Yalnızca kaynağı doğrulanmış elementlerde (Au, Hg, Cn, Og) görünür. Görelilikli ve göreliliksiz değerler yan yana tablo/satır biçiminde, durum etiketi, kaynak yeri ve DOI bağlantısıyla verilir.
 - Komşu listesi düz bir listedir; mercek değişmişse her satırda durum yazılır ve yanında sahnedeki çizginin küçük bir örneği bulunur.
 
 ### 6.4 3B sahne (Kuantum kulesi)
@@ -192,6 +204,7 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 - **Blok tepsileri:** Her blok kalınlığı olan bir tepsi olarak çizilir: üst yüz `--duzlem-ust` (`--opaklik-duzlem`) ve `--duzlem-cizgi` kenarı; altında 0,35 hücre kalınlığında, `--duzlem-kenar` dolgulu bir gövde (üst ve alt yüzün sekiz köşesinin izdüşümündeki dışbükey zarf). Bloklar arasında 1,2 hücrelik derinlik boşluğu vardır (`TOWER_BLOCK_SPACING`); böylece hiçbir hazır bakışta bir blok ötekinin son sütununu örtmez. Etiket tepsinin sol üst köşesinin üstündedir ("s-bloğu"; Teknik modda "s-bloğu (ℓ = 0)").
 - **Satır etiketleri** her satırın en sağdaki elementinin yanında durur (Öğrenci: sayı; Teknik: "n + ℓ = 4").
 - **Varsayılan bakış eğiktir:** sapma −0,35 rad, eğim 0,5 rad, uzaklık 36 (2026-12-13). Kule s-bloğu tarafından görülür; s- ve p-blokları (H, He ve ana grup elementleri) öne ve büyük gelir, kule ekranı doldurur. Önden bakış Janet tablosunu, yandan bakış (sapma 0,72) blok basamaklarını gösterir.
+- **Dar ekran yerleşimi (≤ 1100 px):** f-bloğu, d, p ve s bloklarının altına taşınır; toplam genişlik 32 sütundan 18 sütuna iner ve element kutuları okunaklı boyutta kalır. `n + ℓ` satır etiketleri iki bölümde de korunur.
 - **Sürükleyerek döndürme "tutup çevirme"dir:** sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne döner (piksel başına 0,006 rad yatay, 0,004 rad dikey; eğim −0,3…1,3 rad arasında sınırlı). Bırakınca sahne kısa bir süre süzülür (§7). Döndürme bitince sahne yalnızca kule ekrandan belirgin taşıyorsa ya da gereksiz küçük kalıyorsa yumuşakça yeniden sığdırılır; aksi hâlde olduğu yerde kalır ve zıplamaz.
 - **Hiçbir varsayılan bakışta bir kutu başka bir kutunun sembolünü kapatmaz.** Kapanma yalnızca kullanıcı serbestçe döndürünce olabilir.
 - **İdeal dolum sırasından sapan 20 element** sembolün altında noktalı çizgiyle işaretlenir; açıklaması seçim panelindedir. Bu işaret renk kullanmaz.
@@ -213,6 +226,11 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 | Kopan | Noktalı (yuvarlak uçlu), 1,5 px, `--metin-ikincil`, opaklık 0,75 | `--komsu-nokta`, `--opaklik-kopan` |
 
 - Kopan komşunun çizgisi onun yeni yerine kadar çizilir: ne kadar uzaklaştığı görünür. Komşu bitişikse çizgi kutuların altında kalır ve görünmeyebilir; durumu panelde yazıyla da verilir.
+
+### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
+
+- **`/yontem`:** Tek sütunlu, en fazla 70 karakter genişliğinde, tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
+- **Kısayol penceresi (`?`):** Sahnenin ortasında açılan renksiz, ince çerçeveli iletişim penceresi (`role="dialog"`, `aria-modal="true"`). Tuşlar ve işlevleri iki sütunlu düz bir listedir; `Esc` ya da kapat düğmesiyle kapanır ve odağı önceki öğeye döndürür.
 
 ## 7. Hareket
 

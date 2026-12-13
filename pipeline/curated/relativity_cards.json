@@ -90,15 +90,104 @@
     "z": 112
   },
   {
-    "claims": [],
+    "claims": [
+      {
+        "id": "melting_point_pbed3",
+        "locator": "Metin (PBE-D3 erime noktası hesabı)",
+        "match": "calculation with PBE\u2010D3 provides an MP of 226\u00b110 K",
+        "status": "calculated",
+        "uncertainty": 10,
+        "unit": "K",
+        "value": 226
+      },
+      {
+        "id": "boiling_point_pbed3",
+        "locator": "Sonuç (PBE-D3 kaynama noktası hesabı)",
+        "match": "MP: 226 K, BP: 360 K with PBE\u2010D3",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 360
+      },
+      {
+        "id": "melting_point_nonrelativistic",
+        "locator": "Tablo 2, Cn (PBEsol) satırı, NR sütunu (göreliliksiz hesap)",
+        "match": "Cn (PBEsol)[b] \u2013 284 270 643 \u2212359",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 643
+      }
+    ],
+    "doi": "10.1002/anie.202100486",
+    "doi_resolved_on": "2026-12-13",
+    "id": "cn_pbed3",
+    "source_id": "mewes2021-g12",
+    "verified": true,
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "z": 112
+  },
+  {
+    "claims": [
+      {
+        "id": "absorption_edge_relativistic",
+        "locator": "Bölüm 3.1 (Au optik özellikleri, skaler görelilikli soğurma eşiği)",
+        "match": "scalar-relativistic absorption edge of Au at 1.85 eV",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 1.85
+      },
+      {
+        "id": "absorption_edge_nonrelativistic",
+        "locator": "Bölüm 3.1 (Au optik özellikleri, göreliliksiz soğurma eşiği)",
+        "match": "non-relativistic absorption edge of Au shifted to 3.5 eV",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 3.5
+      }
+    ],
+    "doi": "10.1088/1367-2630/12/10/103048",
+    "doi_resolved_on": "2026-12-13",
+    "id": "au_colour",
+    "note": "Açık okunabilir makale (IOP Publishing lisansı; tam metin depoya alınmaz, AGENTS.md §4.3 2026-12-13 kuralı).",
+    "source_id": "glantschnig2010-au",
+    "verified": true,
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "z": 79
+  },
+  {
+    "claims": [
+      {
+        "id": "absorption_onset_measured",
+        "locator": "s. 583, §IV.E 'Colors' (ölçülen soğurma başlangıcı)",
+        "match": "onset of an absorption at h\u03bd = 2.4 eV for fine gold",
+        "status": "measured",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 2.4
+      },
+      {
+        "id": "absorption_edge_relativistic_pyykko",
+        "locator": "s. 583, §IV.E 'Colors' (hesaplanan görelilikli bant arası kenar)",
+        "match": "relativistic interband edge at 2.38 eV; Nonrelativistic gold would thus be white, like silver.",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 2.38
+      }
+    ],
     "doi": "10.1021/cr00085a006",
     "doi_resolved_on": "2026-12-03",
-    "exclusion_reason": "Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil. Açık okunabilir alternatif bulundu (2026-12-13): Glantschnig ve Ambrosch-Draxl (2010), New J. Phys. 12, 103048, DOI 10.1088/1367-2630/12/10/103048; sayılar metinde var (göreliliksiz soğurma eşiği 3,5 eV, görelilikli 1,85 eV), ama açık lisans yok ve tam metin depoya alınamaz. Kartın veri hattına girişi Aşama 5'te çözülecek.",
-    "id": "au_colour",
-    "source_id": null,
-    "verified": false,
-    "verified_by": "Claude Code (Opus 5.5), G9",
-    "verified_on": "2026-12-03",
+    "id": "au_colour_measured",
+    "note": "Kullanıcı kopyasından doğrulandı (2026-12-13, KAYNAKLAR.md); tam metin depoya alınmaz (AGENTS.md §4.3).",
+    "source_id": "pyykko1988-au",
+    "verified": true,
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
     "z": 79
   },
   {
@@ -106,7 +195,7 @@
       {
         "id": "melting_point_measured",
         "locator": "Tablo 2, Hg satırı, Exp. sütunu (deneysel)",
-        "match": "Hg 234 231 181 648 −414",
+        "match": "Hg 234 231 181 648 \u2212414",
         "status": "measured",
         "uncertainty": null,
         "unit": "K",
@@ -114,8 +203,8 @@
       },
       {
         "id": "melting_point_relativistic",
-        "locator": "Tablo 2, Hg satırı, SOR sütunu (spin–yörünge dahil görelilikli hesap)",
-        "match": "Hg 234 231 181 648 −414",
+        "locator": "Tablo 2, Hg satırı, SOR sütunu (spin\u2013y\u00f6r\u00fcnge dahil g\u00f6relilikli hesap)",
+        "match": "Hg 234 231 181 648 \u2212414",
         "status": "calculated",
         "uncertainty": null,
         "unit": "K",
@@ -123,8 +212,8 @@
       },
       {
         "id": "melting_point_nonrelativistic",
-        "locator": "Tablo 2, Hg satırı, NR sütunu (göreliliksiz hesap)",
-        "match": "Hg 234 231 181 648 −414",
+        "locator": "Tablo 2, Hg satırı, NR sütunu (g\u00f6reliliksiz hesap)",
+        "match": "Hg 234 231 181 648 \u2212414",
         "status": "calculated",
         "uncertainty": null,
         "unit": "K",
@@ -132,8 +221,8 @@
       },
       {
         "id": "group12_nonrelativistic_melting",
-        "locator": "Özet (göreliliksiz hesapta bütün 12. grup elementleri)",
-        "match": "MPs and BPs of 650±30 K and 1250±20 K",
+        "locator": "Özet (g\u00f6reliliksiz hesapta b\u00fct\u00fcn 12. grup elementleri)",
+        "match": "MPs and BPs of 650\u00b130 K and 1250\u00b120 K",
         "status": "calculated",
         "uncertainty": 30,
         "unit": "K",
@@ -143,7 +232,7 @@
     "doi": "10.1002/anie.202100486",
     "doi_resolved_on": "2026-12-13",
     "id": "hg_melting",
-    "note": "İlk aday Calvo ve ark. (2013, doi:10.1002/anie.201302742; göreliliksiz ≈355 K) açık erişimli değildi. Aynı araştırma grubunun daha yeni ve açık erişimli serbest enerji hesabı kullanıldı; göreliliksiz erime noktası burada 648 K.",
+    "note": "İlk aday Calvo ve ark. (2013, doi:10.1002/anie.201302742; g\u00f6reliliksiz \u2248355 K) a\u00e7\u0131k eri\u015fimli de\u011fildi. Ayn\u0131 ara\u015ft\u0131rma grubunun daha yeni ve a\u00e7\u0131k eri\u015fimli serbest enerji hesab\u0131 kullan\u0131ld\u0131; g\u00f6reliliksiz erime noktas\u0131 burada 648 K.",
     "source_id": "mewes2021-g12",
     "verified": true,
     "verified_by": "Claude Code (Opus 5.5), 2026-12-13",

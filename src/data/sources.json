@@ -107,6 +107,30 @@
   },
   {
     "attribution_required": true,
+    "citation": "Glantschnig, K., Ambrosch-Draxl, C. (2010). Relativistic effects on the linear optical properties of Au, Pt, Pb and W. New J. Phys. 12, 103048. doi:10.1088/1367-2630/12/10/103048",
+    "files": [
+      {
+        "name": "NewJPhys_2010_12_103048.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1088/1367-2630/12/10/103048"
+      }
+    ],
+    "id": "glantschnig2010-au",
+    "license": "Açık lisans yok (Published under licence by IOP Publishing Ltd); ücretsiz okunabilir",
+    "license_note": "Tam metin depoya alınmaz (AGENTS.md §4.3, 2026-12-13 kuralı); yalnızca DOI, bölüm bilgisi ve birebir alıntıyla doğrulanmış altın soğurma eşiği değerleri kullanılır.",
+    "license_url": "https://iopscience.iop.org/article/10.1088/1367-2630/12/10/103048",
+    "name": "Glantschnig ve Ambrosch-Draxl (2010) — Relativistic effects on the linear optical properties of Au, Pt, Pb and W",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1088/1367-2630/12/10/103048",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "New J. Phys. 12, 103048 (2010)"
+  },
+  {
+    "attribution_required": true,
     "citation": "IUPAC Periodic Table of the Elements, sürüm 4 Mayıs 2022.",
     "files": [
       {
@@ -389,6 +413,30 @@
     "verified_by": "Claude Code (Opus 5.5), G1a",
     "verified_on": "2026-12-03",
     "version": null
+  },
+  {
+    "attribution_required": true,
+    "citation": "Pyykkö, P. (1988). Relativistic effects in structural chemistry. Chem. Rev. 88, 563–594. doi:10.1021/cr00085a006",
+    "files": [
+      {
+        "name": "ChemRev_1988_88_563.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1021/cr00085a006"
+      }
+    ],
+    "id": "pyykko1988-au",
+    "license": "Açık lisans yok (© American Chemical Society)",
+    "license_note": "Tam metin depoya alınmaz (AGENTS.md §4.3, 2026-12-13 kuralı); s. 583 §IV.E 'Colors' bölümündeki ölçülen (2,4 eV) ve hesaplanan (2,38 eV) soğurma eşiği değerleri birebir alıntıyla kullanılır.",
+    "license_url": "https://pubs.acs.org/doi/10.1021/cr00085a006",
+    "name": "Pyykkö (1988) — Relativistic effects in structural chemistry",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1021/cr00085a006",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Chem. Rev. 88, 563–594 (1988)"
   },
   {
     "attribution_required": true,

@@ -1,5 +1,5 @@
 import { tr } from '../i18n/tr.ts'
-import { PROPERTIES, type PropertyId } from '../lib/data.ts'
+import { PROPERTIES, type DepthMode, type PropertyId } from '../lib/data.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import dock from './CornerControl.module.css'
 import panel from './ColorPanel.module.css'
@@ -47,6 +47,7 @@ function AxisPicker({ label, value, log, onChange, onLogChange }: AxisPickerProp
 }
 
 export interface PropertyOptionsProps {
+  depth: DepthMode
   x: PropertyId
   y: PropertyId
   xLog: boolean
@@ -59,20 +60,22 @@ export interface PropertyOptionsProps {
   onShowEstimates: (v: boolean) => void
 }
 
-/** Özellik uzayı seçenekleri: X ve Y ekseni, logaritmik ölçek, tahminleri göster. */
+/** Özellik uzayı seçenekleri: X ve Y ekseni, logaritmik ölçek, Teknik modda tahminleri göster. */
 export function PropertyOptions(p: PropertyOptionsProps) {
   return (
     <>
       <AxisPicker label={tr.propertySpace.xLabel} value={p.x} log={p.xLog} onChange={p.onX} onLogChange={p.onXLog} />
       <AxisPicker label={tr.propertySpace.yLabel} value={p.y} log={p.yLog} onChange={p.onY} onLogChange={p.onYLog} />
-      <button
-        type="button"
-        className={dock.segment}
-        aria-pressed={p.showEstimates}
-        onClick={() => p.onShowEstimates(!p.showEstimates)}
-      >
-        {tr.propertySpace.showEstimates}
-      </button>
+      {p.depth === 'technical' ? (
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={p.showEstimates}
+          onClick={() => p.onShowEstimates(!p.showEstimates)}
+        >
+          {tr.propertySpace.showEstimates}
+        </button>
+      ) : null}
     </>
   )
 }

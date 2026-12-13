@@ -496,7 +496,9 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 | og_melting | Oganesson | doğrulandı | `smits2020-og`, DOI 10.1002/anie.202011976 |
 | og_semiconductor | Oganesson | doğrulandı | `mewes2019-og`, DOI 10.1002/anie.201908327 |
 | cn_noble_liquid | Kopernikyum | doğrulandı | `mewes2019-cn`, DOI 10.1002/anie.201906966 |
-| au_colour | Altın | doğrulanamadı | Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil. Açık okunabilir alternatif bulundu (2026-12-13): Glantschnig ve Ambrosch-Draxl (2010), New J. Phys. 12, 103048, DOI 10.1088/1367-2630/12/10/103048; sayılar metinde var (göreliliksiz soğurma eşiği 3,5 eV, görelilikli 1,85 eV), ama açık lisans yok ve tam metin depoya alınamaz. Kartın veri hattına girişi Aşama 5'te çözülecek. |
+| cn_pbed3 | Kopernikyum | doğrulandı | `mewes2021-g12`, DOI 10.1002/anie.202100486 |
+| au_colour | Altın | doğrulandı | `glantschnig2010-au`, DOI 10.1088/1367-2630/12/10/103048 |
+| au_colour_measured | Altın | doğrulandı | `pyykko1988-au`, DOI 10.1021/cr00085a006 |
 | hg_melting | Cıva | doğrulandı | `mewes2021-g12`, DOI 10.1002/anie.202100486 |
 
 ## 9. Doğrulanamayan kaynaklar ve açık noktalar
@@ -514,7 +516,7 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 - Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
 - Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
-Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `iupac-pt`, `iupac-redbook-2005`, `meb-kimya10`, `tdk-gts`, `tubitak-bt-poster`.
+Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `glantschnig2010-au`, `iupac-pt`, `iupac-redbook-2005`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
 
 ## 10. Türkçe adlar
 

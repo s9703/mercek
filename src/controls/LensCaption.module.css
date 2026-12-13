@@ -3,8 +3,8 @@
   top: var(--bosluk-3);
   left: var(--bosluk-4);
   z-index: 40000;
-  /* Sağ üstteki tema ve arama grubu (≈16 rem) ve açıksa inceleme çekmecesi için yer bırakılır. */
-  max-width: min(46rem, calc(100vw - 19rem - var(--cekmece-payi, 0px)));
+  /* Sağ üstteki yöntem, kısayol, tema ve arama grubu ve açıksa inceleme çekmecesi için yer bırakılır. */
+  max-width: min(44rem, calc(100vw - 25rem - var(--cekmece-payi, 0px)));
   pointer-events: none;
 }
 

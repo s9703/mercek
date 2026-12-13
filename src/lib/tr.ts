@@ -40,6 +40,11 @@ export function formatQuantity(
   return `${formatNumber(value, options)}${NBSP}${unit}`
 }
 
+/** Yüzde biçimleme (AGENTS.md §5): yüzde işareti sayıdan önce gelir (ör. 45.2 → "%45,2"). */
+export function formatPercent(value: number, options?: Intl.NumberFormatOptions): string {
+  return `%${formatNumber(value, options)}`
+}
+
 const SUPERSCRIPT_DIGITS: Record<string, string> = {
   '0': '⁰',
   '1': '¹',

@@ -42,11 +42,18 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | keşif yılı | Elementin keşfedildiği yıl; antik çağdan bilinenler ayrı işaretlenir | |
 | yoğunluk | | |
 | erime noktası, kaynama noktası | | |
+| faz (katı, sıvı, gaz) | Maddenin 1 atm basınçtaki fiziksel hâli; sıcaklık kaydırıcısıyla gösterilir | hâl (faz katmanı adı "Faz"dır) |
+| süblimleşme | Katıdan doğrudan gaza geçiş (1 atm'de karbon ve arsenik) | |
 | izotop, kararlı izotop, radyoaktif izotop | | |
+| doğal bolluk | Bir izotopun doğadaki yüzde oranı (`%` işareti sayıdan önce) | |
 | yarılanma süresi | Ders kitaplarındaki yaygın biçim | yarı ömür (Teknik modda parantez içinde verilebilir) |
 | orbital | | yörünge (atom bağlamında yanlış) |
+| orbital kutusu | Bir alt kabuktaki tek tek orbitalleri ve elektron spinlerini gösteren diyagram | |
+| spin | Elektronun yukarı veya aşağı okla gösterilen içsel açısal momentumu | |
 | kabuk | Arayüzdeki "Katman" ayarıyla karışmaması için | katman. Ders kitapları "katman" (K, L, M…) da kullandığından, Öğrenci modunda ilk geçtiği yerde "kabuk (katman)" yazılır. |
 | görelilik etkisi | | rölativistik etki (Teknik modda parantez içinde verilebilir) |
+| görelilikli / göreliliksiz | Görelilik etkilerinin hesaba katıldığı veya katılmadığı durumlar | rölativistik / non-rölativistik |
+| çapraz ilişki | 2. ve 3. periyotlardaki çapraz element çiftlerinin benzerliği (Li–Mg, Be–Al, B–Si) | diyagonal ilişki |
 
 ## 3. Element grupları
 
@@ -83,7 +90,9 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | ölçüm / hesap / tahmini / veri yok | Değer durumları |
 | İnceleme paneli | Sağdan açılan çekmece |
 | Yöntem ve kaynaklar | Yöntem sayfası |
-| Tahminleri göster | Tahmini değer anahtarı |
+| Tahminleri göster | Tahmini değer anahtarı (yalnızca Teknik modda) |
+| Faz | 1 atm basınçta katı, sıvı, gaz renk katmanı ve sıcaklık kaydırıcısı |
+| Kısayollar | `?` tuşuyla açılan klavye kısayolları penceresi |
 | Zemin rengi: Koyu / Açık | Tema seçicisi (arama kutusunun solunda). "Tema", "karanlık mod" ve "aydınlık mod" denmez. |
 
 ## 5. Yazım ve biçim
@@ -106,3 +115,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-03 | Yeni terimler: kovalent yarıçap, Pauling elektronegatifliği, Allen elektronegatifliği, Mendeleev numarası, keşif yılı. | Kullanıcı |
 | 2026-12-04 | 3B yön: Kuantum kulesi (ad korunur), alt kabuk, açısal momentum kuantum sayısı (ℓ), ideal dolum sırası, bakış; mercek sırası Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik. | Kullanıcı (yön ve ad kararı); terim yazımları inşa rolü önerisi |
 | 2026-12-13 | Yeni terim: Zemin rengi (Koyu / Açık). | Kullanıcı (iki tema kararı); terim inşa rolü önerisi |
+| 2026-12-13 | Aşama 5–6 terimleri: faz (katı, sıvı, gaz), süblimleşme, doğal bolluk, orbital kutusu, spin, görelilikli / göreliliksiz, çapraz ilişki, kısayollar. | Plan onayı (2026-12-13); terim yazımları inşa rolü önerisi |

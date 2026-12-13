@@ -9,7 +9,14 @@ import {
 } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
 import type { ColorMode } from '../lib/palette.ts'
+import type { Phase } from '../lib/phase.ts'
 import styles from './ElementTile.module.css'
+
+const PHASE_LABELS: Readonly<Record<Phase, string>> = {
+  solid: tr.layers.phaseSolid,
+  liquid: tr.layers.phaseLiquid,
+  gas: tr.layers.phaseGas,
+}
 
 interface ElementTileProps {
   element: ElementRecord
@@ -25,12 +32,16 @@ interface ElementTileProps {
   /** Renk katmanı; 'property' kipinde `fill` sıralı palet rengidir, null = veri yok */
   colorMode: ColorMode
   fill: string | null
+  /** 'phase' kipinde 1 atm fazı; null = veri yok */
+  phase?: Phase | null
   /** Zaman katmanında seçilen yılda henüz keşfedilmemiş */
   undiscovered: boolean
   /** Merceğe özgü ek ipucu (ör. Özellik uzayında eksen başına "veri yok" nedeni) */
   note: string | null
   /** Konumu tahmini değere dayanıyor (kesikli çerçeve) */
   estimated: boolean
+  /** Görelilik katmanı açıkken doğrulanmış vaka kartı işareti */
+  relativityMarked?: boolean
   tabIndex: number
   onSelect: (z: number) => void
   onFocusElement: (z: number) => void
@@ -51,9 +62,11 @@ export const ElementTile = memo(
     marked,
     colorMode,
     fill,
+    phase = null,
     undiscovered,
     note,
     estimated,
+    relativityMarked = false,
     tabIndex,
     onSelect,
     onFocusElement,
@@ -74,7 +87,29 @@ export const ElementTile = memo(
     : element.superheavy
       ? `${element.name_tr} (${tr.element.superheavyNote})`
       : element.name_tr
-  const tooltip = [baseTooltip, marked ? tr.tower.anomalyNote : null, note].filter(Boolean).join('; ')
+  const phaseNote = colorMode === 'phase' ? (phase ? PHASE_LABELS[phase] : tr.layers.noData) : null
+  const tooltip = [
+    baseTooltip,
+    phaseNote,
+    marked ? tr.tower.anomalyNote : null,
+    relativityMarked ? tr.layers.relativityMarkNote : null,
+    note,
+  ]
+    .filter(Boolean)
+    .join('; ')
+
+  const colorAttr =
+    colorMode === 'category'
+      ? undefined
+      : colorMode === 'block'
+        ? 'blok'
+        : colorMode === 'phase'
+          ? phase
+            ? 'faz'
+            : 'yok'
+          : fill
+            ? 'deger'
+            : 'yok'
 
   return (
     <button
@@ -85,9 +120,11 @@ export const ElementTile = memo(
       data-symbol={element.symbol}
       data-kategori={element.category.code}
       data-blok={element.block}
-      data-renk={colorMode === 'category' ? undefined : colorMode === 'block' ? 'blok' : fill ? 'deger' : 'yok'}
+      data-renk={colorAttr}
+      data-faz={colorMode === 'phase' && phase ? phase : undefined}
       style={colorMode === 'property' && fill ? ({ '--deger-renk': fill } as CSSProperties) : undefined}
       data-superheavy={element.superheavy ? 'true' : undefined}
+      data-gorelilik={relativityMarked ? 'true' : undefined}
       data-sonuk={dimmed ? 'true' : undefined}
       data-kesfedilmemis={undiscovered ? 'true' : undefined}
       data-tahmini={isEstimated || estimated ? 'true' : undefined}

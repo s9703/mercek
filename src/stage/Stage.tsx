@@ -11,6 +11,7 @@ import {
 import type { DepthMode, ElementRecord, PropertyId } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
 import type { ColorMode } from '../lib/palette.ts'
+import type { Phase } from '../lib/phase.ts'
 import { SPRING_DONE, criticalSpringProgress, lerp } from '../lib/spring.ts'
 import { ElementTile } from './ElementTile.tsx'
 import { fitToViewport, projectPoint, projectedBounds, type Camera, type WorldPoint } from './projection.ts'
@@ -30,6 +31,8 @@ interface StageProps {
   colorMode: ColorMode
   /** 'property' kipinde element → renk (null = veri yok) */
   fills: ReadonlyMap<number, string | null> | null
+  /** 'phase' kipinde element → 1 atm fazı (null = veri yok) */
+  phases?: ReadonlyMap<number, Phase | null> | null
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
   /** Sağdaki inceleme çekmecesinin genişliği (px); açıkken sahne kalan alana sığdırılır */
@@ -39,6 +42,8 @@ interface StageProps {
   undiscoveredIds: ReadonlySet<number> | null
   tileNotes: ReadonlyMap<number, string> | null
   dashedIds: ReadonlySet<number> | null
+  /** Görelilik katmanı açıkken köşeden işaretlenecek elementler */
+  relativityIds?: ReadonlySet<number> | null
   /** Seçili elementten komşularına çizilecek çizgiler (kalıcı / yeni / kopan) */
   neighborLinks: readonly NeighborLink[] | null
   onSelect: (z: number) => void
@@ -193,12 +198,14 @@ export function Stage({
   markedIds,
   colorMode,
   fills,
+  phases,
   bottomInset,
   rightInset,
   onBackgroundClick,
   undiscoveredIds,
   tileNotes,
   dashedIds,
+  relativityIds,
   neighborLinks,
   onSelect,
   onFocusZ,
@@ -715,9 +722,11 @@ export function Stage({
             marked={markedIds?.has(element.z) ?? false}
             colorMode={colorMode}
             fill={fills?.get(element.z) ?? null}
+            phase={phases?.get(element.z) ?? null}
             undiscovered={undiscoveredIds?.has(element.z) ?? false}
             note={tileNotes?.get(element.z) ?? null}
             estimated={dashedIds?.has(element.z) ?? false}
+            relativityMarked={relativityIds?.has(element.z) ?? false}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}

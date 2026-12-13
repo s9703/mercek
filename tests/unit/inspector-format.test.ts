@@ -43,4 +43,24 @@ describe('inceleme paneli biçimleme', () => {
     expect(sentenceCase('atom yarıçapı')).toBe('Atom yarıçapı')
     expect(sentenceCase('iyonlaşma')).toBe('İyonlaşma')
   })
+
+  it('Teknik modda kaynak ondalık basamak sayısı (sondaki anlamlı sıfırlar) korunur', () => {
+    const al = ELEMENTS_BY_Z.get(13)!
+    expect(al.precision?.density).toBe(2)
+    expect(formatPanelValue(al.properties.density, 'technical', false, al.precision?.density)).toBe('2,70 g/cm³')
+    const au = ELEMENTS_BY_Z.get(79)!
+    expect(au.precision?.atomic_mass).toBe(6)
+    expect(formatPanelValue(au.properties.atomic_mass, 'technical', false, au.precision?.atomic_mass)).toBe('196,966570')
+  })
+
+  it('tahmini değerler Öğrenci modunda gizlidir, Teknik modda yalnızca anahtar açıkken görünür', () => {
+    const at = ELEMENTS_BY_Z.get(85)!
+    const est = at.properties.density
+    expect(est.status).toBe('estimated')
+    expect(formatPanelValue(est, 'student', true)).toBe('—')
+    expect(formatPanelValue(est, 'technical', false)).toBe('—')
+    expect(statusNote(est, 'technical', false)).toBe('tahmini (gizli)')
+    expect(formatPanelValue(est, 'technical', true)).not.toBe('—')
+    expect(statusNote(est, 'technical', true)).toBe('tahmini')
+  })
 })

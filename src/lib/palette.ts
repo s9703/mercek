@@ -5,7 +5,7 @@ import type { ElementRecord, PropertyId, ScientificValue } from './data.ts'
  * Renk değerleri yalnızca tokens.css'te yaşar; burada yalnızca token adı ve karışım oranı seçilir.
  */
 
-export type ColorMode = 'category' | 'block' | 'property'
+export type ColorMode = 'category' | 'block' | 'property' | 'phase'
 
 /** Sıralı palet durak sayısı (`--palet-1` … `--palet-5`). */
 export const PALETTE_STOPS = 5
@@ -16,19 +16,25 @@ export interface Domain {
   log: boolean
 }
 
-/** Renklendirilebilir değer: ölçüm veya hesap; tahmini ve veri yok dışarıda (tahminler varsayılan gizli). */
-export function colorableValue(val: ScientificValue, log: boolean): number | null {
+/** Renklendirilebilir değer: ölçüm veya hesap; tahmini değerler yalnızca anahtar açıkken dahil edilir. */
+export function colorableValue(val: ScientificValue, log: boolean, showEstimates = false): number | null {
   if (val.value === null) return null
-  if (val.status !== 'measured' && val.status !== 'calculated') return null
+  if (val.status === 'absent') return null
+  if (val.status === 'estimated' && !showEstimates) return null
   if (log && val.value <= 0) return null
   return val.value
 }
 
-export function propertyDomain(elements: readonly ElementRecord[], prop: PropertyId, log: boolean): Domain | null {
+export function propertyDomain(
+  elements: readonly ElementRecord[],
+  prop: PropertyId,
+  log: boolean,
+  showEstimates = false,
+): Domain | null {
   let min = Infinity
   let max = -Infinity
   for (const e of elements) {
-    const v = colorableValue(e.properties[prop], log)
+    const v = colorableValue(e.properties[prop], log, showEstimates)
     if (v === null) continue
     min = Math.min(min, v)
     max = Math.max(max, v)

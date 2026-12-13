@@ -45,9 +45,11 @@ export interface TowerBlockExtent {
   firstRow: number
   lastRow: number
   depth: number
-  /** Bloğun yatay sınırları (kutu kenarları dahil) */
+  /** Bloğun yatay ve dikey sınırları (kutu kenarları dahil) */
   xMin: number
   xMax: number
+  yMin: number
+  yMax: number
 }
 
 export function blockWidth(block: BlockLetter): number {
@@ -65,6 +67,11 @@ function blockFromJanetCol(col: number): BlockLetter {
 const ROW_CENTER = 4.5
 /** Yatay merkez: 32 sütun + 3 blok aralığı */
 const X_CENTER = (31 + 3 * TOWER_BLOCK_SPACING) / 2
+/** Dar ekran (≤ 1100 px): üstte d, p, s (18 sütun + 2 aralık), altta f (14 sütun) */
+const COMPACT_UPPER_WIDTH = 17 + 2 * TOWER_BLOCK_SPACING
+const COMPACT_X_CENTER = COMPACT_UPPER_WIDTH / 2
+const COMPACT_ROW_CENTER = 5.75
+const COMPACT_F_ROW_OFFSET = 2.5
 
 function blockXOffset(block: BlockLetter): number {
   // f: 0, d: 1, p: 2, s: 3 aralık
@@ -75,9 +82,9 @@ const DEPTH_CENTER = 1.5 * TOWER_LAYER_GAP
 
 /**
  * Bloklar Janet sütunlarında yan yana (önden bakınca Janet tablosu, örtüşme yok).
- * Ortalanmış (ADOMAH benzeri) yerleşim denendi ve reddedildi (docs/plan/DENEME-3B.md).
+ * Dar ekranlarda (compact = true) f-bloğu okunabilirlik için alt bölüme iner; derinlik ℓ korunur.
  */
-export function getTowerPositions(): ReadonlyMap<number, TowerPoint> {
+export function getTowerPositions(compact = false): ReadonlyMap<number, TowerPoint> {
   const janet = LAYOUTS.janet
   if (!janet) throw new Error('Düzen bulunamadı: janet')
   const out = new Map<number, TowerPoint>()
@@ -86,25 +93,43 @@ export function getTowerPositions(): ReadonlyMap<number, TowerPoint> {
     if (row === undefined) throw new Error(`Z=${p.z}: janet konumunda n_plus_l yok`)
     const block = blockFromJanetCol(p.col)
     const k = p.col - JANET_BLOCK_START[block] + 1
+    let x: number
+    let y: number
+    if (compact) {
+      if (block === 'f') {
+        x = (k - 1) - 6.5
+        y = row + COMPACT_F_ROW_OFFSET - COMPACT_ROW_CENTER
+      } else {
+        // d (0..9), p (10..15), s (16..17)
+        const upperCol = p.col - JANET_BLOCK_START.d
+        const upperOffset = (2 - BLOCK_L[block]) * TOWER_BLOCK_SPACING
+        x = upperCol + upperOffset - COMPACT_X_CENTER
+        y = row - COMPACT_ROW_CENTER
+      }
+    } else {
+      x = p.col + blockXOffset(block) - X_CENTER
+      y = row - ROW_CENTER
+    }
     out.set(p.z, {
       z: p.z,
       row,
       block,
       k,
-      x: p.col + blockXOffset(block) - X_CENTER,
-      y: row - ROW_CENTER,
+      x,
+      y,
       depth: BLOCK_L[block] * TOWER_LAYER_GAP - DEPTH_CENTER,
     })
   }
   return out
 }
 
-/** Her bloğun kapladığı satır aralığı (kılavuz çerçeveleri için). */
+/** Her bloğun kapladığı satır ve koordinat aralığı (kılavuz çerçeveleri için). */
 export function getTowerBlockExtents(positions: ReadonlyMap<number, TowerPoint>): TowerBlockExtent[] {
   return BLOCK_ORDER.map((block) => {
     const members = [...positions.values()].filter((p) => p.block === block)
     const rows = members.map((p) => p.row)
     const xs = members.map((p) => p.x)
+    const ys = members.map((p) => p.y)
     return {
       block,
       l: BLOCK_L[block],
@@ -114,6 +139,8 @@ export function getTowerBlockExtents(positions: ReadonlyMap<number, TowerPoint>)
       depth: BLOCK_L[block] * TOWER_LAYER_GAP - DEPTH_CENTER,
       xMin: Math.min(...xs) - 0.5,
       xMax: Math.max(...xs) + 0.5,
+      yMin: Math.min(...ys) - 0.5,
+      yMax: Math.max(...ys) + 0.5,
     }
   })
 }
@@ -182,19 +209,26 @@ export interface TowerLabels {
   rowPrefix: string
 }
 
-let cachedPositions: ReadonlyMap<number, TowerPoint> | null = null
+let cachedWidePositions: ReadonlyMap<number, TowerPoint> | null = null
+let cachedCompactPositions: ReadonlyMap<number, TowerPoint> | null = null
 
 /**
  * Kuantum kulesi → sahne. Konumlar her çağrıda aynı nesnedir (sahne yalnızca kamera
  * veya kılavuz değişince geçiş başlatmaz).
  */
-export function getTowerScene(camera: Camera, technical: boolean, labels: TowerLabels): SceneSpec {
-  cachedPositions ??= getTowerPositions()
-  const positions = cachedPositions
+export function getTowerScene(
+  camera: Camera,
+  technical: boolean,
+  labels: TowerLabels,
+  compact = false,
+): SceneSpec {
+  const positions = compact
+    ? (cachedCompactPositions ??= getTowerPositions(true))
+    : (cachedWidePositions ??= getTowerPositions(false))
   const guides: Guide[] = []
   for (const ext of getTowerBlockExtents(positions)) {
-    const top = rowToY(ext.firstRow) - 0.5
-    const bottom = rowToY(ext.lastRow) + 0.5
+    const top = ext.yMin
+    const bottom = ext.yMax
     // Tepsinin kalınlığı: düzlemin arkasındaki ikinci yüz; ikisinin örtüsü kutu gibi görünür.
     const back = ext.depth + TOWER_SLAB_THICKNESS
     guides.push({
@@ -237,17 +271,35 @@ export function getTowerScene(camera: Camera, technical: boolean, labels: TowerL
   for (let row = 1; row <= 8; row += 1) {
     let right: TowerPoint | null = null
     for (const p of positions.values()) {
+      if (compact && p.block === 'f') continue
       if (p.row === row && (right === null || p.x > right.x)) right = p
     }
     if (!right) continue
     guides.push({
       kind: 'text',
       key: `row-${row}`,
-      at: { x: right.x + 0.62, y: rowToY(row), depth: right.depth },
+      at: { x: right.x + 0.62, y: right.y, depth: right.depth },
       text: technical ? `${labels.rowPrefix}${row}` : String(row),
       anchor: 'start',
       tone: 'axis',
     })
   }
-  return { id: 'tower', positions, camera, cellAspect: 1, rotatable: true, guides }
+  if (compact) {
+    for (const row of [7, 8]) {
+      let rightF: TowerPoint | null = null
+      for (const p of positions.values()) {
+        if (p.block === 'f' && p.row === row && (rightF === null || p.x > rightF.x)) rightF = p
+      }
+      if (!rightF) continue
+      guides.push({
+        kind: 'text',
+        key: `row-f-${row}`,
+        at: { x: rightF.x + 0.62, y: rightF.y, depth: rightF.depth },
+        text: technical ? `${labels.rowPrefix}${row}` : String(row),
+        anchor: 'start',
+        tone: 'axis',
+      })
+    }
+  }
+  return { id: compact ? 'tower-compact' : 'tower', positions, camera, cellAspect: 1, rotatable: true, guides }
 }

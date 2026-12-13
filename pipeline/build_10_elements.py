@@ -14,6 +14,7 @@ from typing import Any
 
 from mercek_pipeline import econf
 from mercek_pipeline.inputs import (
+    ciaaw_atomic_weight_decimals,
     ciaaw_atomic_weights,
     ciaaw_radioactive_isotopes,
     ciaaw_standard_weights,
@@ -300,7 +301,34 @@ def check_hard_rules(z: int, values: dict[str, Value]) -> None:
 
 def sublimes(phase: Any) -> dict[str, Any]:
     flag = bool(phase is not None and phase["is_sublimation_point"])
-    return {"value": flag, "source": "mendeleev", "locator": f"phasetransitions id={phase['id']}" if phase is not None else None}
+    temp = clean_float(float(phase["boiling_point"])) if flag and phase["boiling_point"] is not None else None
+    return {
+        "value": flag,
+        "temperature_k": temp,
+        "source": "mendeleev",
+        "locator": f"phasetransitions id={phase['id']}" if phase is not None else None,
+    }
+
+
+def decimal_places_from_str(text: str) -> int | None:
+    s = text.strip()
+    if not s or "e" in s.lower():
+        return None
+    if "." not in s:
+        return 0
+    return len(s.split(".", 1)[1])
+
+
+def source_precision(z: int, pc: dict[str, str], values: dict[str, Value], ciaaw_dec: dict[int, int | None]) -> dict[str, int]:
+    """Ham kaynak metninde sondaki sıfırları veya açık ondalık basamağı bilinen alanlar."""
+    out: dict[str, int] = {}
+    if values["atomic_mass"]["status"] != "absent" and ciaaw_dec[z] is not None:
+        out["atomic_mass"] = int(ciaaw_dec[z])
+    if values["density"]["status"] != "absent" and values["density"]["source"] == "pubchem":
+        dec = decimal_places_from_str(pc["Density"])
+        if dec is not None:
+            out["density"] = dec
+    return out
 
 
 def load_curated_index(name: str) -> dict[tuple[int, str], dict[str, str]]:
@@ -322,6 +350,7 @@ def build() -> list[dict[str, Any]]:
     mendeleev = mendeleev_elements()
     ciaaw = ciaaw_standard_weights()
     ciaaw_masses = ciaaw_atomic_weights()
+    ciaaw_dec = ciaaw_atomic_weight_decimals()
     names = {int(r["z"]): r for r in read_curated_csv("names_tr.csv")}
     overrides = {int(r["z"]): r for r in read_curated_csv("category_overrides.csv")}
     econf_overrides = {int(r["z"]): r for r in read_curated_csv("econf_overrides.csv")}
@@ -372,6 +401,7 @@ def build() -> list[dict[str, Any]]:
                     "superheavy": "iupac-redbook-2005",
                 },
                 "properties": values,
+                "precision": source_precision(z, pc, values, ciaaw_dec),
             }
         )
     return elements

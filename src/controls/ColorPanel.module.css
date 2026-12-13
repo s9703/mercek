@@ -64,6 +64,9 @@
 .swatch[data-blok='p'] { background-color: var(--blok-p-zemin); border-color: var(--blok-p-cizgi); }
 .swatch[data-blok='d'] { background-color: var(--blok-d-zemin); border-color: var(--blok-d-cizgi); }
 .swatch[data-blok='f'] { background-color: var(--blok-f-zemin); border-color: var(--blok-f-cizgi); }
+.swatch[data-faz='solid'] { background-color: var(--faz-kati-zemin); border-color: var(--faz-kati-cizgi); }
+.swatch[data-faz='liquid'] { background-color: var(--faz-sivi-zemin); border-color: var(--faz-sivi-cizgi); }
+.swatch[data-faz='gas'] { background-color: var(--faz-gaz-zemin); border-color: var(--faz-gaz-cizgi); }
 
 .swatch[data-yok='true'] {
   background-color: transparent;
@@ -139,7 +142,24 @@
   text-align: right;
 }
 
+.temp {
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .note {
   margin: 0;
   padding-left: var(--bosluk-2);
+}
+
+@media (max-width: 768px) {
+  .select {
+    min-height: 40px;
+  }
+
+  .range {
+    min-height: 32px;
+  }
 }

@@ -52,7 +52,7 @@
   --yuzey: #1f2226;
   --yuzey-etkin: #2a2e34;
   --cizgi: #30343a;
-  --cizgi-guclu: #555c66;
+  --cizgi-guclu: #68717d;
   --metin: #e7e6e3;
   --metin-ikincil: #b5bac1;
   --odak: #e7e6e3;
@@ -120,6 +120,17 @@
   --blok-f-zemin: #413a06;
   --blok-f-cizgi: #908853;
   --blok-f-hover: #4a4312;
+
+  /* Faz paleti (1 atm: katı, sıvı, gaz; DESIGN.md §3.2) */
+  --faz-kati-zemin: #363b42;
+  --faz-kati-cizgi: #7e8896;
+  --faz-kati-hover: #40464e;
+  --faz-sivi-zemin: #1f414e;
+  --faz-sivi-cizgi: #5894aa;
+  --faz-sivi-hover: #284b59;
+  --faz-gaz-zemin: #4c3820;
+  --faz-gaz-cizgi: #ae8755;
+  --faz-gaz-hover: #564128;
 
   /* Sıralı palet: koyu zemine uyarlanmış cividis (DESIGN.md §3.2) */
   --palet-1: #062a57;
@@ -201,6 +212,17 @@
   --blok-f-zemin: #e3dfc1;
   --blok-f-cizgi: #726a36;
   --blok-f-hover: #d8d4b6;
+
+  /* Faz paleti (açık tema, 1 atm; DESIGN.md §3.2) */
+  --faz-kati-zemin: #dcdfe4;
+  --faz-kati-cizgi: #66707e;
+  --faz-kati-hover: #d1d5db;
+  --faz-sivi-zemin: #c7e2ec;
+  --faz-sivi-cizgi: #397489;
+  --faz-sivi-hover: #bbd7e2;
+  --faz-gaz-zemin: #efe1c6;
+  --faz-gaz-cizgi: #8c6b3a;
+  --faz-gaz-hover: #e3d5b9;
 
   /* Sıralı palet: açık zemine uyarlanmış cividis (açıklık 0,80–0,94) */
   --palet-1: #a2c0ea;

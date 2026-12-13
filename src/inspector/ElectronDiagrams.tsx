@@ -1,6 +1,7 @@
 import { tr } from '../i18n/tr.ts'
 import { shellCounts, valenceSubshells, type OrbitalBox } from '../lib/electrons.ts'
-import type { ElementRecord } from '../lib/data.ts'
+import type { DepthMode, ElementRecord } from '../lib/data.ts'
+import { orbitalLobes, orbitalMetaForElement } from '../lib/orbitals.ts'
 import { formatNumber } from '../lib/tr.ts'
 import styles from './ElectronDiagrams.module.css'
 
@@ -111,5 +112,68 @@ export function OrbitalBoxes({ element }: { element: ElementRecord }) {
       </ul>
       {hasCore ? <p className={styles.note}>{tr.inspector.boxesCore}</p> : null}
     </div>
+  )
+}
+
+/**
+ * Orbital tipinin şekli (G5): en dış alt kabuğun bloğuna göre |Y_ℓm(θ)|² 2B kesiti.
+ * İşaret farkı renk yerine dolu dolgu (+) ve tarama deseni (−) ile gösterilir (DESIGN.md §6.3).
+ */
+export function OrbitalShape({ element, depth }: { element: ElementRecord; depth: DepthMode }) {
+  const meta = orbitalMetaForElement(element)
+  const lobes = orbitalLobes(meta.letter, 40)
+  const hasNegative = lobes.some((l) => l.sign === -1)
+  const patternId = `orbital-eksi-${meta.letter}`
+  const ariaLabel = `${meta.symbol} ${tr.inspector.orbitalShapeAriaPrefix}`
+  const technicalCaption = `${meta.symbol} (${tr.inspector.orbitalQuantumPrefix} ${meta.l}, ${tr.inspector.orbitalMagneticPrefix} ${meta.m})`
+  const studentCaption = `${meta.letter} (${meta.symbol})`
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.orbitalRow}>
+        <svg
+          className={styles.orbitalSvg}
+          viewBox="-50 -50 100 100"
+          width={100}
+          height={100}
+          role="img"
+          aria-label={ariaLabel}
+        >
+          <defs>
+            <pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" className={styles.orbitalHatch} />
+            </pattern>
+          </defs>
+          <line x1="-46" y1="0" x2="46" y2="0" className={styles.orbitalAxis} />
+          <line x1="0" y1="-46" x2="0" y2="46" className={styles.orbitalAxis} />
+          {lobes.map((lobe, idx) => (
+            <path
+              key={idx}
+              d={lobe.path}
+              className={lobe.sign === 1 ? styles.orbitalPos : styles.orbitalNeg}
+              fill={lobe.sign === -1 ? `url(#${patternId})` : undefined}
+            />
+          ))}
+        </svg>
+        <div className={styles.orbitalMeta}>
+          <p className={styles.orbitalSymbol} translate="no">
+            {depth === 'technical' ? technicalCaption : studentCaption}
+          </p>
+          <p className={styles.note}>{tr.inspector.orbitalShapeNote}</p>
+          {hasNegative ? (
+            <ul className={styles.signLegend}>
+              <li>
+                <span className={styles.swatchPos} aria-hidden="true" />
+                {tr.inspector.orbitalShapePositive}
+              </li>
+              <li>
+                <span className={styles.swatchNeg} aria-hidden="true" />
+                {tr.inspector.orbitalShapeNegative}
+              </li>
+            </ul>
+          ) : null}
+        </div>
+      </div>
+    </figure>
   )
 }

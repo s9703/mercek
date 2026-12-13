@@ -1,6 +1,7 @@
 import rawElements from '../data/elements.json'
 import rawLayouts from '../data/layouts.json'
 import rawProperties from '../data/properties.json'
+import rawRelativityCards from '../data/relativity_cards.json'
 import { tr } from '../i18n/tr.ts'
 import { NBSP, formatNumber, formatQuantity, formatScientific } from './tr.ts'
 
@@ -35,6 +36,7 @@ export interface ElementRecord {
   superheavy: boolean
   sublimes: {
     value: boolean
+    temperature_k: number | null
     source: string
     locator: string | null
   }
@@ -62,6 +64,58 @@ export interface ElementRecord {
     source: string
   }
   properties: Record<PropertyId, ScientificValue>
+  precision?: Partial<Record<PropertyId, number>>
+}
+
+export interface StableIsotope {
+  mass_number: number
+  abundance: number
+}
+
+export interface NaturalRadioactiveIsotope {
+  mass_number: number
+  abundance: number
+  half_life: number | null
+  half_life_unit: string | null
+  half_life_seconds: number | null
+}
+
+export interface LongestLivedIsotope {
+  mass_number: number
+  half_life: number | null
+  half_life_unit: string | null
+  half_life_text: string | null
+  half_life_seconds: number
+  candidates: number[]
+  source: string
+}
+
+export interface IsotopeRecord {
+  z: number
+  stable: StableIsotope[]
+  natural_radioactive: NaturalRadioactiveIsotope[]
+  longest_lived_radioactive: LongestLivedIsotope | null
+  total_known: number
+  source: string
+}
+
+export interface RelativityClaim {
+  id: string
+  locator: string
+  match: string
+  status: ValueStatus
+  uncertainty: number | null
+  unit: string
+  value: number
+}
+
+export interface RelativityCard {
+  id: string
+  z: number
+  source_id: string
+  doi: string
+  verified_on: string
+  claims: RelativityClaim[]
 }
 
 export interface LayoutPosition {
@@ -105,6 +159,17 @@ export const ELEMENTS = rawElements as unknown as readonly ElementRecord[]
 export const ELEMENTS_BY_Z: ReadonlyMap<number, ElementRecord> = new Map(ELEMENTS.map((e) => [e.z, e]))
 export const LAYOUTS = rawLayouts as unknown as Record<string, LayoutData>
 export const PROPERTIES = rawProperties as unknown as readonly PropertyMeta[]
+export const RELATIVITY_CARDS = rawRelativityCards as unknown as readonly RelativityCard[]
+export const RELATIVITY_CARDS_BY_Z: ReadonlyMap<number, readonly RelativityCard[]> = (() => {
+  const m = new Map<number, RelativityCard[]>()
+  for (const card of RELATIVITY_CARDS) {
+    const list = m.get(card.z)
+    if (list) list.push(card)
+    else m.set(card.z, [card])
+  }
+  return m
+})()
+export const RELATIVITY_Z_SET: ReadonlySet<number> = new Set(RELATIVITY_CARDS_BY_Z.keys())
 
 /** Erişilebilir element adı: "Demir, atom numarası 26, geçiş metali" (DESIGN.md §8). */
 export function accessibleElementName(element: ElementRecord): string {

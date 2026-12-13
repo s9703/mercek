@@ -1,6 +1,18 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
+import searchStyles from './controls/SearchBar.module.css'
+import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
 import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
@@ -11,6 +23,7 @@ import {
   ELEMENTS,
   ELEMENTS_BY_Z,
   PROPERTIES,
+  RELATIVITY_Z_SET,
   type ClassicColumns,
   type DepthMode,
   type Group3Option,
@@ -19,15 +32,35 @@ import {
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
 import { ColorPanel } from './controls/ColorPanel.tsx'
+import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, classifyPhase, type Phase } from './lib/phase.ts'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
 import { getPropertyScene } from './lenses/property.ts'
-import { getSimilarityScene, similarityNotes, type VectorSet } from './lenses/similarity.ts'
+import {
+  getSimilarityScene,
+  isSimilarityLoaded,
+  loadSimilarity,
+  similarityNotes,
+  type VectorSet,
+} from './lenses/similarity.ts'
 import { PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { useNeighbors } from './inspector/useNeighbors.ts'
-import { Inspector } from './inspector/Inspector.tsx'
+
+const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
+const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
+
+const METHOD_PATH = '/yontem'
+const SOURCE_HASH_PREFIX = '#kaynak-'
+
+function readRoute(): { page: 'stage' | 'method'; sourceId: string | null } {
+  if (typeof window === 'undefined') return { page: 'stage', sourceId: null }
+  const isMethod = window.location.pathname.replace(/\/+$/, '') === METHOD_PATH
+  const hash = window.location.hash
+  const sourceId = isMethod && hash.startsWith(SOURCE_HASH_PREFIX) ? decodeURIComponent(hash.slice(SOURCE_HASH_PREFIX.length)) : null
+  return { page: isMethod ? 'method' : 'stage', sourceId }
+}
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic'
 
@@ -42,7 +75,9 @@ const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
 
 interface InitialParams {
   year: number | null
+  relativity: boolean
   color: ColorMode
+  phaseTempK: number
   lens: LensId
   view: TowerView
   depth: DepthMode
@@ -54,7 +89,9 @@ function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
       year: null,
+      relativity: false,
       color: 'category',
+      phaseTempK: ROOM_TEMP_K,
       lens: 'tower',
       view: 'oblique',
       depth: 'student',
@@ -69,9 +106,13 @@ function readInitialParams(): InitialParams {
   const bakis = params.get('bakis')
   const renk = params.get('renk')
   const zaman = Number(params.get('zaman'))
+  const sicaklikRaw = params.get('sicaklik')
+  const sicaklik = sicaklikRaw !== null && sicaklikRaw !== '' ? Number(sicaklikRaw) : NaN
   return {
     year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
-    color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : 'category',
+    relativity: params.get('gorelilik') === '1',
+    color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
+    phaseTempK: Number.isFinite(sicaklik) && sicaklik >= PHASE_MIN_K && sicaklik <= PHASE_MAX_K ? sicaklik : ROOM_TEMP_K,
     lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
     view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
     depth: derinlik === 'teknik' ? 'technical' : 'student',
@@ -101,8 +142,10 @@ export function App() {
   const [colorMode, setColorMode] = useState<ColorMode>(initial.color)
   const [colorProperty, setColorProperty] = useState<PropertyId>('ionization_energy_1')
   const [colorLog, setColorLog] = useState<boolean>(false)
+  const [phaseTempK, setPhaseTempK] = useState<number>(initial.phaseTempK)
   const [timeOn, setTimeOn] = useState<boolean>(initial.year !== null)
   const [year, setYear] = useState<number>(initial.year ?? TIME_START)
+  const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
   const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
@@ -111,6 +154,8 @@ export function App() {
   const [focusedZ, setFocusedZ] = useState<number>(1)
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false)
+  const [route, setRoute] = useState(readRoute)
   const [announcement, setAnnouncement] = useState<string>('')
   const [theme, setTheme] = useState<Theme>(readStoredTheme)
   const handleThemeChange = useCallback((next: Theme) => {
@@ -119,10 +164,48 @@ export function App() {
     setTheme(next)
   }, [])
 
+  // Tarayıcı geri/ileri tuşlarıyla / ↔ /yontem senkronizasyonu
+  useEffect(() => {
+    const onPopState = () => setRoute(readRoute())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const openMethod = useCallback((sourceId?: string) => {
+    const hash = sourceId ? `${SOURCE_HASH_PREFIX}${encodeURIComponent(sourceId)}` : ''
+    window.history.pushState(null, '', `${METHOD_PATH}${hash}`)
+    setRoute({ page: 'method', sourceId: sourceId ?? null })
+    setAnnouncement(tr.announce.methodOpened)
+  }, [])
+
+  const closeMethod = useCallback(() => {
+    window.history.pushState(null, '', '/')
+    setRoute({ page: 'stage', sourceId: null })
+    setAnnouncement(tr.announce.stageOpened)
+  }, [])
+
+  // İnceleme çekmecesi ve dar ekran eşikleri (DESIGN.md §6.3, §6.4):
+  // ≤ 1320 px çekmece sahnenin üstüne biner; ≤ 1100 px kulede f-bloğu alt bölüme iner.
+  const [drawerWidth, setDrawerWidth] = useState(0)
+  const [viewportWidth, setViewportWidth] = useState(() => (typeof window === 'undefined' ? 1440 : window.innerWidth))
+  useLayoutEffect(() => {
+    const read = () => {
+      const token = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cekmece-genislik'))
+      setDrawerWidth(Math.min(Number.isFinite(token) ? token : 0, window.innerWidth))
+      setViewportWidth(window.innerWidth)
+    }
+    read()
+    window.addEventListener('resize', read)
+    return () => window.removeEventListener('resize', read)
+  }, [])
+  const overlayDrawer = viewportWidth <= 1320
+  const compactTower = viewportWidth <= 1100
+  const rightInset = selectedZ !== null && !overlayDrawer ? drawerWidth : 0
+
   const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
   const towerScene = useMemo(
-    () => getTowerScene(towerCamera, depth === 'technical', TOWER_LABELS),
-    [towerCamera, depth],
+    () => getTowerScene(towerCamera, depth === 'technical', TOWER_LABELS, compactTower),
+    [towerCamera, depth, compactTower],
   )
   // Özellik uzayı (2) ve Benzerlik haritası (3)
   const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
@@ -130,7 +213,20 @@ export function App() {
   const [axisXLog, setAxisXLog] = useState(false)
   const [axisYLog, setAxisYLog] = useState(false)
   const [showEstimates, setShowEstimates] = useState(false)
+  const effectiveShowEstimates = depth === 'technical' && showEstimates
   const [vectors, setVectors] = useState<VectorSet>('magpie')
+  const [similarityReady, setSimilarityReady] = useState(isSimilarityLoaded)
+  useEffect(() => {
+    if (lens !== 'similarity' || similarityReady) return
+    let active = true
+    void loadSimilarity().then(() => {
+      if (active) setSimilarityReady(true)
+    })
+    return () => {
+      active = false
+    }
+  }, [lens, similarityReady])
+
   const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed ?? false
   const propertyScene = useMemo(
     () =>
@@ -139,12 +235,15 @@ export function App() {
         y: axisY,
         xLog: axisXLog && logOk(axisX),
         yLog: axisYLog && logOk(axisY),
-        showEstimates,
+        showEstimates: effectiveShowEstimates,
         depth,
       }),
-    [axisX, axisY, axisXLog, axisYLog, showEstimates, depth],
+    [axisX, axisY, axisXLog, axisYLog, effectiveShowEstimates, depth],
   )
-  const similarityScene = useMemo(() => getSimilarityScene(vectors), [vectors])
+  const similarityScene = useMemo(
+    () => (similarityReady ? getSimilarityScene(vectors) : null),
+    [vectors, similarityReady],
+  )
 
   const scene =
     lens === 'tower'
@@ -152,7 +251,7 @@ export function App() {
       : lens === 'property'
         ? propertyScene.scene
         : lens === 'similarity'
-          ? similarityScene
+          ? (similarityScene ?? towerScene)
           : classicScene
   const neighborSpec: NeighborSpec =
     lens === 'tower'
@@ -167,26 +266,19 @@ export function App() {
               y: axisY,
               xLog: axisXLog && logOk(axisX),
               yLog: axisYLog && logOk(axisY),
-              showEstimates,
+              showEstimates: effectiveShowEstimates,
             }
   const neighbors = useNeighbors(neighborSpec, selectedZ)
   const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
 
   const tileNotes =
-    depth !== 'technical' ? null : lens === 'property' ? propertyScene.notes : lens === 'similarity' ? similarityNotes(vectors) : null
-
-  // İnceleme çekmecesinin genişliği tokens.css'ten okunur (--cekmece-genislik); dar ekranda ekranı aşmaz.
-  const [drawerWidth, setDrawerWidth] = useState(0)
-  useLayoutEffect(() => {
-    const read = () => {
-      const token = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cekmece-genislik'))
-      setDrawerWidth(Math.min(Number.isFinite(token) ? token : 0, window.innerWidth))
-    }
-    read()
-    window.addEventListener('resize', read)
-    return () => window.removeEventListener('resize', read)
-  }, [])
-  const rightInset = selectedZ !== null ? drawerWidth : 0
+    depth !== 'technical'
+      ? null
+      : lens === 'property'
+        ? propertyScene.notes
+        : lens === 'similarity' && similarityReady
+          ? similarityNotes(vectors)
+          : null
 
   // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
   const dockRef = useRef<HTMLElement | null>(null)
@@ -222,18 +314,26 @@ export function App() {
   const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
   const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
   const colorDomain = useMemo(
-    () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog) : null),
-    [colorMode, colorProperty, effectiveLog],
+    () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, effectiveShowEstimates) : null),
+    [colorMode, colorProperty, effectiveLog, effectiveShowEstimates],
   )
   const fills = useMemo(() => {
     if (colorMode !== 'property' || !colorDomain) return null
     const out = new Map<number, string | null>()
     for (const e of ELEMENTS) {
-      const v = colorableValue(e.properties[colorProperty], colorDomain.log)
+      const v = colorableValue(e.properties[colorProperty], colorDomain.log, effectiveShowEstimates)
       out.set(e.z, v === null ? null : sequentialColor(normalize(v, colorDomain)))
     }
     return out
-  }, [colorMode, colorProperty, colorDomain])
+  }, [colorMode, colorProperty, colorDomain, effectiveShowEstimates])
+  const phases = useMemo(() => {
+    if (colorMode !== 'phase') return null
+    const out = new Map<number, Phase | null>()
+    for (const e of ELEMENTS) {
+      out.set(e.z, classifyPhase(e, phaseTempK, effectiveShowEstimates))
+    }
+    return out
+  }, [colorMode, phaseTempK, effectiveShowEstimates])
   // Teknik modda kutuda gösterilen değer: özellik renklendiriliyorsa o özellik.
   const metricProperty: PropertyId = colorMode === 'property' ? colorProperty : TECHNICAL_SAMPLE_PROPERTY
 
@@ -335,12 +435,16 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (route.page !== 'stage') return
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target as HTMLElement | null
-      const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA'
+      const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.tagName === 'SELECT'
 
       if (event.key === 'Escape') {
-        if (searchOpen) {
+        if (shortcutsOpen) {
+          event.preventDefault()
+          setShortcutsOpen(false)
+        } else if (searchOpen) {
           event.preventDefault()
           handleCloseSearch()
         } else if (selectedZ !== null) {
@@ -352,6 +456,14 @@ export function App() {
       }
 
       if (inInput) return
+
+      if (event.key === '?') {
+        event.preventDefault()
+        setShortcutsOpen((prev) => !prev)
+        return
+      }
+
+      if (shortcutsOpen) return
 
       // Rakamlar arama kapalıyken mercek değiştirir (AGENTS.md §3.5).
       const lensForKey = LENS_BY_KEY[event.key]
@@ -388,7 +500,25 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [searchOpen, selectedZ, handleCloseSearch, handleLensChange])
+  }, [route.page, shortcutsOpen, searchOpen, selectedZ, handleCloseSearch, handleLensChange])
+
+  if (route.page === 'method') {
+    return (
+      <main aria-label={tr.method.pageTitle}>
+        <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
+        <Suspense fallback={null}>
+          <LazyMethodPage
+            theme={theme}
+            onThemeChange={handleThemeChange}
+            onBack={closeMethod}
+            focusSourceId={route.sourceId}
+          />
+        </Suspense>
+      </main>
+    )
+  }
 
   return (
     <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
@@ -404,7 +534,32 @@ export function App() {
         onChange={setSearchQuery}
         onSubmitFirst={handleSubmitFirstMatch}
         onClose={handleCloseSearch}
-        leading={<ThemeSwitch theme={theme} onChange={handleThemeChange} />}
+        leading={
+          <>
+            <a
+              href={METHOD_PATH}
+              className={searchStyles.utilBtn}
+              aria-label={tr.controls.methodAria}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                openMethod()
+              }}
+            >
+              {tr.controls.methodLink}
+            </a>
+            <button
+              type="button"
+              className={`${searchStyles.utilBtn} ${searchStyles.utilIcon}`}
+              aria-label={tr.controls.shortcutsAria}
+              aria-expanded={shortcutsOpen}
+              onClick={() => setShortcutsOpen((prev) => !prev)}
+            >
+              {tr.controls.shortcutsLabel}
+            </button>
+            <ThemeSwitch theme={theme} onChange={handleThemeChange} />
+          </>
+        }
       />
 
       <Stage
@@ -416,12 +571,14 @@ export function App() {
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
+        phases={phases}
         bottomInset={bottomInset}
         rightInset={rightInset}
         onBackgroundClick={selectedZ !== null ? handleCloseInspector : undefined}
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
+        relativityIds={relativityOn ? RELATIVITY_Z_SET : null}
         neighborLinks={neighbors?.links ?? null}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
@@ -430,20 +587,30 @@ export function App() {
         onFocusZ={setFocusedZ}
       />
 
-      <LensCaption lens={lens} depth={depth} metric={metricProperty} />
+      <LensCaption
+        lens={lens}
+        depth={depth}
+        metric={metricProperty}
+        similarityLoading={lens === 'similarity' && !similarityReady}
+      />
       {selectedElement ? (
-        <Inspector
-          ref={inspectorHeadingRef}
-          element={selectedElement}
-          depth={depth}
-          lens={lens}
-          lensName={tr.lenses[lens]}
-          anomaly={ANOMALIES.has(selectedElement.z)}
-          neighbors={neighbors}
-          onClose={handleCloseInspector}
-          onSelect={handleSelectFromPanel}
-        />
+        <Suspense fallback={null}>
+          <LazyInspector
+            ref={inspectorHeadingRef}
+            element={selectedElement}
+            depth={depth}
+            lens={lens}
+            lensName={tr.lenses[lens]}
+            anomaly={ANOMALIES.has(selectedElement.z)}
+            showEstimates={effectiveShowEstimates}
+            neighbors={neighbors}
+            onClose={handleCloseInspector}
+            onSelect={handleSelectFromPanel}
+            onOpenSource={openMethod}
+          />
+        </Suspense>
       ) : null}
+      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <ColorPanel
         ref={colorPanelRef}
         stackBottom={panelStackBottom}
@@ -460,6 +627,10 @@ export function App() {
         range={TIME_RANGE}
         onTimeOnChange={setTimeOn}
         onYearChange={setYear}
+        relativityOn={relativityOn}
+        onRelativityOnChange={setRelativityOn}
+        phaseTempK={phaseTempK}
+        onPhaseTempChange={setPhaseTempK}
       />
 
       <CornerControl
@@ -469,6 +640,7 @@ export function App() {
         lensOptions={
           lens === 'property' ? (
             <PropertyOptions
+              depth={depth}
               x={axisX}
               y={axisY}
               xLog={axisXLog && logOk(axisX)}

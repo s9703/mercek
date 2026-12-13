@@ -1,10 +1,12 @@
-import { forwardRef, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, type ReactNode } from 'react'
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '../lib/data.ts'
 import { formatNumber } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
-import { OrbitalBoxes, ShellDiagram } from './ElectronDiagrams.tsx'
+import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx'
+import { IsotopeStrip } from './IsotopeStrip.tsx'
+import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
 
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic'
@@ -15,9 +17,11 @@ interface InspectorProps {
   lens: InspectorLens
   lensName: string
   anomaly: boolean
+  showEstimates?: boolean
   neighbors: NeighborView | null
   onClose: () => void
   onSelect: (z: number) => void
+  onOpenSource?: (sourceId: string) => void
 }
 
 const SUPERSCRIPT: Record<string, string> = {
@@ -75,7 +79,7 @@ function Row({ label, children, note }: { label: string; children: ReactNode; no
  * Panel başlığı odak alır (tabIndex -1); kapanınca odak sahnedeki kutuya döner (App).
  */
 export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function Inspector(
-  { element, depth, lens, lensName, anomaly, neighbors, onClose, onSelect },
+  { element, depth, lens, lensName, anomaly, showEstimates = false, neighbors, onClose, onSelect, onOpenSource },
   headingRef,
 ) {
   const technical = depth === 'technical'
@@ -91,6 +95,16 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       ]
     : (diff?.kept ?? []).map((z) => ({ z, state: null }))
 
+  const internalHeadingRef = useRef<HTMLHeadingElement | null>(null)
+  useEffect(() => {
+    internalHeadingRef.current?.focus({ preventScroll: true })
+  }, [])
+  const setHeadingRef = (node: HTMLHeadingElement | null) => {
+    internalHeadingRef.current = node
+    if (typeof headingRef === 'function') headingRef(node)
+    else if (headingRef) headingRef.current = node
+  }
+
   return (
     <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
       <header className={styles.header}>
@@ -98,7 +112,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
           <span className={styles.symbol} translate="no">
             {element.symbol}
           </span>
-          <h2 id="inceleme-baslik" ref={headingRef} tabIndex={-1} className={styles.name}>
+          <h2 id="inceleme-baslik" ref={setHeadingRef} tabIndex={-1} className={styles.name}>
             {element.name_tr}
           </h2>
           <span className={styles.ordinal}>
@@ -123,11 +137,39 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 : mass.value === null
                   ? tr.inspector.noStandardWeight
                   : technical
-                    ? `${tr.inspector.sourcePrefix} ${sourceInfo(mass.source).name}`
+                    ? (() => {
+                        const src = sourceInfo(mass.source)
+                        return (
+                          <>
+                            {tr.inspector.sourcePrefix}{' '}
+                            {onOpenSource ? (
+                              <a
+                                href={`/yontem#kaynak-${mass.source}`}
+                                title={src.title}
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  onOpenSource(mass.source)
+                                }}
+                              >
+                                {src.name}
+                              </a>
+                            ) : (
+                              src.name
+                            )}
+                          </>
+                        )
+                      })()
                     : null
             }
           >
-            {mass.value === null ? tr.element.noDataDash : formatNumber(mass.value, { maximumFractionDigits: 6 })}
+            {mass.value === null
+              ? tr.element.noDataDash
+              : technical && element.precision?.atomic_mass !== undefined
+                ? formatNumber(mass.value, {
+                    minimumFractionDigits: element.precision.atomic_mass,
+                    maximumFractionDigits: element.precision.atomic_mass,
+                  })
+                : formatNumber(mass.value, { maximumFractionDigits: technical ? 6 : 3 })}
           </Row>
           <Row label={tr.inspector.category}>{tr.categorySingular[element.category.code]}</Row>
           <Row label={tr.inspector.block}>
@@ -151,6 +193,9 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         ) : null}
         {anomaly ? <p className={styles.remark}>{tr.inspector.anomaly}</p> : null}
         {econf.status === 'calculated' ? <p className={styles.remark}>{tr.inspector.configurationCalculated}</p> : null}
+        {technical && econf.note === 'sato2015_relativistic_7p1' ? (
+          <p className={styles.remark}>{tr.inspector.lrConfigNote}</p>
+        ) : null}
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-kabuk">
@@ -165,36 +210,62 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         <OrbitalBoxes element={element} />
       </section>
 
+      <section className={styles.section} aria-labelledby="inceleme-orbital">
+        <h3 id="inceleme-orbital">{tr.inspector.orbitalShape}</h3>
+        <OrbitalShape element={element} depth={depth} />
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-izotop">
+        <h3 id="inceleme-izotop">{tr.inspector.isotopes}</h3>
+        <IsotopeStrip element={element} depth={depth} onOpenSource={onOpenSource} />
+      </section>
+
+      <RelativitySection element={element} depth={depth} onOpenSource={onOpenSource} />
+
       <section className={styles.section} aria-labelledby="inceleme-ozellik">
         <h3 id="inceleme-ozellik">{tr.inspector.properties}</h3>
         <dl className={styles.list}>
           {PROPERTIES.filter((p) => p.id !== 'atomic_mass').map((p) => {
             const val = element.properties[p.id]
-            const status = statusNote(val, depth)
+            const status = statusNote(val, depth, showEstimates)
             const source = technical && val.value !== null ? sourceInfo(val.source) : null
+            const sourceEl = source ? (
+              onOpenSource ? (
+                <a
+                  href={`/yontem#kaynak-${val.source}`}
+                  title={source.title}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenSource(val.source)
+                  }}
+                >
+                  {source.name}
+                </a>
+              ) : source.url ? (
+                <a href={source.url} title={source.title} target="_blank" rel="noreferrer">
+                  {source.name}
+                </a>
+              ) : (
+                source.name
+              )
+            ) : null
             return (
               <Row
                 key={p.id}
                 label={sentenceCase(tr.properties[p.id])}
                 note={
-                  status || source ? (
+                  status || sourceEl ? (
                     <>
                       {status}
-                      {status && source ? '; ' : null}
-                      {source ? (
-                        source.url ? (
-                          <a href={source.url} title={source.title} target="_blank" rel="noreferrer">
-                            {source.name}
-                          </a>
-                        ) : (
-                          source.name
-                        )
-                      ) : null}
+                      {status && sourceEl ? '; ' : null}
+                      {sourceEl}
                     </>
                   ) : null
                 }
               >
-                <span data-ozellik={p.id}>{formatPanelValue(val, depth)}</span>
+                <span data-ozellik={p.id}>
+                  {formatPanelValue(val, depth, showEstimates, element.precision?.[p.id])}
+                </span>
               </Row>
             )
           })}
@@ -247,3 +318,5 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     </aside>
   )
 })
+
+export default Inspector

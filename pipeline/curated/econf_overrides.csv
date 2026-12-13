@@ -1,2 +1,2 @@
 z,sembol,shorthand,status,note,source,basis,locator,reason
-103,Lr,[Rn] 5f14 7s2 7p1,measured,,mendeleev,mendeleev,"elements.electronic_configuration; ionizationenergies.ground_shells='[Rn].5f14.7s2.7p' (NIST ASD, ref L21372: Sato ve ark. 2015)","PubChem eski göreliliksiz 6d1 dizilimini veriyor; görelilik etkisiyle kararlılaşan temel durum NIST ASD ve Sato ve ark. (2015) ile [Rn] 5f14 7s2 7p1'dir."
+103,Lr,[Rn] 5f14 7s2 7p1,measured,sato2015_relativistic_7p1,mendeleev,mendeleev,"elements.electronic_configuration; ionizationenergies.ground_shells='[Rn].5f14.7s2.7p' (NIST ASD, ref L21372: Sato ve ark. 2015)","PubChem eski göreliliksiz 6d1 dizilimini veriyor; görelilik etkisiyle kararlılaşan temel durum NIST ASD ve Sato ve ark. (2015) ile [Rn] 5f14 7s2 7p1'dir."

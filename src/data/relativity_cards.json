@@ -83,6 +83,96 @@
   {
     "claims": [
       {
+        "id": "melting_point_pbed3",
+        "locator": "Metin (PBE-D3 erime noktası hesabı)",
+        "match": "calculation with PBE‐D3 provides an MP of 226±10 K",
+        "status": "calculated",
+        "uncertainty": 10,
+        "unit": "K",
+        "value": 226
+      },
+      {
+        "id": "boiling_point_pbed3",
+        "locator": "Sonuç (PBE-D3 kaynama noktası hesabı)",
+        "match": "MP: 226 K, BP: 360 K with PBE‐D3",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 360
+      },
+      {
+        "id": "melting_point_nonrelativistic",
+        "locator": "Tablo 2, Cn (PBEsol) satırı, NR sütunu (göreliliksiz hesap)",
+        "match": "Cn (PBEsol)[b] – 284 270 643 −359",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 643
+      }
+    ],
+    "doi": "10.1002/anie.202100486",
+    "id": "cn_pbed3",
+    "source_id": "mewes2021-g12",
+    "verified_on": "2026-12-13",
+    "z": 112
+  },
+  {
+    "claims": [
+      {
+        "id": "absorption_edge_relativistic",
+        "locator": "Bölüm 3.1 (Au optik özellikleri, skaler görelilikli soğurma eşiği)",
+        "match": "scalar-relativistic absorption edge of Au at 1.85 eV",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 1.85
+      },
+      {
+        "id": "absorption_edge_nonrelativistic",
+        "locator": "Bölüm 3.1 (Au optik özellikleri, göreliliksiz soğurma eşiği)",
+        "match": "non-relativistic absorption edge of Au shifted to 3.5 eV",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 3.5
+      }
+    ],
+    "doi": "10.1088/1367-2630/12/10/103048",
+    "id": "au_colour",
+    "source_id": "glantschnig2010-au",
+    "verified_on": "2026-12-13",
+    "z": 79
+  },
+  {
+    "claims": [
+      {
+        "id": "absorption_onset_measured",
+        "locator": "s. 583, §IV.E 'Colors' (ölçülen soğurma başlangıcı)",
+        "match": "onset of an absorption at hν = 2.4 eV for fine gold",
+        "status": "measured",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 2.4
+      },
+      {
+        "id": "absorption_edge_relativistic_pyykko",
+        "locator": "s. 583, §IV.E 'Colors' (hesaplanan görelilikli bant arası kenar)",
+        "match": "relativistic interband edge at 2.38 eV; Nonrelativistic gold would thus be white, like silver.",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "eV",
+        "value": 2.38
+      }
+    ],
+    "doi": "10.1021/cr00085a006",
+    "id": "au_colour_measured",
+    "source_id": "pyykko1988-au",
+    "verified_on": "2026-12-13",
+    "z": 79
+  },
+  {
+    "claims": [
+      {
         "id": "melting_point_measured",
         "locator": "Tablo 2, Hg satırı, Exp. sütunu (deneysel)",
         "match": "Hg 234 231 181 648 −414",

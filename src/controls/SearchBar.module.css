@@ -2,8 +2,10 @@
   position: fixed;
   top: var(--bosluk-3);
   right: var(--bosluk-4);
-  z-index: 12;
+  z-index: 40000;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--bosluk-2);
   translate: calc(-1 * var(--cekmece-payi, 0px)) 0;
@@ -101,4 +103,41 @@
 .closeBtn:hover {
   background-color: var(--yuzey-etkin);
   color: var(--metin);
+}
+
+.utilBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--bosluk-3);
+  border-radius: var(--yaricap-panel);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--hareket-durum) var(--egri-yavaslayan),
+    color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.utilBtn:hover {
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
+}
+
+.utilIcon {
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .trigger,
+  .utilBtn {
+    min-height: 40px;
+    height: auto;
+  }
 }
