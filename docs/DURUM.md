@@ -4,7 +4,9 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 4 uygulaması tamamlandı; sırada Aşama 5 — Komşuluk, inceleme paneli ve görelilik** (`prompts/05-komsuluk-inceleme-gorelilik.md`) (2026-12-04). Dört mercek etkin: 1 Kuantum kulesi (varsayılan, 3B), 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik. Renk ve zaman katmanları hepsinde çalışıyor. Ayrıntılar: `docs/plan/ASAMA-3.md` ve `docs/plan/ASAMA-4.md` → Sonuç. Aşama 2–4 bağımsız denetimden (R1, R3) geçmedi; Aşama 5 öncesinde bir R3 görsel denetimi önerilir.
+**Aşama 4 uygulaması tamamlandı; sırada Aşama 5 — Komşuluk, inceleme paneli ve görelilik** (`prompts/05-komsuluk-inceleme-gorelilik.md`) (2026-12-13). Dört mercek etkin: 1 Kuantum kulesi (varsayılan, 3B), 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik. Renk ve zaman katmanları hepsinde çalışıyor. Ayrıntılar: `docs/plan/ASAMA-3.md` ve `docs/plan/ASAMA-4.md` → Sonuç.
+
+**2026-12-13 oturumu (9 günlük aradan sonra):** Bütün testler yeniden çalıştırıldı ve geçti. Gemini'nin ayrı uygulaması **Atom Atlası** incelendi, depo dışına (`../atom-atlasi/`) taşındı; fikirleri öneri sütunuyla `docs/FIKIRLER.md`'de (veri ve kod alınmıyor, gerekçe orada). Astatinin elektron ilgisi ve cıva görelilik kartı açık erişimli kaynaklarla eklendi. Kullanıcı kuralların gözden geçirilmesini istedi; öneriler kullanıcının onayını bekliyor (aşağıda "Kullanıcının vereceği kararlar").
 
 ## Tamamlanan aşamalar
 
@@ -20,7 +22,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Açık teknik konular
 
-- **Dar ekranda kule kutuları çok küçük** (2026-12-04): Janet yerleşimi 32 sütun + 3 blok aralığı genişliğinde; 1024 px'te kutular ~25 px, 800 px'te ~18 px. Dağılım merceklerinde de 1280×720'de semboller ~10 px. `PRODUCT.md` tablet öncelikli diyor. Olası çözümler: dar ekranda blokları iki sıraya kırmak (f ve d altta, p ve s üstte) ya da yakınlaştırma. Aşama 6'dan (erişilebilirlik ve duyarlı düzen) önce karar verilmeli.
+- **Dar ekranda kule kutuları çok küçük** (2026-12-04): Janet yerleşimi 32 sütun + 3 blok aralığı genişliğinde; 1024 px'te kutular ~25 px, 800 px'te ~18 px. Dağılım merceklerinde de 1280×720'de semboller ~10 px. `PRODUCT.md` tablet öncelikli diyor. **Yön seçildi (2026-12-13, kullanıcı kararı bize bıraktı):** dar ekranda f-bloğu d, p ve s bloklarının altına iner (Klasik tablodaki ayrık f satırları gibi); genişlik 32 yerine ~20 sütuna düşer, kutular ~%60 büyür. Satır (n + ℓ) etiketleri iki parçada da kalır. Aşama 6'da uygulanır ve ekran görüntüleriyle kesinleşir; dağılım mercekleri için ayrıca yakınlaştırma düşünülür.
+- **Keşif yılı tanımı** (2026-12-13): Zaman katmanı şu an `mendeleev`'in karışık tanımlı yıllarını kullanıyor (ör. He 1895 saf elde ediliş, Nd 1925, Nh 2015 IUPAC tanıması). Kullanıcı kararıyla tanım **"ilk gözlem"** olacak; kesin hâli: elementin yeni bir element olarak ilk kez gözlendiği veya tanındığı yıl. Saf hâlde elde edilmesi gerekmez; bileşiklerinin bilinmesi ya da yalnızca kuramsal öngörü sayılmaz; yapay elementlerde sonradan kabul edilen ilk sentezin yılı. Uygulama: kaynaklı bir `curated` keşif yılı listesi (öncelikle `docs/veri-raporu.md`'deki 21 kaynak farkı ve şüpheli yıllar). Sınırdaki durumlar (ör. flor: varlığı 1810'da öne sürüldü, 1886'da elde edildi) tek tek kaynakla karara bağlanır ve Teknik modda notla gösterilir. Aşama 6'dan önce yapılır.
 
 ## Kullanıcının vereceği kararlar
 
@@ -37,8 +40,13 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - [x] `TERIMLER.md`'ye yeni terimler (kovalent yarıçap, Pauling ve Allen elektronegatifliği, Mendeleev numarası, keşif yılı) — onaylandı, 2026-12-03
 - [x] "Reaktif ametaller" terimi korunur — verildi, 2026-12-03
 - [x] Kategori modeli: PubChem'in 10 sınıfı (halojenler ayrı, "bilinmeyen" yok; süper ağırlar taramalı) — verildi, 2026-12-03; `DESIGN.md` §3.2 güncellendi
-- [ ] Görelilik kartları: 5 karttan 3'ü doğrulandı (Og ×2, Cn). **Au** (Pyykkö 1988) ve **Hg** (Calvo 2013) kaynakları açık erişimli değil, açık alternatif bulunamadı; arayüze girmiyorlar. Seçenekler: makale PDF'lerini sağlamak, başka kaynak önermek veya v1'de 3 kartla devam etmek — Aşama 5'ten önce
-- [ ] İsteğe bağlı (R2 #2): Astatinin elektron ilgisi CRC 2014'teki eski `2,8 eV` tahmini bastırıldığı için şu an `absent/unknown`. İstenirse açık erişimli Leimbach ve ark. (2020, *Nat. Commun.* 11, 3824, CC BY 4.0, `2,41578 eV`) kaynağı eklenebilir — Aşama 5'ten önce
+- [x] Görelilik kartları — 2026-12-13: **Hg** doğrulandı (açık erişimli Mewes ve Schwerdtfeger 2021, Calvo 2013'ün yerine; göreliliksiz erime noktası 648 K, eski 355 K değil). **Au** için açık okunabilir alternatif bulundu (Glantschnig ve Ambrosch-Draxl 2010, *New J. Phys.*), ama açık lisansı yok; kartın veri hattına girişi Aşama 5'te (kural önerisi 5'e bağlı). Kullanıcının isteği: kapalı erişimli makalelerde DOI ve bağlantı verilir, kullanıcı bulmayı dener.
+- [x] Astatinin elektron ilgisi (R2 #2) — 2026-12-13, kullanıcı kararı bize bıraktı: Leimbach ve ark. 2020 (CC BY 4.0) ölçümü `2,41578 eV` eklendi (`pipeline/curated/literature_values.csv`).
+- [x] Keşif yılı tanımı: **ilk gözlem** — verildi, 2026-12-13 (kesin tanım ve uygulama: "Açık teknik konular")
+- [x] Aşama 2–4 için ayrı R3 görsel denetimi — 2026-12-13, kullanıcı kararı bize bıraktı: yapılmıyor; Aşama 5 bittikten sonra paneli de kapsayan tek bir görsel denetim yapılır.
+- [x] Dar ekran çözümü — 2026-12-13, kullanıcı kararı bize bıraktı: f-bloğu alta iner ("Açık teknik konular")
+- [ ] Atom Atlası fikirlerinden v1'e alınacaklar (`docs/FIKIRLER.md`, "Öneri" sütunu): kullanıcı "kesinlikle faydalanmalıyız" dedi (2026-12-13); hangi maddelerin `PRODUCT.md` kapsamına gireceği onay bekliyor
+- [ ] Kural gözden geçirmesi (2026-12-13): kullanıcı bazı kuralları (ör. WebGL yasağı, model ve plan modu zorunluluğu) değiştirmeyi düşünüyor; önerilerimiz sohbette sunuldu, onaylanınca `AGENTS.md` ve `CLAUDE.md` güncellenir
 - [x] Yarı metal sınırı: altı element (B, Si, Ge, As, Sb, Te); Po geçiş sonrası metal — verildi, 2026-12-03
 - [x] Durumu doğrulanamayan şüpheli değerler bastırılır ("veri yok") — verildi, 2026-12-03 (liste: `pipeline/curated/absent_reasons.csv`)
 - [x] Po istisnasının dayanağı: kullanıcı kararı (Vernon 2013 ücretli, metni doğrulanamadı; yalnızca okuma önerisi) — verildi, 2026-12-03
@@ -96,4 +104,5 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 - Git kimliği yalnızca bu depo için ayarlandı (genel ayar değiştirilmedi).
 - **Kaynak anlık görüntüleri:** `npm run data:fetch` ağdan indirir ve `pipeline/sources/<id>/manifest.json` yazar; `npm run data` ağ kullanmaz. ElementEmbeddings commit `5ebc154`'e, mendeleev 1.4.0'a sabit. IUPAC tablosu 4 Mayıs 2022 sürümü hâlâ güncel; 3. grup Sc, Y ve "57-71", "89-103" yer tutucuları. CIAAW 2024 standart/kısaltılmış atom kütleleri ve 2 Aralık 2026 (Nubase2026) radyoaktif elementler tablosu depoda.
 - **Aşama 6 Yöntem sayfasına aktarılacak bilimsel notlar (R2):** `magpie.csv` medyan doldurmaları (He/Fr `1211,4 K`, He/Ne/Ar/Rn `1,63`) ve `mat2vec.csv` metin/seyreklik gürültüsü (`In, As, At, I, C, K, Og`); yoğunluk sıcaklık farkı (gazlar 0 °C STP, katı/sıvılar ~20–25 °C); Pauling 1960 vs Allred 1961 (W, Au, Pb, Tl); H `calculated` ve yarı ampirik → `estimated`; Cordero C/Mn/Fe/Co ortalamaları; 6 yarı metal ve 12. grup sınıflandırması; `derived:` kaynak öneki. Tam liste `docs/veri-raporu.md` §9'da.
+- **Literatür değerleri (2026-12-13):** Birincil kaynakta olmayan ya da bastırılmış bir değer, açık lisanslı bir makaleden `pipeline/curated/literature_values.csv` ile eklenebilir. Makalenin tam metni `npm run data:fetch <id>` ile `pipeline/sources/<id>/` altına alınır; veri hattı alıntının metinde birebir geçtiğini ve değerin alıntıda bulunduğunu her çalıştırmada denetler. Görelilik kartları da aynı denetimi kullanır (`mercek_pipeline.sources.article_text`).
 - **Benzerlik haritası:** `npm run data` UMAP nedeniyle yaklaşık 15–30 saniye sürer; `npm run test:data` belirlenimcilik için haritayı ayrı bir süreçte bir kez daha üretir.
