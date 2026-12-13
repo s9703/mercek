@@ -19,7 +19,7 @@ Varsayılan mercek 3B **Kuantum kulesi**dir: Janet sol basamak düzeni, s, p, d 
 
 Temel fikir: *Periyodik sistem, elementler arasındaki sıra ve benzerlik ilişkileridir; periyodik tablo bu sistemin bir izdüşümüdür.* Ayrıntılar `PRODUCT.md` içindedir.
 
-Hedef kitle aynı anda hem lise öğrencisi hem kimya bilen biridir. Bu, **Derinlik** ayarıyla (Öğrenci ↔ Teknik) çözülür; ayrı siteler yapılmaz.
+Hedef kitle aynı anda hem lise öğrencisi hem kimya bilen biridir. Site tek bir teknik standartla çalışır (birimli değerler, durumlar ve kaynaklar her zaman görünür); öğrenciye yön veren sade açıklamalar, Hakkında sayfası ve geçiş özetidir. Ayrı siteler yapılmaz. (Öğrenci ↔ Teknik **Derinlik** ayarı 2026-12-13'te kaldırıldı.)
 
 ---
 
@@ -97,14 +97,14 @@ mercek/
 
 | Tuş | İşlev |
 |---|---|
-| `1` `2` `3` `4` | Mercek değiştir (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik) |
+| `1` `2` `3` `4` `5` | Mercek değiştir (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik, Kimyasal hatlar) |
 | Sürükleme (fare veya dokunma) | Kuantum kulesini döndür |
 | Harfle yazmaya başlamak veya `/` | Aramayı aç |
 | Arama açıkken rakam | Atom numarasıyla ara (rakamlar yalnızca arama kutusu açıkken arama yapar) |
 | Ok tuşları | Odağı ekranda o yöndeki en yakın elemente taşı (3B'de izdüşüme göre) |
 | `Enter` | İnceleme panelini aç |
 | `Esc` | Paneli veya aramayı kapat |
-| `D` | Derinlik: Öğrenci ↔ Teknik |
+| `Shift` + tık | Seçili elementi başka bir elementle karşılaştır |
 | `?` | Kısayol listesini göster |
 
 ---

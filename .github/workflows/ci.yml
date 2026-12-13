@@ -2,9 +2,14 @@
 # Akıcılık ölçümü (tests/perf) paylaşımlı makinelerde gürültülü olduğu için burada çalışmaz.
 name: Denetimler
 
+# Her dalda her push'ta çalıştırmak yerine: ana dal, çekme istekleri ve elle başlatma.
+# (2026-12-13: hesaptaki ödeme kilidi kalkana kadar işler GitHub tarafında başlatılamıyor;
+# her push'ta başarısız iş ve bildirim üretmemesi için tetikleyiciler dar tutuldu.)
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

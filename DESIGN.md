@@ -158,6 +158,8 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ### 6.1 Element kutusu
 
+> **2026-12-13:** Derinlik (Öğrenci ↔ Teknik) ayarı kaldırıldı. Bu belgedeki "Teknik" kuralları artık her zaman geçerlidir; "Öğrenci" satırları tarihî kayıt olarak durur.
+
 | Derinlik | İçerik |
 |---|---|
 | Öğrenci | Atom numarası, sembol, ad |
@@ -294,3 +296,9 @@ Bunlardan biri görülürse hatadır.
 ## 10. İstisnalar
 
 *(Bir yasak bilinçli olarak çiğnenirse buraya gerekçesiyle yazılır. Gerekçesiz istisna yoktur.)*
+
+## Ek: Aşama 8 bileşenleri (2026-12-13)
+
+- **Geçiş özeti:** Sol üstteki mercek açıklamasının altında, `--cizgi` renkli ince bir ayraçtan sonra iki satır (`--yazi-xs`, `--metin-ikincil`). Bütün komşularını değiştiren elementler küçük sembol düğmeleridir (`--yuzey` zemin, `--cizgi-guclu` çerçeve, üzerine gelince yalnızca zemin tonu değişir). Animasyon, solma ya da vurgu yoktur; özet bir sonraki mercek değişimine kadar durur. Sahne, açıklamanın ölçülen alt kenarının altına sığdırılır.
+- **Komşuluk uyumu tablosu (Yöntem sayfası):** Renksiz; sayılar sağa yaslı, `tabular-nums`; yalnızca yatay `--cizgi` ayraçları. Isı haritası rengi kullanılmaz (okuma düzeni renksizdir).
+- **Görünüm kontrolü (sağ üst):** Yalnızca yönelim pusulası ve yakınlaştırma. Hazır bakış düğmeleri tek yerdedir (sol alttaki köşe kontrolü); aynı düğmenin iki kopyası bulunmaz.

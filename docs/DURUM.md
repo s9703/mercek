@@ -4,10 +4,18 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**v1 tamamlandı — Aşama 7 (denetimler, SEO/statik rota, test genişletmesi) ve açık iki v1 bilimsel kalem (ilk gözlem keşif yılları ve çapraz ilişkiler) bitti** (2026-12-13). Dört mercek (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik), tüm katmanlar (Kategori, Blok, Özellik, 1 atm Faz, Zaman, Görelilik), inceleme paneli (komşuluk kalıcılığı, kabuk/orbital kutuları/2B orbital şekli, izotop şeridi, keşif yılı ve Teknik sınır notu, çapraz ilişkiler `Li–Mg`/`Be–Al`/`B–Si`, `Au`/`Hg`/`Cn`/`Og` görelilik vaka kartları), `/yontem` kaynak sayfası, `?` kısayol penceresi, statik SPA yönlendirmesi (`404.html`), SEO/OpenGraph/JSON-LD ve temaya duyarlı SVG favicon hazır. Yayın etiketi (`v1.0`) öncesinde yalnızca Chromium kurulu yerel/CI ortamında canlı tarayıcı kontrol listesi (`npm run shots`, `npm run test:e2e`, `npx impeccable detect http://localhost:5173`) çalıştırılacaktır.
+**Aşama 8 tamamlandı — toparlama, geçiş özeti, paylaşılabilir bağlantı** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-8.md`). v1 kapanışından sonra gelen dört büyük commit'in (Derinlik modunun kaldırılması, 5. mercek Kimyasal hatlar, karşılaştırma ve köprüler, 3B Özellik uzayı, mobil arayüz) bıraktığı görsel gerilemeler, kırık testler ve belge kayması onarıldı; imza özellik bütün tabloya genişletildi. Yayın etiketi (`v1.0`) öncesinde kalan: yeni arayüz metinleri için R3/R4 denetimi ve GitHub hesabındaki ödeme kilidi kalkınca CI'nin ilk gerçek çalıştırması.
 
 ## Tamamlanan aşamalar
 
+- **Aşama 8 — Toparlama, geçiş özeti ve paylaşılabilir bağlantı** (2026-12-13; kararları kullanıcı inşa rolüne bıraktı):
+  - **Kule onarımı:** Açılış bakışı v1 boyutuna döndü (hedef bakışın izdüşümüne göre sığdırma); kapanan semboller Yandan 37 → 0, Üstten 86 → 0; dar ekranda p/d düzlemlerinin arkasında kalan f-bloğu ayrıldı; sağ üstteki ikinci hazır bakış grubu kaldırıldı; açıklama üst çubuğa binmiyor.
+  - **Veri uydurma düzeltmesi:** Karşılaştırma panelindeki Van Arkel–Ketelaar bağ türü etiketi kaynaksız eşiklerle veriliyordu; kaldırıldı (konum ve başvuru noktaları kaldı).
+  - **Geçiş özeti (yeni):** Mercek değişince sol üstte bütün tablo için korunan komşuluk ve bütün komşularını değiştiren elementler (Klasik → kule: %98, He). Yöntem sayfasında 6 × 6 **komşuluk uyumu** tablosu aynı hesapla.
+  - **Paylaşılabilir bağlantı (yeni):** Mercek, bakış, katmanlar, Klasik seçenekleri, eksenler ve seçili element adrese yazılır ve geri yüklenir (`/?mercek=klasik&el=Au`).
+  - **Testler:** 107 Vitest, 37 Playwright e2e, 184 pytest (+1 platforma bağlı atlanan). Benzerlik haritası testi ikiye ayrıldı: aynı makinede iki üretim bayt bayt aynı (her yerde), depodaki dosyayla eşitlik yalnızca üretildiği platformda (`MERCEK_SIMILARITY_EXACT=1`).
+  - **CI:** `.github/workflows/ci.yml` (lint, Vitest, derleme, kalıp taraması, Playwright, pytest). İlk çalıştırma GitHub'da başlatılamadı: hesap ödeme sorunu nedeniyle kilitli. Tetikleyiciler ana dal, çekme isteği ve elle başlatmayla sınırlı.
+  - **Belgeler:** `PRODUCT.md`, `AGENTS.md` (§1, §3.5), `DESIGN.md` (Derinlik notu ve ek bölüm), `TERIMLER.md` (yeni terimler ve onay kaydı), `README.md`, `docs/FIKIRLER.md` kodla eşitlendi; `docs/shots/` yeniden çekildi.
 - **Aşama 7 — Yayın öncesi denetimler, açık v1 bilimsel kalemler, SEO ve son kontroller** (2026-12-13):
   - **İlk gözlem keşif yılları:** `pipeline/curated/discovery_years.csv` ve 3 yeni kaynak manifesti (`iupac-twg-1993`, `iupac-jwp-2016`, `openstax-chem2e`) eklendi; `mendeleev` ile PubChem arasındaki 23 fark tek tek doğrulanarak 118 elementin tamamı "ilk gözlem" (`first_observation` / `ancient`) standardına geçirildi. İnceleme paneline Keşif yılı satırı ve Teknik modda sınır notu (`note_tr`) eklendi.
   - **Çapraz ilişkiler (`Li–Mg`, `Be–Al`, `B–Si`):** `pipeline/curated/diagonal_pairs.json` ve `pipeline/build_80_diagonals.py` ile `src/data/diagonals.json` üretildi (Pauling EN, Cordero kovalent yarıçap, Shannon 1976 iyonik yarıçap ve koordinasyon sayısı, `z/r` yük/yarıçap oranı, 1. iyonlaşma enerjisi + OpenStax *Chemistry 2e* CC BY 4.0 özeti). İnceleme panelinde `DiagonalSection` bileşeni ve Klasik mercekte seçili 6 elementte kesikli SVG bağlantı çizgisi eklendi.
@@ -31,7 +39,10 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Açık denetim maddeleri
 
-*(Kod ve veri düzeyinde açık madde yok — `ASAMA-1-plan.md`, `ASAMA-1-bilim.md`, `ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` bulgularının tamamı uygulandı. Yalnızca Chromium ortamına bağlı canlı tarayıcı kontrolü aşağıda kayıtlıdır.)*
+- **Canlı sayfa taraması (ilk kez çalıştırıldı, 2026-12-13):** `npx impeccable detect http://localhost:5174` tek bulgu verdi: `monotonous-spacing` (açılış sayfasında ölçülen 21 boşluk değerinin 16'sı ≈ 4 px). Kaynak taraması (`src/`) temiz. Bulgunun Aşama 8'den önce de var olup olmadığı karşılaştırılmadı; R3'te ele alınmalı ya da gerekçesiyle `DESIGN.md`'ye istisna yazılmalı.
+- **Aşama 8 sonrası R3/R4:** Geçiş özeti, komşuluk uyumu tablosu ve Aşama 8 öncesi gelen yeni arayüz (karşılaştırma, köprüler, Kimyasal hatlar, mobil çubuklar, Hakkında sayfası) görsel ve Türkçe denetimden geçmedi.
+
+*(Aşama 7 ve öncesi için kod ve veri düzeyinde açık madde yok — `ASAMA-1-plan.md`, `ASAMA-1-bilim.md`, `ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` bulgularının tamamı uygulandı. Yalnızca Chromium ortamına bağlı canlı tarayıcı kontrolü aşağıda kayıtlıdır.)*
 
 ## Yayın öncesi yerel/CI kontrol listesi (ortam bağımlı)
 
@@ -107,7 +118,8 @@ Hepsi yalnızca proje kapsamında; Claude Code için `.claude/skills/`, Antigrav
 
 ## Notlar
 
-- **Proje kökü** `mercek/mercek-baslangic/` klasörüdür; bütün komutlar burada çalıştırılır.
+- **Proje kökü** deponun köküdür (`mercek/`); bütün komutlar burada çalıştırılır. (Önceki `mercek-baslangic/` alt klasörü artık yok.)
+- **Bulut ortamında Playwright:** Kurulu Chromium (`/opt/pw-browsers/chromium`) paketteki Playwright sürümünden eski olabilir; o zaman `launchOptions.executablePath` ile bu yolu gösteren geçici bir yapılandırma kullanılır (depoya girmez).
 - **TypeScript 6.0 kullanılıyor, 7 değil:** typescript-eslint henüz yalnızca `< 6.1` sürümlerini destekliyor. Destek gelince yükseltilebilir.
 - **Lint kuralları:** `toUpperCase()`/`toLowerCase()` ve dil belirtilmemiş `toLocale…Case()` hata verir (`src/lib/tr.ts` kullanılmalı). JSX'e gömülü düz metin `i18next/no-literal-string` ile **uyarı** verir.
 - **İki tema, tek font (2026-12-13):** `tokens.css` koyu temayı `:root`, açık temayı `:root[data-tema='acik']` altında tanımlar. Seçim `localStorage` anahtarı `mercek-tema` ile saklanır ve ilk çizimden önce uygulanır (`src/lib/theme.ts`, `src/main.tsx`). `npm run shots` iki temayı da çeker (`*-acik-*` dosyaları). Font Atkinson Hyperlegible Next (`public/fonts/`).
