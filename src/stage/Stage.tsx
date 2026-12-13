@@ -8,7 +8,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react'
-import type { DepthMode, ElementRecord, PropertyId } from '../lib/data.ts'
+import type { ElementRecord, PropertyId } from '../lib/data.ts'
 import { tr } from '../i18n/tr.ts'
 import type { ColorMode } from '../lib/palette.ts'
 import type { Phase } from '../lib/phase.ts'
@@ -21,9 +21,9 @@ import styles from './Stage.module.css'
 interface StageProps {
   elements: readonly ElementRecord[]
   scene: SceneSpec
-  depth: DepthMode
   metricProperty: PropertyId
   selectedZ: number | null
+  compareZ?: number | null
   focusedZ: number
   matchedIds: ReadonlySet<number> | null
   /** Sembolün altı noktalı çizilecek elementler (ör. ideal dolum sırasından sapanlar) */
@@ -46,7 +46,11 @@ interface StageProps {
   relativityIds?: ReadonlySet<number> | null
   /** Seçili elementten komşularına çizilecek çizgiler (kalıcı / yeni / kopan) */
   neighborLinks: readonly NeighborLink[] | null
-  onSelect: (z: number) => void
+  /** Seçili elementten farklı ailelerdeki eş-değer elementlere yay çizgileri */
+  bridgeLinks?: readonly number[] | null
+  /** Karşılaştırma çifti [zA, zB] */
+  comparePair?: readonly [number, number] | null
+  onSelect: (z: number, shiftKey?: boolean) => void
   onFocusZ: (z: number) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
   onUserRotate?: (camera: Camera) => void
@@ -190,9 +194,9 @@ function prefersReducedMotion(): boolean {
 export function Stage({
   elements,
   scene,
-  depth,
   metricProperty,
   selectedZ,
+  compareZ = null,
   focusedZ,
   matchedIds,
   markedIds,
@@ -207,6 +211,8 @@ export function Stage({
   dashedIds,
   relativityIds,
   neighborLinks,
+  bridgeLinks = null,
+  comparePair = null,
   onSelect,
   onFocusZ,
   onUserRotate,
@@ -218,8 +224,13 @@ export function Stage({
   const guideGroupRef = useRef<SVGGElement | null>(null)
   const sceneRef = useRef<SceneSpec>(scene)
   const selectedRef = useRef<number | null>(selectedZ)
+  const compareZRef = useRef<number | null>(compareZ)
   const linkRefs = useRef(new Map<number, SVGLineElement | null>())
   const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
+  const bridgeRefs = useRef(new Map<number, SVGPathElement | null>())
+  const bridgesRef = useRef<readonly number[] | null>(bridgeLinks)
+  const compareLineRef = useRef<SVGLineElement | null>(null)
+  const comparePairRef = useRef<readonly [number, number] | null>(comparePair)
   const dragRef = useRef<{
     x: number
     y: number
@@ -311,7 +322,7 @@ export function Stage({
       el.style.transform = `translate3d(${(q.x - halfW).toFixed(2)}px, ${(q.y - halfH).toFixed(2)}px, 0) scale(${(q.scale * fitScale).toFixed(4)})`
       // z-index doğrudan yazılır: CSS değişkeni iç öğelere miras kaldığı için her karede
       // bütün kutu içeriğinin stilini yeniden hesaplatıyordu (2026-12-04 ölçümü).
-      const front = el === document.activeElement || z === selectedRef.current ? 20000 : 0
+      const front = el === document.activeElement || z === selectedRef.current || z === compareZRef.current ? 20000 : 0
       const order = String(10000 - Math.round(q.depth * 20) + front)
       if (el.style.zIndex !== order) el.style.zIndex = order
       s.screen.set(z, { x: q.x, y: q.y })
@@ -328,6 +339,35 @@ export function Stage({
       node.setAttribute('y1', from.y.toFixed(1))
       node.setAttribute('x2', to.x.toFixed(1))
       node.setAttribute('y2', to.y.toFixed(1))
+    }
+
+    // Eş-değer köprüleri: farklı aileler arasında hafif kavisli yaylar
+    for (const targetZ of bridgesRef.current ?? []) {
+      const node = bridgeRefs.current.get(targetZ)
+      const to = s.screen.get(targetZ)
+      if (!node || !from || !to) continue
+      const mx = (from.x + to.x) / 2
+      const my = (from.y + to.y) / 2
+      const dist = Math.hypot(to.x - from.x, to.y - from.y)
+      const lift = Math.min(56, Math.max(16, dist * 0.16))
+      node.setAttribute(
+        'd',
+        `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} Q ${mx.toFixed(1)} ${(my - lift).toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`,
+      )
+    }
+
+    // İki element karşılaştırma bağlantısı
+    const pair = comparePairRef.current
+    const cmpNode = compareLineRef.current
+    if (pair && cmpNode) {
+      const pA = s.screen.get(pair[0])
+      const pB = s.screen.get(pair[1])
+      if (pA && pB) {
+        cmpNode.setAttribute('x1', pA.x.toFixed(1))
+        cmpNode.setAttribute('y1', pA.y.toFixed(1))
+        cmpNode.setAttribute('x2', pB.x.toFixed(1))
+        cmpNode.setAttribute('y2', pB.y.toFixed(1))
+      }
     }
 
     if (guideGroupRef.current) guideGroupRef.current.style.opacity = s.guideAlpha.toFixed(3)
@@ -494,12 +534,15 @@ export function Stage({
     startTransition(sceneRef.current, s.camTo, false)
   }, [rightInset, startTransition])
 
-  // Sıkışık düzen, odak veya seçim değişince konumları ve derinlik sırasını yeniden yaz.
+  // Sıkışık düzen, odak, seçim, köprü veya karşılaştırma değişince konumları ve derinlik sırasını yeniden yaz.
   useLayoutEffect(() => {
     selectedRef.current = selectedZ
+    compareZRef.current = compareZ
     linksRef.current = neighborLinks
+    bridgesRef.current = bridgeLinks
+    comparePairRef.current = comparePair
     renderFrame()
-  }, [compact, depth, focusedZ, selectedZ, neighborLinks, renderFrame])
+  }, [compact, focusedZ, selectedZ, compareZ, neighborLinks, bridgeLinks, comparePair, renderFrame])
 
   const handleTileKeyDown = useCallback(
     (z: number, event: KeyboardEvent<HTMLButtonElement>) => {
@@ -705,6 +748,26 @@ export function Stage({
             ))}
           </g>
         )}
+        {bridgeLinks && bridgeLinks.length > 0 && (
+          <g className={styles.bridges} data-kopruler="">
+            {bridgeLinks.map((targetZ) => (
+              <path
+                key={targetZ}
+                ref={(node) => {
+                  bridgeRefs.current.set(targetZ, node)
+                }}
+                data-kopru-z={targetZ}
+              />
+            ))}
+          </g>
+        )}
+        {comparePair && (
+          <line
+            ref={compareLineRef}
+            className={styles.compareLine}
+            data-karsilastir-cizgi={`${comparePair[0]}-${comparePair[1]}`}
+          />
+        )}
       </svg>
 
       <div ref={layerRef} className={styles.tilesLayer}>
@@ -713,11 +776,11 @@ export function Stage({
             key={element.z}
             ref={tileRef}
             element={element}
-            depth={depth}
             metricProperty={metricProperty}
             compact={compact}
             mini={scene.tileContent === 'symbol'}
             selected={selectedZ === element.z}
+            compareSelected={compareZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
             marked={markedIds?.has(element.z) ?? false}
             colorMode={colorMode}

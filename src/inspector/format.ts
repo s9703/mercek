@@ -1,6 +1,6 @@
 import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
-import { absentReasonLabel, formatPropertyShort, type DepthMode, type ScientificValue } from '../lib/data.ts'
+import { absentReasonLabel, type ScientificValue } from '../lib/data.ts'
 import { NBSP, formatNumber, formatQuantity, formatScientific, trSentence } from '../lib/tr.ts'
 
 /** İnceleme panelinin saf biçimleme yardımcıları (docs/plan/ASAMA-5.md M4). */
@@ -22,52 +22,45 @@ export function configParts(text: string): ConfigPart[] {
 const KELVIN_OFFSET = 273.15
 
 /**
- * Paneldeki değer metni. Sıcaklık Öğrenci modunda °C, Teknik modda K ve yanında °C
- * (TERIMLER.md §5). Teknik modda kaynak ondalık basamak sayısı (precision) varsa
- * sondaki anlamlı sıfırlar korunur. Tahmini değerler yalnızca Teknik modda anahtar açıkken görünür.
+ * Paneldeki değer metni (tek teknik standart). Sıcaklıklar K ve yanında °C olarak gösterilir.
+ * Kaynak ondalık basamak sayısı (precision) varsa sondaki anlamlı sıfırlar korunur.
+ * Tahmini değerler yalnızca "Tahminler" anahtarı açıkken görünür.
  */
 export function formatPanelValue(
   val: ScientificValue,
-  depth: DepthMode,
   showEstimates = false,
   decimals?: number,
 ): string {
   if (val.status === 'absent' || val.value === null) return tr.element.noDataDash
-  if (val.status === 'estimated' && !(depth === 'technical' && showEstimates)) return tr.element.noDataDash
+  if (val.status === 'estimated' && !showEstimates) return tr.element.noDataDash
   if (val.unit === 'K') {
     const celsius = formatQuantity(val.value - KELVIN_OFFSET, '°C', { maximumFractionDigits: 1 })
-    if (depth === 'student') return celsius
     return `${formatQuantity(val.value, 'K', { maximumFractionDigits: 2 })} (${celsius})`
   }
-  if (depth === 'technical') {
-    const abs = Math.abs(val.value)
-    if (abs > 0 && abs < 0.01) {
-      const sci = formatScientific(val.value, 3)
-      return val.unit ? `${sci}${NBSP}${val.unit}` : sci
+  const abs = Math.abs(val.value)
+  if (abs > 0 && abs < 0.01) {
+    const sci = formatScientific(val.value, 3)
+    return val.unit ? `${sci}${NBSP}${val.unit}` : sci
+  }
+  if (decimals !== undefined) {
+    const opts: Intl.NumberFormatOptions = {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
     }
-    if (decimals !== undefined) {
-      const opts: Intl.NumberFormatOptions = {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      }
-      return val.unit ? formatQuantity(val.value, val.unit, opts) : formatNumber(val.value, opts)
-    }
-    const opts: Intl.NumberFormatOptions = { maximumFractionDigits: 6 }
     return val.unit ? formatQuantity(val.value, val.unit, opts) : formatNumber(val.value, opts)
   }
-  return formatPropertyShort(val)
+  const opts: Intl.NumberFormatOptions = { maximumFractionDigits: 6 }
+  return val.unit ? formatQuantity(val.value, val.unit, opts) : formatNumber(val.value, opts)
 }
 
 /**
- * Değerin yanındaki durum notu. Öğrenci modunda yalnızca ölçüm olmayanlar işaretlenir;
- * Teknik modda her durum yazılır. Tahmini değerler anahtar kapalıyken gizli belirtilir.
+ * Değerin yanındaki durum notu: her durum açıkça belirtilir; tahmini değerler kapalıyken gizli yazar.
  */
-export function statusNote(val: ScientificValue, depth: DepthMode, showEstimates = false): string | null {
+export function statusNote(val: ScientificValue, showEstimates = false): string | null {
   if (val.status === 'estimated') {
-    return depth === 'technical' && showEstimates ? tr.status.estimated : tr.propertySpace.hiddenEstimate
+    return showEstimates ? tr.status.estimated : tr.propertySpace.hiddenEstimate
   }
   if (val.status === 'absent' || val.value === null) return absentReasonLabel(val)
-  if (val.status === 'measured' && depth === 'student') return null
   return tr.status[val.status]
 }
 

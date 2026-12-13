@@ -1,5 +1,5 @@
 import { tr } from '../i18n/tr.ts'
-import { RELATIVITY_CARDS_BY_Z, type DepthMode, type ElementRecord, type RelativityClaim } from '../lib/data.ts'
+import { RELATIVITY_CARDS_BY_Z, type ElementRecord, type RelativityClaim } from '../lib/data.ts'
 import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
@@ -7,15 +7,10 @@ import styles from './Inspector.module.css'
 const KELVIN_OFFSET = 273.15
 const NEVER_MEASURED_Z = new Set([112, 118])
 
-function formatClaimValue(claim: RelativityClaim, depth: DepthMode): string {
+function formatClaimValue(claim: RelativityClaim): string {
   const unc = claim.uncertainty !== null ? `±${formatNumber(claim.uncertainty, { maximumFractionDigits: 2 })}` : ''
   if (claim.unit === 'K') {
     const celsius = formatQuantity(claim.value - KELVIN_OFFSET, '°C', { maximumFractionDigits: 0 })
-    if (depth === 'student') {
-      return claim.uncertainty !== null
-        ? `${formatNumber(claim.value - KELVIN_OFFSET, { maximumFractionDigits: 0 })}${unc}${NBSP}°C`
-        : celsius
-    }
     return `${formatNumber(claim.value, { maximumFractionDigits: 2 })}${unc}${NBSP}K (${celsius})`
   }
   return `${formatNumber(claim.value, { maximumFractionDigits: 2 })}${unc}${NBSP}${claim.unit}`
@@ -23,7 +18,6 @@ function formatClaimValue(claim: RelativityClaim, depth: DepthMode): string {
 
 interface RelativitySectionProps {
   element: ElementRecord
-  depth: DepthMode
   onOpenSource?: (sourceId: string) => void
 }
 
@@ -31,11 +25,10 @@ interface RelativitySectionProps {
  * Görelilik vaka kartları (Aşama 5, G7–G8; DESIGN.md §6.3).
  * Yalnızca veri hattından doğrulanarak geçmiş kartları (Au, Hg, Cn, Og) gösterir.
  */
-export function RelativitySection({ element, depth, onOpenSource }: RelativitySectionProps) {
+export function RelativitySection({ element, onOpenSource }: RelativitySectionProps) {
   const cards = RELATIVITY_CARDS_BY_Z.get(element.z)
   if (!cards || cards.length === 0) return null
 
-  const technical = depth === 'technical'
   const summaryMap = tr.inspector.relativitySummaries as Readonly<
     Record<number, { student: string; technical: string }>
   >
@@ -45,7 +38,7 @@ export function RelativitySection({ element, depth, onOpenSource }: RelativitySe
   return (
     <section className={styles.section} aria-labelledby="inceleme-gorelilik" data-gorelilik-kart="">
       <h3 id="inceleme-gorelilik">{tr.inspector.relativity}</h3>
-      {summary ? <p className={styles.relativitySummary}>{technical ? summary.technical : summary.student}</p> : null}
+      {summary ? <p className={styles.relativitySummary}>{summary.technical}</p> : null}
       {NEVER_MEASURED_Z.has(element.z) ? <p className={styles.remark}>{tr.inspector.relativityNoMeasurement}</p> : null}
 
       {cards.map((card) => {
@@ -57,10 +50,9 @@ export function RelativitySection({ element, depth, onOpenSource }: RelativitySe
                 <div key={claim.id} className={styles.row}>
                   <dt>{claimLabels[claim.id] ?? claim.id}</dt>
                   <dd>
-                    <span>{formatClaimValue(claim, depth)}</span>
+                    <span>{formatClaimValue(claim)}</span>
                     <span className={styles.note}>
-                      {trSentence(tr.status[claim.status])}
-                      {technical ? ` (${claim.locator})` : null}
+                      {trSentence(tr.status[claim.status])} ({claim.locator})
                     </span>
                   </dd>
                 </div>

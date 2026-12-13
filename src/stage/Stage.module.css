@@ -124,3 +124,58 @@
   stroke-dasharray: var(--komsu-kesik);
 }
 
+/* Eş-değer köprüleri: farklı kimyasal aileler arası yay çizgileri */
+.bridges path {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* İki element karşılaştırma bağlantısı */
+.compareLine {
+  fill: none;
+  stroke: var(--odak);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.pickBanner {
+  position: fixed;
+  top: var(--bosluk-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40002;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-radius: var(--yaricap-panel);
+  border: 1px solid var(--cizgi-guclu);
+  background-color: var(--yuzey);
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  box-shadow: var(--golge-kutu);
+}
+
+.pickBannerText {
+  color: var(--metin-ikincil);
+}
+
+.pickBannerCancel {
+  padding: var(--bosluk-1) var(--bosluk-2);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin);
+  font-size: var(--yazi-2xs);
+  cursor: pointer;
+}
+
+.pickBannerCancel:hover {
+  background-color: var(--yuzey-etkin);
+}
+

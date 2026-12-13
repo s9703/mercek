@@ -1,14 +1,8 @@
 import { tr } from '../i18n/tr.ts'
-import { DIAGONAL_BY_Z, ELEMENTS_BY_Z, type DepthMode, type DiagonalMetric, type ElementRecord } from '../lib/data.ts'
+import { DIAGONAL_BY_Z, ELEMENTS_BY_Z, type DiagonalMetric, type ElementRecord } from '../lib/data.ts'
 import { formatNumber, formatQuantity } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
-
-const STUDENT_METRICS: ReadonlySet<DiagonalMetric['id']> = new Set([
-  'en_pauling',
-  'covalent_radius',
-  'ionic_radius',
-])
 
 const CHARGE_SUP: Readonly<Record<number, string>> = {
   1: '⁺',
@@ -36,7 +30,6 @@ function formatIonComparison(
 
 interface DiagonalSectionProps {
   element: ElementRecord
-  depth: DepthMode
   onSelect: (z: number) => void
   onOpenSource?: (sourceId: string) => void
 }
@@ -46,7 +39,7 @@ interface DiagonalSectionProps {
  * İlgili 6 elementten biri seçildiğinde çapraz ortağı, nitel özeti ve doğrulanmış
  * sayısal kıyaslama ölçütlerini (mendeleev / Shannon 1976) gösterir.
  */
-export function DiagonalSection({ element, depth, onSelect, onOpenSource }: DiagonalSectionProps) {
+export function DiagonalSection({ element, onSelect, onOpenSource }: DiagonalSectionProps) {
   const entry = DIAGONAL_BY_Z.get(element.z)
   if (!entry) return null
 
@@ -54,8 +47,7 @@ export function DiagonalSection({ element, depth, onSelect, onOpenSource }: Diag
   const partner = ELEMENTS_BY_Z.get(partnerZ)
   if (!partner) return null
 
-  const technical = depth === 'technical'
-  const visibleMetrics = technical ? pair.metrics : pair.metrics.filter((m) => STUDENT_METRICS.has(m.id))
+  const visibleMetrics = pair.metrics
   const curIon = isFirst ? pair.ion1 : pair.ion2
   const partnerIon = isFirst ? pair.ion2 : pair.ion1
   const textSrc = sourceInfo(pair.source_id)
@@ -72,7 +64,7 @@ export function DiagonalSection({ element, depth, onSelect, onOpenSource }: Diag
           <span>{partner.name_tr}</span>
         </button>
       </div>
-      <p className={styles.relativitySummary}>{technical ? pair.summary_technical_tr : pair.summary_student_tr}</p>
+      <p className={styles.relativitySummary}>{pair.summary_technical_tr}</p>
 
       <table className={styles.diagonalTable}>
         <thead>
@@ -101,46 +93,42 @@ export function DiagonalSection({ element, depth, onSelect, onOpenSource }: Diag
         </tbody>
       </table>
 
-      {technical ? (
-        <>
-          <p className={styles.remark}>
-            {tr.inspector.diagonalIonPrefix}{' '}
-            <span translate="no">{formatIonComparison(element.symbol, curIon, partner.symbol, partnerIon)}</span>
-          </p>
-          <p className={styles.relativitySource}>
-            <span>{tr.inspector.diagonalSourcePrefix}</span>
-            {onOpenSource ? (
-              <a
-                href={`/yontem#kaynak-${pair.source_id}`}
-                title={textSrc.title}
-                onClick={(e) => {
-                  e.preventDefault()
-                  onOpenSource(pair.source_id)
-                }}
-              >
-                {textSrc.name}
-              </a>
-            ) : (
-              <span>{textSrc.name}</span>
-            )}
-            <span>({pair.locator})</span>
-            {onOpenSource ? (
-              <a
-                href="/yontem#kaynak-mendeleev"
-                title={numSrc.title}
-                onClick={(e) => {
-                  e.preventDefault()
-                  onOpenSource('mendeleev')
-                }}
-              >
-                {numSrc.name}
-              </a>
-            ) : (
-              <span>{numSrc.name}</span>
-            )}
-          </p>
-        </>
-      ) : null}
+      <p className={styles.remark}>
+        {tr.inspector.diagonalIonPrefix}{' '}
+        <span translate="no">{formatIonComparison(element.symbol, curIon, partner.symbol, partnerIon)}</span>
+      </p>
+      <p className={styles.relativitySource}>
+        <span>{tr.inspector.diagonalSourcePrefix}</span>
+        {onOpenSource ? (
+          <a
+            href={`/yontem#kaynak-${pair.source_id}`}
+            title={textSrc.title}
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenSource(pair.source_id)
+            }}
+          >
+            {textSrc.name}
+          </a>
+        ) : (
+          <span>{textSrc.name}</span>
+        )}
+        <span>({pair.locator})</span>
+        {onOpenSource ? (
+          <a
+            href="/yontem#kaynak-mendeleev"
+            title={numSrc.title}
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenSource('mendeleev')
+            }}
+          >
+            {numSrc.name}
+          </a>
+        ) : (
+          <span>{numSrc.name}</span>
+        )}
+      </p>
     </section>
   )
 }

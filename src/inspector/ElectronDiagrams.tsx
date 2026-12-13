@@ -1,6 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import { shellCounts, valenceSubshells, type OrbitalBox } from '../lib/electrons.ts'
-import type { DepthMode, ElementRecord } from '../lib/data.ts'
+import type { ElementRecord } from '../lib/data.ts'
 import { orbitalLobes, orbitalMetaForElement } from '../lib/orbitals.ts'
 import { formatNumber, trSentence } from '../lib/tr.ts'
 import styles from './ElectronDiagrams.module.css'
@@ -119,14 +119,13 @@ export function OrbitalBoxes({ element }: { element: ElementRecord }) {
  * Orbital tipinin şekli (G5): en dış alt kabuğun bloğuna göre |Y_ℓm(θ)|² 2B kesiti.
  * İşaret farkı renk yerine dolu dolgu (+) ve tarama deseni (−) ile gösterilir (DESIGN.md §6.3).
  */
-export function OrbitalShape({ element, depth }: { element: ElementRecord; depth: DepthMode }) {
+export function OrbitalShape({ element }: { element: ElementRecord }) {
   const meta = orbitalMetaForElement(element)
   const lobes = orbitalLobes(meta.letter, 40)
   const hasNegative = lobes.some((l) => l.sign === -1)
   const patternId = `orbital-eksi-${meta.letter}`
   const ariaLabel = `${meta.symbol} ${tr.inspector.orbitalShapeAriaPrefix}`
-  const technicalCaption = `${meta.symbol} (${tr.inspector.orbitalQuantumPrefix} ${meta.l}, ${tr.inspector.orbitalMagneticPrefix} ${meta.m})`
-  const studentCaption = `${meta.letter} (${meta.symbol})`
+  const caption = `${meta.symbol} (${tr.inspector.orbitalQuantumPrefix} ${meta.l}, ${tr.inspector.orbitalMagneticPrefix} ${meta.m})`
 
   return (
     <figure className={styles.figure}>
@@ -157,7 +156,7 @@ export function OrbitalShape({ element, depth }: { element: ElementRecord; depth
         </svg>
         <div className={styles.orbitalMeta}>
           <p className={styles.orbitalSymbol} translate="no">
-            {depth === 'technical' ? technicalCaption : studentCaption}
+            {caption}
           </p>
           <p className={styles.note}>{tr.inspector.orbitalShapeNote}</p>
           {hasNegative ? (

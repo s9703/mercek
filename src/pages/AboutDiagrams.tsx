@@ -21,12 +21,12 @@ export function ProjectionDiagram() {
     <figure className={styles.figure}>
       <svg
         className={styles.diagramSvg}
-        viewBox="0 0 680 210"
+        viewBox="0 0 680 256"
         role="img"
         aria-label={tr.about.projectionDiagramAria}
       >
         {/* Sol kaynak düğüm: 118 kalıcı element */}
-        <rect x="16" y="64" width="122" height="82" rx="4" className={styles.diagSurface} />
+        <rect x="16" y="87" width="122" height="82" rx="4" className={styles.diagSurface} />
         <g aria-hidden="true">
           {Array.from({ length: 24 }, (_, i) => {
             const col = i % 6
@@ -35,7 +35,7 @@ export function ProjectionDiagram() {
               <rect
                 key={i}
                 x={28 + col * 17}
-                y={76 + row * 12}
+                y={99 + row * 12}
                 width="12"
                 height="8"
                 rx="1.5"
@@ -44,15 +44,16 @@ export function ProjectionDiagram() {
             )
           })}
         </g>
-        <text x="77" y="136" textAnchor="middle" className={styles.diagLabelStrong}>
+        <text x="77" y="159" textAnchor="middle" className={styles.diagLabelStrong}>
           {d.systemNode}
         </text>
 
-        {/* Dört merceğe ayrılan izdüşüm ışınları */}
-        <path d="M 138 92 C 186 92, 192 42, 232 42" className={styles.diagRay} />
-        <path d="M 138 101 C 184 101, 194 86, 232 86" className={styles.diagRay} />
-        <path d="M 138 109 C 184 109, 194 130, 232 130" className={styles.diagRay} />
-        <path d="M 138 118 C 186 118, 192 174, 232 174" className={styles.diagRay} />
+        {/* Beş merceğe ayrılan izdüşüm ışınları */}
+        <path d="M 138 112 C 186 112, 192 36, 232 36" className={styles.diagRay} />
+        <path d="M 138 120 C 184 120, 194 82, 232 82" className={styles.diagRay} />
+        <path d="M 138 128 C 184 128, 194 128, 232 128" className={styles.diagRay} />
+        <path d="M 138 136 C 184 136, 194 174, 232 174" className={styles.diagRay} />
+        <path d="M 138 144 C 186 144, 192 220, 232 220" className={styles.diagRay} />
 
         {/* 1. Kuantum kulesi (dört derinlik düzlemi) */}
         <g transform="translate(232, 16)">
@@ -71,7 +72,7 @@ export function ProjectionDiagram() {
           </text>
         </g>
 
-        {/* 2. Özellik uzayı (X/Y eksenleri + Veri yok şeridi) */}
+        {/* 2. Özellik uzayı (2B/3B eksenler + Veri yok şeridi) */}
         <g transform="translate(232, 62)">
           <rect x="0" y="0" width="432" height="40" rx="3" className={styles.diagRowBox} />
           <g transform="translate(14, 7)">
@@ -88,7 +89,7 @@ export function ProjectionDiagram() {
             {d.lensProperty}
           </text>
           <text x="418" y="24" textAnchor="end" className={styles.diagLabelMuted}>
-            {d.stripLabel}
+            {tr.propertySpace.mode2d} / {tr.propertySpace.mode3d}
           </text>
         </g>
 
@@ -127,6 +128,27 @@ export function ProjectionDiagram() {
           </text>
           <text x="418" y="24" textAnchor="end" className={styles.diagLabelMuted}>
             {tr.classic.columns18} / {tr.classic.columns32}
+          </text>
+        </g>
+
+        {/* 5. Kimyasal hatlar (paralel aile hatları + 3B kabartma) */}
+        <g transform="translate(232, 200)">
+          <rect x="0" y="0" width="432" height="40" rx="3" className={styles.diagRowBox} />
+          <g transform="translate(14, 7)">
+            <line x1="2" y1="6" x2="66" y2="6" className={styles.diagAxis} />
+            <line x1="2" y1="14" x2="54" y2="14" className={styles.diagAxis} />
+            <line x1="2" y1="22" x2="62" y2="22" className={styles.diagAxis} />
+            <circle cx="14" cy="6" r="2.2" className={styles.diagDotMuted} />
+            <circle cx="34" cy="6" r="2.4" className={styles.diagDotActive} />
+            <circle cx="24" cy="14" r="2.2" className={styles.diagDotMuted} />
+            <circle cx="44" cy="22" r="2.4" className={styles.diagDotActive} />
+            <path d="M 34 6 Q 48 12, 44 22" className={styles.diagDashed} fill="none" />
+          </g>
+          <text x="104" y="24" className={styles.diagLabelStrong}>
+            {d.lensLines}
+          </text>
+          <text x="418" y="24" textAnchor="end" className={styles.diagLabelMuted}>
+            {d.elevationAxis}
           </text>
         </g>
       </svg>
@@ -387,6 +409,20 @@ export function LensMiniSchematic({ lens }: { lens: LensId }) {
         <circle cx="36" cy="19" r="2.1" className={styles.diagDotMuted} />
         <line x1="45" y1="4" x2="45" y2="27" className={styles.diagDashed} />
         <rect x="48" y="13" width="5" height="5" rx="1" className={styles.diagAbsentBox} />
+      </svg>
+    )
+  }
+  if (lens === 'lines') {
+    return (
+      <svg className={styles.miniSvg} viewBox="0 0 56 32" width={56} height={32} aria-hidden="true">
+        <line x1="4" y1="8" x2="52" y2="8" className={styles.diagAxis} />
+        <line x1="4" y1="16" x2="44" y2="16" className={styles.diagAxis} />
+        <line x1="4" y1="24" x2="48" y2="24" className={styles.diagAxis} />
+        <circle cx="14" cy="8" r="2.1" className={styles.diagDotMuted} />
+        <circle cx="30" cy="8" r="2.4" className={styles.diagDotActive} />
+        <circle cx="22" cy="16" r="2.1" className={styles.diagDotMuted} />
+        <circle cx="38" cy="24" r="2.4" className={styles.diagDotActive} />
+        <path d="M 30 8 Q 42 14, 38 24" className={styles.diagDashed} fill="none" />
       </svg>
     )
   }

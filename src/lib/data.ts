@@ -10,7 +10,6 @@ export type CategoryCode = keyof typeof tr.categories
 export type PropertyId = keyof typeof tr.properties
 export type ValueStatus = keyof typeof tr.status
 export type AbsentNote = keyof typeof tr.absentNote
-export type DepthMode = 'student' | 'technical'
 export type ClassicColumns = 18 | 32
 export type Group3Option = 'iupac' | 'la_ac' | 'lu_lr'
 

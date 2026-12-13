@@ -25,8 +25,8 @@ import {
   ELEMENTS_BY_Z,
   PROPERTIES,
   RELATIVITY_Z_SET,
+  type CategoryCode,
   type ClassicColumns,
-  type DepthMode,
   type Group3Option,
   type PropertyId,
 } from './lib/data.ts'
@@ -38,6 +38,8 @@ import { timeRange, undiscoveredAt } from './lib/time.ts'
 import type { Camera } from './stage/projection.ts'
 import { Stage } from './stage/Stage.tsx'
 import { getPropertyScene } from './lenses/property.ts'
+import { SCATTER_3D_CAMERA } from './lenses/scatter.ts'
+import { LINES_3D_CAMERA, getLinesScene } from './lenses/lines.ts'
 import {
   getSimilarityScene,
   isSimilarityLoaded,
@@ -45,8 +47,10 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import { PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
+import { LinesOptions, PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
+import { computeIsoBridges } from './lib/bridges.ts'
+import { compareElements } from './lib/compare.ts'
 import { useNeighbors } from './inspector/useNeighbors.ts'
 
 const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
@@ -81,15 +85,28 @@ function readRoute(): { page: AppPage; sourceId: string | null } {
   return { page: isMethod ? 'method' : 'stage', sourceId }
 }
 
-export type LensId = 'tower' | 'property' | 'similarity' | 'classic'
+export type LensId = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
-const LENS_BY_KEY: Readonly<Record<string, LensId>> = { '1': 'tower', '2': 'property', '3': 'similarity', '4': 'classic' }
-const LENS_PARAM: Readonly<Record<string, LensId>> = { kule: 'tower', ozellik: 'property', benzerlik: 'similarity', klasik: 'classic' }
+const LENS_BY_KEY: Readonly<Record<string, LensId>> = {
+  '1': 'tower',
+  '2': 'property',
+  '3': 'similarity',
+  '4': 'classic',
+  '5': 'lines',
+}
+const LENS_PARAM: Readonly<Record<string, LensId>> = {
+  kule: 'tower',
+  ozellik: 'property',
+  benzerlik: 'similarity',
+  klasik: 'classic',
+  hatlar: 'lines',
+}
 const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
   tower: tr.announce.lensTower,
   property: tr.announce.lensProperty,
   similarity: tr.announce.lensSimilarity,
   classic: tr.announce.lensClassic,
+  lines: tr.announce.lensLines,
 }
 
 interface InitialParams {
@@ -99,7 +116,6 @@ interface InitialParams {
   phaseTempK: number
   lens: LensId
   view: TowerView
-  depth: DepthMode
   columns: ClassicColumns
   group3: Group3Option
 }
@@ -113,13 +129,11 @@ function readInitialParams(): InitialParams {
       phaseTempK: ROOM_TEMP_K,
       lens: 'tower',
       view: 'oblique',
-      depth: 'student',
       columns: 18,
       group3: 'iupac',
     }
   }
   const params = new URLSearchParams(window.location.search)
-  const derinlik = params.get('derinlik')
   const sutun = params.get('sutun')
   const grup3 = params.get('grup3')
   const bakis = params.get('bakis')
@@ -134,13 +148,12 @@ function readInitialParams(): InitialParams {
     phaseTempK: Number.isFinite(sicaklik) && sicaklik >= PHASE_MIN_K && sicaklik <= PHASE_MAX_K ? sicaklik : ROOM_TEMP_K,
     lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
     view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : 'oblique',
-    depth: derinlik === 'teknik' ? 'technical' : 'student',
     columns: sutun === '32' ? 32 : 18,
     group3: grup3 === 'la_ac' || grup3 === 'lu_lr' ? grup3 : 'iupac',
   }
 }
 
-const TECHNICAL_SAMPLE_PROPERTY: PropertyId = 'en_pauling'
+const DEFAULT_METRIC_PROPERTY: PropertyId = 'en_pauling'
 const TOWER_LABELS = {
   blockSuffix: tr.tower.blockSuffix,
   lPrefix: tr.tower.lPrefix,
@@ -151,6 +164,7 @@ const TIME_RANGE = timeRange(ELEMENTS)
 /** Zaman katmanı açılınca başlangıç yılı: Mendeleev'in tablosu (1869) */
 const TIME_START = 1869
 const LETTER_RE = /^\p{L}$/u
+const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed ?? false
 
 export function App() {
   const initial = useMemo(() => readInitialParams(), [])
@@ -165,18 +179,46 @@ export function App() {
   const [timeOn, setTimeOn] = useState<boolean>(initial.year !== null)
   const [year, setYear] = useState<number>(initial.year ?? TIME_START)
   const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
+  const [showEstimates, setShowEstimates] = useState<boolean>(false)
+  const [bridgesOn, setBridgesOn] = useState<boolean>(false)
   const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
   const [group3, setGroup3] = useState<Group3Option>(initial.group3)
-  const [depth, setDepth] = useState<DepthMode>(initial.depth)
+
+  // Seçim ve iki element karşılaştırma durumu
   const [selectedZ, setSelectedZ] = useState<number | null>(null)
+  const [compareZ, setCompareZ] = useState<number | null>(null)
+  const [comparePicking, setComparePicking] = useState<boolean>(false)
   const [focusedZ, setFocusedZ] = useState<number>(1)
+
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false)
   const [route, setRoute] = useState(readRoute)
   const [announcement, setAnnouncement] = useState<string>('')
   const [theme, setTheme] = useState<Theme>(readStoredTheme)
+
+  // Özellik uzayı (2): 2B ↔ 3B
+  const [property3d, setProperty3d] = useState<boolean>(false)
+  const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
+  const [axisY, setAxisY] = useState<PropertyId>('ionization_energy_1')
+  const [axisZ, setAxisZ] = useState<PropertyId>('en_pauling')
+  const [axisXLog, setAxisXLog] = useState<boolean>(false)
+  const [axisYLog, setAxisYLog] = useState<boolean>(false)
+  const [axisZLog, setAxisZLog] = useState<boolean>(false)
+  const [propertyCamera, setPropertyCamera] = useState<Camera>(SCATTER_3D_CAMERA)
+
+  // Benzerlik haritası (3)
+  const [vectors, setVectors] = useState<VectorSet>('magpie')
+  const [similarityReady, setSimilarityReady] = useState(isSimilarityLoaded)
+
+  // Kimyasal hatlar (5): 2B ↔ 3B kabartma + Odak/Bağlam aile filtresi
+  const [lines3d, setLines3d] = useState<boolean>(false)
+  const [elevationProp, setElevationProp] = useState<PropertyId>('melting_point')
+  const [elevationLog, setElevationLog] = useState<boolean>(false)
+  const [selectedFamilies, setSelectedFamilies] = useState<ReadonlySet<CategoryCode>>(() => new Set())
+  const [linesCamera, setLinesCamera] = useState<Camera>(LINES_3D_CAMERA)
+
   const handleThemeChange = useCallback((next: Theme) => {
     applyTheme(next)
     storeTheme(next)
@@ -243,20 +285,6 @@ export function App() {
   const compactTower = viewportWidth <= 1100
   const rightInset = selectedZ !== null && !overlayDrawer ? drawerWidth : 0
 
-  const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
-  const towerScene = useMemo(
-    () => getTowerScene(towerCamera, depth === 'technical', TOWER_LABELS, compactTower),
-    [towerCamera, depth, compactTower],
-  )
-  // Özellik uzayı (2) ve Benzerlik haritası (3)
-  const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
-  const [axisY, setAxisY] = useState<PropertyId>('ionization_energy_1')
-  const [axisXLog, setAxisXLog] = useState(false)
-  const [axisYLog, setAxisYLog] = useState(false)
-  const [showEstimates, setShowEstimates] = useState(false)
-  const effectiveShowEstimates = depth === 'technical' && showEstimates
-  const [vectors, setVectors] = useState<VectorSet>('magpie')
-  const [similarityReady, setSimilarityReady] = useState(isSimilarityLoaded)
   useEffect(() => {
     if (lens !== 'similarity' || similarityReady) return
     let active = true
@@ -268,22 +296,41 @@ export function App() {
     }
   }, [lens, similarityReady])
 
-  const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed ?? false
+  const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
+  const towerScene = useMemo(
+    () => getTowerScene(towerCamera, TOWER_LABELS, compactTower),
+    [towerCamera, compactTower],
+  )
   const propertyScene = useMemo(
     () =>
       getPropertyScene({
+        is3d: property3d,
         x: axisX,
         y: axisY,
+        z: axisZ,
         xLog: axisXLog && logOk(axisX),
         yLog: axisYLog && logOk(axisY),
-        showEstimates: effectiveShowEstimates,
-        depth,
+        zLog: axisZLog && logOk(axisZ),
+        showEstimates,
+        camera: propertyCamera,
+        selectedZ,
       }),
-    [axisX, axisY, axisXLog, axisYLog, effectiveShowEstimates, depth],
+    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, propertyCamera, selectedZ],
   )
   const similarityScene = useMemo(
     () => (similarityReady ? getSimilarityScene(vectors) : null),
     [vectors, similarityReady],
+  )
+  const linesScene = useMemo(
+    () =>
+      getLinesScene({
+        is3d: lines3d,
+        elevationProp,
+        elevationLog: elevationLog && logOk(elevationProp),
+        showEstimates,
+        camera: linesCamera,
+      }),
+    [lines3d, elevationProp, elevationLog, showEstimates, linesCamera],
   )
 
   const scene =
@@ -293,7 +340,10 @@ export function App() {
         ? propertyScene.scene
         : lens === 'similarity'
           ? (similarityScene ?? towerScene)
-          : classicScene
+          : lens === 'lines'
+            ? linesScene.scene
+            : classicScene
+
   const neighborSpec: NeighborSpec =
     lens === 'tower'
       ? { kind: 'grid', layout: 'janet' }
@@ -301,14 +351,19 @@ export function App() {
         ? { kind: 'grid', layout: classicLayout(columns, group3) }
         : lens === 'similarity'
           ? { kind: 'similarity', vectors }
-          : {
-              kind: 'property',
-              x: axisX,
-              y: axisY,
-              xLog: axisXLog && logOk(axisX),
-              yLog: axisYLog && logOk(axisY),
-              showEstimates: effectiveShowEstimates,
-            }
+          : lens === 'lines'
+            ? { kind: 'lines' }
+            : {
+                kind: 'property',
+                x: axisX,
+                y: axisY,
+                z: property3d ? axisZ : undefined,
+                xLog: axisXLog && logOk(axisX),
+                yLog: axisYLog && logOk(axisY),
+                zLog: property3d ? axisZLog && logOk(axisZ) : undefined,
+                showEstimates,
+              }
+
   const neighbors = useNeighbors(neighborSpec, selectedZ)
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
@@ -318,22 +373,61 @@ export function App() {
     if (base?.some((l) => l.z === diag.partnerZ)) return base
     return [...(base ?? []), { z: diag.partnerZ, state: 'diagonal' as const }]
   }, [neighbors, lens, selectedZ])
+
   const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
 
+  // Eş-değer köprüleri (Klasik ve Kimyasal hatlar merceklerinde)
+  const bridgesAvailable = lens === 'classic' || lens === 'lines'
+  const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
+  const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
+
+  const bridgeProperty: PropertyId =
+    lens === 'lines' && lines3d ? elevationProp : colorMode === 'property' ? colorProperty : DEFAULT_METRIC_PROPERTY
+  const bridgeLog =
+    lens === 'lines' && lines3d ? elevationLog && logOk(elevationProp) : colorMode === 'property' ? effectiveLog : false
+
+  const isoBridges = useMemo(() => {
+    if (!bridgesOn || !bridgesAvailable || selectedZ === null) return null
+    return computeIsoBridges(selectedZ, bridgeProperty, bridgeLog, showEstimates)
+  }, [bridgesOn, bridgesAvailable, selectedZ, bridgeProperty, bridgeLog, showEstimates])
+
+  const stageBridgeLinks = useMemo(() => {
+    if (!isoBridges || isoBridges.matches.length === 0) return null
+    return isoBridges.matches.map((m) => m.z)
+  }, [isoBridges])
+
+  // İki element karşılaştırması
+  const comparison = useMemo(() => {
+    if (selectedZ === null || compareZ === null || selectedZ === compareZ) return null
+    const neighborSet = new Set<number>(neighbors ? [...neighbors.diff.kept, ...neighbors.diff.added] : [])
+    return compareElements(selectedZ, compareZ, neighborSet, showEstimates)
+  }, [selectedZ, compareZ, neighbors, showEstimates])
+
+  const comparePair = useMemo(
+    () => (selectedZ !== null && compareZ !== null && selectedZ !== compareZ ? ([selectedZ, compareZ] as const) : null),
+    [selectedZ, compareZ],
+  )
+
   const tileNotes =
-    depth !== 'technical'
-      ? null
-      : lens === 'property'
-        ? propertyScene.notes
-        : lens === 'similarity' && similarityReady
-          ? similarityNotes(vectors)
+    lens === 'property'
+      ? propertyScene.notes
+      : lens === 'similarity' && similarityReady
+        ? similarityNotes(vectors)
+        : lens === 'lines' && lines3d
+          ? linesScene.notes
           : null
+
+  const dashedIds =
+    lens === 'property'
+      ? propertyScene.estimatedIds
+      : lens === 'lines' && lines3d
+        ? linesScene.estimatedIds
+        : null
 
   // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
   const dockRef = useRef<HTMLElement | null>(null)
   const colorPanelRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
-  // Dar ekranda renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
   const [panelStackBottom, setPanelStackBottom] = useState<number | null>(null)
   useLayoutEffect(() => {
     const measure = () => {
@@ -360,31 +454,31 @@ export function App() {
     }
   }, [rightInset])
 
-  const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
-  const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
   const colorDomain = useMemo(
-    () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, effectiveShowEstimates) : null),
-    [colorMode, colorProperty, effectiveLog, effectiveShowEstimates],
+    () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, showEstimates) : null),
+    [colorMode, colorProperty, effectiveLog, showEstimates],
   )
   const fills = useMemo(() => {
     if (colorMode !== 'property' || !colorDomain) return null
     const out = new Map<number, string | null>()
     for (const e of ELEMENTS) {
-      const v = colorableValue(e.properties[colorProperty], colorDomain.log, effectiveShowEstimates)
+      const v = colorableValue(e.properties[colorProperty], colorDomain.log, showEstimates)
       out.set(e.z, v === null ? null : sequentialColor(normalize(v, colorDomain)))
     }
     return out
-  }, [colorMode, colorProperty, colorDomain, effectiveShowEstimates])
+  }, [colorMode, colorProperty, colorDomain, showEstimates])
   const phases = useMemo(() => {
     if (colorMode !== 'phase') return null
     const out = new Map<number, Phase | null>()
     for (const e of ELEMENTS) {
-      out.set(e.z, classifyPhase(e, phaseTempK, effectiveShowEstimates))
+      out.set(e.z, classifyPhase(e, phaseTempK, showEstimates))
     }
     return out
-  }, [colorMode, phaseTempK, effectiveShowEstimates])
-  // Teknik modda kutuda gösterilen değer: özellik renklendiriliyorsa o özellik.
-  const metricProperty: PropertyId = colorMode === 'property' ? colorProperty : TECHNICAL_SAMPLE_PROPERTY
+  }, [colorMode, phaseTempK, showEstimates])
+
+  // Kutuda gösterilen değer: 3B hatlarda irtifa metriği, özellik renginde o özellik, yoksa Pauling EN.
+  const metricProperty: PropertyId =
+    lens === 'lines' && lines3d ? elevationProp : colorMode === 'property' ? colorProperty : DEFAULT_METRIC_PROPERTY
 
   const handleLensChange = useCallback((next: LensId) => {
     setLens(next)
@@ -398,14 +492,53 @@ export function App() {
     setAnnouncement(`${tr.announce.viewPrefix} ${tr.tower[next]}`)
   }, [])
 
-  const handleUserRotate = useCallback((camera: Camera) => {
-    setTowerView(null)
-    setTowerCamera(camera)
+  const handleUserRotate = useCallback(
+    (camera: Camera) => {
+      if (lens === 'tower') {
+        setTowerView(null)
+        setTowerCamera(camera)
+      } else if (lens === 'property') {
+        setPropertyCamera(camera)
+      } else if (lens === 'lines') {
+        setLinesCamera(camera)
+      }
+    },
+    [lens],
+  )
+
+  const handleToggleFamily = useCallback((code: CategoryCode) => {
+    setSelectedFamilies((prev) => {
+      const next = new Set(prev)
+      if (next.has(code)) next.delete(code)
+      else next.add(code)
+      return next
+    })
   }, [])
+
+  const handleClearFamilies = useCallback(() => {
+    setSelectedFamilies(new Set())
+  }, [])
+
   const searchResult = useMemo(
     () => (searchOpen ? searchElements(ELEMENTS, searchQuery) : null),
     [searchOpen, searchQuery],
   )
+
+  // Odak + Bağlam: arama eşleşmeleri ve Kimyasal hatlar aile filtresi birlikte çalışır
+  const effectiveMatchedIds = useMemo(() => {
+    const searchIds = searchResult ? searchResult.matchedIds : null
+    const familyActive = lens === 'lines' && selectedFamilies.size > 0
+    if (!searchIds && !familyActive) return null
+    const familyIds = familyActive
+      ? new Set(ELEMENTS.filter((e) => selectedFamilies.has(e.category.code)).map((e) => e.z))
+      : null
+    if (searchIds && familyIds) {
+      const inter = new Set<number>()
+      for (const z of searchIds) if (familyIds.has(z)) inter.add(z)
+      return inter
+    }
+    return searchIds ?? familyIds
+  }, [searchResult, lens, selectedFamilies])
 
   const handleColumnsChange = useCallback((next: ClassicColumns) => {
     setColumns(next)
@@ -416,28 +549,56 @@ export function App() {
     setGroup3(next)
   }, [])
 
-  const handleDepthChange = useCallback((next: DepthMode) => {
-    setDepth(next)
-    setAnnouncement(next === 'student' ? tr.announce.depthStudent : tr.announce.depthTechnical)
+  const handleSelect = useCallback(
+    (z: number, shiftKey = false) => {
+      setFocusedZ(z)
+      if (selectedZ !== null && z !== selectedZ && (comparePicking || shiftKey)) {
+        setCompareZ(z)
+        setComparePicking(false)
+        const elA = ELEMENTS_BY_Z.get(selectedZ)
+        const elB = ELEMENTS_BY_Z.get(z)
+        if (elA && elB) {
+          setAnnouncement(`${tr.announce.comparePrefix} ${elA.name_tr} — ${elB.name_tr}`)
+        }
+        return
+      }
+      setComparePicking(false)
+      setSelectedZ((prev) => {
+        if (prev === z) {
+          setCompareZ(null)
+          setAnnouncement(tr.announce.selectionCleared)
+          return null
+        }
+        setCompareZ(null)
+        const el = ELEMENTS_BY_Z.get(z)
+        if (el) {
+          setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
+        }
+        return z
+      })
+    },
+    [selectedZ, comparePicking],
+  )
+
+  const handleStartCompare = useCallback(() => {
+    setComparePicking((prev) => !prev)
   }, [])
 
-  const handleSelect = useCallback((z: number) => {
-    setFocusedZ(z)
-    setSelectedZ((prev) => {
-      if (prev === z) {
-        setAnnouncement(tr.announce.selectionCleared)
-        return null
-      }
-      const el = ELEMENTS_BY_Z.get(z)
-      if (el) {
-        setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
-      }
-      return z
-    })
+  const handleSwapCompare = useCallback(() => {
+    if (selectedZ === null || compareZ === null) return
+    setSelectedZ(compareZ)
+    setCompareZ(selectedZ)
+  }, [selectedZ, compareZ])
+
+  const handleExitCompare = useCallback(() => {
+    setCompareZ(null)
+    setComparePicking(false)
   }, [])
 
   const handleCloseInspector = useCallback(() => {
     setSelectedZ(null)
+    setCompareZ(null)
+    setComparePicking(false)
     setAnnouncement(tr.announce.selectionCleared)
   }, [])
 
@@ -455,10 +616,12 @@ export function App() {
     }
   }, [selectedZ])
 
-  // Paneldeki komşu listesinden seçim: seçim değişir, panel açık kalır (aynı elemente tıklamak kapatmaz).
+  // Paneldeki komşu/köprü listesinden seçim: seçim değişir, panel tek elemente döner.
   const handleSelectFromPanel = useCallback((z: number) => {
     setFocusedZ(z)
     setSelectedZ(z)
+    setCompareZ(null)
+    setComparePicking(false)
     const el = ELEMENTS_BY_Z.get(z)
     if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
   }, [])
@@ -473,14 +636,22 @@ export function App() {
     const firstZ = searchResult.orderedIds[0]
     if (firstZ === undefined) return
     setFocusedZ(firstZ)
-    setSelectedZ(firstZ)
-    const el = ELEMENTS_BY_Z.get(firstZ)
-    if (el) {
-      setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
+    if (comparePicking && selectedZ !== null && firstZ !== selectedZ) {
+      setCompareZ(firstZ)
+      setComparePicking(false)
+      const elA = ELEMENTS_BY_Z.get(selectedZ)
+      const elB = ELEMENTS_BY_Z.get(firstZ)
+      if (elA && elB) setAnnouncement(`${tr.announce.comparePrefix} ${elA.name_tr} — ${elB.name_tr}`)
+    } else {
+      setSelectedZ(firstZ)
+      setCompareZ(null)
+      setComparePicking(false)
+      const el = ELEMENTS_BY_Z.get(firstZ)
+      if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
     }
     const button = document.querySelector<HTMLButtonElement>(`button[data-z="${firstZ}"]`)
     button?.focus()
-  }, [searchResult])
+  }, [searchResult, comparePicking, selectedZ])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -496,6 +667,12 @@ export function App() {
         } else if (searchOpen) {
           event.preventDefault()
           handleCloseSearch()
+        } else if (comparePicking) {
+          event.preventDefault()
+          setComparePicking(false)
+        } else if (compareZ !== null) {
+          event.preventDefault()
+          setCompareZ(null)
         } else if (selectedZ !== null) {
           event.preventDefault()
           setSelectedZ(null)
@@ -514,7 +691,7 @@ export function App() {
 
       if (shortcutsOpen) return
 
-      // Rakamlar arama kapalıyken mercek değiştirir (AGENTS.md §3.5).
+      // Rakamlar (1–5) arama kapalıyken mercek değiştirir.
       const lensForKey = LENS_BY_KEY[event.key]
       if (lensForKey) {
         event.preventDefault()
@@ -528,18 +705,6 @@ export function App() {
         return
       }
 
-      // Büyük D (Shift+D): Derinlik Öğrenci ↔ Teknik (AGENTS.md §3.5).
-      // Küçük 'd' ise "demir" gibi ad aramasına doğrudan başlar.
-      if (event.key === 'D') {
-        event.preventDefault()
-        setDepth((prev) => {
-          const next = prev === 'student' ? 'technical' : 'student'
-          setAnnouncement(next === 'student' ? tr.announce.depthStudent : tr.announce.depthTechnical)
-          return next
-        })
-        return
-      }
-
       if (LETTER_RE.test(event.key)) {
         event.preventDefault()
         setSearchOpen(true)
@@ -549,7 +714,7 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [route.page, shortcutsOpen, searchOpen, selectedZ, handleCloseSearch, handleLensChange])
+  }, [route.page, shortcutsOpen, searchOpen, comparePicking, compareZ, selectedZ, handleCloseSearch, handleLensChange])
 
   if (route.page === 'about') {
     return (
@@ -588,6 +753,15 @@ export function App() {
       </main>
     )
   }
+
+  const dragHint =
+    lens === 'tower'
+      ? tr.tower.dragHint
+      : lens === 'property' && property3d
+        ? tr.propertySpace.dragHint
+        : lens === 'lines' && lines3d
+          ? tr.lines.dragHint
+          : null
 
   return (
     <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
@@ -648,7 +822,6 @@ export function App() {
         scene={scene}
         markedIds={lens === 'tower' ? ANOMALIES : null}
         onUserRotate={handleUserRotate}
-        depth={depth}
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
@@ -658,20 +831,24 @@ export function App() {
         onBackgroundClick={selectedZ !== null ? handleCloseInspector : undefined}
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
-        dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
+        dashedIds={dashedIds}
         relativityIds={relativityOn ? RELATIVITY_Z_SET : null}
         neighborLinks={stageNeighborLinks}
+        bridgeLinks={stageBridgeLinks}
+        comparePair={comparePair}
         selectedZ={selectedZ}
+        compareZ={compareZ}
         focusedZ={focusedZ}
-        matchedIds={searchResult ? searchResult.matchedIds : null}
+        matchedIds={effectiveMatchedIds}
         onSelect={handleSelect}
         onFocusZ={setFocusedZ}
       />
 
       <LensCaption
         lens={lens}
-        depth={depth}
         metric={metricProperty}
+        property3d={property3d}
+        lines3d={lines3d}
         similarityLoading={lens === 'similarity' && !similarityReady}
       />
       {selectedElement ? (
@@ -679,12 +856,17 @@ export function App() {
           <LazyInspector
             ref={inspectorHeadingRef}
             element={selectedElement}
-            depth={depth}
             lens={lens}
             lensName={tr.lenses[lens]}
             anomaly={ANOMALIES.has(selectedElement.z)}
-            showEstimates={effectiveShowEstimates}
+            showEstimates={showEstimates}
             neighbors={neighbors}
+            bridges={isoBridges}
+            comparison={comparison}
+            comparePicking={comparePicking}
+            onStartCompare={handleStartCompare}
+            onSwapCompare={handleSwapCompare}
+            onExitCompare={handleExitCompare}
             onClose={handleCloseInspector}
             onSelect={handleSelectFromPanel}
             onOpenSource={openMethod}
@@ -699,7 +881,6 @@ export function App() {
         property={colorProperty}
         log={effectiveLog}
         domain={colorDomain}
-        depth={depth}
         onModeChange={setColorMode}
         onPropertyChange={setColorProperty}
         onLogChange={setColorLog}
@@ -710,6 +891,11 @@ export function App() {
         onYearChange={setYear}
         relativityOn={relativityOn}
         onRelativityOnChange={setRelativityOn}
+        showEstimates={showEstimates}
+        onShowEstimatesChange={setShowEstimates}
+        bridgesAvailable={bridgesAvailable}
+        bridgesOn={bridgesOn}
+        onBridgesOnChange={setBridgesOn}
         phaseTempK={phaseTempK}
         onPhaseTempChange={setPhaseTempK}
       />
@@ -718,23 +904,41 @@ export function App() {
         lens={lens}
         towerView={towerView}
         onLensChange={handleLensChange}
+        dragHint={dragHint}
         lensOptions={
           lens === 'property' ? (
             <PropertyOptions
-              depth={depth}
+              is3d={property3d}
               x={axisX}
               y={axisY}
+              z={axisZ}
               xLog={axisXLog && logOk(axisX)}
               yLog={axisYLog && logOk(axisY)}
-              showEstimates={showEstimates}
+              zLog={axisZLog && logOk(axisZ)}
+              onMode3d={setProperty3d}
               onX={setAxisX}
               onY={setAxisY}
+              onZ={setAxisZ}
               onXLog={setAxisXLog}
               onYLog={setAxisYLog}
-              onShowEstimates={setShowEstimates}
+              onZLog={setAxisZLog}
+              onResetCamera={() => setPropertyCamera(SCATTER_3D_CAMERA)}
             />
           ) : lens === 'similarity' ? (
             <SimilarityOptions value={vectors} onChange={setVectors} />
+          ) : lens === 'lines' ? (
+            <LinesOptions
+              is3d={lines3d}
+              elevationProp={elevationProp}
+              elevationLog={elevationLog && logOk(elevationProp)}
+              selectedFamilies={selectedFamilies}
+              onMode3d={setLines3d}
+              onElevationProp={setElevationProp}
+              onElevationLog={setElevationLog}
+              onToggleFamily={handleToggleFamily}
+              onClearFamilies={handleClearFamilies}
+              onResetCamera={() => setLinesCamera(LINES_3D_CAMERA)}
+            />
           ) : undefined
         }
         onViewChange={handleViewChange}
@@ -742,10 +946,8 @@ export function App() {
         columns={columns}
         group3={group3}
         iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-        depth={depth}
         onColumnsChange={handleColumnsChange}
         onGroup3Change={handleGroup3Change}
-        onDepthChange={handleDepthChange}
       />
     </main>
   )

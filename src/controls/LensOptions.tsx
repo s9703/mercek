@@ -1,6 +1,7 @@
 import { tr } from '../i18n/tr.ts'
-import { PROPERTIES, type DepthMode, type PropertyId } from '../lib/data.ts'
+import { PROPERTIES, type CategoryCode, type PropertyId } from '../lib/data.ts'
 import { trSentence } from '../lib/tr.ts'
+import { FAMILY_ORDER } from '../lenses/lines.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import dock from './CornerControl.module.css'
 import panel from './ColorPanel.module.css'
@@ -48,34 +49,55 @@ function AxisPicker({ label, value, log, onChange, onLogChange }: AxisPickerProp
 }
 
 export interface PropertyOptionsProps {
-  depth: DepthMode
+  is3d: boolean
   x: PropertyId
   y: PropertyId
+  z: PropertyId
   xLog: boolean
   yLog: boolean
-  showEstimates: boolean
+  zLog: boolean
+  onMode3d: (is3d: boolean) => void
   onX: (p: PropertyId) => void
   onY: (p: PropertyId) => void
+  onZ: (p: PropertyId) => void
   onXLog: (v: boolean) => void
   onYLog: (v: boolean) => void
-  onShowEstimates: (v: boolean) => void
+  onZLog: (v: boolean) => void
+  onResetCamera: () => void
 }
 
-/** Özellik uzayı seçenekleri: X ve Y ekseni, logaritmik ölçek, Teknik modda tahminleri göster. */
+/** Özellik uzayı seçenekleri: 2B / 3B geçişi, X, Y ve (3B'de) Z eksenleri. */
 export function PropertyOptions(p: PropertyOptionsProps) {
   return (
     <>
-      <AxisPicker label={tr.propertySpace.xLabel} value={p.x} log={p.xLog} onChange={p.onX} onLogChange={p.onXLog} />
-      <AxisPicker label={tr.propertySpace.yLabel} value={p.y} log={p.yLog} onChange={p.onY} onLogChange={p.onYLog} />
-      {p.depth === 'technical' ? (
+      <div className={dock.group} role="group" aria-label={tr.propertySpace.modeLabel}>
         <button
           type="button"
           className={dock.segment}
-          aria-pressed={p.showEstimates}
-          onClick={() => p.onShowEstimates(!p.showEstimates)}
+          aria-pressed={!p.is3d}
+          onClick={() => p.onMode3d(false)}
         >
-          {tr.propertySpace.showEstimates}
+          {tr.propertySpace.mode2d}
         </button>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={p.is3d}
+          onClick={() => p.onMode3d(true)}
+        >
+          {tr.propertySpace.mode3d}
+        </button>
+      </div>
+      <span className={dock.divider} aria-hidden="true" />
+      <AxisPicker label={tr.propertySpace.xLabel} value={p.x} log={p.xLog} onChange={p.onX} onLogChange={p.onXLog} />
+      <AxisPicker label={tr.propertySpace.yLabel} value={p.y} log={p.yLog} onChange={p.onY} onLogChange={p.onYLog} />
+      {p.is3d ? (
+        <>
+          <AxisPicker label={tr.propertySpace.zLabel} value={p.z} log={p.zLog} onChange={p.onZ} onLogChange={p.onZLog} />
+          <button type="button" className={dock.segment} onClick={p.onResetCamera}>
+            {tr.propertySpace.resetView}
+          </button>
+        </>
       ) : null}
     </>
   )
@@ -91,5 +113,87 @@ export function SimilarityOptions({ value, onChange }: { value: VectorSet; onCha
         </button>
       ))}
     </div>
+  )
+}
+
+export interface LinesOptionsProps {
+  is3d: boolean
+  elevationProp: PropertyId
+  elevationLog: boolean
+  selectedFamilies: ReadonlySet<CategoryCode>
+  onMode3d: (is3d: boolean) => void
+  onElevationProp: (p: PropertyId) => void
+  onElevationLog: (v: boolean) => void
+  onToggleFamily: (code: CategoryCode) => void
+  onClearFamilies: () => void
+  onResetCamera: () => void
+}
+
+/** Kimyasal hatlar (5. mercek) seçenekleri: 2B / 3B kabartma, irtifa metriği ve hat filtresi. */
+export function LinesOptions(p: LinesOptionsProps) {
+  const hasFilter = p.selectedFamilies.size > 0
+  return (
+    <>
+      <div className={dock.group} role="group" aria-label={tr.lines.modeLabel}>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={!p.is3d}
+          onClick={() => p.onMode3d(false)}
+        >
+          {tr.lines.mode2d}
+        </button>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={p.is3d}
+          onClick={() => p.onMode3d(true)}
+        >
+          {tr.lines.mode3d}
+        </button>
+      </div>
+      {p.is3d ? (
+        <>
+          <span className={dock.divider} aria-hidden="true" />
+          <AxisPicker
+            label={tr.lines.elevationLabel}
+            value={p.elevationProp}
+            log={p.elevationLog}
+            onChange={p.onElevationProp}
+            onLogChange={p.onElevationLog}
+          />
+          <button type="button" className={dock.segment} onClick={p.onResetCamera}>
+            {tr.lines.resetView}
+          </button>
+        </>
+      ) : null}
+      <span className={dock.divider} aria-hidden="true" />
+      <div className={dock.group} role="group" aria-label={tr.lines.filterLabel}>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={!hasFilter}
+          onClick={p.onClearFamilies}
+        >
+          {tr.lines.allLines}
+        </button>
+        <select
+          className={panel.select}
+          aria-label={tr.lines.filterLabel}
+          value=""
+          onChange={(event) => {
+            const code = event.target.value as CategoryCode | ''
+            if (code) p.onToggleFamily(code)
+          }}
+        >
+          <option value="">{tr.lines.filterLabel}…</option>
+          {FAMILY_ORDER.map((code) => (
+            <option key={code} value={code}>
+              {p.selectedFamilies.has(code) ? `✓ ${trSentence(tr.categories[code])}` : trSentence(tr.categories[code])}
+            </option>
+          ))}
+        </select>
+      </div>
+    </>
   )
 }

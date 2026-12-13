@@ -219,7 +219,6 @@ let cachedCompactPositions: ReadonlyMap<number, TowerPoint> | null = null
  */
 export function getTowerScene(
   camera: Camera,
-  technical: boolean,
   labels: TowerLabels,
   compact = false,
 ): SceneSpec {
@@ -264,7 +263,7 @@ export function getTowerScene(
       key: `block-${ext.block}`,
       // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
       at: { x: ext.xMin, y: top - 1.1, depth: ext.depth },
-      text: `${trUpper(ext.block)}${labels.blockSuffix}${technical ? ` (${labels.lPrefix}${ext.l})` : ''}`,
+      text: `${trUpper(ext.block)}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
       anchor: 'start',
       tone: 'blockLabel',
     })
@@ -280,7 +279,7 @@ export function getTowerScene(
       kind: 'text',
       key: `row-${row}`,
       at: { x: right.x + 0.62, y: right.y, depth: right.depth },
-      text: technical ? `${labels.rowPrefix}${row}` : String(row),
+      text: `${labels.rowPrefix}${row}`,
       anchor: 'start',
       tone: 'axis',
     })
@@ -296,7 +295,7 @@ export function getTowerScene(
         kind: 'text',
         key: `row-f-${row}`,
         at: { x: rightF.x + 0.62, y: rightF.y, depth: rightF.depth },
-        text: technical ? `${labels.rowPrefix}${row}` : String(row),
+        text: `${labels.rowPrefix}${row}`,
         anchor: 'start',
         tone: 'axis',
       })

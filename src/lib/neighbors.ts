@@ -21,7 +21,17 @@ export type GridLayout =
 export type NeighborSpec =
   | { kind: 'grid'; layout: GridLayout }
   | { kind: 'similarity'; vectors: VectorSet }
-  | { kind: 'property'; x: PropertyId; y: PropertyId; xLog: boolean; yLog: boolean; showEstimates: boolean }
+  | {
+      kind: 'property'
+      x: PropertyId
+      y: PropertyId
+      z?: PropertyId
+      xLog: boolean
+      yLog: boolean
+      zLog?: boolean
+      showEstimates: boolean
+    }
+  | { kind: 'lines' }
 
 /** Özellik uzayında komşu sayısı; benzerlik verisindeki k ile aynı. */
 export const PROPERTY_K = 4
@@ -50,7 +60,9 @@ export function neighborSpecKey(spec: NeighborSpec): string {
     case 'similarity':
       return `similarity:${spec.vectors}`
     case 'property':
-      return `property:${spec.x}|${spec.y}|${spec.xLog}|${spec.yLog}|${spec.showEstimates}`
+      return `property:${spec.x}|${spec.y}|${spec.z ?? ''}|${spec.xLog}|${spec.yLog}|${spec.zLog ?? false}|${spec.showEstimates}`
+    case 'lines':
+      return 'lines'
   }
 }
 
@@ -61,25 +73,36 @@ function fromEntries(entries: readonly NeighborEntry[]): ReadonlyMap<number, rea
 }
 
 function propertyTable(spec: Extract<NeighborSpec, { kind: 'property' }>): ReadonlyMap<number, readonly number[]> {
-  const points: { z: number; x: number; y: number }[] = []
+  const hasZ = spec.z !== undefined
+  const points: { z: number; x: number; y: number; zv: number }[] = []
   for (const e of ELEMENTS) {
     const x = usable(e.properties[spec.x], spec.xLog, spec.showEstimates)
     const y = usable(e.properties[spec.y], spec.yLog, spec.showEstimates)
-    if (x === null || y === null) continue
-    points.push({ z: e.z, x: spec.xLog ? Math.log10(x) : x, y: spec.yLog ? Math.log10(y) : y })
+    const zv = hasZ ? usable(e.properties[spec.z!], Boolean(spec.zLog), spec.showEstimates) : 0
+    if (x === null || y === null || zv === null) continue
+    points.push({
+      z: e.z,
+      x: spec.xLog ? Math.log10(x) : x,
+      y: spec.yLog ? Math.log10(y) : y,
+      zv: hasZ && spec.zLog ? Math.log10(zv) : zv,
+    })
   }
   const standardize = (vals: number[]) => {
-    const mean = vals.reduce((a, b) => a + b, 0) / vals.length
-    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length) || 1
+    const mean = vals.reduce((a, b) => a + b, 0) / (vals.length || 1)
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / (vals.length || 1)) || 1
     return vals.map((v) => (v - mean) / sd)
   }
   const sx = standardize(points.map((p) => p.x))
   const sy = standardize(points.map((p) => p.y))
+  const sz = hasZ ? standardize(points.map((p) => p.zv)) : null
   const out = new Map<number, readonly number[]>()
   for (const e of ELEMENTS) out.set(e.z, [])
   points.forEach((p, i) => {
     const ranked = points
-      .map((q, j) => ({ z: q.z, d: Math.hypot(sx[j]! - sx[i]!, sy[j]! - sy[i]!) }))
+      .map((q, j) => ({
+        z: q.z,
+        d: sz ? Math.hypot(sx[j]! - sx[i]!, sy[j]! - sy[i]!, sz[j]! - sz[i]!) : Math.hypot(sx[j]! - sx[i]!, sy[j]! - sy[i]!),
+      }))
       .filter((q) => q.z !== p.z)
       // Eşit uzaklıkta atom numarası küçük olan önce: sonuç her çalıştırmada aynı.
       .sort((a, b) => a.d - b.d || a.z - b.z)
@@ -88,6 +111,25 @@ function propertyTable(spec: Extract<NeighborSpec, { kind: 'property' }>): Reado
       ranked.slice(0, PROPERTY_K).map((q) => q.z),
     )
   })
+  return out
+}
+
+function linesTable(): ReadonlyMap<number, readonly number[]> {
+  const byCat = new Map<string, number[]>()
+  for (const e of [...ELEMENTS].sort((a, b) => a.z - b.z)) {
+    const list = byCat.get(e.category.code)
+    if (list) list.push(e.z)
+    else byCat.set(e.category.code, [e.z])
+  }
+  const out = new Map<number, readonly number[]>()
+  for (const list of byCat.values()) {
+    list.forEach((z, idx) => {
+      const nb: number[] = []
+      if (idx > 0) nb.push(list[idx - 1]!)
+      if (idx < list.length - 1) nb.push(list[idx + 1]!)
+      out.set(z, nb)
+    })
+  }
   return out
 }
 
@@ -100,7 +142,9 @@ function table(spec: NeighborSpec): ReadonlyMap<number, readonly number[]> {
         ? fromEntries(DATA.grid[spec.layout])
         : spec.kind === 'similarity'
           ? fromEntries(DATA.similarity[spec.vectors].neighbors)
-          : propertyTable(spec)
+          : spec.kind === 'lines'
+            ? linesTable()
+            : propertyTable(spec)
     tableCache.set(key, t)
   }
   return t

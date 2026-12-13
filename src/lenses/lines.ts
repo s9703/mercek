@@ -1,0 +1,270 @@
+import { tr } from '../i18n/tr.ts'
+import { ELEMENTS, PROPERTIES, type CategoryCode, type ElementRecord, type PropertyId } from '../lib/data.ts'
+import { formatNumber, trSentence } from '../lib/tr.ts'
+import type { Camera, WorldPoint } from '../stage/projection.ts'
+import type { Guide, SceneSpec } from '../stage/scene.ts'
+import { CLASSIC_CAMERA } from './classic.ts'
+import { usable } from './property.ts'
+import { niceTicks, scaleNormalize, type Scale } from './scatter.ts'
+
+/**
+ * Kimyasal hatlar (5. mercek):
+ * 10 kimyasal aile, atom numarası sırasıyla paralel yatay hatlar hâlinde dizilir.
+ * 2B kipte düz şematik hatlar, 3B kipte seçili özellik boyunca dikey kabartma (irtifa) açılır;
+ * verisi eksik elementler sahte 0 atanmadan taban düzlemde ayrıştırılır.
+ */
+
+export const FAMILY_ORDER: readonly CategoryCode[] = [
+  'alkali_metal',
+  'alkaline_earth_metal',
+  'transition_metal',
+  'lanthanide',
+  'actinide',
+  'post_transition_metal',
+  'metalloid',
+  'reactive_nonmetal',
+  'halogen',
+  'noble_gas',
+]
+
+export const LINES_3D_CAMERA: Camera = { yaw: -0.34, pitch: 0.42, distance: 54 }
+
+const START_X = -15
+const STEP_X = 1.06
+const ROW_STEP_2D = 1.55
+const DEPTH_STEP_3D = 2.0
+const BASE_Y_3D = 4.2
+/** Taban düzlemden en düşük geçerli değere minimum yükselme: veri yok (taban) ile gerçek düşük değer ayrılır. */
+const LIFT_MIN = 0.85
+const ELEV_SPAN = 9.4
+
+export interface LinesLensOptions {
+  is3d: boolean
+  elevationProp: PropertyId
+  elevationLog: boolean
+  showEstimates: boolean
+  camera?: Camera
+}
+
+export interface LinesScene {
+  scene: SceneSpec
+  estimatedIds: ReadonlySet<number>
+  missingIds: ReadonlySet<number>
+  notes: ReadonlyMap<number, string>
+}
+
+const TRACKS: readonly { code: CategoryCode; members: readonly ElementRecord[] }[] = FAMILY_ORDER.map((code) => ({
+  code,
+  members: ELEMENTS.filter((e) => e.category.code === code).sort((a, b) => a.z - b.z),
+}))
+
+const MAX_TRACK_LEN = Math.max(...TRACKS.map((t) => t.members.length))
+
+export function getLinesScene(o: LinesLensOptions): LinesScene {
+  const positions = new Map<number, WorldPoint>()
+  const guides: Guide[] = []
+  const estimatedIds = new Set<number>()
+  const missingIds = new Set<number>()
+  const notes = new Map<number, string>()
+
+  if (!o.is3d) {
+    const midRow = (TRACKS.length - 1) / 2
+    for (let r = 0; r < TRACKS.length; r += 1) {
+      const track = TRACKS[r]!
+      const y = (r - midRow) * ROW_STEP_2D
+      const xStart = START_X - 0.55
+      const xEnd = START_X + Math.max(0, track.members.length - 1) * STEP_X + 0.55
+
+      guides.push({
+        kind: 'shape',
+        key: `line-track-${track.code}`,
+        points: [
+          { x: xStart, y, depth: 0 },
+          { x: xEnd, y, depth: 0 },
+        ],
+        tone: 'line',
+      })
+      guides.push({
+        kind: 'text',
+        key: `line-label-${track.code}`,
+        at: { x: START_X - 1.15, y, depth: 0 },
+        text: trSentence(tr.categories[track.code]),
+        anchor: 'end',
+        tone: 'series',
+      })
+
+      for (let i = 0; i < track.members.length; i += 1) {
+        const el = track.members[i]!
+        positions.set(el.z, { x: START_X + i * STEP_X, y, depth: 0 })
+      }
+    }
+
+    return {
+      scene: {
+        id: 'lines-2d',
+        positions,
+        camera: CLASSIC_CAMERA,
+        cellAspect: 1,
+        rotatable: false,
+        guides,
+        tileContent: 'symbol',
+      },
+      estimatedIds,
+      missingIds,
+      notes,
+    }
+  }
+
+  // 3B kabartma kipi: X = hat sırası, depth = aile hattı, Y = seçili özellik irtifası (yukarı eksi Y).
+  const rawValues = new Map<number, number | null>()
+  const validValues: number[] = []
+  for (const el of ELEMENTS) {
+    const sv = el.properties[o.elevationProp]
+    const v = usable(sv, o.elevationLog, o.showEstimates)
+    rawValues.set(el.z, v)
+    if (v !== null) {
+      validValues.push(v)
+      if (sv.status === 'estimated') estimatedIds.add(el.z)
+    } else {
+      missingIds.add(el.z)
+      notes.set(el.z, `${tr.properties[o.elevationProp]}: ${tr.lines.noDataBaseline}`)
+    }
+  }
+
+  const scale: Scale =
+    validValues.length > 0
+      ? { min: Math.min(...validValues), max: Math.max(...validValues), log: o.elevationLog }
+      : { min: 0, max: 1, log: false }
+
+  const midRow = (TRACKS.length - 1) / 2
+  const frontDepth = -midRow * DEPTH_STEP_3D - 0.9
+  const backDepth = midRow * DEPTH_STEP_3D + 0.9
+  const leftEdge = START_X - 0.8
+  const rightEdge = START_X + (MAX_TRACK_LEN - 1) * STEP_X + 0.8
+
+  // Taban düzlem çerçevesi (veri yok katmanı)
+  guides.push({
+    kind: 'shape',
+    key: 'lines-3d-floor',
+    points: [
+      { x: leftEdge, y: BASE_Y_3D, depth: frontDepth },
+      { x: rightEdge, y: BASE_Y_3D, depth: frontDepth },
+      { x: rightEdge, y: BASE_Y_3D, depth: backDepth },
+      { x: leftEdge, y: BASE_Y_3D, depth: backDepth },
+    ],
+    tone: 'plane',
+  })
+
+  for (let r = 0; r < TRACKS.length; r += 1) {
+    const track = TRACKS[r]!
+    const depth = (r - midRow) * DEPTH_STEP_3D
+    const xStart = START_X - 0.5
+    const xEnd = START_X + Math.max(0, track.members.length - 1) * STEP_X + 0.5
+
+    guides.push({
+      kind: 'shape',
+      key: `lines-3d-track-${track.code}`,
+      points: [
+        { x: xStart, y: BASE_Y_3D, depth },
+        { x: xEnd, y: BASE_Y_3D, depth },
+      ],
+      tone: 'line',
+    })
+    guides.push({
+      kind: 'text',
+      key: `lines-3d-label-${track.code}`,
+      at: { x: START_X - 1.25, y: BASE_Y_3D, depth },
+      text: trSentence(tr.categories[track.code]),
+      anchor: 'end',
+      tone: 'series',
+    })
+
+    for (let i = 0; i < track.members.length; i += 1) {
+      const el = track.members[i]!
+      const x = START_X + i * STEP_X
+      const v = rawValues.get(el.z) ?? null
+      if (v === null) {
+        positions.set(el.z, { x, y: BASE_Y_3D, depth })
+      } else {
+        const norm = scaleNormalize(v, scale)
+        const y = BASE_Y_3D - (LIFT_MIN + norm * ELEV_SPAN)
+        positions.set(el.z, { x, y, depth })
+        guides.push({
+          kind: 'shape',
+          key: `lines-stem-${el.z}`,
+          points: [
+            { x, y: BASE_Y_3D, depth },
+            { x, y, depth },
+          ],
+          tone: 'line',
+        })
+      }
+    }
+  }
+
+  // Dikey irtifa ekseni (sol ön köşede)
+  const axisX = leftEdge - 0.4
+  const axisTopY = BASE_Y_3D - (LIFT_MIN + ELEV_SPAN)
+  guides.push({
+    kind: 'shape',
+    key: 'lines-3d-axis',
+    points: [
+      { x: axisX, y: BASE_Y_3D, depth: frontDepth },
+      { x: axisX, y: axisTopY, depth: frontDepth },
+    ],
+    tone: 'line',
+  })
+
+  const meta = PROPERTIES.find((p) => p.id === o.elevationProp)
+  const tickValues = scale.log ? niceTicks(scale.min, scale.max, true) : niceTicks(scale.min, scale.max, false, 4)
+  const step = tickValues.length > 1 ? Math.abs(tickValues[1]! - tickValues[0]!) : 1
+  const digits = scale.log ? 3 : Math.max(0, -Math.floor(Math.log10(step)))
+  tickValues.forEach((tv, i) => {
+    const at = scaleNormalize(tv, scale)
+    if (at < -1e-9 || at > 1 + 1e-9) return
+    const ty = BASE_Y_3D - (LIFT_MIN + at * ELEV_SPAN)
+    guides.push({
+      kind: 'shape',
+      key: `lines-3d-tick-${i}`,
+      points: [
+        { x: axisX - 0.3, y: ty, depth: frontDepth },
+        { x: axisX, y: ty, depth: frontDepth },
+      ],
+      tone: 'line',
+    })
+    guides.push({
+      kind: 'text',
+      key: `lines-3d-tick-lbl-${i}`,
+      at: { x: axisX - 0.55, y: ty, depth: frontDepth },
+      text: formatNumber(tv, { maximumFractionDigits: digits }),
+      anchor: 'end',
+      tone: 'axis',
+    })
+  })
+
+  const titleParts = [meta?.unit ?? null, scale.log ? tr.propertySpace.logSuffix : null].filter(Boolean)
+  const propLabel = trSentence(tr.properties[o.elevationProp])
+  guides.push({
+    kind: 'text',
+    key: 'lines-3d-axis-title',
+    at: { x: axisX, y: axisTopY - 1.1, depth: frontDepth },
+    text: titleParts.length > 0 ? `${propLabel} (${titleParts.join(', ')})` : propLabel,
+    anchor: 'start',
+    tone: 'blockLabel',
+  })
+
+  return {
+    scene: {
+      id: `lines-3d-${o.elevationProp}-${o.elevationLog}-${o.showEstimates}`,
+      positions,
+      camera: o.camera ?? LINES_3D_CAMERA,
+      cellAspect: 1,
+      rotatable: true,
+      guides,
+      tileContent: 'symbol',
+    },
+    estimatedIds,
+    missingIds,
+    notes,
+  }
+}

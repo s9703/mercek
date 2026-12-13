@@ -3,7 +3,6 @@ import {
   absentReasonLabel,
   accessibleElementName,
   formatPropertyShort,
-  type DepthMode,
   type ElementRecord,
   type PropertyId,
 } from '../lib/data.ts'
@@ -20,12 +19,13 @@ const PHASE_LABELS: Readonly<Record<Phase, string>> = {
 
 interface ElementTileProps {
   element: ElementRecord
-  depth: DepthMode
   metricProperty: PropertyId
   compact: boolean
   /** Yalnızca sembol (dağılım mercekleri) */
   mini: boolean
   selected: boolean
+  /** Karşılaştırmadaki ikinci element */
+  compareSelected?: boolean
   dimmed: boolean
   /** Sembolün altı noktalı (ör. ideal dolum sırasından sapan element) */
   marked: boolean
@@ -43,7 +43,7 @@ interface ElementTileProps {
   /** Görelilik katmanı açıkken doğrulanmış vaka kartı işareti */
   relativityMarked?: boolean
   tabIndex: number
-  onSelect: (z: number) => void
+  onSelect: (z: number, shiftKey?: boolean) => void
   onFocusElement: (z: number) => void
   onKeyDown: (z: number, event: KeyboardEvent<HTMLButtonElement>) => void
 }
@@ -51,107 +51,101 @@ interface ElementTileProps {
 /** Yalnızca kendi prop'ları değişince yeniden çizilir (mercek geçişinin ilk karesi kısa kalsın). */
 export const ElementTile = memo(
   forwardRef<HTMLButtonElement, ElementTileProps>(function ElementTile(
-  {
-    element,
-    depth,
-    metricProperty,
-    compact,
-    mini,
-    selected,
-    dimmed,
-    marked,
-    colorMode,
-    fill,
-    phase = null,
-    undiscovered,
-    note,
-    estimated,
-    relativityMarked = false,
-    tabIndex,
-    onSelect,
-    onFocusElement,
-    onKeyDown,
-  },
-  ref,
-) {
-  const propValue = element.properties[metricProperty]
-  const isTechnical = depth === 'technical'
-  const isEstimated = isTechnical && propValue.status === 'estimated'
-  const isAbsent = isTechnical && propValue.status === 'absent'
-  const metricText = isTechnical ? formatPropertyShort(propValue) : null
+    {
+      element,
+      metricProperty,
+      compact,
+      mini,
+      selected,
+      compareSelected = false,
+      dimmed,
+      marked,
+      colorMode,
+      fill,
+      phase = null,
+      undiscovered,
+      note,
+      estimated,
+      relativityMarked = false,
+      tabIndex,
+      onSelect,
+      onFocusElement,
+      onKeyDown,
+    },
+    ref,
+  ) {
+    const propValue = element.properties[metricProperty]
+    const isEstimated = propValue.status === 'estimated'
+    const isAbsent = propValue.status === 'absent'
+    const metricText = formatPropertyShort(propValue)
 
-  const baseTooltip = isTechnical
-    ? `${element.name_tr} (${tr.properties[metricProperty]}: ${
-        isAbsent ? absentReasonLabel(propValue) : metricText
-      })`
-    : element.superheavy
-      ? `${element.name_tr} (${tr.element.superheavyNote})`
-      : element.name_tr
-  const phaseNote = colorMode === 'phase' ? (phase ? PHASE_LABELS[phase] : tr.layers.noData) : null
-  const tooltip = [
-    baseTooltip,
-    phaseNote,
-    marked ? tr.tower.anomalyNote : null,
-    relativityMarked ? tr.layers.relativityMarkNote : null,
-    note,
-  ]
-    .filter(Boolean)
-    .join('; ')
+    const baseTooltip = `${element.name_tr} (${tr.properties[metricProperty]}: ${
+      isAbsent ? absentReasonLabel(propValue) : metricText
+    })`
+    const phaseNote = colorMode === 'phase' ? (phase ? PHASE_LABELS[phase] : tr.layers.noData) : null
+    const tooltip = [
+      baseTooltip,
+      phaseNote,
+      marked ? tr.tower.anomalyNote : null,
+      relativityMarked ? tr.layers.relativityMarkNote : null,
+      note,
+    ]
+      .filter(Boolean)
+      .join('; ')
 
-  const colorAttr =
-    colorMode === 'category'
-      ? undefined
-      : colorMode === 'block'
-        ? 'blok'
-        : colorMode === 'phase'
-          ? phase
-            ? 'faz'
-            : 'yok'
-          : fill
-            ? 'deger'
-            : 'yok'
+    const colorAttr =
+      colorMode === 'category'
+        ? undefined
+        : colorMode === 'block'
+          ? 'blok'
+          : colorMode === 'phase'
+            ? phase
+              ? 'faz'
+              : 'yok'
+            : fill
+              ? 'deger'
+              : 'yok'
 
-  return (
-    <button
-      ref={ref}
-      type="button"
-      className={mini ? `${styles.tile} ${styles.mini}` : compact ? `${styles.tile} ${styles.compact}` : styles.tile}
-      data-z={element.z}
-      data-symbol={element.symbol}
-      data-kategori={element.category.code}
-      data-blok={element.block}
-      data-renk={colorAttr}
-      data-faz={colorMode === 'phase' && phase ? phase : undefined}
-      style={colorMode === 'property' && fill ? ({ '--deger-renk': fill } as CSSProperties) : undefined}
-      data-superheavy={element.superheavy ? 'true' : undefined}
-      data-gorelilik={relativityMarked ? 'true' : undefined}
-      data-sonuk={dimmed ? 'true' : undefined}
-      data-kesfedilmemis={undiscovered ? 'true' : undefined}
-      data-tahmini={isEstimated || estimated ? 'true' : undefined}
-      data-veri-yok={isAbsent ? 'true' : undefined}
-      aria-label={accessibleElementName(element)}
-      aria-pressed={selected}
-      title={tooltip}
-      tabIndex={tabIndex}
-      onClick={() => onSelect(element.z)}
-      onFocus={() => onFocusElement(element.z)}
-      onKeyDown={(event) => onKeyDown(element.z, event)}
-    >
-      <span className={styles.topRow}>
-        <span className={styles.z}>{element.z}</span>
-        {isTechnical && !compact && <span className={styles.metric}>{metricText}</span>}
-      </span>
-      <span className={marked ? `${styles.symbol} ${styles.marked}` : styles.symbol} translate="no">
-        {element.symbol}
-      </span>
-      {compact ? (
-        isTechnical ? (
+    return (
+      <button
+        ref={ref}
+        type="button"
+        className={mini ? `${styles.tile} ${styles.mini}` : compact ? `${styles.tile} ${styles.compact}` : styles.tile}
+        data-z={element.z}
+        data-symbol={element.symbol}
+        data-kategori={element.category.code}
+        data-blok={element.block}
+        data-renk={colorAttr}
+        data-faz={colorMode === 'phase' && phase ? phase : undefined}
+        style={colorMode === 'property' && fill ? ({ '--deger-renk': fill } as CSSProperties) : undefined}
+        data-superheavy={element.superheavy ? 'true' : undefined}
+        data-gorelilik={relativityMarked ? 'true' : undefined}
+        data-karsilastir={compareSelected ? 'true' : undefined}
+        data-sonuk={dimmed ? 'true' : undefined}
+        data-kesfedilmemis={undiscovered ? 'true' : undefined}
+        data-tahmini={isEstimated || estimated ? 'true' : undefined}
+        data-veri-yok={isAbsent ? 'true' : undefined}
+        aria-label={accessibleElementName(element)}
+        aria-pressed={selected || compareSelected}
+        title={tooltip}
+        tabIndex={tabIndex}
+        onClick={(event) => onSelect(element.z, event.shiftKey)}
+        onFocus={() => onFocusElement(element.z)}
+        onKeyDown={(event) => onKeyDown(element.z, event)}
+      >
+        <span className={styles.topRow}>
+          <span className={styles.z}>{element.z}</span>
+          {!compact && <span className={styles.metric}>{metricText}</span>}
+        </span>
+        <span className={marked ? `${styles.symbol} ${styles.marked}` : styles.symbol} translate="no">
+          {element.symbol}
+        </span>
+        {compact ? (
           <span className={styles.compactMetric}>{metricText}</span>
-        ) : null
-      ) : (
-        <span className={styles.name}>{element.name_tr}</span>
-      )}
-    </button>
-  )
+        ) : (
+          <span className={styles.name}>{element.name_tr}</span>
+        )}
+      </button>
+    )
   }),
 )

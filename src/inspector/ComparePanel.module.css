@@ -1,0 +1,187 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  padding-bottom: var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--yazi-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.heading:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.subnames {
+  margin: 0;
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.nameLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nameLink:hover {
+  color: var(--metin);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+}
+
+.summaryList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.summaryList li {
+  padding: var(--bosluk-1) 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.summaryList li:last-child {
+  border-bottom: 0;
+}
+
+.triangleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.triangleSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.triangleBody {
+  fill: var(--duzlem-ust);
+  fill-opacity: 0.45;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.triangleGuide {
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.triangleAxis {
+  stroke: var(--cizgi);
+  stroke-width: 1;
+}
+
+.vertexLabel {
+  fill: var(--metin);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.axisTitle {
+  fill: var(--metin-ikincil);
+  font-size: 9.5px;
+}
+
+.refDot {
+  fill: var(--metin-ikincil);
+}
+
+.refLabel {
+  fill: var(--metin-ikincil);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.pairHalo {
+  fill: none;
+  stroke: var(--odak);
+  stroke-width: 1.25;
+}
+
+.pairDot {
+  fill: var(--odak);
+}
+
+.pairLabel {
+  fill: var(--metin);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--yazi-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--bosluk-2) var(--bosluk-1);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: right;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.table thead th {
+  color: var(--metin-ikincil);
+  font-weight: 600;
+}
+
+.table th:first-child {
+  text-align: left;
+  padding-left: 0;
+  color: var(--metin-ikincil);
+}
+
+.table td:last-child,
+.table thead th:last-child {
+  padding-right: 0;
+}
+
+.deltaCell {
+  color: var(--metin-ikincil);
+  white-space: nowrap;
+}

@@ -38,21 +38,17 @@ test.describe('Klasik mercek (4), arama ve klavye', () => {
     await expect(page.getByText('32 sütunda Lu–Lr kullanılır.')).toHaveCount(0)
   })
 
-  test('derinlik anahtarı ve D kısayolu Teknik modda Pauling değerlerini gösterir', async ({
+  test('tek teknik standartta Pauling değerleri doğrudan görünür, Öğrenci/Teknik düğmesi yoktur', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik')
 
     const fe = page.locator('button[data-z="26"]')
-    await expect(fe).not.toContainText('1,83')
-
-    await page.keyboard.press('D')
     await expect(fe).toContainText('1,83')
     await expect(page.locator('button[data-z="2"]')).toContainText('—')
-
-    await page.getByRole('button', { name: 'Öğrenci' }).click()
-    await expect(fe).not.toContainText('1,83')
+    await expect(page.getByRole('button', { name: 'Öğrenci' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Teknik' })).toHaveCount(0)
   })
 
   test('Türkçe arama ve atom numarası araması elementleri silmeden sönükleştirir', async ({

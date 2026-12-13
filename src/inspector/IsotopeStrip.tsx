@@ -1,6 +1,6 @@
 import rawIsotopes from '../data/isotopes.json'
 import { tr } from '../i18n/tr.ts'
-import type { DepthMode, ElementRecord, IsotopeRecord } from '../lib/data.ts'
+import type { ElementRecord, IsotopeRecord } from '../lib/data.ts'
 import { NBSP, formatNumber, formatPercent, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
@@ -41,7 +41,6 @@ function formatHalfLife(value: number | null, unit: string | null, rawText: stri
 
 interface IsotopeStripProps {
   element: ElementRecord
-  depth: DepthMode
   onOpenSource?: (sourceId: string) => void
 }
 
@@ -49,15 +48,13 @@ interface IsotopeStripProps {
  * Yatay, renksiz izotop şeridi (Aşama 5, G6; DESIGN.md §6.3).
  * Kararlı izotoplar doğal bolluk yüzdesiyle, radyoaktifler yarılanma süresiyle gösterilir.
  */
-export function IsotopeStrip({ element, depth, onOpenSource }: IsotopeStripProps) {
+export function IsotopeStrip({ element, onOpenSource }: IsotopeStripProps) {
   const data = ISOTOPES_BY_Z.get(element.z)
   if (!data) return null
 
-  const technical = depth === 'technical'
   const longest = data.longest_lived_radioactive
   const hasStable = data.stable.length > 0
   const hasNaturalRad = data.natural_radioactive.length > 0
-  const showLongest = !hasStable || technical
 
   const renderSource = (sourceId: string) => {
     const src = sourceInfo(sourceId)
@@ -123,7 +120,7 @@ export function IsotopeStrip({ element, depth, onOpenSource }: IsotopeStripProps
         </div>
       ) : null}
 
-      {showLongest && longest ? (
+      {longest ? (
         <div className={styles.isotopeGroup}>
           <p className={styles.subLabel}>
             {longest.source === 'ciaaw' ? tr.inspector.referenceIsotopeLabel : tr.inspector.longestLived}
@@ -137,7 +134,7 @@ export function IsotopeStrip({ element, depth, onOpenSource }: IsotopeStripProps
               {trSentence(tr.inspector.halfLifePrefix)} {formatHalfLife(longest.half_life, longest.half_life_unit, longest.half_life_text)}
             </span>
           </p>
-          {technical && longest.candidates.length > 1 ? (
+          {longest.candidates.length > 1 ? (
             <p className={styles.note}>
               {tr.inspector.ciaawCandidatesPrefix} {longest.candidates.join(', ')}
             </p>
@@ -145,18 +142,16 @@ export function IsotopeStrip({ element, depth, onOpenSource }: IsotopeStripProps
         </div>
       ) : null}
 
-      {technical ? (
-        <p className={styles.note}>
-          {tr.inspector.knownIsotopesPrefix} {formatNumber(data.total_known)} ({renderSource(data.source)}
-          {longest?.source === CIAAW_SOURCE_ID ? (
-            <>
-              {SOURCE_SEP}
-              {renderSource(CIAAW_SOURCE_ID)}
-            </>
-          ) : null}
-          )
-        </p>
-      ) : null}
+      <p className={styles.note}>
+        {tr.inspector.knownIsotopesPrefix} {formatNumber(data.total_known)} ({renderSource(data.source)}
+        {longest?.source === CIAAW_SOURCE_ID ? (
+          <>
+            {SOURCE_SEP}
+            {renderSource(CIAAW_SOURCE_ID)}
+          </>
+        ) : null}
+        )
+      </p>
     </div>
   )
 }

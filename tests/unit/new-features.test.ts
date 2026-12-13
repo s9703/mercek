@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'vitest'
+import { getPropertyScene } from '../../src/lenses/property.ts'
+import { getLinesScene } from '../../src/lenses/lines.ts'
+import { computeIsoBridges } from '../../src/lib/bridges.ts'
+import { compareElements } from '../../src/lib/compare.ts'
+import { neighborsOf } from '../../src/lib/neighbors.ts'
+import { ELEMENTS_BY_Z } from '../../src/lib/data.ts'
+
+describe('3B özellik uzayı', () => {
+  it('118 elementi yerleştirir, döndürülebilir ve Z ekseni ile taban dikmesini üretir', () => {
+    const res = getPropertyScene({
+      is3d: true,
+      x: 'atomic_radius',
+      y: 'ionization_energy_1',
+      z: 'en_pauling',
+      xLog: false,
+      yLog: false,
+      zLog: false,
+      showEstimates: false,
+      selectedZ: 26,
+    })
+    expect(res.scene.positions.size).toBe(118)
+    expect(res.scene.rotatable).toBe(true)
+    expect(res.scene.guides.some((g) => g.key === 'z-axis')).toBe(true)
+    expect(res.scene.guides.some((g) => g.key === 'selected-drop')).toBe(true)
+    // Helyumun Pauling elektronegatifliği tanımsız olduğu için not içerir (Veri yok şeridi)
+    expect(res.notes.has(2)).toBe(true)
+  })
+
+  it('3B standartlaştırılmış uzayda komşuları hesaplar', () => {
+    const n3d = neighborsOf(
+      {
+        kind: 'property',
+        x: 'atomic_radius',
+        y: 'ionization_energy_1',
+        z: 'en_pauling',
+        xLog: false,
+        yLog: false,
+        zLog: false,
+        showEstimates: false,
+      },
+      26,
+    )
+    expect(n3d.length).toBe(4)
+    expect(n3d).not.toContain(26)
+  })
+})
+
+describe('kimyasal hatlar (5. mercek)', () => {
+  it('2B kipte 118 elementi 10 paralel aile hattına yerleştirir', () => {
+    const res = getLinesScene({
+      is3d: false,
+      elevationProp: 'melting_point',
+      elevationLog: false,
+      showEstimates: false,
+    })
+    expect(res.scene.positions.size).toBe(118)
+    expect(res.scene.rotatable).toBe(false)
+    // Li (3) ve Na (11) aynı alkali metal hattında, Na daha sağda
+    const li = res.scene.positions.get(3)!
+    const na = res.scene.positions.get(11)!
+    expect(li.y).toBe(na.y)
+    expect(na.x).toBeGreaterThan(li.x)
+  })
+
+  it('3B kipte geçerli değerleri yükseltir, verisi olmayanları taban düzlemde ayırır', () => {
+    const res = getLinesScene({
+      is3d: true,
+      elevationProp: 'en_pauling',
+      elevationLog: false,
+      showEstimates: false,
+    })
+    expect(res.scene.positions.size).toBe(118)
+    expect(res.scene.rotatable).toBe(true)
+    const f = res.scene.positions.get(9)!
+    const cs = res.scene.positions.get(55)!
+    const he = res.scene.positions.get(2)!
+    // Y yukarı doğru azalır: F (3,98) > Cs (0,79) > He (veri yok, taban)
+    expect(f.y).toBeLessThan(cs.y)
+    expect(cs.y).toBeLessThan(he.y)
+    expect(res.missingIds.has(2)).toBe(true)
+    expect(res.scene.guides.some((g) => g.key === 'lines-stem-9')).toBe(true)
+    expect(res.scene.guides.some((g) => g.key === 'lines-stem-2')).toBe(false)
+  })
+})
+
+describe('eş-değer köprüleri', () => {
+  it('farklı ailelerden yakın değerli elementleri bulur, aynı aileyi dışlar', () => {
+    const res = computeIsoBridges(1, 'en_pauling', false, false)
+    expect(res.sourceValue).not.toBeNull()
+    expect(res.matches.length).toBeGreaterThan(0)
+    const hFamily = ELEMENTS_BY_Z.get(1)!.category.code
+    for (const m of res.matches) {
+      expect(ELEMENTS_BY_Z.get(m.z)!.category.code).not.toBe(hFamily)
+      expect(m.normalizedDist).toBeLessThanOrEqual(0.03 + 1e-9)
+    }
+  })
+
+  it('seçili elementin değeri yoksa boş sonuç döndürür', () => {
+    const res = computeIsoBridges(2, 'en_pauling', false, false)
+    expect(res.sourceValue).toBeNull()
+    expect(res.matches).toEqual([])
+  })
+})
+
+describe('iki element karşılaştırma ve Van Arkel–Ketelaar bağ üçgeni', () => {
+  it('Na–Cl iyonik, Cs–Rb metalik, F–Cl kovalent eğilim verir', () => {
+    const nacl = compareElements(11, 17, new Set())!
+    expect(nacl.triangle.available).toBe(true)
+    expect(nacl.triangle.tendency).toBe('ionic')
+    expect(nacl.sameFamily).toBe(false)
+
+    const csrb = compareElements(55, 37, new Set([55]))!
+    expect(csrb.triangle.available).toBe(true)
+    expect(csrb.triangle.tendency).toBe('metallic')
+    expect(csrb.sameFamily).toBe(true)
+
+    const clbr = compareElements(17, 35, new Set([35]))!
+    expect(clbr.triangle.available).toBe(true)
+    expect(clbr.triangle.tendency).toBe('covalent')
+    expect(clbr.areNeighbors).toBe(true)
+
+    const fcl = compareElements(9, 17, new Set([17]))!
+    expect(fcl.triangle.tendency).toBe('polarCovalent')
+  })
+
+  it('elektronegatifliği tanımsız elementte sahte nokta üretmez ve Li–Mg çapraz çiftini tanır', () => {
+    const heNe = compareElements(2, 10, new Set())!
+    expect(heNe.triangle.available).toBe(false)
+    expect(heNe.triangle.mean).toBeNull()
+
+    const liMg = compareElements(3, 12, new Set())!
+    expect(liMg.isDiagonalPair).toBe(true)
+  })
+})

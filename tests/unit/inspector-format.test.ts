@@ -5,7 +5,7 @@ import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } f
 const fe = ELEMENTS_BY_Z.get(26)!
 const tc = ELEMENTS_BY_Z.get(43)!
 
-describe('inceleme paneli biçimleme', () => {
+describe('inceleme paneli biçimleme (tek teknik standart)', () => {
   it('elektron dizilimi çekirdek ve alt kabuklara ayrılır', () => {
     expect(configParts('[Ar] 3d6 4s2')).toEqual([
       { kind: 'core', text: '[Ar]' },
@@ -15,22 +15,20 @@ describe('inceleme paneli biçimleme', () => {
     expect(configParts('1s1')).toEqual([{ kind: 'subshell', n: 1, letter: 's', electrons: 1 }])
   })
 
-  it('sıcaklık Öğrenci modunda °C, Teknik modda K ve °C', () => {
+  it('sıcaklık K ve °C birlikte gösterilir', () => {
     // Demirin erime noktası 1811,15 K = 1538 °C (bölünmez boşlukla).
-    expect(formatPanelValue(fe.properties.melting_point, 'student')).toBe('1.538 °C')
-    expect(formatPanelValue(fe.properties.melting_point, 'technical')).toBe('1.811,15 K (1.538 °C)')
+    expect(formatPanelValue(fe.properties.melting_point)).toBe('1.811,15\u00a0K (1.538\u00a0°C)')
   })
 
   it('birimli değer Türkçe biçimlenir; veri yoksa uzun çizgi', () => {
-    expect(formatPanelValue(fe.properties.density, 'student')).toBe('7,87 g/cm³')
-    expect(formatPanelValue(tc.properties.atomic_mass, 'student')).toBe('—')
+    expect(formatPanelValue(fe.properties.density)).toBe('7,874\u00a0g/cm³')
+    expect(formatPanelValue(tc.properties.atomic_mass)).toBe('—')
   })
 
-  it('durum notu: Öğrenci modunda ölçüm işaretlenmez, hesap işaretlenir', () => {
-    expect(statusNote(fe.properties.density, 'student')).toBeNull()
-    expect(statusNote(fe.properties.density, 'technical')).toBe('ölçüm')
-    expect(statusNote(fe.properties.atomic_radius, 'student')).toBe('hesap')
-    expect(statusNote(tc.properties.atomic_mass, 'student')).toBe('tanımsız')
+  it('durum notu: ölçüm, hesap ve tanımsız açıkça işaretlenir', () => {
+    expect(statusNote(fe.properties.density)).toBe('ölçüm')
+    expect(statusNote(fe.properties.atomic_radius)).toBe('hesap')
+    expect(statusNote(tc.properties.atomic_mass)).toBe('tanımsız')
   })
 
   it('kaynak kimliği adına ve bağlantısına çevrilir', () => {
@@ -44,23 +42,22 @@ describe('inceleme paneli biçimleme', () => {
     expect(sentenceCase('iyonlaşma')).toBe('İyonlaşma')
   })
 
-  it('Teknik modda kaynak ondalık basamak sayısı (sondaki anlamlı sıfırlar) korunur', () => {
+  it('kaynak ondalık basamak sayısı (sondaki anlamlı sıfırlar) korunur', () => {
     const al = ELEMENTS_BY_Z.get(13)!
     expect(al.precision?.density).toBe(2)
-    expect(formatPanelValue(al.properties.density, 'technical', false, al.precision?.density)).toBe('2,70 g/cm³')
+    expect(formatPanelValue(al.properties.density, false, al.precision?.density)).toBe('2,70\u00a0g/cm³')
     const au = ELEMENTS_BY_Z.get(79)!
     expect(au.precision?.atomic_mass).toBe(6)
-    expect(formatPanelValue(au.properties.atomic_mass, 'technical', false, au.precision?.atomic_mass)).toBe('196,966570')
+    expect(formatPanelValue(au.properties.atomic_mass, false, au.precision?.atomic_mass)).toBe('196,966570')
   })
 
-  it('tahmini değerler Öğrenci modunda gizlidir, Teknik modda yalnızca anahtar açıkken görünür', () => {
+  it('tahmini değerler varsayılan olarak gizlidir, Katmanlar anahtarı açıkken görünür', () => {
     const at = ELEMENTS_BY_Z.get(85)!
     const est = at.properties.density
     expect(est.status).toBe('estimated')
-    expect(formatPanelValue(est, 'student', true)).toBe('—')
-    expect(formatPanelValue(est, 'technical', false)).toBe('—')
-    expect(statusNote(est, 'technical', false)).toBe('tahmini (gizli)')
-    expect(formatPanelValue(est, 'technical', true)).not.toBe('—')
-    expect(statusNote(est, 'technical', true)).toBe('tahmini')
+    expect(formatPanelValue(est, false)).toBe('—')
+    expect(statusNote(est, false)).toBe('tahmini (gizli)')
+    expect(formatPanelValue(est, true)).not.toBe('—')
+    expect(statusNote(est, true)).toBe('tahmini')
   })
 })

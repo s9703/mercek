@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 import { tr } from '../i18n/tr.ts'
-import { ELEMENTS, PROPERTIES, type CategoryCode, type DepthMode, type PropertyId } from '../lib/data.ts'
+import { ELEMENTS, PROPERTIES, type CategoryCode, type PropertyId } from '../lib/data.ts'
 import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.ts'
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.ts'
 import type { TimeRange } from '../lib/time.ts'
@@ -19,10 +19,9 @@ const PHASE_LABELS: Readonly<Record<Phase, string>> = {
 const COLOR_MODES: readonly ColorMode[] = ['category', 'block', 'property', 'phase']
 const AXIS_PROPERTIES = PROPERTIES.filter((p) => p.axis)
 
-/** Lejant değeri: Öğrenci modunda sıcaklık °C, Teknik'te K (TERIMLER.md §5). */
-function formatLegendValue(value: number, unit: string | null, depth: DepthMode): string {
+/** Lejant değeri (tek teknik standart: birimli ve tr-TR biçimli). */
+function formatLegendValue(value: number, unit: string | null): string {
   const opts: Intl.NumberFormatOptions = { maximumFractionDigits: Math.abs(value) < 10 ? 2 : 0 }
-  if (unit === 'K' && depth === 'student') return formatQuantity(value - 273.15, '°C', opts)
   return unit ? formatQuantity(value, unit, opts) : formatNumber(value, opts)
 }
 
@@ -34,7 +33,6 @@ interface ColorPanelProps {
   property: PropertyId
   log: boolean
   domain: Domain | null
-  depth: DepthMode
   onModeChange: (mode: ColorMode) => void
   onPropertyChange: (prop: PropertyId) => void
   onLogChange: (log: boolean) => void
@@ -45,13 +43,17 @@ interface ColorPanelProps {
   onYearChange: (year: number) => void
   relativityOn: boolean
   onRelativityOnChange: (on: boolean) => void
+  showEstimates: boolean
+  onShowEstimatesChange: (on: boolean) => void
+  bridgesAvailable?: boolean
+  bridgesOn: boolean
+  onBridgesOnChange: (on: boolean) => void
   phaseTempK: number
   onPhaseTempChange: (tempK: number) => void
 }
 
 /**
- * Renk katmanı: seçici ve açıklaması tek panelde, sağ altta
- * (DESIGN.md §3.2: renk tek başına bilgi taşımaz; birimli ve tr-TR biçimli).
+ * Renk ve analiz katmanları paneli: sağ altta (DESIGN.md §3.2).
  */
 export function ColorPanel({
   ref,
@@ -60,7 +62,6 @@ export function ColorPanel({
   property,
   log,
   domain,
-  depth,
   onModeChange,
   onPropertyChange,
   onLogChange,
@@ -71,15 +72,17 @@ export function ColorPanel({
   onYearChange,
   relativityOn,
   onRelativityOnChange,
+  showEstimates,
+  onShowEstimatesChange,
+  bridgesAvailable = true,
+  bridgesOn,
+  onBridgesOnChange,
   phaseTempK,
   onPhaseTempChange,
 }: ColorPanelProps) {
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
   const phaseCelsius = formatQuantity(Math.round(phaseTempK - 273.15), '°C', { maximumFractionDigits: 0 })
-  const phaseTempText =
-    depth === 'technical'
-      ? `${formatQuantity(Math.round(phaseTempK), 'K', { maximumFractionDigits: 0 })} (${phaseCelsius})`
-      : phaseCelsius
+  const phaseTempText = `${formatQuantity(Math.round(phaseTempK), 'K', { maximumFractionDigits: 0 })} (${phaseCelsius})`
   const isRoomTemp = Math.abs(phaseTempK - ROOM_TEMP_K) < 0.6
   const meta = PROPERTIES.find((p) => p.id === property)
   return (
@@ -151,8 +154,8 @@ export function ColorPanel({
           <div className={styles.bar} style={{ backgroundImage: sequentialGradient() }} aria-hidden="true" />
           {domain && (
             <p className={styles.ends}>
-              <span>{formatLegendValue(domain.min, meta?.unit ?? null, depth)}</span>
-              <span>{formatLegendValue(domain.max, meta?.unit ?? null, depth)}</span>
+              <span>{formatLegendValue(domain.min, meta?.unit ?? null)}</span>
+              <span>{formatLegendValue(domain.max, meta?.unit ?? null)}</span>
             </p>
           )}
           <p className={styles.chip}>
@@ -228,9 +231,30 @@ export function ColorPanel({
         >
           {tr.layers.relativityLabel}
         </button>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={showEstimates}
+          onClick={() => onShowEstimatesChange(!showEstimates)}
+        >
+          {tr.layers.estimatesLabel}
+        </button>
+        {bridgesAvailable && (
+          <button
+            type="button"
+            className={dock.segment}
+            aria-label={tr.bridges.toggleAria}
+            aria-pressed={bridgesOn}
+            onClick={() => onBridgesOnChange(!bridgesOn)}
+          >
+            {tr.bridges.toggleLabel}
+          </button>
+        )}
       </div>
       {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
       {relativityOn && <p className={styles.note}>{tr.layers.relativityNote}</p>}
+      {showEstimates && <p className={styles.note}>{tr.layers.estimatesNote}</p>}
+      {bridgesAvailable && bridgesOn && <p className={styles.note}>{tr.bridges.note}</p>}
     </section>
   )
 }

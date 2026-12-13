@@ -1,25 +1,33 @@
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react'
 import { tr } from '../i18n/tr.ts'
-import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '../lib/data.ts'
-import { formatNumber, trSentence, trUpper } from '../lib/tr.ts'
+import type { IsoBridgeResult } from '../lib/bridges.ts'
+import type { ElementComparison } from '../lib/compare.ts'
+import { ELEMENTS_BY_Z, PROPERTIES, type ElementRecord } from '../lib/data.ts'
+import { NBSP, formatNumber, trSentence, trUpper } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
+import { ComparePanel } from './ComparePanel.tsx'
 import { DiagonalSection } from './DiagonalSection.tsx'
 import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx'
 import { IsotopeStrip } from './IsotopeStrip.tsx'
 import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
 
-export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic'
+export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
 interface InspectorProps {
   element: ElementRecord
-  depth: DepthMode
   lens: InspectorLens
   lensName: string
   anomaly: boolean
   showEstimates?: boolean
   neighbors: NeighborView | null
+  bridges?: IsoBridgeResult | null
+  comparison?: ElementComparison | null
+  comparePicking?: boolean
+  onStartCompare?: () => void
+  onSwapCompare?: () => void
+  onExitCompare?: () => void
   onClose: () => void
   onSelect: (z: number) => void
   onOpenSource?: (sourceId: string) => void
@@ -75,15 +83,37 @@ function Row({ label, children, note }: { label: string; children: ReactNode; no
   )
 }
 
+function formatBridgeDelta(delta: number, unit: string | null): string {
+  const sign = delta > 0 ? '+' : delta < 0 ? '−' : ''
+  const abs = Math.abs(delta)
+  const text = formatNumber(abs, { maximumFractionDigits: abs < 1 ? 3 : 1 })
+  return unit ? `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}${NBSP}${unit}` : `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}`
+}
+
 /**
- * Sağdan açılan inceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4).
+ * Sağdan açılan inceleme paneli (tek teknik standart; karşılaştırma ve eş-değer köprüleri dahil).
  * Panel başlığı odak alır (tabIndex -1); kapanınca odak sahnedeki kutuya döner (App).
  */
 export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function Inspector(
-  { element, depth, lens, lensName, anomaly, showEstimates = false, neighbors, onClose, onSelect, onOpenSource },
+  {
+    element,
+    lens,
+    lensName,
+    anomaly,
+    showEstimates = false,
+    neighbors,
+    bridges = null,
+    comparison = null,
+    comparePicking = false,
+    onStartCompare,
+    onSwapCompare,
+    onExitCompare,
+    onClose,
+    onSelect,
+    onOpenSource,
+  },
   headingRef,
 ) {
-  const technical = depth === 'technical'
   const econf = element.electron_configuration
   const mass = element.properties.atomic_mass
   const iso = element.reference_isotope
@@ -106,6 +136,25 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     else if (headingRef) headingRef.current = node
   }
 
+  if (comparison && onSwapCompare && onExitCompare) {
+    return (
+      <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
+        <ComparePanel
+          comparison={comparison}
+          showEstimates={showEstimates}
+          headingRef={setHeadingRef}
+          onSwap={onSwapCompare}
+          onExitCompare={onExitCompare}
+          onClose={onClose}
+          onSelectSingle={(z) => {
+            onExitCompare()
+            onSelect(z)
+          }}
+        />
+      </aside>
+    )
+  }
+
   return (
     <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
       <header className={styles.header}>
@@ -121,9 +170,21 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             {tr.inspector.ordinalSuffix}
           </span>
         </div>
-        <button type="button" className={styles.close} onClick={onClose}>
-          {tr.inspector.close}
-        </button>
+        <div className={styles.headerActions}>
+          {onStartCompare ? (
+            <button
+              type="button"
+              className={styles.close}
+              aria-pressed={comparePicking}
+              onClick={onStartCompare}
+            >
+              {comparePicking ? tr.compare.buttonActive : tr.compare.button}
+            </button>
+          ) : null}
+          <button type="button" className={styles.close} onClick={onClose}>
+            {tr.inspector.close}
+          </button>
+        </div>
       </header>
 
       <section className={styles.section} aria-labelledby="inceleme-kimlik">
@@ -137,40 +198,38 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 ? trSentence(`${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`)
                 : mass.value === null
                   ? trSentence(tr.inspector.noStandardWeight)
-                  : technical
-                    ? (() => {
-                        const src = sourceInfo(mass.source)
-                        return (
-                          <>
-                            {tr.inspector.sourcePrefix}{' '}
-                            {onOpenSource ? (
-                              <a
-                                href={`/yontem#kaynak-${mass.source}`}
-                                title={src.title}
-                                onClick={(e) => {
-                                  e.preventDefault()
-                                  onOpenSource(mass.source)
-                                }}
-                              >
-                                {src.name}
-                              </a>
-                            ) : (
-                              src.name
-                            )}
-                          </>
-                        )
-                      })()
-                    : null
+                  : (() => {
+                      const src = sourceInfo(mass.source)
+                      return (
+                        <>
+                          {tr.inspector.sourcePrefix}{' '}
+                          {onOpenSource ? (
+                            <a
+                              href={`/yontem#kaynak-${mass.source}`}
+                              title={src.title}
+                              onClick={(e) => {
+                                e.preventDefault()
+                                onOpenSource(mass.source)
+                              }}
+                            >
+                              {src.name}
+                            </a>
+                          ) : (
+                            src.name
+                          )}
+                        </>
+                      )
+                    })()
             }
           >
             {mass.value === null
               ? tr.element.noDataDash
-              : technical && element.precision?.atomic_mass !== undefined
+              : element.precision?.atomic_mass !== undefined
                 ? formatNumber(mass.value, {
                     minimumFractionDigits: element.precision.atomic_mass,
                     maximumFractionDigits: element.precision.atomic_mass,
                   })
-                : formatNumber(mass.value, { maximumFractionDigits: technical ? 6 : 3 })}
+                : formatNumber(mass.value, { maximumFractionDigits: 6 })}
           </Row>
           <Row label={tr.inspector.category}>{trSentence(tr.categorySingular[element.category.code])}</Row>
           <Row label={tr.inspector.block}>
@@ -181,33 +240,29 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
           <Row label={tr.inspector.period}>{element.period}</Row>
           <Row
             label={tr.inspector.discoveryYear}
-            note={
-              technical
-                ? (() => {
-                    const src = sourceInfo(element.discovery.source)
-                    const srcLink = onOpenSource ? (
-                      <a
-                        href={`/yontem#kaynak-${element.discovery.source}`}
-                        title={src.title}
-                        onClick={(e) => {
-                          e.preventDefault()
-                          onOpenSource(element.discovery.source)
-                        }}
-                      >
-                        {src.name}
-                      </a>
-                    ) : (
-                      src.name
-                    )
-                    return (
-                      <>
-                        {element.discovery.note_tr ? <span data-kesif-not="">{element.discovery.note_tr} </span> : null}
-                        {tr.inspector.sourcePrefix} {srcLink}
-                      </>
-                    )
-                  })()
-                : null
-            }
+            note={(() => {
+              const src = sourceInfo(element.discovery.source)
+              const srcLink = onOpenSource ? (
+                <a
+                  href={`/yontem#kaynak-${element.discovery.source}`}
+                  title={src.title}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenSource(element.discovery.source)
+                  }}
+                >
+                  {src.name}
+                </a>
+              ) : (
+                src.name
+              )
+              return (
+                <>
+                  {element.discovery.note_tr ? <span data-kesif-not="">{element.discovery.note_tr} </span> : null}
+                  {tr.inspector.sourcePrefix} {srcLink}
+                </>
+              )
+            })()}
           >
             <span data-kesif-yili="">
               {element.discovery.ancient || element.discovery.year === null
@@ -223,49 +278,47 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         <p className={styles.configLine}>
           <Configuration text={econf.shorthand} />
         </p>
-        {technical && econf.full !== econf.shorthand ? (
+        {econf.full !== econf.shorthand ? (
           <p className={styles.configFull}>
             <span className={styles.note}>{tr.inspector.configurationFull}</span> <Configuration text={econf.full} />
           </p>
         ) : null}
         {anomaly ? <p className={styles.remark}>{tr.inspector.anomaly}</p> : null}
         {econf.status === 'calculated' ? <p className={styles.remark}>{tr.inspector.configurationCalculated}</p> : null}
-        {technical && econf.note === 'sato2015_relativistic_7p1' ? (
+        {econf.note === 'sato2015_relativistic_7p1' ? (
           <p className={styles.remark}>{tr.inspector.lrConfigNote}</p>
         ) : null}
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-kabuk">
         <h3 id="inceleme-kabuk">{tr.inspector.shells}</h3>
-        {technical ? null : <p className={styles.remark}>{tr.inspector.shellsStudent}</p>}
         <ShellDiagram element={element} />
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-kutu">
         <h3 id="inceleme-kutu">{tr.inspector.boxes}</h3>
-        {technical ? null : <p className={styles.remark}>{tr.inspector.boxesNote}</p>}
         <OrbitalBoxes element={element} />
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-orbital">
         <h3 id="inceleme-orbital">{tr.inspector.orbitalShape}</h3>
-        <OrbitalShape element={element} depth={depth} />
+        <OrbitalShape element={element} />
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-izotop">
         <h3 id="inceleme-izotop">{tr.inspector.isotopes}</h3>
-        <IsotopeStrip element={element} depth={depth} onOpenSource={onOpenSource} />
+        <IsotopeStrip element={element} onOpenSource={onOpenSource} />
       </section>
 
-      <RelativitySection element={element} depth={depth} onOpenSource={onOpenSource} />
+      <RelativitySection element={element} onOpenSource={onOpenSource} />
 
       <section className={styles.section} aria-labelledby="inceleme-ozellik">
         <h3 id="inceleme-ozellik">{tr.inspector.properties}</h3>
         <dl className={styles.list}>
           {PROPERTIES.filter((p) => p.id !== 'atomic_mass').map((p) => {
             const val = element.properties[p.id]
-            const status = statusNote(val, depth, showEstimates)
-            const source = technical && val.value !== null ? sourceInfo(val.source) : null
+            const status = statusNote(val, showEstimates)
+            const source = val.value !== null ? sourceInfo(val.source) : null
             const sourceEl = source ? (
               onOpenSource ? (
                 <a
@@ -301,13 +354,45 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 }
               >
                 <span data-ozellik={p.id}>
-                  {formatPanelValue(val, depth, showEstimates, element.precision?.[p.id])}
+                  {formatPanelValue(val, showEstimates, element.precision?.[p.id])}
                 </span>
               </Row>
             )
           })}
         </dl>
       </section>
+
+      {bridges ? (
+        <section className={styles.section} aria-labelledby="inceleme-kopru" data-kopru-panel="">
+          <h3 id="inceleme-kopru">{tr.bridges.panelTitle}</h3>
+          <p className={styles.remark}>
+            {`${tr.bridges.metricPrefix} ${trSentence(tr.properties[bridges.property])}. ${tr.bridges.bandNote}`}
+          </p>
+          {bridges.sourceValue === null ? (
+            <p className={styles.remark}>{tr.bridges.missingSource}</p>
+          ) : bridges.matches.length === 0 ? (
+            <p className={styles.remark}>{tr.bridges.noMatches}</p>
+          ) : (
+            <ul className={styles.neighbors}>
+              {bridges.matches.map((m) => {
+                const target = ELEMENTS_BY_Z.get(m.z)
+                if (!target) return null
+                return (
+                  <li key={m.z} data-kopru-liste={m.z}>
+                    <button type="button" className={styles.neighbor} onClick={() => onSelect(m.z)}>
+                      <span className={styles.neighborSymbol} translate="no">
+                        {target.symbol}
+                      </span>
+                      <span>{target.name_tr}</span>
+                    </button>
+                    <span className={styles.bridgeMeta}>{formatBridgeDelta(m.delta, m.unit)}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+      ) : null}
 
       <section className={styles.section} aria-labelledby="inceleme-komsu">
         <h3 id="inceleme-komsu">
@@ -316,11 +401,11 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             ({lensName} {tr.inspector.neighborsIn})
           </span>
         </h3>
-        {technical ? <p className={styles.remark}>{tr.inspector.neighborRule[lens]}</p> : null}
+        <p className={styles.remark}>{tr.inspector.neighborRule[lens]}</p>
         {diff?.overlap ? (
           <p className={styles.overlap} data-ortusme={`${diff.overlap.kept}/${diff.overlap.previous}`}>
             {tr.inspector.overlap}: {diff.overlap.kept}/{diff.overlap.previous}
-            {technical ? <span className={styles.note}> ({tr.inspector.overlapNote})</span> : null}
+            <span className={styles.note}> ({tr.inspector.overlapNote})</span>
           </p>
         ) : null}
         {states.length === 0 ? (
@@ -353,7 +438,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         )}
       </section>
 
-      <DiagonalSection element={element} depth={depth} onSelect={onSelect} onOpenSource={onOpenSource} />
+      <DiagonalSection element={element} onSelect={onSelect} onOpenSource={onOpenSource} />
     </aside>
   )
 })

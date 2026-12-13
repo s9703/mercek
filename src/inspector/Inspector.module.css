@@ -86,6 +86,25 @@
   background-color: var(--yuzey-etkin);
 }
 
+.close[aria-pressed='true'] {
+  background-color: var(--yuzey-etkin);
+  border-color: var(--odak);
+  font-weight: 600;
+}
+
+.headerActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--bosluk-2);
+}
+
+.bridgeMeta {
+  font-size: var(--yazi-2xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .section {
   padding-top: var(--bosluk-4);
 }

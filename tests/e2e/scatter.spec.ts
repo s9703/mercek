@@ -47,12 +47,14 @@ test.describe('dağılım mercekleri', () => {
     await expect(page.getByText('Yoğunluk (g/cm³, logaritmik)')).toBeVisible()
   })
 
-  test('Teknik modda şeritteki elementin ipucu nedeni söyler; tahminler kesikli çerçeve', async ({ page }) => {
+  test('şeritteki elementin ipucu nedeni söyler; Katmanlar Tahminler anahtarı ve 3B kip çalışır', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/?mercek=ozellik&derinlik=teknik')
+    await page.goto('/?mercek=ozellik')
     await expect(page.locator('button[data-symbol="Og"]')).toHaveAttribute('title', /birinci iyonlaşma enerjisi: /)
-    await page.getByRole('button', { name: 'Tahminleri göster' }).click()
-    await expect(page.getByRole('button', { name: 'Tahminleri göster' })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('button', { name: 'Tahminler' }).click()
+    await expect(page.getByRole('button', { name: 'Tahminler' })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('button', { name: '3B' }).click()
+    await expect(page.getByRole('combobox', { name: 'Z ekseni' })).toBeVisible()
     await expect(page.locator('button[data-z]')).toHaveCount(118)
   })
 

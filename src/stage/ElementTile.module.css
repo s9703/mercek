@@ -43,6 +43,13 @@
     var(--golge-kutu);
 }
 
+.tile[data-karsilastir='true'] {
+  border-color: var(--odak);
+  border-style: double;
+  border-width: 2px;
+  box-shadow: var(--golge-kutu);
+}
+
 /* Süper ağır elementler (Z ≥ 104): gruptan çıkarım uyarısı olarak diyagonal tarama */
 .tile[data-superheavy='true'] {
   background-image: linear-gradient(
