@@ -6,7 +6,8 @@ import { trSentence } from '../lib/tr.ts'
 import styles from './LensCaption.module.css'
 
 /**
- * Sol üstte tek satırlık mercek açıklaması (karşılama metni değildir; PRODUCT.md "İlk 30 saniye").
+ * Sol üstte kısa mercek açıklaması (karşılama metni değildir; PRODUCT.md "İlk 30 saniye"):
+ * merceğin okunuşu, etkileşim ipucu, açık katmanların notları ve geçiş özeti.
  */
 export function LensCaption({
   lens,
@@ -14,6 +15,8 @@ export function LensCaption({
   property3d = false,
   lines3d = false,
   similarityLoading = false,
+  hint = null,
+  notes = [],
   children,
   onBottomChange,
 }: {
@@ -22,6 +25,10 @@ export function LensCaption({
   property3d?: boolean
   lines3d?: boolean
   similarityLoading?: boolean
+  /** Sürükleme ve yakınlaştırma ipucu (3B sahnelerde) */
+  hint?: string | null
+  /** Açık katmanların ve seçeneklerin kısa notları (Zaman, Görelilik, Tahminler, Köprüler, 32 sütun) */
+  notes?: readonly string[]
   /** Açıklamanın altına eklenen içerik (ör. geçiş özeti) */
   children?: ReactNode
   /** Açıklamanın alt kenarı (px, görünüm alanının üstünden); sahne bunun altına sığdırılır */
@@ -59,6 +66,12 @@ export function LensCaption({
           {tr.layers.metricValuePrefix} {trSentence(tr.properties[metric])}
         </p>
       )}
+      {hint ? <p className={styles.line}>{hint}</p> : null}
+      {notes.map((note) => (
+        <p key={note} className={styles.line} data-katman-notu="">
+          {note}
+        </p>
+      ))}
       {children}
     </div>
   )

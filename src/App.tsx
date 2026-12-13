@@ -9,7 +9,8 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import { CornerControl } from './controls/CornerControl.tsx'
+import { BottomBar } from './controls/BottomBar.tsx'
+import { ClassicOptions, LinesOptions, PropertyOptions, SimilarityOptions, TowerOptions } from './controls/LensOptions.tsx'
 import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
 import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
@@ -18,7 +19,7 @@ import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
 import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
-import { trSentence } from './lib/tr.ts'
+import { trSentence, trUpper } from './lib/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
 import {
   TOWER_CAMERAS,
@@ -63,11 +64,6 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import {
-  LinesOptions,
-  PropertyOptions,
-  SimilarityOptions,
-} from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
 import { compareElements } from './lib/compare.ts'
@@ -490,36 +486,26 @@ export function App() {
         ? linesScene.estimatedIds
         : null
 
-  // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
+  // Alt çubuk sahneyi örtmesin: gerçek yüksekliği ölçülür (dar masaüstünde iki satıra kayabilir).
   const dockRef = useRef<HTMLElement | null>(null)
-  const colorPanelRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
-  const [panelStackBottom, setPanelStackBottom] = useState<number | null>(null)
   useLayoutEffect(() => {
-    const measure = () => {
-      const dock = dockRef.current?.getBoundingClientRect()
-      const panel = colorPanelRef.current?.getBoundingClientRect()
-      if (dock && panel) {
-        const fits = dock.width + panel.width + 48 <= window.innerWidth - rightInset
-        setPanelStackBottom(fits ? null : Math.round(window.innerHeight - dock.top + 8))
-      }
-      const h = Math.max(
-        dockRef.current ? window.innerHeight - dockRef.current.getBoundingClientRect().top : 0,
-        colorPanelRef.current ? window.innerHeight - colorPanelRef.current.getBoundingClientRect().top : 0,
-      )
-      setBottomInset(Math.round(h))
+    const el = dockRef.current
+    if (!el) {
+      setBottomInset(0)
+      return
     }
+    const measure = () => setBottomInset(Math.round(window.innerHeight - el.getBoundingClientRect().top))
     measure()
     const observer = new ResizeObserver(measure)
-    if (dockRef.current) observer.observe(dockRef.current)
-    if (colorPanelRef.current) observer.observe(colorPanelRef.current)
+    observer.observe(el)
     window.addEventListener('resize', measure)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [rightInset, isMobile])
+  }, [isMobile])
 
   const colorDomain = useMemo(
     () => (colorMode === 'property' ? propertyDomain(ELEMENTS, colorProperty, effectiveLog, showEstimates) : null),
@@ -1072,7 +1058,21 @@ export function App() {
       />
     ) : lens === 'similarity' ? (
       <SimilarityOptions value={vectors} onChange={setVectors} />
-    ) : lens === 'lines' ? (
+    ) : lens === 'tower' ? (
+      <TowerOptions
+        view={towerView}
+        blockFocus={towerBlockFocus}
+        onViewChange={handleViewChange}
+        onBlockFocus={handleTowerBlockFocus}
+      />
+    ) : lens === 'classic' ? (
+      <ClassicOptions
+        columns={columns}
+        group3={group3}
+        onColumnsChange={handleColumnsChange}
+        onGroup3Change={handleGroup3Change}
+      />
+    ) : (
       <LinesOptions
         is3d={lines3d}
         elevationProp={elevationProp}
@@ -1085,13 +1085,61 @@ export function App() {
         onClearFamilies={handleClearFamilies}
         onResetCamera={handleResetLinesCamera}
       />
-    ) : undefined
+    )
+
+  const optionsSummary = (() => {
+    const label = tr.bar.optionsLabel[lens]
+    if (lens === 'tower') {
+      const view = towerView ? tr.tower[towerView] : tr.bar.freeView
+      const block = towerBlockFocus ? `, ${trUpper(towerBlockFocus)}${tr.tower.blockSuffix}` : ''
+      return `${label}: ${view}${block}`
+    }
+    if (lens === 'classic') {
+      const g3 = group3 === 'iupac' ? tr.classic.group3Iupac : group3 === 'la_ac' ? tr.classic.group3LaAc : tr.classic.group3LuLr
+      return `${label}: ${columns === 18 ? tr.classic.columns18 : tr.classic.columns32}, ${g3}`
+    }
+    if (lens === 'property') return `${label}: ${property3d ? tr.propertySpace.mode3d : tr.propertySpace.mode2d}`
+    if (lens === 'similarity') return `${label}: ${tr.similarity[vectors]}`
+    return `${label}: ${lines3d ? tr.lines.mode3d : tr.lines.mode2d}`
+  })()
+
+  const pinnedLegendText =
+    pinnedLegend === null
+      ? ''
+      : pinnedLegend.kind === 'category'
+        ? ` (${trSentence(tr.categories[pinnedLegend.code])})`
+        : ` (${trUpper(pinnedLegend.block)}${tr.tower.blockSuffix})`
+  const colorSummary = `${tr.layers.colorLabel}: ${tr.layers[colorMode]}${pinnedLegendText}`
+
+  // Masaüstünde açık katmanların notları sol üstteki açıklamada durur (alt çubuk tek satır kalsın diye).
+  const layerNotes = [
+    ...(lens === 'classic' && classicScene.iupacFallbackToLuLr ? [tr.classic.iupac32Note] : []),
+    ...(timeOn ? [tr.layers.timeNote] : []),
+    ...(relativityOn ? [tr.layers.relativityNote] : []),
+    ...(showEstimates ? [tr.layers.estimatesNote] : []),
+    ...(bridgesAvailable && bridgesOn ? [tr.bridges.note] : []),
+  ]
+
+  // Alt çubuğun genişliğini değiştiren her şey; değişince yoğunluk kademesi yeniden ölçülür.
+  const barFitKey = [
+    viewportWidth,
+    lens,
+    towerView,
+    towerBlockFocus,
+    columns,
+    group3,
+    property3d,
+    lines3d,
+    selectedFamilies.size,
+    vectors,
+    colorSummary,
+    timeOn,
+    bridgesAvailable,
+  ].join('|')
 
   const colorPanelNode = (
     <ColorPanel
-      ref={isMobile ? undefined : colorPanelRef}
-      embedded={isMobile}
-      stackBottom={isMobile ? null : panelStackBottom}
+      showToggles={isMobile}
       mode={colorMode}
       property={colorProperty}
       log={effectiveLog}
@@ -1124,7 +1172,10 @@ export function App() {
     selectedZ !== null ? handleCloseInspector : mobileSheet !== null ? handleCloseMobileSheet : undefined
 
   return (
-    <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
+    <main
+      aria-label={tr.app.title}
+      style={{ '--cekmece-payi': `${rightInset}px`, '--alt-cubuk': `${isMobile ? 0 : bottomInset}px` } as CSSProperties}
+    >
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
@@ -1252,6 +1303,8 @@ export function App() {
           property3d={property3d}
           lines3d={lines3d}
           similarityLoading={lens === 'similarity' && !similarityReady}
+          hint={dragHint}
+          notes={layerNotes}
           onBottomChange={setCaptionBottom}
         >
           {lensTransition ? (
@@ -1328,38 +1381,33 @@ export function App() {
           onLensChange={handleLensChange}
           captionText={mobileCaptionText}
           layersActive={layersActive}
-          towerView={towerView}
-          towerBlockFocus={towerBlockFocus}
-          onViewChange={handleViewChange}
-          onTowerBlockFocus={handleTowerBlockFocus}
-          columns={columns}
-          group3={group3}
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-          onColumnsChange={handleColumnsChange}
-          onGroup3Change={handleGroup3Change}
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
         />
       ) : (
-        <>
-          {colorPanelNode}
-          <CornerControl
-            lens={lens}
-            towerView={towerView}
-            towerBlockFocus={towerBlockFocus}
-            onLensChange={handleLensChange}
-            onTowerBlockFocus={handleTowerBlockFocus}
-            dragHint={dragHint}
-            lensOptions={lensOptionsNode}
-            onViewChange={handleViewChange}
-            ref={dockRef}
-            columns={columns}
-            group3={group3}
-            iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
-            onColumnsChange={handleColumnsChange}
-            onGroup3Change={handleGroup3Change}
-          />
-        </>
+        <BottomBar
+          ref={dockRef}
+          lens={lens}
+          onLensChange={handleLensChange}
+          lensOptions={lensOptionsNode}
+          optionsSummary={optionsSummary}
+          colorSummary={colorSummary}
+          colorContent={colorPanelNode}
+          timeOn={timeOn}
+          year={year}
+          range={TIME_RANGE}
+          onTimeOnChange={setTimeOn}
+          onYearChange={setYear}
+          relativityOn={relativityOn}
+          onRelativityOnChange={setRelativityOn}
+          showEstimates={showEstimates}
+          onShowEstimatesChange={setShowEstimates}
+          bridgesAvailable={bridgesAvailable}
+          bridgesOn={bridgesOn}
+          onBridgesOnChange={setBridgesOn}
+          fitKey={barFitKey}
+        />
       )}
     </main>
   )

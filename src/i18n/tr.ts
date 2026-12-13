@@ -279,6 +279,17 @@ export const tr = {
     shortcutsLabel: '?',
     shortcutsAria: 'Klavye kısayollarını göster',
   },
+  /** Masaüstü alt çubuğu (DESIGN.md §6.2): seçenekler açılır paneldeyken düğme yazısı "Bakış: Eğik" biçimindedir. */
+  bar: {
+    optionsLabel: {
+      tower: 'Bakış',
+      classic: 'Düzen',
+      property: 'Eksenler',
+      similarity: 'Vektör',
+      lines: 'Hatlar',
+    },
+    freeView: 'serbest',
+  },
   mobile: {
     lensShort: {
       tower: 'Kuantum',

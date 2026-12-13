@@ -1,29 +1,3 @@
-.legend {
-  position: fixed;
-  right: var(--bosluk-4);
-  bottom: var(--bosluk-4);
-  z-index: 40000;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bosluk-2);
-  width: min(30rem, calc(100vw - 2 * var(--bosluk-4)));
-  padding: var(--bosluk-1) var(--bosluk-3) var(--bosluk-2) var(--bosluk-1);
-  border: 1px solid var(--cizgi-guclu);
-  border-radius: var(--yaricap-panel);
-  background-color: var(--yuzey);
-  color: var(--metin-ikincil);
-  font-size: var(--yazi-xs);
-  /* İnceleme çekmecesi açıkken sola kayar (DESIGN.md §6.3). */
-  translate: calc(-1 * var(--cekmece-payi, 0px)) 0;
-  transition: translate var(--hareket-cekmece) var(--egri-yavaslayan);
-}
-
-.legend[data-yigili='true'] {
-  right: auto;
-  left: var(--bosluk-4);
-  translate: none;
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -155,11 +129,6 @@
   font-size: var(--yazi-xs);
 }
 
-.chips,
-.scale {
-  padding-left: var(--bosluk-2);
-}
-
 .range {
   flex: 1;
   min-width: 8rem;
@@ -183,26 +152,18 @@
 
 .note {
   margin: 0;
-  padding-left: var(--bosluk-2);
+  max-width: 60ch;
 }
 
-.embedded {
+.panel {
   display: flex;
   flex-direction: column;
   gap: var(--bosluk-3);
-  width: 100%;
   color: var(--metin-ikincil);
   font-size: var(--yazi-xs);
 }
 
-.embedded .chips,
-.embedded .scale,
-.embedded .note,
-.embedded .label {
-  padding-left: 0;
-}
-
-.embedded .select {
+.panel .select {
   max-width: 100%;
   flex: 1;
   min-width: 10rem;

@@ -3,7 +3,8 @@
   position: fixed;
   top: 0;
   right: 0;
-  bottom: 0;
+  /* Masaüstünde alt çubuğun üstünde biter (DESIGN.md §6.2, §6.3). */
+  bottom: var(--alt-cubuk, 0px);
   z-index: 40001;
   width: min(var(--cekmece-genislik), 100vw);
   overflow-y: auto;

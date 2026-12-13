@@ -1,7 +1,8 @@
 import { tr } from '../i18n/tr.ts'
-import { PROPERTIES, type CategoryCode, type PropertyId } from '../lib/data.ts'
-import { trSentence } from '../lib/tr.ts'
+import { PROPERTIES, type CategoryCode, type ClassicColumns, type Group3Option, type PropertyId } from '../lib/data.ts'
+import { trSentence, trUpper } from '../lib/tr.ts'
 import { FAMILY_ORDER } from '../lenses/lines.ts'
+import type { BlockLetter, TowerView } from '../lenses/tower.ts'
 import { PROPERTY_3D_PRESETS, type Property3DPreset } from '../lenses/property.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import dock from './CornerControl.module.css'
@@ -9,6 +10,107 @@ import panel from './ColorPanel.module.css'
 
 const AXIS_PROPERTIES = PROPERTIES.filter((p) => p.axis)
 const VECTOR_SETS: readonly VectorSet[] = ['magpie', 'mat2vec']
+const TOWER_VIEWS: readonly TowerView[] = ['front', 'oblique', 'side', 'top']
+const TOWER_BLOCKS: readonly BlockLetter[] = ['s', 'p', 'd', 'f']
+const GROUP3_OPTIONS: ReadonlyArray<{ id: Group3Option; label: string }> = [
+  { id: 'iupac', label: tr.classic.group3Iupac },
+  { id: 'la_ac', label: tr.classic.group3LaAc },
+  { id: 'lu_lr', label: tr.classic.group3LuLr },
+]
+
+export interface TowerOptionsProps {
+  /** Seçili hazır bakış; kullanıcı serbestçe döndürdüyse null */
+  view: TowerView | null
+  /** Odaklanılmış blok (null = tüm bloklar) */
+  blockFocus: BlockLetter | null
+  onViewChange: (view: TowerView) => void
+  onBlockFocus: (block: BlockLetter | null) => void
+}
+
+/** Kuantum kulesi seçenekleri: hazır bakışlar ve blok odağı. */
+export function TowerOptions({ view, blockFocus, onViewChange, onBlockFocus }: TowerOptionsProps) {
+  return (
+    <>
+      <div className={dock.group} role="group" aria-label={tr.tower.viewLabel}>
+        {TOWER_VIEWS.map((v) => (
+          <button
+            key={v}
+            type="button"
+            className={dock.segment}
+            aria-pressed={view === v}
+            onClick={() => onViewChange(v)}
+          >
+            {tr.tower[v]}
+          </button>
+        ))}
+      </div>
+      <span className={dock.divider} aria-hidden="true" />
+      <div className={dock.group} role="group" aria-label={tr.tower.blockFocusLabel}>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={blockFocus === null}
+          onClick={() => onBlockFocus(null)}
+        >
+          {tr.tower.blockAll}
+        </button>
+        {TOWER_BLOCKS.map((b) => (
+          <button
+            key={b}
+            type="button"
+            className={dock.segment}
+            aria-pressed={blockFocus === b}
+            onClick={() => onBlockFocus(blockFocus === b ? null : b)}
+          >
+            {trUpper(b)}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export interface ClassicOptionsProps {
+  columns: ClassicColumns
+  group3: Group3Option
+  onColumnsChange: (columns: ClassicColumns) => void
+  onGroup3Change: (group3: Group3Option) => void
+}
+
+/** Klasik mercek seçenekleri: 18 / 32 sütun ve 3. grup gösterimi. */
+export function ClassicOptions({ columns, group3, onColumnsChange, onGroup3Change }: ClassicOptionsProps) {
+  return (
+    <>
+      <div className={dock.group} role="group" aria-label={tr.classic.columnsLabel}>
+        {([18, 32] as const).map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={dock.segment}
+            aria-pressed={columns === c}
+            onClick={() => onColumnsChange(c)}
+          >
+            {c === 18 ? tr.classic.columns18 : tr.classic.columns32}
+          </button>
+        ))}
+      </div>
+      <span className={dock.divider} aria-hidden="true" />
+      <div className={dock.group} role="group" aria-label={tr.classic.group3Label}>
+        {GROUP3_OPTIONS.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            className={dock.segment}
+            aria-pressed={group3 === o.id}
+            onClick={() => onGroup3Change(o.id)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
 
 interface AxisPickerProps {
   label: string

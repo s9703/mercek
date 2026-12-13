@@ -72,7 +72,7 @@ mercek/
 │  ├─ lenses/                # her mercek: konum hesaplayıcı + açıklama
 │  ├─ stage/                 # sahne: element kutuları + SVG katmanı + geçiş motoru
 │  ├─ inspector/             # sağ inceleme paneli
-│  ├─ controls/              # köşe kontrolü, arama, katman ve derinlik ayarları
+│  ├─ controls/              # alt çubuk, arama, renk ve katman ayarları, mercek açıklaması
 │  └─ lib/                   # format, Türkçe yardımcıları, yay animasyonu
 └─ tests/                    # Vitest ve Playwright
 ```

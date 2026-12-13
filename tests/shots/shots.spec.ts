@@ -7,8 +7,11 @@ const VIEWPORTS = [
   { width: 1280, height: 720 },
 ] as const
 
-/** `secim`: sayfa açıldıktan sonra tıklanacak elementler (inceleme paneli); `tus`: ardından basılacak tuşlar */
-type ShotPage = { name: string; url: string; tema?: 'acik'; secim?: number; tus?: string[] }
+/**
+ * `secim`: sayfa açıldıktan sonra tıklanacak element (inceleme paneli); `tus`: ardından basılacak tuşlar;
+ * `acilir`: alt çubukta açılacak panel (`data-acilir` değeri, ör. renk lejantı)
+ */
+type ShotPage = { name: string; url: string; tema?: 'acik'; secim?: number; tus?: string[]; acilir?: string }
 
 const PAGES: readonly ShotPage[] = [
   { name: 'ana', url: '/' },
@@ -28,6 +31,8 @@ const PAGES: readonly ShotPage[] = [
   { name: 'panel-kule', url: '/', secim: 11 },
   { name: 'panel-klasik-kuleye', url: '/?mercek=klasik&derinlik=teknik', secim: 11, tus: ['1'] },
   { name: 'panel-benzerlik-acik', url: '/?mercek=benzerlik', secim: 5, tema: 'acik' },
+  { name: 'lejant-acik', url: '/', acilir: 'color' },
+  { name: 'lejant-ozellik-klasik', url: '/?mercek=klasik&renk=ozellik', acilir: 'color' },
 ]
 
 for (const viewport of VIEWPORTS) {
@@ -47,6 +52,7 @@ for (const viewport of VIEWPORTS) {
         // Çekmece ve sahnenin yeniden sığdırılması bitsin.
         await page.waitForTimeout(900)
       }
+      if (p.acilir) await page.locator(`[data-acilir="${p.acilir}"]`).click()
       await page.screenshot({
         path: `docs/shots/${p.name}-${viewport.width}x${viewport.height}.png`,
         fullPage: false,

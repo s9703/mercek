@@ -180,13 +180,16 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 **Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
-### 6.2 Köşe kontrolü
+### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
 
-- Sol altta sabit durur.
-- Mercekler numaralarıyla birlikte bir **bölmeli seçici** olarak gösterilir (1 Kuantum kulesi, 2 Özellik uzayı, 3 Benzerlik haritası, 4 Klasik). Hap şeklinde rozetler kullanılmaz.
-- Kuantum kulesinde bakış seçicisi (Önden, Eğik, Yandan) aynı kontrolde ikincil düzeydedir.
-- Katman ve derinlik ayarları aynı kontrolde, ikincil düzeydedir.
-- Etiketler ayırıcı noktayla birleştirilmez.
+Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam genişlikte **tek ince bir satırdadır** (kullanıcı kararı, 2026-12-13): `--yuzey` zemin, üstte `--cizgi` ince çizgi, köşe yarıçapı ve gölge yok. Gruplar boşlukla ve ince dikey ayraçla ayrılır; kart veya kutu içine alınmaz. Yüksekliği ölçülür ve sahne bunun üstüne sığdırılır; inceleme çekmecesi çubuğun üstünde biter.
+
+- **Soldan sağa:** mercek seçici (numaralı bölmeli seçici: 1 Kuantum kulesi … 5 Kimyasal hatlar; hap rozet yok) │ merceğe özgü seçenekler (kulede bakış ve blok odağı; Klasik'te sütun sayısı ve 3. grup; Özellik uzayında 2B/3B ve eksenler; Benzerlik haritasında vektör; Kimyasal hatlarda kip ve hat filtresi) │ **Renk** düğmesi, Zaman (açıkken yanında yıl kaydırıcısı), Görelilik, Tahminler, Köprüler (Klasik ve Kimyasal hatlarda).
+- **Lejant açılırdır:** "Renk: Kategori" düğmesi, renk kipini (Kategori, Blok, Özellik, Faz), kipin seçeneklerini (özellik seçimi ve logaritmik ölçek; faz sıcaklığı) ve lejantı düğmenin üstünde açılan bir panelde gösterir. Lejantta sabitlenen grup düğmenin yazısında da durur ("Renk: Kategori (Halojenler)").
+- **Sığma kademeleri:** Satır sığmazsa sırasıyla (1) mercek adları kısalır (Kuantum, Özellik, Benzerlik, Klasik, Hatlar; tam ad erişilebilir adda ve ipucunda), (2) merceğe özgü seçenekler "Bakış: Eğik" biçimli tek bir açılır düğmeye toplanır, (3) çok dar masaüstünde satır ikinciye kayar. 1440 px'te tam adlar, 1280 px'te kısa adlar ve satır içi bakış düğmeleri kullanılır.
+- **Açılır panel:** Düğmenin üstünde, `--yuzey` zemin, `--cizgi-guclu` çerçeve, `--yaricap-panel`; gölgesiz. Kipsizdir: Esc, dışarı tıklama ya da düğmeye yeniden basma kapatır; Esc o sırada seçim veya aramayı kapatmaz. Görünüm alanının sağına taşarsa sola kayar.
+- **Notlar:** Sürükleme ipucu ve açık katmanların notları (Zaman, Görelilik, Tahminler, Köprüler, 32 sütunda Lu–Lr) sol üstteki mercek açıklamasının altında yazılır; çubukta paragraf metni olmaz.
+- Etiketler ayırıcı noktayla birleştirilmez. Mobilde (≤ 860 px) ayrı alt çubuk ve yarım sayfalar kullanılır (`MobileBottomDock`).
 
 ### 6.3 İnceleme çekmecesi
 
@@ -301,4 +304,4 @@ Bunlardan biri görülürse hatadır.
 
 - **Geçiş özeti:** Sol üstteki mercek açıklamasının altında, `--cizgi` renkli ince bir ayraçtan sonra iki satır (`--yazi-xs`, `--metin-ikincil`). Bütün komşularını değiştiren elementler küçük sembol düğmeleridir (`--yuzey` zemin, `--cizgi-guclu` çerçeve, üzerine gelince yalnızca zemin tonu değişir). Animasyon, solma ya da vurgu yoktur; özet bir sonraki mercek değişimine kadar durur. Sahne, açıklamanın ölçülen alt kenarının altına sığdırılır.
 - **Komşuluk uyumu tablosu (Yöntem sayfası):** Renksiz; sayılar sağa yaslı, `tabular-nums`; yalnızca yatay `--cizgi` ayraçları. Isı haritası rengi kullanılmaz (okuma düzeni renksizdir).
-- **Görünüm kontrolü (sağ üst):** Yalnızca yönelim pusulası ve yakınlaştırma. Hazır bakış düğmeleri tek yerdedir (sol alttaki köşe kontrolü); aynı düğmenin iki kopyası bulunmaz.
+- **Görünüm kontrolü (sağ üst):** Yalnızca yönelim pusulası ve yakınlaştırma. Hazır bakış düğmeleri tek yerdedir (alt çubuk, §6.2); aynı düğmenin iki kopyası bulunmaz.

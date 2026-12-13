@@ -37,7 +37,8 @@ export function getStagePad(width: number, rotatable: boolean): StagePad {
     // 3B mercekte sol üstteki açıklama üç-dört satıra çıkabilir; blok etiketleri altında kalmasın.
     top: rotatable ? 92 : 68,
     right: rotatable ? 124 : 72,
-    bottom: 72,
+    // Alt çubuk ölçülüp ayrıca düşülür (Stage bottomInset); bu yalnızca çubuğun üstündeki nefes payı.
+    bottom: 28,
     left: 44,
   }
 }

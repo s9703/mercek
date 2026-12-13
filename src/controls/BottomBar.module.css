@@ -1,0 +1,119 @@
+/* Masaüstü alt çubuğu (DESIGN.md §6.2): tek ince satır, tam genişlik; inceleme çekmecesi bunun üstünde biter. */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Açılır paneller çekmecenin üstüne taşabilsin diye çekmeceden (40001) bir üstte. */
+  z-index: 40002;
+  padding: var(--bosluk-2) var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+  background-color: var(--yuzey);
+}
+
+.row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+  min-width: 0;
+}
+
+.bar[data-sar='true'] .row {
+  flex-wrap: wrap;
+  row-gap: var(--bosluk-1);
+}
+
+.inline {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+/* Yoğunluk kademeleri (BottomBar.tsx): 0 tam ad + satır içi seçenek, 1 kısa ad, 2 seçenekler açılır panelde. */
+.shortName,
+.optionsPop {
+  display: none;
+}
+
+.bar[data-yogunluk='1'] .fullName,
+.bar[data-yogunluk='2'] .fullName,
+.bar[data-yogunluk='2'] .inline {
+  display: none;
+}
+
+.bar[data-yogunluk='1'] .shortName,
+.bar[data-yogunluk='2'] .shortName {
+  display: inline;
+}
+
+.bar[data-yogunluk='2'] .optionsPop {
+  display: block;
+}
+
+.popWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.popButton {
+  gap: var(--bosluk-1);
+}
+
+.popButton[aria-expanded='true'] {
+  background-color: var(--yuzey-etkin);
+  border-color: var(--cizgi-guclu);
+  color: var(--metin);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--metin-ikincil);
+}
+
+/* Açılır panel: düğmenin üstünde, çubuğa yaslı; gölgesiz (DESIGN.md §5), yalnızca çerçeve. */
+.popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--bosluk-3));
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 2 * var(--bosluk-4)));
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+}
+
+.optionsPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.range {
+  width: 9rem;
+  flex-shrink: 0;
+  accent-color: var(--metin-ikincil);
+}
+
+.year {
+  min-width: 4.5rem;
+  color: var(--metin);
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Çubuktaki bölmeli düğmeler biraz daha sıkıdır: 1280 px'te bakış seçenekleri satır içinde kalsın. */
+.row > * > button,
+.inline > * > button,
+.row > button {
+  padding-inline: var(--bosluk-2);
+}
