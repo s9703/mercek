@@ -25,7 +25,8 @@ export interface PropertyScene {
   notes: ReadonlyMap<number, string>
 }
 
-function usable(val: ScientificValue, log: boolean, showEstimates: boolean): number | null {
+/** Dağılıma katılabilen değer: ölçüm ya da hesap; tahmini yalnızca istenirse; log eksende pozitif. */
+export function usable(val: ScientificValue, log: boolean, showEstimates: boolean): number | null {
   if (val.value === null) return null
   const ok = val.status === 'measured' || val.status === 'calculated' || (showEstimates && val.status === 'estimated')
   if (!ok || (log && val.value <= 0)) return null
