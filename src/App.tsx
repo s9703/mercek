@@ -30,6 +30,7 @@ import {
 import { LensCaption } from './controls/LensCaption.tsx'
 import { TransitionNote } from './controls/TransitionNote.tsx'
 import { useLensTransition } from './controls/useLensTransition.ts'
+import { DEFAULT_AXES, buildSearch, parseAxis, parseSelected } from './lib/urlState.ts'
 import {
   DIAGONAL_BY_Z,
   ELEMENTS,
@@ -129,6 +130,9 @@ const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
 }
 
 interface InitialParams {
+  selected: number | null
+  axisX: PropertyId
+  axisY: PropertyId
   year: number | null
   relativity: boolean
   color: ColorMode
@@ -142,6 +146,9 @@ interface InitialParams {
 function readInitialParams(): InitialParams {
   if (typeof window === 'undefined') {
     return {
+      selected: null,
+      axisX: DEFAULT_AXES.x,
+      axisY: DEFAULT_AXES.y,
       year: null,
       relativity: false,
       color: 'category',
@@ -161,6 +168,9 @@ function readInitialParams(): InitialParams {
   const sicaklikRaw = params.get('sicaklik')
   const sicaklik = sicaklikRaw !== null && sicaklikRaw !== '' ? Number(sicaklikRaw) : NaN
   return {
+    selected: parseSelected(params),
+    axisX: parseAxis(params, 'x'),
+    axisY: parseAxis(params, 'y'),
     year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
     relativity: params.get('gorelilik') === '1',
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
@@ -213,11 +223,11 @@ export function App() {
   const [hoveredLegend, setHoveredLegend] = useState<LegendHighlight>(null)
 
   // Seçim, üzerine gelinen (canlı prob) ve iki element karşılaştırma durumu
-  const [selectedZ, setSelectedZ] = useState<number | null>(null)
+  const [selectedZ, setSelectedZ] = useState<number | null>(initial.selected)
   const [hoveredZ, setHoveredZ] = useState<number | null>(null)
   const [compareZ, setCompareZ] = useState<number | null>(null)
   const [comparePicking, setComparePicking] = useState<boolean>(false)
-  const [focusedZ, setFocusedZ] = useState<number>(1)
+  const [focusedZ, setFocusedZ] = useState<number>(initial.selected ?? 1)
   const [viewportInfo, setViewportInfo] = useState<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
@@ -231,8 +241,8 @@ export function App() {
 
   // Özellik uzayı (2): 2B ↔ 3B
   const [property3d, setProperty3d] = useState<boolean>(false)
-  const [axisX, setAxisX] = useState<PropertyId>('atomic_radius')
-  const [axisY, setAxisY] = useState<PropertyId>('ionization_energy_1')
+  const [axisX, setAxisX] = useState<PropertyId>(initial.axisX)
+  const [axisY, setAxisY] = useState<PropertyId>(initial.axisY)
   const [axisZ, setAxisZ] = useState<PropertyId>('en_pauling')
   const [axisXLog, setAxisXLog] = useState<boolean>(false)
   const [axisYLog, setAxisYLog] = useState<boolean>(false)
@@ -398,6 +408,27 @@ export function App() {
 
   const neighbors = useNeighbors(neighborSpec, selectedZ)
   const lensTransition = useLensTransition(lens, neighborSpec)
+
+  // Paylaşılabilir bağlantı: sahne durumu adres çubuğuna yazılır (geçmişe kayıt eklenmez).
+  useEffect(() => {
+    if (route.page !== 'stage') return
+    const search = buildSearch({
+      lens,
+      view: towerView,
+      color: colorMode,
+      phaseTempK,
+      year: timeOn ? year : null,
+      relativity: relativityOn,
+      columns,
+      group3,
+      selectedZ,
+      axisX,
+      axisY,
+    })
+    if (search !== window.location.search) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${search}`)
+    }
+  }, [route.page, lens, towerView, colorMode, phaseTempK, timeOn, year, relativityOn, columns, group3, selectedZ, axisX, axisY])
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
     if (lens !== 'classic' || selectedZ === null) return base

@@ -17,7 +17,8 @@ test.describe('Hakkında sayfası (/hakkinda)', () => {
     // "Klasik" satırındaki "Bu mercekte aç" düğmesi doğrudan Klasik mercekte sahneye döner.
     const classicRow = page.locator('li', { hasText: 'Klasik' }).filter({ hasText: 'Bu mercekte aç' })
     await classicRow.getByRole('button', { name: 'Bu mercekte aç' }).click()
-    await expect(page).toHaveURL(/\/$/)
+    // Sahneye dönülür; paylaşılabilir bağlantı açılan merceği adrese yazar.
+    await expect(page).toHaveURL(/\/\?mercek=klasik$/)
     await expect(page.getByRole('button', { name: /Klasik/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
