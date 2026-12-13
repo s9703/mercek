@@ -65,6 +65,8 @@ interface StageProps {
   phases?: ReadonlyMap<number, Phase | null> | null
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
+  /** Sol üstteki açıklamanın kapladığı yükseklik (px); 0 = yalnızca sabit kenar payı */
+  topInset?: number
   /** Sağdaki inceleme çekmecesinin genişliği (px); açıkken sahne kalan alana sığdırılır */
   rightInset: number
   /** Sahnenin boş yerine tıklandı (sürükleme değil) */
@@ -168,7 +170,7 @@ interface AnimState {
   guideAlpha: number
   start: number
   raf: number | null
-  size: { w: number; h: number; bottom: number; right: number }
+  size: StageSize
   aspect: number
   tilePx: number
   screen: Map<number, { x: number; y: number }>
@@ -183,8 +185,19 @@ function lerpVp(a: ViewportTransform, b: ViewportTransform, t: number): Viewport
   return { zoom: lerp(a.zoom, b.zoom, t), panX: lerp(a.panX, b.panX, t), panY: lerp(a.panY, b.panY, t) }
 }
 
-function availableSize(size: { w: number; h: number; bottom: number; right: number }, scene: SceneSpec) {
-  const pad = getStagePad(size.w, scene.rotatable)
+/** Sahne kabının boyutu ve panellerin kapladığı kenar payları (piksel). */
+interface StageSize {
+  w: number
+  h: number
+  /** Sol üstteki açıklama ve geçiş özetinin alt kenarı */
+  top: number
+  bottom: number
+  right: number
+}
+
+function availableSize(size: StageSize, scene: SceneSpec) {
+  const basePad = getStagePad(size.w, scene.rotatable)
+  const pad = { ...basePad, top: Math.max(basePad.top, size.top) }
   const totalW = Math.max(size.w - pad.left - pad.right - size.right, 200)
   const totalH = Math.max(size.h - pad.top - Math.max(pad.bottom, size.bottom), 180)
   const rail = computePinnedRailMetrics(scene.pinnedIds?.size ?? 0, totalW, totalH, size.w)
@@ -227,7 +240,7 @@ function cubeCornerPoints(scene: SceneSpec): WorldPoint[] {
 function computeFit(
   scene: SceneSpec,
   cam: Camera,
-  size: { w: number; h: number; bottom: number; right: number },
+  size: StageSize,
 ): Fit {
   const avail = availableSize(size, scene)
   const pinned = scene.pinnedIds
@@ -435,6 +448,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     fills,
     phases,
     bottomInset,
+    topInset = 0,
     rightInset,
     onBackgroundClick,
     undiscoveredIds,
@@ -567,7 +581,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       guideAlpha: 1,
       start: 0,
       raf: null,
-      size: { w: 1440, h: 900, bottom: 72, right: 0 },
+      size: { w: 1440, h: 900, top: 0, bottom: 72, right: 0 },
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
@@ -1105,6 +1119,22 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       s.raf = null
     }
   }, [applyTileSize, renderFrame])
+
+  // Sol üstteki açıklama (geçiş özeti dahil) uzayıp kısalınca sahne yumuşakça yeniden sığdırılır.
+  useLayoutEffect(() => {
+    const s = anim.current
+    if (!s) return
+    const top = topInset > 0 ? topInset + 14 : 0
+    if (s.size.top === top) return
+    s.size = { ...s.size, top }
+    s.fitFrom = s.fit
+    s.fitTo = computeFit(sceneRef.current, s.camTo, s.size)
+    if (s.raf === null) {
+      s.fit = s.fitTo
+      applyTileSize()
+      renderFrame()
+    }
+  }, [topInset, applyTileSize, renderFrame])
 
   // Alt paneller büyüyüp küçülünce geçişsiz yeniden sığdır.
   useLayoutEffect(() => {

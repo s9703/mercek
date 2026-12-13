@@ -28,6 +28,8 @@ import {
   type TowerView,
 } from './lenses/tower.ts'
 import { LensCaption } from './controls/LensCaption.tsx'
+import { TransitionNote } from './controls/TransitionNote.tsx'
+import { useLensTransition } from './controls/useLensTransition.ts'
 import {
   DIAGONAL_BY_Z,
   ELEMENTS,
@@ -395,6 +397,7 @@ export function App() {
               }
 
   const neighbors = useNeighbors(neighborSpec, selectedZ)
+  const lensTransition = useLensTransition(lens, neighborSpec)
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
     if (lens !== 'classic' || selectedZ === null) return base
@@ -459,6 +462,7 @@ export function App() {
   const dockRef = useRef<HTMLElement | null>(null)
   const colorPanelRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
+  const [captionBottom, setCaptionBottom] = useState(0)
   const [panelStackBottom, setPanelStackBottom] = useState<number | null>(null)
   useLayoutEffect(() => {
     const measure = () => {
@@ -1190,6 +1194,7 @@ export function App() {
         fills={fills}
         phases={phases}
         bottomInset={isMobile ? 58 : bottomInset}
+        topInset={isMobile ? 0 : captionBottom}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
@@ -1215,7 +1220,12 @@ export function App() {
           property3d={property3d}
           lines3d={lines3d}
           similarityLoading={lens === 'similarity' && !similarityReady}
-        />
+          onBottomChange={setCaptionBottom}
+        >
+          {lensTransition ? (
+            <TransitionNote transition={lensTransition} total={ELEMENTS.length} onSelect={handleSelectFromPanel} />
+          ) : null}
+        </LensCaption>
       ) : null}
 
       <HoverProbe

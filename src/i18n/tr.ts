@@ -480,6 +480,19 @@ export const tr = {
       ionization_energy_1: 'Birinci iyonlaşma enerjisi',
     },
   },
+  /** Mercek geçiş özeti: bütün tablo için komşuluk kalıcılığı (PRODUCT.md, imza özellik) */
+  transition: {
+    regionLabel: 'Son mercek geçişinin komşuluk özeti',
+    arrow: '→',
+    keptLabel: 'korunan komşuluk',
+    comparedPrefix: 'iki mercekte de komşusu olan',
+    comparedSuffix: 'element',
+    rewiredLabel: 'Bütün komşuları değişen:',
+    rewiredNone: 'Bütün komşuları değişen element yok.',
+    morePrefix: 've',
+    moreSuffix: 'element daha',
+    selectHint: 'İnceleme panelinde aç',
+  },
   announce: {
     lensTower: 'Mercek: Kuantum kulesi',
     lensClassic: 'Mercek: Klasik',
