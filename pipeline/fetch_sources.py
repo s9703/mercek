@@ -117,6 +117,17 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         (RemoteFile("PMC6916354.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6916354/fullTextXML"),),
         {"pmcid": "PMC6916354"},
     ),
+    # 12. grup erime noktaları (cıva kartı) ve astatinin elektron ilgisi (2026-12-13), Europe PMC, CC BY.
+    Source(
+        "mewes2021-g12",
+        (RemoteFile("PMC8048430.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8048430/fullTextXML"),),
+        {"pmcid": "PMC8048430"},
+    ),
+    Source(
+        "leimbach2020-at",
+        (RemoteFile("PMC7393155.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7393155/fullTextXML"),),
+        {"pmcid": "PMC7393155"},
+    ),
     # Türkçe element adları (G2). Telifli yayınlar: yalnızca adlar alınır, dosyalar depoya girmez.
     Source(
         "tubitak-bt-poster",

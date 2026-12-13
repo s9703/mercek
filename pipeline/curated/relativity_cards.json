@@ -93,7 +93,7 @@
     "claims": [],
     "doi": "10.1021/cr00085a006",
     "doi_resolved_on": "2026-12-03",
-    "exclusion_reason": "Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil; metin açılamadığı için iddia kaynakta bulunamadı. Açık erişimli, hakemli bir alternatif bulunamadı. Kullanıcı kararı bekleniyor.",
+    "exclusion_reason": "Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil. Açık okunabilir alternatif bulundu (2026-12-13): Glantschnig ve Ambrosch-Draxl (2010), New J. Phys. 12, 103048, DOI 10.1088/1367-2630/12/10/103048; sayılar metinde var (göreliliksiz soğurma eşiği 3,5 eV, görelilikli 1,85 eV), ama açık lisans yok ve tam metin depoya alınamaz. Kartın veri hattına girişi Aşama 5'te çözülecek.",
     "id": "au_colour",
     "source_id": null,
     "verified": false,
@@ -102,15 +102,52 @@
     "z": 79
   },
   {
-    "claims": [],
-    "doi": "10.1002/anie.201302742",
-    "doi_resolved_on": "2026-12-03",
-    "exclusion_reason": "Calvo ve ark. (2013), Angew. Chem. Int. Ed. 52, 7583 açık erişimli değil (Europe PMC: isOpenAccess=N); 355 K ve 250 K sayıları metinde doğrulanamadı. Açık erişimli alternatif bulunamadı. Kullanıcı kararı bekleniyor.",
+    "claims": [
+      {
+        "id": "melting_point_measured",
+        "locator": "Tablo 2, Hg satırı, Exp. sütunu (deneysel)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "measured",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 234
+      },
+      {
+        "id": "melting_point_relativistic",
+        "locator": "Tablo 2, Hg satırı, SOR sütunu (spin–yörünge dahil görelilikli hesap)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 231
+      },
+      {
+        "id": "melting_point_nonrelativistic",
+        "locator": "Tablo 2, Hg satırı, NR sütunu (göreliliksiz hesap)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 648
+      },
+      {
+        "id": "group12_nonrelativistic_melting",
+        "locator": "Özet (göreliliksiz hesapta bütün 12. grup elementleri)",
+        "match": "MPs and BPs of 650±30 K and 1250±20 K",
+        "status": "calculated",
+        "uncertainty": 30,
+        "unit": "K",
+        "value": 650
+      }
+    ],
+    "doi": "10.1002/anie.202100486",
+    "doi_resolved_on": "2026-12-13",
     "id": "hg_melting",
-    "source_id": null,
-    "verified": false,
-    "verified_by": "Claude Code (Opus 5.5), G9",
-    "verified_on": "2026-12-03",
+    "note": "İlk aday Calvo ve ark. (2013, doi:10.1002/anie.201302742; göreliliksiz ≈355 K) açık erişimli değildi. Aynı araştırma grubunun daha yeni ve açık erişimli serbest enerji hesabı kullanıldı; göreliliksiz erime noktası burada 648 K.",
+    "source_id": "mewes2021-g12",
+    "verified": true,
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
     "z": 80
   }
 ]

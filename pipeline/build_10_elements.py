@@ -2,7 +2,8 @@
 
 Kimlik alanları ve 11 özellik değeri (§4.2 şeması). Bir özellik için tek birincil
 kaynak vardır; birincilde değer yoksa ikincilden doldurulmaz. İstisnalar yalnızca
-pipeline/curated/ altındaki dosyalardan gelir.
+pipeline/curated/ altındaki dosyalardan gelir. `literature_values.csv` satırları,
+depodaki açık erişimli makalede alıntısı birebir bulunan değerlerdir.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from mercek_pipeline.madelung import block
 from mercek_pipeline.paths import DATA_DIR
 from mercek_pipeline.properties import BY_ID, PROPERTIES, PROPERTY_IDS
 from mercek_pipeline.schema import Value, absent, present, validate_value
+from mercek_pipeline.sources import article_text
 
 SUPERHEAVY_MIN_Z = 104  # aktinitlerden (Ac–Lr; IUPAC Red Book 2005, IR-3.5) sonraki elementler
 
@@ -233,9 +235,20 @@ def raw_value(
     raise KeyError(prop)
 
 
+def literature_value(row: dict[str, str], unit: str | None) -> Value:
+    """Makaleden alınan değer: alıntı depodaki tam metinde ve değer alıntıda geçmeli."""
+    key = f"Z={row['z']} {row['property']}"
+    if row["match"] not in article_text(row["source"]):
+        raise ValueError(f"{key}: '{row['match']}' {row['source']} metninde yok.")
+    if row["value"] not in row["match"]:
+        raise ValueError(f"{key}: değer {row['value']} alıntıda geçmiyor.")
+    return present(clean_float(float(row["value"])), unit, row["status"], row["source"])
+
+
 def property_values(
     z: int, md: Any, pc: dict[str, str], phase: Any, ie: Any, ciaaw_mass: float | None, has_standard_weight: bool,
     overrides: dict[tuple[int, str], dict[str, str]], reasons: dict[tuple[int, str], dict[str, str]],
+    literature: dict[tuple[int, str], dict[str, str]],
 ) -> tuple[dict[str, Value], list[dict[str, Any]]]:
     values: dict[str, Value] = {}
     suppressed: list[dict[str, Any]] = []
@@ -244,6 +257,10 @@ def property_values(
         if isinstance(raw, float):
             raw = clean_float(raw)
         source = p.primary
+        if (z, p.id) in literature:
+            values[p.id] = literature_value(literature[(z, p.id)], p.unit)
+            REPLACED.append({"z": z, "property": p.id, "raw": raw, "basis": p.primary})
+            continue
         if p.id == "atomic_mass" and not has_standard_weight:
             # Standart atom kütlesi yok (CIAAW); başvuru izotopu ayrı alanda (K1).
             values[p.id] = absent("ciaaw", "undefined", p.unit)
@@ -297,6 +314,7 @@ def load_curated_index(name: str) -> dict[tuple[int, str], dict[str, str]]:
 
 
 SUPPRESSED: list[dict[str, Any]] = []
+REPLACED: list[dict[str, Any]] = []  # literature_values.csv ile değiştirilen birincil kaynak değerleri
 
 
 def build() -> list[dict[str, Any]]:
@@ -309,9 +327,14 @@ def build() -> list[dict[str, Any]]:
     econf_overrides = {int(r["z"]): r for r in read_curated_csv("econf_overrides.csv")}
     status_overrides = load_curated_index("status_overrides.csv")
     absent_reasons = load_curated_index("absent_reasons.csv")
+    literature = load_curated_index("literature_values.csv")
+    clash = set(literature) & (set(absent_reasons) | set(status_overrides))
+    if clash:
+        raise ValueError(f"literature_values.csv başka bir istisnayla çakışıyor: {sorted(clash)}")
     phases = phase_rows()
     ies = first_ionization()
     SUPPRESSED.clear()
+    REPLACED.clear()
 
     elements = []
     for z in range(1, 119):
@@ -321,7 +344,8 @@ def build() -> list[dict[str, Any]]:
         name = names[z]["ad_tr"].strip() or None
         has_standard_weight = ciaaw[z] is not None
         values, suppressed = property_values(
-            z, md, pc, phases.get(z), ies.get(z), ciaaw_masses[z], has_standard_weight, status_overrides, absent_reasons
+            z, md, pc, phases.get(z), ies.get(z), ciaaw_masses[z], has_standard_weight, status_overrides, absent_reasons,
+            literature,
         )
         SUPPRESSED.extend(suppressed)
         elements.append(

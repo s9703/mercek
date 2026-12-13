@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 122988,
+      "name": "PMC7393155.xml",
+      "sha256": "2e7289054a1d0ea8a5f073786b1c52679b94ecccb19493d45e90dc89087878f4",
+      "stored": true,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7393155/fullTextXML"
+    }
+  ],
+  "id": "leimbach2020-at",
+  "pmcid": "PMC7393155",
+  "retrieved": "2026-12-13"
+}

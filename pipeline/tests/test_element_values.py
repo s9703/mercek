@@ -138,7 +138,7 @@ def test_r2_suppressions_and_unbound_affinities() -> None:
     # R2 #2 ve #4: yanlış ölçüm etiketli eski tahminler ve Lu Pauling 1,0 hatası bastırıldı.
     for sym, prop in [
         ("Lu", "en_pauling"), ("Hf", "electron_affinity"), ("Po", "electron_affinity"),
-        ("At", "electron_affinity"), ("Po", "en_allen"), ("At", "en_allen"),
+        ("Po", "en_allen"), ("At", "en_allen"),
         ("Rn", "en_allen"), ("Ac", "boiling_point"),
     ]:
         assert v(sym, prop)["status"] == "absent" and v(sym, prop)["note"] == "unknown", (sym, prop)
@@ -156,6 +156,15 @@ def test_curated_rows_are_applied() -> None:
         value = next(e for e in ELEMENTS if e["z"] == int(r["z"]))["properties"][r["property"]]
         assert value["status"] == r["status"]
     assert v("At", "density")["status"] == "estimated"
+
+
+def test_literature_values_are_applied() -> None:
+    # Astatinin elektron ilgisi: CRC 2014 tahmini bastırılmıştı, yerine ilk ölçüm (Leimbach ve ark. 2020).
+    at = v("At", "electron_affinity")
+    assert at == {"value": 2.41578, "unit": "eV", "status": "measured", "source": "leimbach2020-at", "note": None}
+    for r in read_curated_csv("literature_values.csv"):
+        value = next(e for e in ELEMENTS if e["z"] == int(r["z"]))["properties"][r["property"]]
+        assert value["value"] == float(r["value"]) and value["status"] == r["status"] and value["source"] == r["source"]
 
 
 def test_no_float_noise() -> None:

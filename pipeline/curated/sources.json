@@ -93,6 +93,22 @@
   },
   {
     "attribution_required": true,
+    "citation": "Leimbach, D., Karls, J., Guo, Y. ve ark. (2020). The electron affinity of astatine. Nat. Commun. 11, 3824. doi:10.1038/s41467-020-17599-2",
+    "id": "leimbach2020-at",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; lisans metni makalenin kendisinde. DOI 2026-12-13'te Europe PMC kaydıyla eşleştirildi.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Leimbach ve ark. (2020) — The electron affinity of astatine",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1038/s41467-020-17599-2",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Nat. Commun. 11, 3824 (2020); PMC7393155"
+  },
+  {
+    "attribution_required": true,
     "citation": "T.C. Millî Eğitim Bakanlığı, Kimya 10. Sınıf Ders Kitabı, s. 288.",
     "id": "meb-kimya10",
     "license": "Açık lisans yok (© MEB)",
@@ -223,6 +239,22 @@
     "verified_by": "Claude Code (Opus 5.5), G9",
     "verified_on": "2026-12-03",
     "version": "Angew. Chem. Int. Ed. 58, 14260–14264 (2019); PMC6790653"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Mewes, J.-M., Schwerdtfeger, P. (2021). Exclusively Relativistic: Periodic Trends in the Melting and Boiling Points of Group 12. Angew. Chem. Int. Ed. 60, 7703–7709. doi:10.1002/anie.202100486",
+    "id": "mewes2021-g12",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; lisans metni makalenin kendisinde. DOI 2026-12-13'te Europe PMC kaydıyla eşleştirildi.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Mewes, Schwerdtfeger (2021) — Exclusively Relativistic: Periodic Trends in the Melting and Boiling Points of Group 12",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1002/anie.202100486",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Angew. Chem. Int. Ed. 60, 7703–7709 (2021); PMC8048430"
   },
   {
     "attribution_required": true,

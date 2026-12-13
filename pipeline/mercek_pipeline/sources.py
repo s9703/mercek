@@ -7,6 +7,8 @@ okur. Her dosya okunmadan önce `manifest.json` içindeki sha256 ile karşılaş
 from __future__ import annotations
 
 import hashlib
+import html
+import re
 from pathlib import Path
 from typing import Any
 
@@ -59,3 +61,15 @@ def source_path(source_id: str, name: str) -> Path:
 
 def curated_sources() -> list[dict[str, Any]]:
     return load_json(CURATED_DIR / "sources.json")
+
+
+def article_text(source_id: str) -> str:
+    """Depodaki tek dosyalık açık erişimli makalenin düz metni (etiketsiz, tek boşluklu).
+
+    Görelilik kartları ve literatür değerleri, alıntılarının bu metinde birebir
+    geçtiğini bununla denetler.
+    """
+    (entry,) = load_manifest(source_id)["files"]
+    raw = source_path(source_id, entry["name"]).read_text(encoding="utf-8")
+    text = html.unescape(re.sub(r"<[^>]+>", "", raw))
+    return re.sub(r"\s+", " ", text)

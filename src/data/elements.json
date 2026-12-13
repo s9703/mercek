@@ -14827,11 +14827,11 @@
         "value": 7.0
       },
       "electron_affinity": {
-        "note": "unknown",
-        "source": "mendeleev",
-        "status": "absent",
+        "note": null,
+        "source": "leimbach2020-at",
+        "status": "measured",
         "unit": "eV",
-        "value": null
+        "value": 2.41578
       },
       "en_allen": {
         "note": "unknown",

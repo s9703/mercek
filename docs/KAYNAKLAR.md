@@ -12,18 +12,21 @@ Bir kaynağın arayüze girebilmesi için **"Doğrulandı" sütununda tarih ve d
 | `iupac-pt` | IUPAC Periodic Table of the Elements, 4 Mayıs 2022 sürümü (hâlâ güncel) | 3. grup varsayılan gösterimi | Açık lisans yok (© IUPAC, "yours to use"); PDF depoya alınmaz, yalnızca sha256 ve gözlem kaydı tutulur (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) |
 | `ciaaw` | CIAAW standart ve kısaltılmış atom kütleleri (2024) ile radyoaktif elementler (2026-12-02, Nubase2026) tabloları | Standart atom kütleleri (Z 1–92, 84 element) ve radyoaktif başvuru izotopları (34 element) | Açık lisans yok (© CIAAW), olgusal veri; atıfla kullanılır (kullanıcı kararı) | 2026-12-03, Claude Code (G1a) + R2 düzeltmesi |
 | `iupac-redbook-2005` | IUPAC Nomenclature of Inorganic Chemistry 2005 (Red Book), IR-3.5 | Aktinit tanımı (Ac–Lr); süper ağır bayrağı Z ≥ 104 bundan türetilir (Red Book'ta transaktinit tanımı yok) | Açık lisans yok (© IUPAC); yalnızca atıf, PDF depoya alınmaz | 2026-12-03, Claude Code (G3) |
+| `leimbach2020-at` | Leimbach ve ark., "The electron affinity of astatine", *Nat. Commun.* 2020, 11, 3824, DOI 10.1038/s41467-020-17599-2, PMC7393155 | Astatinin elektron ilgisi (ilk ölçüm, 2,41578 eV), `pipeline/curated/literature_values.csv` | CC BY 4.0; tam metin (XML) depoda | 2026-12-13, Claude Code (kullanıcı kararı: R2 #2 önerisi uygulandı) |
 
 ## v1 — Görelilik vaka kartları
 
 | Kart | İddia | Kaynak (doğrulanacak) | Durum etiketi |
 |---|---|---|---|
-| Au | Görelilik etkileri olmadan altın gümüş renginde olurdu (5d–6s aralığı) | Pyykkö, P. *Chem. Rev.* 1988, 88, 563, DOI 10.1021/cr00085a006 (çözülüyor). **Doğrulanamadı** (2026-12-03): açık erişimli değil, açık alternatif bulunamadı; arayüze girmez | hesap |
-| Hg | Göreliliksiz hesaplanan erime noktası ≈355 K, görelilikli ≈250 K; ölçülen 234 K | Calvo, Pahl, Wormit, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2013, 52, 7583, DOI 10.1002/anie.201302742 (çözülüyor). **Doğrulanamadı** (2026-12-03): açık erişimli değil; arayüze girmez | hesap (ölçüm: 234 K) |
+| Au | Görelilik hesaba katılmazsa soğurma eşiği 3,5 eV'ye çıkar ve altın görünür ışığın tamamını yansıtır (beyaz görünür); skaler görelilik etkileri eşiği 1,85 eV'ye indirir | İlk aday Pyykkö, P. *Chem. Rev.* 1988, 88, 563, DOI 10.1021/cr00085a006: açık erişimli değil. **Açık okunabilir alternatif bulundu** (2026-12-13): Glantschnig, Ambrosch-Draxl, *New J. Phys.* 2010, 12, 103048, DOI 10.1088/1367-2630/12/10/103048. Metin okundu, sayılar (3,5 eV, 1,85 eV, yansıtma ≈%40) bulundu; ancak sayfada açık lisans yok ("Published under licence by IOP Publishing Ltd"), tam metin depoya alınamaz. Kartın veri hattına nasıl gireceği Aşama 5'te çözülecek; o zamana kadar arayüze girmez | hesap |
+| Hg | Ölçülen erime noktası 234 K; görelilikli hesap 231 K, göreliliksiz hesap 648 K; göreliliksiz hesapta 12. grubun bütün elementleri 650±30 K'de erir | `mewes2021-g12` — Mewes, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2021, 60, 7703, DOI 10.1002/anie.202100486, PMC8048430 (CC BY 4.0), Tablo 2 ve özet. Doğrulandı: 2026-12-13, Claude Code. İlk aday Calvo ve ark. 2013 (DOI 10.1002/anie.201302742, göreliliksiz ≈355 K) açık erişimli değildi; aynı grubun daha yeni hesabı onun yerine geçti | hesap (ölçüm: 234 K) |
 | Og | Oda koşullarında katı olduğu, erime noktasının ≈325 K olduğu hesaplanıyor; görelilik katı–sıvı geçişini ≈100 K kaydırıyor (göreliliksiz 220 K) | `smits2020-og` — Smits, Mewes, Jerabek, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2020, 59, 23636, DOI 10.1002/anie.202011976, PMC7814676 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
 | Og | Katı Og'nin yarı iletken olacağı öngörülüyor (bant aralığı ≈1,5 eV) | `mewes2019-og` — Mewes, Jerabek, Smits, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2019, 58, 14260, DOI 10.1002/anie.201908327, PMC6790653 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
 | Cn | Oda sıcaklığına yakın sıcaklıklarda eriyip kaynayan uçucu bir sıvı olduğu ("soy sıvı") hesaplanıyor (erime 283±11 K, kaynama 340±10 K) | `mewes2019-cn` — Mewes, Smits, Kresse, Schwerdtfeger, *Angew. Chem. Int. Ed.* 2019, 58, 17964, DOI 10.1002/anie.201906966, PMC6916354 (CC BY 4.0). Doğrulandı: 2026-12-03, Claude Code (G9) | hesap |
 
 **Kural:** Hiçbir Og veya Cn değeri "ölçüm" olarak etiketlenemez; bu elementlerin dökme hâli hiç ölçülmedi.
+
+**Not (Cn, 2026-12-13):** `mewes2021-g12` kopernikyumun erime noktasını başka bir yöntemle (PBE-D3) 226 K buluyor; `mewes2019-cn` kartındaki değer 283±11 K. İkisi de hesap. Aşama 5'te kart metni bu farkı açıkça söylemeli (ör. "hesaplar 226–283 K arasında").
 
 ## v2 — Ertelenen kaynaklar
 

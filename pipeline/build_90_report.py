@@ -7,7 +7,7 @@ import sys
 from decimal import Decimal
 from typing import Any
 
-from build_10_elements import SUPPRESSED, clean_float, phase_rows, pubchem_number
+from build_10_elements import REPLACED, SUPPRESSED, clean_float, phase_rows, pubchem_number
 from build_10_elements import build as build_elements
 from mercek_pipeline import econf
 from mercek_pipeline.inputs import (
@@ -205,6 +205,13 @@ def main() -> int:
     L += table(["Özellik", "Z", "Sembol", "Ham değer", "Çıktı", "Dayanak"], rows)
     n_mass = sum(1 for s in SUPPRESSED if s["property"] == "atomic_mass")
     L += [f"Ayrıca {n_mass} elementin atom kütlesi CIAAW standart değeri olmadığı için `absent/undefined` (bölüm 6).", ""]
+
+    L += ["### Literatür değerleri (`literature_values.csv`)", "",
+          "Birincil kaynaktaki değerin yerine, depodaki açık erişimli makaleden alınan değerler. Alıntı her çalıştırmada makale metninde aranır.", ""]
+    replaced = {(s["z"], s["property"]): s["raw"] for s in REPLACED}
+    L += table(["Z", "Sembol", "Özellik", "Değer", "Durum", "Kaynak", "Yer", "Birincil kaynaktaki değer"],
+               [[int(r["z"]), r["sembol"], PROP_TR[r["property"]], float(r["value"]), STATUS_TR[r["status"]], r["source"], r["locator"],
+                 replaced.get((int(r["z"]), r["property"])) or "yok"] for r in read_curated_csv("literature_values.csv")])
 
     L += ["### Faz satırı seçimleri ve süblimleşme", ""]
     L += table(["Z", "Sembol", "Seçilen allotrop", "Gerekçe"],

@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 100939,
+      "name": "PMC8048430.xml",
+      "sha256": "97523cfdf9bd95006a95a4c26ccffd85005ebc8bd6e221cdb01f6a0c16c05701",
+      "stored": true,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8048430/fullTextXML"
+    }
+  ],
+  "id": "mewes2021-g12",
+  "pmcid": "PMC8048430",
+  "retrieved": "2026-12-13"
+}

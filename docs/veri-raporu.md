@@ -12,7 +12,7 @@ Bu dosya `pipeline/build_90_report.py` tarafından `npm run data` sırasında ü
 | Pauling elektronegatifliği | birimsiz | 74 | 0 | 0 | 44 | ölçülmemiş 30, tanımsız 3, bilinmiyor 11 |
 | Allen elektronegatifliği | eV | 68 | 0 | 0 | 50 | ölçülmemiş 47, bilinmiyor 3 |
 | Birinci iyonlaşma enerjisi | eV | 98 | 3 | 7 | 10 | ölçülmemiş 10 |
-| Elektron ilgisi | eV | 64 | 0 | 0 | 54 | ölçülmemiş 34, tanımsız 14, bilinmiyor 6 |
+| Elektron ilgisi | eV | 65 | 0 | 0 | 53 | ölçülmemiş 34, tanımsız 14, bilinmiyor 5 |
 | Yoğunluk | g/cm³ | 95 | 0 | 1 | 22 | ölçülmemiş 22 |
 | Erime noktası | K | 94 | 0 | 0 | 24 | ölçülmemiş 21, tanımsız 3 |
 | Kaynama noktası | K | 85 | 0 | 0 | 33 | ölçülmemiş 30, tanımsız 2, bilinmiyor 1 |
@@ -337,7 +337,7 @@ Her özellik için "veri yok" olan elementler (nedenleriyle). Bu elementler aray
 | Birinci iyonlaşma enerjisi | ölçülmemiş | 10 | Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Elektron ilgisi | ölçülmemiş | 34 | Pm, Sm, Gd, Ho, Er, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Elektron ilgisi | tanımsız | 14 | He, Be, N, Ne, Mg, Ar, Mn, Zn, Kr, Cd, Xe, Yb, Hg, Rn |
-| Elektron ilgisi | bilinmiyor | 6 | Hf, Po, At, Fr, Ra, Ac |
+| Elektron ilgisi | bilinmiyor | 5 | Hf, Po, Fr, Ra, Ac |
 | Yoğunluk | ölçülmemiş | 22 | Fr, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Erime noktası | ölçülmemiş | 21 | At, Fr, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Erime noktası | tanımsız | 3 | He, C, As |
@@ -389,7 +389,6 @@ Birincil kaynakta değer olduğu hâlde kullanılmayanlar (`absent_reasons.csv` 
 | Elektron ilgisi | 70 | Yb | -0,02 | tanımsız | rule:K1b.2 |
 | Elektron ilgisi | 72 | Hf | 0,014 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 84 | Po | 1,9 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
-| Elektron ilgisi | 85 | At | 2,8 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 87 | Fr | 0,486 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 88 | Ra | 0,1 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
 | Elektron ilgisi | 89 | Ac | 0,35 | bilinmiyor | kullanıcı kararı: durumu doğrulanamayan değer bastırılır (2026-12-03) |
@@ -417,6 +416,14 @@ Birincil kaynakta değer olduğu hâlde kullanılmayanlar (`absent_reasons.csv` 
 | Erime noktası | 103 | Lr | 1900,15 | ölçülmemiş | rule:K1b.6 |
 
 Ayrıca 34 elementin atom kütlesi CIAAW standart değeri olmadığı için `absent/undefined` (bölüm 6).
+
+### Literatür değerleri (`literature_values.csv`)
+
+Birincil kaynaktaki değerin yerine, depodaki açık erişimli makaleden alınan değerler. Alıntı her çalıştırmada makale metninde aranır.
+
+| Z | Sembol | Özellik | Değer | Durum | Kaynak | Yer | Birincil kaynaktaki değer |
+|---|---|---|---|---|---|---|---|
+| 85 | At | Elektron ilgisi | 2,41578 | ölçüm | leimbach2020-at | Özet (belirsizlik son hanede ±7) | 2,8 |
 
 ### Faz satırı seçimleri ve süblimleşme
 
@@ -489,8 +496,8 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 | og_melting | Oganesson | doğrulandı | `smits2020-og`, DOI 10.1002/anie.202011976 |
 | og_semiconductor | Oganesson | doğrulandı | `mewes2019-og`, DOI 10.1002/anie.201908327 |
 | cn_noble_liquid | Kopernikyum | doğrulandı | `mewes2019-cn`, DOI 10.1002/anie.201906966 |
-| au_colour | Altın | doğrulanamadı | Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil; metin açılamadığı için iddia kaynakta bulunamadı. Açık erişimli, hakemli bir alternatif bulunamadı. Kullanıcı kararı bekleniyor. |
-| hg_melting | Cıva | doğrulanamadı | Calvo ve ark. (2013), Angew. Chem. Int. Ed. 52, 7583 açık erişimli değil (Europe PMC: isOpenAccess=N); 355 K ve 250 K sayıları metinde doğrulanamadı. Açık erişimli alternatif bulunamadı. Kullanıcı kararı bekleniyor. |
+| au_colour | Altın | doğrulanamadı | Pyykkö (1988), Chem. Rev. 88, 563 açık erişimli değil. Açık okunabilir alternatif bulundu (2026-12-13): Glantschnig ve Ambrosch-Draxl (2010), New J. Phys. 12, 103048, DOI 10.1088/1367-2630/12/10/103048; sayılar metinde var (göreliliksiz soğurma eşiği 3,5 eV, görelilikli 1,85 eV), ama açık lisans yok ve tam metin depoya alınamaz. Kartın veri hattına girişi Aşama 5'te çözülecek. |
+| hg_melting | Cıva | doğrulandı | `mewes2021-g12`, DOI 10.1002/anie.202100486 |
 
 ## 9. Doğrulanamayan kaynaklar ve açık noktalar
 

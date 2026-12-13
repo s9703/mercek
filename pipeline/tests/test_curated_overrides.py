@@ -13,6 +13,7 @@ from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR
 from mercek_pipeline.properties import BASIS_PREFIXES, PROPERTY_IDS
 from mercek_pipeline.schema import ABSENT_NOTES, STATUSES
+from mercek_pipeline.sources import article_text
 
 REGISTERED = {s["id"] for s in load_json(CURATED_DIR / "sources.json")}
 SYMBOLS = {z: r["Symbol"] for z, r in pubchem_rows().items()}
@@ -46,6 +47,19 @@ def test_absent_reasons_are_valid() -> None:
         assert row["note"] in ABSENT_NOTES
     keys = [(r["z"], r["property"]) for r in rows]
     assert len(keys) == len(set(keys))
+
+
+def test_literature_values_are_valid() -> None:
+    rows = read_curated_csv("literature_values.csv")
+    sources = {s["id"]: s for s in load_json(CURATED_DIR / "sources.json")}
+    for row in rows:
+        assert row["property"] in PROPERTY_IDS
+        assert row["status"] in STATUSES - {"absent"}
+        assert row["source"] in sources and sources[row["source"]]["license"].startswith("CC BY")
+        assert row["locator"].strip() and row["reason"].strip()
+        assert row["value"] in row["match"] and row["match"] in article_text(row["source"])
+    others = {(r["z"], r["property"]) for name in ("absent_reasons.csv", "status_overrides.csv") for r in read_curated_csv(name)}
+    assert not {(r["z"], r["property"]) for r in rows} & others
 
 
 def test_no_value_has_both_override_and_absent_reason() -> None:

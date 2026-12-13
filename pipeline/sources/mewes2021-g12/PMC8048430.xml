@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-title-group><journal-title>Angewandte Chemie (International Ed. in English)</journal-title><abbrev-journal-title>Angew Chem Int Ed Engl</abbrev-journal-title></journal-title-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC8048430</article-id><article-id pub-id-type="pmcaid">8048430</article-id><article-id pub-id-type="pmcaiid">8048430</article-id><article-id pub-id-type="pmid">33576164</article-id><article-id pub-id-type="doi">10.1002/anie.202100486</article-id><title-group><article-title>Exclusively Relativistic: Periodic Trends in the Melting and Boiling Points of Group 12</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Mewes</surname><given-names initials="JM">Jan‐Michael</given-names><prefix>Dr</prefix></name><xref ref-type="aff" rid="anie202100486-aff-0001">1</xref><xref ref-type="author-notes" rid="_fncrsp93pmc__">✉</xref></contrib><contrib><name name-style="western"><surname>Schwerdtfeger</surname><given-names initials="P">Peter</given-names><prefix>Prof</prefix></name><xref ref-type="aff" rid="anie202100486-aff-0002">2</xref></contrib></contrib-group><aff id="anie202100486-aff-0001"><label><sup>1</sup></label>Mulliken Center for Theoretical Chemistry, University of Bonn, Beringstrasse 4, 53115, Bonn, Germany</aff><aff id="anie202100486-aff-0002"><label><sup>2</sup></label>Centre for Theoretical Chemistry and Physics, The New Zealand Institute for Advanced Study, Massey University Auckland, 0632, Auckland, New Zealand</aff><author-notes><fn id="_fncrsp93pmc__"><label>✉</label><p>Corresponding author.</p></fn></author-notes><pub-date><day>26</day><month>2</month><year>2021</year></pub-date><volume>60</volume><issue>14</issue><fpage>7703</fpage><page-range>7703–7709</page-range><pub-history><event event-type="pmc-release"><date><day>16</day><month>4</month><year>2021</year></date></event></pub-history><permissions><copyright-statement>© 2021 The Authors. Angewandte Chemie International Edition published by Wiley-VCH GmbH</copyright-statement><license><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/" ext-link-type="uri">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703.pdf" content-type="pmc-pdf"><?cloudpmc-path fc56/8048430/6ba158bc6c69/ANIE-60-7703.pdf?><?cloudpmc-bucket app?><?size 1383817?></self-uri><abstract id="abstract1"><title>Abstract</title><p>First‐principles simulations can advance our understanding of phase transitions but are often too costly for the heavier elements, which require a relativistic treatment. Addressing this challenge, we recently composed an indirect approach: A precise incremental calculation of absolute Gibbs energies for the solid and liquid with a relativistic Hamiltonian that enables an accurate determination of melting and boiling points (MPs and BPs). Here, we apply this approach to the Group 12 elements Zn, Cd, Hg, and Cn, whose MPs and BPs we calculate with a mean absolute deviation of only 5 % and 1 %, respectively, while we confirm the previously predicted liquid aggregate state of Cn. At a non‐relativistic level of theory, we obtain surprisingly similar MPs and BPs of 650±30 K and 1250±20 K, suggesting that periodic trends in this group are exclusively relativistic in nature. Ultimately, we discuss these results and their implication for Groups 11 and 14.</p><sec id="kwd-group1" sec-type="kwd-group" disp-level="2"><p><bold>Keywords:</bold> free-energy calculations, Group 12, phase transitions, relativistic effects, <italic>λ</italic>-scaling</p></sec></abstract><abstract id="abstract2" abstract-type="graphical"><p>Only very recently has it become possible to obtain accurate melting and boiling points from quantum‐chemical simulations. These show that the periodic trends observed for the Group 12 elements are exclusively relativistic in nature, which can be rationalized in terms of the relativistic change in the corresponding cohesive energies.</p><boxed-text id="boxed-text1" position="anchor"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-1" xlink:href="ANIE-60-7703-g003.jpg"><?cloudpmc-path blobs/fc56/8048430/1bef62d7c326/ANIE-60-7703-g003.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 194?><?original-width 193?><?scaled-height 194?><?scaled-width 193?></graphic></boxed-text></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-in-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2021 Jan 12; Issue date 2021 Mar 29.</p></sec></notes></front><body><sec id="anie202100486-sec-0001" disp-level="1"><title>Introduction</title><p>Home to the only liquid metal and sandwiched between the transition metals and main‐group elements, Group 12 (Zn, Cd, Hg, Cn) and its periodic trends are a prominent topic in science as well as in chemistry education. These elements are often used to illustrate the relativistic inert‐pair effect, as well as to discuss the surprising contrast between the important biological role of Zn vs. the highly toxic nature of Cd and Hg.<xref rid="anie202100486-bib-0001" ref-type="bibr">
+<sup>[1]</sup>
+</xref> Also from an electronic structure viewpoint, the interactions between these closed‐shell elements are interesting and manifold, ranging from van‐der‐Waals‐like behavior in small clusters, to covalent bonding at medium size, and finally metallic character at large cluster size continuing into the bulk.[<xref rid="anie202100486-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref>, <xref rid="anie202100486-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref>, <xref rid="anie202100486-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref>] This drastic change in bonding behavior with increasing cluster size is in accordance with very large changes in bond distances <italic>r</italic>
+<sub>e</sub> and binding energies <italic>D</italic>
+<sub>e</sub> from the dimers (<italic>r</italic>
+<sub>e</sub>/<italic>D</italic>
+<sub>e</sub> are 3.83 Å/−0.03 eV for Zn<sub>2</sub>, 3.87/−0.04 for Cd<sub>2</sub>, 3.68/−0.05 for Hg<sub>2</sub>)<xref rid="anie202100486-bib-0005" ref-type="bibr">
+<sup>[5]</sup>
+</xref> to the bulk metals (<italic>r</italic>
+<sub>e</sub>/<italic>E</italic>
+<sub>coh</sub> are 2.66 Å/−1.35 eV for Zn, 2.98/−1.16 for Cd, 3.01/−0.67 for Hg).[<xref rid="anie202100486-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>, <xref rid="anie202100486-bib-0007" ref-type="bibr">
+<sup>7</sup>
+</xref>]</p><p>Already the evolution of the cohesive energy of the Group 12 metals shows a clear trend of increasing inertness from the lighter to the heavier elements. In Hg, relativistic effects are particularly strong due to their general scaling with <italic>Z</italic>
+<sup>2</sup>. Specifically, the strong relativistic contraction and stabilization of the 6s shell renders Hg chemically inert, which is further enhanced by the soft and polarizable underlying 5d shell.[<xref rid="anie202100486-bib-0009" ref-type="bibr">
+<sup>9</sup>
+</xref>, <xref rid="anie202100486-bib-0010" ref-type="bibr">
+<sup>10</sup>
+</xref>, <xref rid="anie202100486-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>] This is evident, e.g., from the relativistic‐to‐non‐relativistic ratio for the 6s orbital binding energy of 1.257.<xref rid="anie202100486-bib-0012" ref-type="bibr">
+<sup>[12]</sup>
+</xref> To a far lesser extent, the lanthanide contraction originating from the poor shielding of the nuclear charge by the filled 4f shell contributes to these effects.<xref rid="anie202100486-bib-0013" ref-type="bibr">
+<sup>[13]</sup>
+</xref> Altogether, the impact of relativistic effects gives rise to a manifold of peculiar properties of Hg, most prominent perhaps the low MP of 234.3 K,[<xref rid="anie202100486-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="anie202100486-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>] but also its unusually high superconducting‐transition temperature (<italic>T</italic>
+<sub>c</sub>=4.15 K) compared to Zn (<italic>T</italic>
+<sub>c</sub>=0.86 K) or Cd (<italic>T</italic>
+<sub>c</sub>=0.52 K),[<xref rid="anie202100486-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="anie202100486-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>] the appearance of an unusual oxidation state +4,<xref rid="anie202100486-bib-0018" ref-type="bibr">
+<sup>[18]</sup>
+</xref> and the chain‐like cinnabar crystal structure adopted by HgS.<xref rid="anie202100486-bib-0019" ref-type="bibr">
+<sup>[19]</sup>
+</xref> Furthermore, a shift of the appearance of a metallic state in clusters of increasing size has also been traced back to the impact of relativity.<xref rid="anie202100486-bib-0020" ref-type="bibr">
+<sup>[20]</sup>
+</xref> This renders it almost impossible to predict the physical and chemical behavior of the heavier Group 12 element Hg purely from periodic trends as originally proposed by Mendeleev.<xref rid="anie202100486-bib-0021" ref-type="bibr">
+<sup>[21]</sup>
+</xref>
+</p><p>Moving even further down in the periodic table, Cn (<italic>Z</italic>=112) is the latest addition to Group 12, and with an α‐decay half‐life of 29 s for <sup>285</sup>Cn one of the longest‐lived super‐heavy elements.[<xref rid="anie202100486-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="anie202100486-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref>, <xref rid="anie202100486-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref>] Its lifetime is sufficient to explore periodic trends through atom‐at‐a‐time experiments, which have provided an estimate for the cohesive energy of −0.4±0.1 eV.[<xref rid="anie202100486-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref>, <xref rid="anie202100486-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>, <xref rid="anie202100486-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>] This value agrees nicely with a recent high‐level theoretical (coupled‐cluster) value of −0.38±0.03 eV.<xref rid="anie202100486-bib-0015" ref-type="bibr">
+<sup>[15]</sup>
+</xref> In Cn, the relativistic contraction of the 7s shell and the expansion of the 6d<sub>5/2</sub> shell are eventually so strong that they lead to a reversal in the energetic ordering of these levels, which has important consequences for its properties and chemical nature. Although it might, in contrast to all other members in this group, be regarded as a “real” d‐block element,<xref rid="anie202100486-bib-0028" ref-type="bibr">
+<sup>[28]</sup>
+</xref> the s–d inversion suppresses any metallic character in the bulk and effectively prevents covalent bonding.<xref rid="anie202100486-bib-0029" ref-type="bibr">
+<sup>[29]</sup>
+</xref> This leads to an increased chemical inertness reflected in the small cohesive energy and an almost noble‐gas like behavior.[<xref rid="anie202100486-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="anie202100486-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>, <xref rid="anie202100486-bib-0030" ref-type="bibr">
+<sup>30</sup>
+</xref>, <xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>] Accordingly, relativistic DFT/PBEsol and self‐consistent GW calculations have recently predicted that the Cn is an insulator with a rather large bandgap of 6.4 eV and a liquid at ambient conditions,<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>[31]</sup>
+</xref> confirming an almost 50 years old prediction by Pitzer.<xref rid="anie202100486-bib-0029" ref-type="bibr">
+<sup>[29]</sup>
+</xref> This has renewed the interest in the periodic trends of the MPs and BPs of the Group 12 elements.</p><p>To provide a discussion of these periodic trends with a quantitative basis, we report a comprehensive investigation of the influence of relativistic effects on their MPs and BPs. To this end, we first establish that our free‐energy‐based approach combined with a spin–orbit relativistic density functional theory (DFT) Hamiltonian can accurately recover the experimentally known MPs and BPs. Subsequently, we explore the influence of spin–orbit coupling and scalar‐relativistic effects through additional calculations in the non‐relativistic limit, and eventually revisit a previous prediction for Cn with a recently presented and more adept methodology.[<xref rid="anie202100486-bib-0030" ref-type="bibr">
+<sup>30</sup>
+</xref>, <xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>]</p></sec><sec id="anie202100486-sec-0002" disp-level="1"><title>Results and Discussion</title><p>Before we start the discussion of our Gibbs‐energy calculations, let us set the stage by briefly reviewing the electronic structure and bonding of the Group 12 metals, as well as some general trends regarding the MP, BP, and cohesive energy. At the Hartree–Fock level, none of the Group 12 dimers are bound, or in other words, the chemical bonding is correlation driven,[<xref rid="anie202100486-bib-0032" ref-type="bibr">
+<sup>32</sup>
+</xref>, <xref rid="anie202100486-bib-0033" ref-type="bibr">
+<sup>33</sup>
+</xref>, <xref rid="anie202100486-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>] as one would expect for dispersion‐bound systems. This propagates into the solid as shown, for example, for Hg by Paulus and co‐workers.[<xref rid="anie202100486-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>, <xref rid="anie202100486-bib-0035" ref-type="bibr">
+<sup>35</sup>
+</xref>, <xref rid="anie202100486-bib-0036" ref-type="bibr">
+<sup>36</sup>
+</xref>] As a consequence, without electron correlation, all Group 12 elements would be gaseous at normal conditions, much like the noble gases, and only under pressure, they would become metallic. The important question is thus how relativistic effects impact the correlation‐driven bonding in the condensed phases.</p><p>A central quantity in this respect is the cohesive energy <italic>E</italic>
+<sub>coh</sub> of the solids (also referred to as atomization energy), which we calculated at the relativistic and non‐relativistic level for Hg with various functionals and compare it to the experimental value in Figure <xref rid="anie202100486-fig-0001" ref-type="fig">1</xref>. Inspection shows a drastic variation in the cohesive energies with the employed density functional, whereas the (absolute) relativistic change Δ<sub>R</sub> shown in green remains very similar. This has already been pointed out by Steenbergen and co‐workers.<xref rid="anie202100486-bib-0008" ref-type="bibr">
+<sup>[8]</sup>
+</xref> Since PBEsol provides the best agreement for structural parameters and cohesive energy of Hg as well as consistent results for the other Group 12 elements (Table <xref rid="anie202100486-tbl-0001" ref-type="table">1</xref>), we have selected it for this study. Also, from a theoretical point of view, PBEsol is well suited for the description of metallic systems. However, for the dispersion‐bound noble liquid Cn,<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>[31]</sup>
+</xref> the suitability of PBEsol is questionable. Despite its better agreement for the cohesive energy compared to a high‐level coupled‐cluster reference (−8 % or <italic>λ</italic>=1.08 for PBEsol compared to +20 % or <italic>λ</italic>=0.80 for dispersion‐corrected PBE‐D3),<xref rid="anie202100486-bib-0015" ref-type="bibr">
+<sup>[15]</sup>
+</xref> only dispersion‐corrected DFT can provide the correct asymptotic run of the inter‐atomic potential‐energy curve. Recently, it has been demonstrated for the related case of Og that the asymptotic run exerts a considerable influence on the calculation of phase transitions, in particular, the MP (see Figure 2 in ref. <xref rid="anie202100486-bib-0038" ref-type="bibr">[38]</xref>). Thus, we employ the PBE‐D3 functional for Cn and compare the results to previous results obtained with PBEsol.<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>[31]</sup>
+</xref> Note that the parameters for DFT‐D3 for elements 112–118 have been published only recently.<xref rid="anie202100486-bib-0030" ref-type="bibr">
+<sup>[30]</sup>
+</xref>
+</p><fig id="anie202100486-fig-0001" position="float" xml:lang="en"><?disp-level 2?><label>Figure 1</label><caption><p>Calculated cohesive energies of hexagonal close‐packed and rhomboidal Hg with various density functionals in the relativistic and non‐relativistic picture as well as their difference Δ<sub>R</sub>
+<italic>E</italic>
+<sub>coh</sub>.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-3" xlink:href="ANIE-60-7703-g004.jpg"><?cloudpmc-path blobs/fc56/8048430/8abd7bdc338f/ANIE-60-7703-g004.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 230?><?original-width 331?><?scaled-height 230?><?scaled-width 331?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ANIE-60-7703-g004.gif"><?cloudpmc-path blobs/fc56/8048430/f98019b0e737/ANIE-60-7703-g004.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><table-wrap id="anie202100486-tbl-0001" position="float" xml:lang="en"><?disp-level 2?><label>Table 1</label><caption><p>Cohesive energies (<italic>E</italic>
+<sub>coh</sub>, in eV) of all Group 12 elements with spin–orbit (SOR), scalar (SR) and non‐relativistic (NR) DFT/PBEsol, and for Cn also PBE‐D3.<sup>[a]</sup>
+</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th valign="top" align="left" rowspan="1" colspan="1">
+<p>Element</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<disp-formula id="jats-math-1_df"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-1"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>ref</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula></disp-formula>
+</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<disp-formula id="jats-math-2_df"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-2"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>SOR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula></disp-formula>
+</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<italic>λ</italic>
+</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-3"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>SR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+(<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-4"><mml:mrow><mml:mi>Δ</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>SOR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>SR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+)</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-5"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>NR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+(Δ<sub>R</sub>)</p>
+</th><th valign="top" align="center" rowspan="1" colspan="1">
+<p>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-6"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>NR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+(<italic>λ</italic>Δ<sub>R</sub>)</p>
+</th></tr></thead><tbody valign="top"><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Zn, <italic>hcp</italic>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.350</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.572</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>0.859</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.570 (0.002)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.661 (−0.089)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.426 (−0.076)</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Cd, <italic>hcp</italic>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.169</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.178</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>0.985</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.169 (0.009)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.445 (−0.267)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.423 (−0.263)</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Hg, <italic>rho/hcp</italic>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.670</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.618</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>1.084</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.546 (0.072)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.336 (−0.718)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.448 (−0.778)</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Cn, <italic>hcp</italic>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.376</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.349</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>1.078</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.298 (0.078)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.333 (−1.043)</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−1.436 (−1.124)</p>
+</td></tr><tr><td valign="top" align="left" rowspan="1" colspan="1">
+<p>Cn, <italic>hcp</italic>, PBE‐D3</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.376</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>−0.472</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>0.796</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>–<sup>[b]</sup>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>–<sup>[b]</sup>
+</p>
+</td><td valign="top" align="center" rowspan="1" colspan="1">
+<p>–<sup>[b]</sup>
+</p>
+</td></tr></tbody></table><table-wrap-foot><fn id="anie202100486-tnote-0001"><p>[a] All structures are hexagonal close‐packed (<italic>hcp</italic>) except for relativistic Hg, which is rhomboidal (<italic>rho</italic>). <italic>λ</italic> refers to the ratio <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-7"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>ref</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+/<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-8"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>SOR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+where <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-9"><mml:mrow><mml:mi>E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>ref</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+are experimental cohesive energies (ref. <xref rid="anie202100486-bib-0006" ref-type="bibr">[6]</xref>) for Zn‐Hg and a coupled‐cluster reference for Cn.<xref rid="anie202100486-bib-0045" ref-type="bibr">
+<sup>[45]</sup>
+</xref> Δ<sub>R</sub> provides the difference between the SOR and NR results. The last column provides <italic>λ</italic>‐scaled NR results (this corrects for the deviation of the relativistic result from the reference, see discussion). [b] PBE‐D3 parameters at the SR or NR level of theory for the dispersion correction are not available at this point.</p></fn></table-wrap-foot></table-wrap><p>An important observation for the cohesive energies of the Group 12 elements provided in Table <xref rid="anie202100486-tbl-0001" ref-type="table">1</xref> is that the relativistic values decrease fast with increasing nuclear charge. In contrast, the corresponding non‐relativistic values are more similar at −1.45±0.21 eV, and become virtually indistinguishable if we correct for the deviation of the calculated relativistic values from the reference value (λ<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-10"><mml:mrow><mml:mi mathvariant="normal">E</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mi>NR</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi>coh</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+=−1.43±0.02 eV). It is well known that phase‐transition temperatures (<italic>T</italic>
+<sub>pt</sub>) and, in particular, the BP strongly correlates with <italic>E</italic>
+<sub>coh</sub> (excluding molecular gases, where the lattice energy is the relevant quantity).<xref rid="anie202100486-bib-0039" ref-type="bibr">
+<sup>[39]</sup>
+</xref> To illustrate this, we have plotted the MPs and BPs across the periodic table against the respective cohesive energies in Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2</xref>. Linear regression for all elements with non‐molecular gases, that is, MP/BP=<italic>γE</italic>
+<sub>coh</sub>, provides characteristic slopes <italic>γ</italic>
+<sub>MP</sub>=395 K eV<sup>−1</sup> and <italic>γ</italic>
+<sub>BP</sub>=757 K eV<sup>−1</sup> with residuals close to unity (MP: 0.96, BP: 0.98), confirming a strong correlation.
+</p><fig id="anie202100486-fig-0002" position="float" xml:lang="en"><?disp-level 2?><label>Figure 2</label><caption><p>Melting and boiling points for the elements of the periodic table (data taken from refs. [<xref rid="anie202100486-bib-0006" ref-type="bibr">6</xref>, <xref rid="anie202100486-bib-0037" ref-type="bibr">37</xref>]) showing a linear regression with forced ordinate intersect. Although we show only data up to 4000 K and −5 eV to better display the regime relevant for Group 12, all elements (not shown are the most strongly bound d‐block metals, C and B) are included in the fit. A spreadsheet with all data is provided in the SI.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-5" xlink:href="ANIE-60-7703-g005.jpg"><?cloudpmc-path blobs/fc56/8048430/d7948316566e/ANIE-60-7703-g005.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 280?><?original-width 681?><?scaled-height 280?><?scaled-width 681?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ANIE-60-7703-g005.gif"><?cloudpmc-path blobs/fc56/8048430/9490a95f702d/ANIE-60-7703-g005.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>Exploiting this empirical relation, we can obtain a first estimate for the impact of relativistic effects on the transition temperatures from the (<italic>λ</italic>‐scaled) relativistic change of the cohesive energy, i.e., Δ<sub>R</sub>
+<italic>T</italic>
+<sub>pt</sub>=<italic>γ</italic>
+<sub>pt</sub>
+<italic>λ</italic>Δ<sub>R</sub>
+<italic>E</italic>
+<sub>coh</sub>. Note that we use here the <italic>λ</italic>‐scaled difference to be consistent with our <italic>λ</italic>‐scaled free‐energy approach. For the example of Hg, based on the PBEsol cohesive energies in Table <xref rid="anie202100486-tbl-0001" ref-type="table">1</xref> (<italic>λ</italic>Δ<sub>R</sub>
+<italic>E</italic>
+<sub>coh</sub>=0.78 eV) and the global slope (black line in Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2 A</xref>), this provides a relativistic change of Δ<sub>R</sub>MP=−310 K, and −390 K when using the higher slope of the fit for Group 12 (red line). For the BP, we find Δ<sub>R</sub>BP=−590 K or −695 K, respectively. We note that the shift of the MP is large compared to previously reported values based on a direct first‐principles simulation of the phase transition with PBEsol. In contrast it nicely agrees with the shift calculated in the same study using the local density approximation (LDA).<xref rid="anie202100486-bib-0008" ref-type="bibr">
+<sup>[8]</sup>
+</xref> In general, it is surprising that the shift reported for LDA is larger than the one reported for PBEsol since the Δ<italic>E</italic>
+<sub>coh</sub> reported here and in ref. <xref rid="anie202100486-bib-0008" ref-type="bibr">[8]</xref> are very similar or even slightly smaller with LDA (cf. Figure <xref rid="anie202100486-fig-0001" ref-type="fig">1</xref>).</p><p>To resolve this inconsistency and test the empirical relationship—which has its limitations but can be justified for a Lennard‐Jones‐type of interaction[<xref rid="anie202100486-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>, <xref rid="anie202100486-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref>, <xref rid="anie202100486-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref>]—we conducted a comprehensive study of the phase transitions of all Group 12 elements with a recently developed incremental free‐energy‐based approach. To pin down the MPs and BPs, we calculate Gibbs energies for the liquid and solid phases through thermodynamic integration (TDI) and incrementally refine them to a precision of 1 meV/atom using thermodynamic perturbation theory (TPT). For the solids, we begin from the ideal crystal at the respective equilibrium volume, add vibrational (phonon) contributions in the harmonic approximation, followed by anharmonic effects via thermodynamic integration (TDI). Eventually, we include spin–orbit coupling and converge the numerical accuracy via TPT. This is a modified variant of the UP‐TILD approach, which has been pioneered by Neugebauer and co‐workers[<xref rid="anie202100486-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref>, <xref rid="anie202100486-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref>] and further developed by us to include relativistic effects.[<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>, <xref rid="anie202100486-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref>] For the liquids, we start from a non‐interacting reference at the liquid equilibrium volume. As suggested by Kresse, we integrate along the interacting strength <italic>λ</italic> to the scalar‐relativistic DFT liquid,<xref rid="anie202100486-bib-0046" ref-type="bibr">
+<sup>[46]</sup>
+</xref> and subsequently include SO coupling and converge the numerical parameters via TPT.[<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>, <xref rid="anie202100486-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>] Having obtained the Gibbs energies, we locate their intersection by linear extrapolation as illustrated in Figure <xref rid="anie202100486-fig-0003" ref-type="fig">3</xref>. A detailed description of the approach is provided in the Supporting Information (SI).
+</p><fig id="anie202100486-fig-0003" position="float" xml:lang="en"><?disp-level 2?><label>Figure 3</label><caption><p>Plot of the linearly extrapolated Gibbs energy of Hg as a function of temperature with and without <italic>λ</italic>‐scaling applied. The kink in the free‐energy curve of the liquid shows the limitations of the linear extrapolation over several hundred K, and why it was necessary to conduct two separate calculations for Hg.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-7" xlink:href="ANIE-60-7703-g001.jpg"><?cloudpmc-path blobs/fc56/8048430/eaca47fe592a/ANIE-60-7703-g001.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 281?><?original-width 331?><?scaled-height 281?><?scaled-width 331?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ANIE-60-7703-g001.gif"><?cloudpmc-path blobs/fc56/8048430/b9dd594434b3/ANIE-60-7703-g001.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>An important step in the approach is the so‐called <italic>λ</italic>‐scaling, which allows for correcting the Gibbs energies calculated at the DFT level for systematic deviations of the density functional (see Table <xref rid="anie202100486-tbl-0001" ref-type="table">1</xref> and Figure <xref rid="anie202100486-fig-0003" ref-type="fig">3</xref>), thereby enabling a consistent comparison between elements. For this, the internal energy <italic>U</italic> contained in <italic>G</italic> and calculated at the DFT level is scaled with <italic>λ</italic>, as illustrated in Figure <xref rid="anie202100486-fig-0003" ref-type="fig">3</xref> (bright vs. dark lines). To provide an illustrative explanation in the context of Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2</xref>, <italic>λ</italic>‐scaling exploits the linear relationship between MP/BP and <italic>E</italic>
+<sub>coh</sub> by shifting the predicted transition temperature along the line intersecting the calculated position of the element and the origin (i.e., the calculated slope) to match a reference cohesive energy on the <italic>y</italic>‐axis. In other words, the scaling allows to combine the slope (reflecting the nature of the element) from a DFT calculation with the interaction strength (reflected in <italic>E</italic>
+<sub>coh</sub>) from a high‐level calculation or an experiment. A detailed explanation including a formal proof in the classical Born–Oppenheimer picture can be found in refs. [<xref rid="anie202100486-bib-0031" ref-type="bibr">31</xref>, <xref rid="anie202100486-bib-0047" ref-type="bibr">47</xref>]. Note that the same scaling is applied to the non‐relativistic results (see Table <xref rid="anie202100486-tbl-0001" ref-type="table">1</xref>, last column). This can be motivated considering the small differences between relativistic and non‐relativistic results for Zn, which exhibits the largest systematic over‐binding and thus the largest effects of the scaling.</p><p>Eventually, linear extrapolation of the scaled Gibbs energies of the solid and liquid to their intersection as shown in Figure <xref rid="anie202100486-fig-0003" ref-type="fig">3</xref> provides the MPs. For this, it is important that both Gibbs‐energy calculations are conducted reasonably close to the intersection point, since the linear extrapolation, or in other words, the neglect of the temperature dependence of S, leads to significant errors over large temperature ranges. To obtain the BPs, we locate the intersection between the <italic>λ</italic>‐scaled and linearly extrapolated Gibbs energy of the liquid and an analytically modeled ideal gas.<xref rid="anie202100486-bib-0048" ref-type="bibr">
+<sup>[48]</sup>
+</xref> This recently presented approach for the calculation of BPs has been shown to provide accurate normal BPs for a representative set of elements with a mean deviation of&lt;2 %.<xref rid="anie202100486-bib-0047" ref-type="bibr">
+<sup>[47]</sup>
+</xref>
+</p><p>The MPs and BPs produced by this approach for Group 12 show good agreement with experimental values, as evident from Figure <xref rid="anie202100486-fig-0004" ref-type="fig">4</xref>. Numbers are given in Table <xref rid="anie202100486-tbl-0002" ref-type="table">2</xref>. A statistical evaluation shows the MPs to exhibit a slightly larger error than the BP, in particular for Zn (−8.4 % compared to 3.7 % and −3.0 % for Cd and Hg, respectively). This is perhaps not too surprising since the Gibbs‐energy curves of the solid and liquid run almost parallel near the MP (see Figure <xref rid="anie202100486-fig-0003" ref-type="fig">3</xref>), such that the crossing point is about ten times more sensitive to errors (approx. 10 K meV<sup>−1</sup>) than the BP (approx. 1 K meV<sup>−1</sup>). Accordingly, calculated BPs are within 2 % of the experimental values, that is, 1.4 % deviation for Zn, 1.8 % for Cd, and no significant deviation for Hg. Comparing the direct results to <italic>λ</italic>‐scaled ones reveals a distinctly larger mean absolute deviation (MAD) for the unscaled MP (7.5 % vs. 5.0 %) and even more so for the BP (7.9 % vs. 1.1 %). Altogether, this convincingly demonstrates that the free‐energy‐based approach provides accurate absolute phase‐transition temperatures for the experimentally known Group 12 elements, which gives us confidence that our predicted values for Cn as well as relativistic shifts are also reliable.
+</p><fig id="anie202100486-fig-0004" position="float" xml:lang="en"><?disp-level 2?><label>Figure 4</label><caption><p>Experimental (black) and calculated MPs (orange) and BPs (blue) of the Group 12 elements.<xref rid="anie202100486-bib-0006" ref-type="bibr">
+<sup>[6]</sup>
+</xref> Spin–orbit relativistic calculations shown as solid lines, scalar‐relativistic results dashed, and non‐relativsitic results as dotted lines. All shown results are <italic>λ</italic>‐scaled and obtained with the PBEsol functional. For Cn, PBE‐D3 results are shown in darker colors. Lines serve only to guide the eye.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-9" xlink:href="ANIE-60-7703-g002.jpg"><?cloudpmc-path blobs/fc56/8048430/aab00d3edef9/ANIE-60-7703-g002.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 287?><?original-width 331?><?scaled-height 287?><?scaled-width 331?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ANIE-60-7703-g002.gif"><?cloudpmc-path blobs/fc56/8048430/9fe1017a7483/ANIE-60-7703-g002.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><table-wrap id="anie202100486-tbl-0002" position="float" xml:lang="en"><?disp-level 2?><label>Table 2</label><caption><p>Experimental and calculated MPs and BPs of all Group 12 elements.<sup>[a]</sup>
+</p></caption><table frame="hsides" rules="groups"><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th valign="top" rowspan="1" colspan="1">
+<p>Element</p>
+</th><th valign="top" rowspan="1" colspan="1">
+<p>Exp.</p>
+</th><th valign="top" rowspan="1" colspan="1">
+<p>SOR</p>
+</th><th valign="top" rowspan="1" colspan="1">
+<p>SR</p>
+</th><th valign="top" rowspan="1" colspan="1">
+<p>NR</p>
+</th><th valign="top" rowspan="1" colspan="1">
+<p>Δ<sub>R</sub>
+</p>
+</th></tr></thead><tbody valign="top"><tr><td valign="top" rowspan="1" colspan="1">
+<p>
+<bold>melting points</bold>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Zn</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>694</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>635</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>635</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>658</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−23</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cd</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>594</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>616</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>614</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>678</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−62</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Hg</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>234</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>231</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>181</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>648</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−414</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cn (PBEsol)<sup>[b]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>284</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>270</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>643</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−359</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cn (PBE‐D3)</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>226</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–<sup>[c]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–<sup>[c]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−417<sup>[d]</sup>
+</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>
+<bold>boiling points</bold>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p> </p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Zn</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1180</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1197</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1195</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1259</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−79</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cd</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1038</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1060</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1052</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1268</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−208</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Hg</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>630</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>630</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>557</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1236</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−634</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cn (PBEsol)<sup>[b]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>340</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>275</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>1227</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−887</p>
+</td></tr><tr><td valign="top" rowspan="1" colspan="1">
+<p>Cn (PBE‐D3)</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>361</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–<sup>[c]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>–<sup>[c]</sup>
+</p>
+</td><td valign="top" rowspan="1" colspan="1">
+<p>−866<sup>[d]</sup>
+</p>
+</td></tr></tbody></table><table-wrap-foot><fn id="anie202100486-tnote-0002"><p>[a] Calculated values are <italic>λ</italic>‐scaled and reported for spin–orbit (SOR), scalar (SR) and non‐relativistic (NR) DFT/PBEsol, and for Cn also SOR‐DFT/PBE‐D3(BJ). SR calculations employ the volume calculated at the SOR level. Errors are omitted for the sake of brevity. They amount to ±15 K in the MP, and ±5 K in the BP. [b] PBEsol data for the MP taken from ref. <xref rid="anie202100486-bib-0045" ref-type="bibr">[45]</xref>. Values for the BP are recalculated from the provided free energies with the corrected <italic>λ</italic>‐scaling approach presented in ref. <xref rid="anie202100486-bib-0047" ref-type="bibr">[47]</xref> and <italic>λ</italic>=1.078. [c] PBE‐D3 uses SOR parameters for D3 and thus cannot provide consistent SR or NR results. [d] With respect to the NR PBEsol result.</p></fn></table-wrap-foot></table-wrap><p>For Cn, the calculation with PBE‐D3 provides an MP of 226±10 K—distinctly lower than our previous PBEsol‐based estimate of 284±10 K. While this further confirms Cn's liquid aggregate state, it does not alter any of the previous conclusions about its nature.<xref rid="anie202100486-bib-0031" ref-type="bibr">
+<sup>[31]</sup>
+</xref> Moreover, this result shows that a physically correct description of dispersion is important for the phase transitions, particularly for the MP of non‐insulators and semiconductors. As such, it is consistent with a previous study for Og, for which the difference between PBEsol and PBE‐D3 is even more pronounced. A detailed analysis including a comparison of the inter‐atomic potential shapes is presented in ref. <xref rid="anie202100486-bib-0038" ref-type="bibr">[38]</xref>. In further analogy to Og, the influence on the BP of Cn is much smaller, as evident from the BPs of 361 K (PBE‐D3) and 340 K (PBEsol), see also discussion in ref. <xref rid="anie202100486-bib-0047" ref-type="bibr">[47]</xref>.</p><p>Turning to the impact of relativistic effects, Figure <xref rid="anie202100486-fig-0004" ref-type="fig">4</xref> shows a significant influence of spin–orbit effects that is largest for Hg and a game‐changing impact of scalar‐relativistic effects. The total relativistic shift of the MP/BP is notable already for Zn with −23/−79 K, increases substantially for Cd to −62/−208 K, and once more for Hg to −414/−608 K. For Cn, the shift in the MP is comparable to Hg with −359 K (PBEsol) or −417 K (PBE‐D3 vs. NR PBEsol), while that of the BP increases to almost −900 K. The reason for the larger impact of spin–orbit effects on the MP of Hg compared to Cn lies in the size of the respective contributions: While for Cn, both phases are stabilized about equally (−58 meV/atom and −56 meV/atom for solid and liquid), the stabilization is distinctly larger for the solid (−74 meV/atom vs. −66 meV/atom) in Hg. In general, we note that the observed downward trends in the MPs and BPs within Group 12 are entirely absent in the non‐relativistic picture, consistent with the evolution of the cohesive energies. Our free‐energy calculations generally agree with large empirical estimates for the relativistic change in the MP of Hg (as well as the other Group 12 elements) of −(310–390) K, and calculated shifts are actually slightly larger. The reason for this can be understood by inspection of Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2</xref>: While relativistic Hg falls out of line with the other Group 12 elements and exhibits a distinctly smaller slope akin to the main‐group metals (yellow diamonds, <italic>γ</italic>
+<sub>MP</sub>=212 K eV<sup>−1</sup>), non‐relativistic Hg resembles the lighter Group 12 elements, which attain a much larger slope (<italic>γ</italic>
+<sub>MP</sub>=497 K eV<sup>−1</sup>). Hence, although Hg does in contrast to Cn remain a metal, its nature reflected in the slope is altered by relativistic effects, such that a hypothetical line connecting Hg and NR Hg in Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2 A</xref> has an even larger slope (<italic>γ</italic>
+<sub>MP</sub>=528 K eV<sup>−1</sup>) and does not intersect the origin.</p><p>Although the large predicted change in the MP of Hg is in good agreement with the LDA‐based estimate of Steenbergen and co‐workers, it is more than twice the value of −160 K calculated for PBEsol.[<xref rid="anie202100486-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>, <xref rid="anie202100486-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>] Detailed inspection of this issue revealed that this is most likely due to methodological issues, specifically a lacking convergence of the <italic>k</italic>‐point grid. A detailed analysis of this aspect is provided in the SI.</p><p>Having settled the issues concerning the absolute size of relativistic effects in Group 12, we move on to ask a more general question: What is the reason for such large relativistic effects in the MPs and BPs of the Group 12 metals? As pointed out by Desclaux and Pyykkö, relativistic effects are enhanced in Group 11,<xref rid="anie202100486-bib-0050" ref-type="bibr">
+<sup>[50]</sup>
+</xref> and this is also the case in Group 12.<xref rid="anie202100486-bib-0021" ref-type="bibr">
+<sup>[21]</sup>
+</xref> The reason lies in the subtle interplay of shell‐structure effects, which includes the direct relativistic contraction of the ns orbital and the successive filling of the underlying soft (n−1)d shell undergoing relativistic expansion (indirect relativistic effects).[<xref rid="anie202100486-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>, <xref rid="anie202100486-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>] Concerning phase transitions specifically, the MP/BP=<italic>γE</italic>
+<sub>coh</sub> relation shows that the large changes we see are mostly due to the scale of units we choose for the temperature (the inverse Boltzmann constant is <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="jats-math-11"><mml:mrow><mml:mi>k</mml:mi><mml:mfrac linethickness="0pt"><mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn><mml:mspace width="2.84526pt"/></mml:mrow><mml:mrow><mml:mi mathvariant="normal">B</mml:mi><mml:mspace width="2.84526pt"/></mml:mrow></mml:mfrac></mml:mrow></mml:math></inline-formula>
+=11604 K eV<sup>−1</sup>) and the large relativistic change of the cohesive energy. For example, a change of 1 eV in the cohesive energy results in a change of about 400 K in the MP and 760 K in the BP, cf. Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2</xref>.</p><p>Taking a look at the neighboring Group 11, we note that relativistic effects <italic>stabilize</italic> Au as evident from Δ<sub>R</sub>=1.08 eV (calculated with PBEsol, in good agreement with previous studies),<xref rid="anie202100486-bib-0052" ref-type="bibr">
+<sup>[52]</sup>
+</xref> which translates into an even larger relativistic change of opposite sign (compared to Group 12), that is, an <italic>increase</italic> of the MP (Δ<sub>R</sub>MP=+425 K) and BP (Δ<sub>R</sub>BP=+820 K), and distinctly smaller changes for Ag (Δ<sub>R</sub>=0.28 eV, Δ<sub>R</sub>MP=+110 K, Δ<sub>R</sub>BP=+210 K). In relative terms, however, the effects on the MPs and BPs of the Group 11 elements are distinctly smaller than those for Group 12 and less prominent since they do not affect the aggregate state at ambient conditions.</p><p>As a second example, we discuss the low melting point of lead (Pb) of 600.6 K, which was convenient for many applications since ancient times. In analogy to the Group 12 elements, relativistic effects destabilize solid Pb by as much as Δ<sub>R</sub>
+<italic>E</italic>
+<sub>coh</sub>=1.25 eV, according to Hermann and co‐workers (SOR‐DFT/PW91).<xref rid="anie202100486-bib-0053" ref-type="bibr">
+<sup>[53]</sup>
+</xref> This translates into a relativistic change of the MP of Δ<sub>R</sub>MP=−495 K, and of the BP of Δ<sub>R</sub>BP=−950 K for Pb, and is thus substantially larger than for Hg. The perhaps even more interesting case in Group 14 is flerovium (Fl). Here, the large relativistic spin–orbit splitting of the partially occupied 7p shell leads to a pseudo‐closed‐shell configuration, resulting in a huge Δ<sub>R</sub>
+<italic>E</italic>
+<sub>coh</sub> of 3.4 eV.<xref rid="anie202100486-bib-0053" ref-type="bibr">
+<sup>[53]</sup>
+</xref> This presumably leads to the perhaps largest relativistic shifts for any element of Δ<sub>R</sub>MP=−1330 K and Δ<sub>R</sub>BP=−2540 K. Based on the calculated absolute value for the relativistic cohesive energy of 0.5 eV,<xref rid="anie202100486-bib-0053" ref-type="bibr">
+<sup>[53]</sup>
+</xref> we can estimate a MP of 200 K and a BP of 380 K, indicating that Fl is a liquid similar to Cn at ambient conditions, as originally proposed by Pitzer.<xref rid="anie202100486-bib-0029" ref-type="bibr">
+<sup>[29]</sup>
+</xref> However, these considerations should be taken with a grain of salt since they are all based on a DFT calculation of the cohesive energy of Fl that is—in contrast to Cn—not backed by any high‐level calculation or experiment, and because they use fixed global slopes (black lines in Figure <xref rid="anie202100486-fig-0002" ref-type="fig">2</xref>, a fit for Group 14 yields similar values of 416 K eV<sup>−1</sup> and 684 K eV<sup>−1</sup>). However, as observed for Hg and Cn, it can be expected that the characteristic slope may vary strongly between relativistic and non‐relativistic Fl since the latter changes from a metal to an insulator.</p></sec><sec id="anie202100486-sec-0003" disp-level="1"><title>Summary</title><p>We have reported first‐principles free‐energy calculations for the solid and liquid phases of all Group 12 elements at relativistic and non‐relativistic levels. This allowed us to pin down their melting and boiling points (MPs and BPs) in good agreement with experimental values for Zn, Cd, and Hg (MAD= 5 % for MPs and 1 % for BPs), and to confirm the previously predicted liquid nature of Cn with dispersion‐corrected DFT (MP: 226 K, BP: 360 K with PBE‐D3). Calculations in the non‐relativistic limit were found to provide surprisingly similar MPs (650±30 K) and BPs (1250±20 K) for all Group 12 elements, suggesting that periodic trends in their phase transitions are exclusively due to relativistic effects. We discussed these results as well as deviating earlier predictions for Hg<xref rid="anie202100486-bib-0008" ref-type="bibr">
+<sup>[8]</sup>
+</xref> in the context of an empirical near‐linear relation between phase‐transition temperatures and cohesive energies. Since the latter are very similar for the Group 12 elements in the non‐relativistic limit with −1.43±0.02 eV, the empirical relation was found to nicely agree with the phase‐transition temperatures predicted from the free‐energy calculations.</p><p>Having confirmed the general validity of the empirical relation for the heavy elements, we used it to rationalize and predict relativistic effects for the related Groups 11 and 14. In general, such approximate linear relationships are very convenient for the future predictions of relativistic effects in phase transitions of many other heavy elements within the periodic table.</p></sec><sec id="anie202100486-sec-0005" disp-level="1"><title>Conflict of interest</title><p>The authors declare no conflict of interest.</p></sec><sec id="sec5" disp-level="1"><title>Supporting information</title><supplementary-material id="supplementary-material1" position="float"><caption><p>As a service to our authors and readers, this journal provides supporting information supplied by the authors. Such materials are peer reviewed and may be re‐organized for online delivery, but are not copy‐edited or typeset. Technical support issues arising from supporting information (other than missing files) should be addressed to the authors.</p></caption></supplementary-material><supplementary-material id="supplementary-material2" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path fc56/8048430/8493d081ef3e/ANIE-60-7703-s001.pdf?><?cloudpmc-bucket app?><?size 354088?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material><supplementary-material id="supplementary-material3" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s002.xlsx" mimetype="application" mime-subtype="octet-stream"><?cloudpmc-path fc56/8048430/6116223f5a57/ANIE-60-7703-s002.xlsx?><?cloudpmc-bucket app?><?size 31010?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material><supplementary-material id="supplementary-material4" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s003.zip" mimetype="application" mime-subtype="zip"><?cloudpmc-path fc56/8048430/05bff8fd4b41/ANIE-60-7703-s003.zip?><?cloudpmc-bucket app?><?size 357314?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec><sec id="anie202100486-sec-0004" sec-type="ack" disp-level="1"><title>Acknowledgements</title><p>This work was supported by the Alexander von Humboldt Foundation (Bonn) and the Marsden Fund (17‐MAU‐021) of the Royal Society of New Zealand (Wellington). We acknowledge the use of New Zealand eScience Infrastructure (NeSI) high performance computing facilities (nesi000474). JMM thanks S. Schmitz for proofreading the manuscript. Open access funding enabled and organized by Projekt DEAL.</p></sec><sec id="notes1" disp-level="1"><p>
+J.-M. Mewes, P. Schwerdtfeger, <italic>Angew. Chem. Int. Ed.</italic>
+<bold>2021</bold>, <italic>60</italic>, 7703.
+</p><sec id="anie202100486-ntgp-0001" sec-type="fn-group" disp-level="2"><fn-group><fn id="anie202100486-note-2001"><p>Dedicated to Professor Gernot Frenking on the occasion of his 75<sup>th</sup> birthday</p></fn></fn-group></sec></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="anie202100486-bib-0001"><label>1.</label><mixed-citation id="anie202100486-cit-0001"><named-content content-type="citation-string">
+Cotton F. A., Wilkinson G., Murillo C. A., Bochmann M., Grimes R., Advanced inorganic chemistry, Vol. 5, Wiley, New York, 1988.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Advanced inorganic chemistry, Vol. 5&amp;author=F. A. Cotton&amp;author=G. Wilkinson&amp;author=C. A. Murillo&amp;author=M. Bochmann&amp;author=R. Grimes&amp;publication_year=1988&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0002"><label>2.</label><mixed-citation id="anie202100486-cit-0002"><named-content content-type="citation-string">
+Issendorff B. v., Cheshnovsky O., Annu. Rev. Phys. Chem.
+2005, 56, 549.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1146/annurev.physchem.54.011002.103845"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15796711"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Annu. Rev. Phys. Chem.&amp;author=B. v. Issendorff&amp;author=O. Cheshnovsky&amp;volume=56&amp;publication_year=2005&amp;pages=549&amp;pmid=15796711&amp;doi=10.1146/annurev.physchem.54.011002.103845&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0003"><label>3.</label><mixed-citation id="anie202100486-cit-0003"><named-content content-type="citation-string">
+Haberland H., Clusters of atoms and molecules: theory, experiment, and clusters of atoms, Vol. 52, Springer Science Business Media, 2013.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Clusters of atoms and molecules: theory, experiment, and clusters of atoms, Vol. 52&amp;author=H. Haberland&amp;publication_year=2013&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0004"><label>4.</label><mixed-citation id="anie202100486-cit-0004"><named-content content-type="citation-string">
+Gaston N., Schwerdtfeger P., Phys. Rev. B
+2006, 74, 24105.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=N. Gaston&amp;author=P. Schwerdtfeger&amp;volume=74&amp;publication_year=2006&amp;pages=24105&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0005"><label>5.</label><mixed-citation id="anie202100486-cit-0005"><named-content content-type="citation-string">
+Pahl E., Figgen D., Borschevsky A., Peterson K. A., Schwerdtfeger P., Theor. Chem. Acc.
+2011, 129, 651.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Theor. Chem. Acc.&amp;author=E. Pahl&amp;author=D. Figgen&amp;author=A. Borschevsky&amp;author=K. A. Peterson&amp;author=P. Schwerdtfeger&amp;volume=129&amp;publication_year=2011&amp;pages=651&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0006"><label>6.</label><mixed-citation id="anie202100486-cit-0006"><named-content content-type="citation-string">
+Kittel C., Introduction to Solid State Physics 8th Ed.Wiley ,, York New, 2005.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Introduction to Solid State Physics&amp;author=C. Kittel&amp;publication_year=2005&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0007"><label>7.</label><mixed-citation id="anie202100486-cit-0007"><named-content content-type="citation-string">
+Lewis G. N., Randall M., Thermodynamics
+(revised by K. S. Pitzer, L. Brewer), McGraw-Hill, New York, 1961.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Thermodynamics&amp;author=G. N. Lewis&amp;author=M. Randall&amp;publication_year=1961&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0008"><label>8.</label><mixed-citation id="anie202100486-cit-0008"><named-content content-type="citation-string">
+Steenbergen K. G., Mewes J.-M., Pasteka L. F., Gaggeler H. W., Kresse G., Pahl E., Schwerdtfeger P., Phys. Chem. Chem. Phys.
+2017, 19, 32286.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c7cp07203a"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29199301"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;author=K. G. Steenbergen&amp;author=J.-M. Mewes&amp;author=L. F. Pasteka&amp;author=H. W. Gaggeler&amp;author=G. Kresse&amp;volume=19&amp;publication_year=2017&amp;pages=32286&amp;pmid=29199301&amp;doi=10.1039/c7cp07203a&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0009"><label>9.</label><mixed-citation id="anie202100486-cit-0009"><named-content content-type="citation-string">
+Pyykkö P., Chem. Rev.
+1988, 88, 563.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Rev.&amp;author=P. Pyykkö&amp;volume=88&amp;publication_year=1988&amp;pages=563&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0010"><label>10.</label><mixed-citation id="anie202100486-cit-0010"><named-content content-type="citation-string">
+Schwerdtfeger P., Pasteka L. F., Punnett A., Bowman P. O., Nucl. Phys. A
+2015, 944, 551.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nucl. Phys. A&amp;author=P. Schwerdtfeger&amp;author=L. F. Pasteka&amp;author=A. Punnett&amp;author=P. O. Bowman&amp;volume=944&amp;publication_year=2015&amp;pages=551&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0011"><label>11.</label><mixed-citation id="anie202100486-cit-0011"><named-content content-type="citation-string">
+Autschbach J., Siekierski S., Seth M., Schwerdtfeger P., Schwarz W. H. E., J. Comput. Chem.
+2002, 23, 804.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/jcc.10060"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="12012357"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Comput. Chem.&amp;author=J. Autschbach&amp;author=S. Siekierski&amp;author=M. Seth&amp;author=P. Schwerdtfeger&amp;author=W. H. E. Schwarz&amp;volume=23&amp;publication_year=2002&amp;pages=804&amp;pmid=12012357&amp;doi=10.1002/jcc.10060&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0012"><label>12.</label><mixed-citation id="anie202100486-cit-0012"><named-content content-type="citation-string">
+Desclaux J. P., At. Data Nucl. Data Tables
+1973, 12, 311.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=At. Data Nucl. Data Tables&amp;author=J. P. Desclaux&amp;volume=12&amp;publication_year=1973&amp;pages=311&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0013"><label>13.</label><mixed-citation id="anie202100486-cit-0013"><named-content content-type="citation-string">
+Seth M., Dolg M., Fulde P., Schwerdtfeger P., J. Am. Chem. Soc.
+1995, 117, 6597.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Am. Chem. Soc.&amp;author=M. Seth&amp;author=M. Dolg&amp;author=P. Fulde&amp;author=P. Schwerdtfeger&amp;volume=117&amp;publication_year=1995&amp;pages=6597&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0014"><label>14.</label><mixed-citation id="anie202100486-cit-0014"><named-content content-type="citation-string">
+Calvo F., Pahl E., Wormit M., Schwerdtfeger P., Angew. Chem. Int. Ed.
+2013, 52, 7583;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.201302742"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23780699"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=F. Calvo&amp;author=E. Pahl&amp;author=M. Wormit&amp;author=P. Schwerdtfeger&amp;volume=52&amp;publication_year=2013&amp;pages=7583&amp;pmid=23780699&amp;doi=10.1002/anie.201302742&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0015"><named-content content-type="citation-string">
+Angew. Chem.
+2013, 125, 7731.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=125&amp;publication_year=2013&amp;pages=7731&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0015"><label>15.</label><mixed-citation id="anie202100486-cit-0016"><named-content content-type="citation-string">
+Steenbergen K. G., Pahl E., Schwerdtfeger P., J. Phys. Chem. Lett.
+2017, 8, 1407.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acs.jpclett.7b00354"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28285532"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. Lett.&amp;author=K. G. Steenbergen&amp;author=E. Pahl&amp;author=P. Schwerdtfeger&amp;volume=8&amp;publication_year=2017&amp;pages=1407&amp;pmid=28285532&amp;doi=10.1021/acs.jpclett.7b00354&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0016"><label>16.</label><mixed-citation id="anie202100486-cit-0017"><named-content content-type="citation-string">
+Matthias B. T., Geballe T. H., Compton V. B., Rev. Mod. Phys.
+1963, 35, 1.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Mod. Phys.&amp;author=B. T. Matthias&amp;author=T. H. Geballe&amp;author=V. B. Compton&amp;volume=35&amp;publication_year=1963&amp;pages=1&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0017"><label>17.</label><mixed-citation id="anie202100486-cit-0018"><named-content content-type="citation-string">
+Deng S., Simon A., Köhler J., Angew. Chem. Int. Ed.
+1998, 37, 640;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/(SICI)1521-3773(19980316)37:5&lt;640::AID-ANIE640&gt;3.0.CO;2-G"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29711074"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=S. Deng&amp;author=A. Simon&amp;author=J. Köhler&amp;volume=37&amp;publication_year=1998&amp;pages=640&amp;pmid=29711074&amp;doi=10.1002/(SICI)1521-3773(19980316)37:5&lt;640::AID-ANIE640&gt;3.0.CO;2-G&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0019"><named-content content-type="citation-string">
+Angew. Chem.
+1998, 110, 664.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=110&amp;publication_year=1998&amp;pages=664&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0018"><label>18.</label><mixed-citation id="anie202100486-cit-0020"><named-content content-type="citation-string">
+Wang X., Andrews L., Riedel S., Kaupp M., Angew. Chem. Int. Ed.
+2007, 46, 8371;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.200703710"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="17899620"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=X. Wang&amp;author=L. Andrews&amp;author=S. Riedel&amp;author=M. Kaupp&amp;volume=46&amp;publication_year=2007&amp;pages=8371&amp;pmid=17899620&amp;doi=10.1002/anie.200703710&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0021"><named-content content-type="citation-string">
+Angew. Chem.
+2007, 119, 8523.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=119&amp;publication_year=2007&amp;pages=8523&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0019"><label>19.</label><mixed-citation id="anie202100486-cit-0022"><named-content content-type="citation-string">
+Biering S., Schwerdtfeger P., J. Chem. Phys.
+2012, 136, 034504.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1063/1.3675833"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22280764"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;author=S. Biering&amp;author=P. Schwerdtfeger&amp;volume=136&amp;publication_year=2012&amp;pages=034504&amp;pmid=22280764&amp;doi=10.1063/1.3675833&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0020"><label>20.</label><mixed-citation id="anie202100486-cit-0023"><named-content content-type="citation-string">
+Singh P. P., Phys. Rev. B
+1994, 49, 4954.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/physrevb.49.4954"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="10011429"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=P. P. Singh&amp;volume=49&amp;publication_year=1994&amp;pages=4954&amp;pmid=10011429&amp;doi=10.1103/physrevb.49.4954&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0021"><label>21.</label><mixed-citation id="anie202100486-cit-0024"><named-content content-type="citation-string">
+Schwerdtfeger P., Smits O. R., Pyykkö P., Nat. Rev. Chem.
+2020, 4, 359–380.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41570-020-0195-y"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37127952"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nat. Rev. Chem.&amp;author=P. Schwerdtfeger&amp;author=O. R. Smits&amp;author=P. Pyykkö&amp;volume=4&amp;publication_year=2020&amp;pages=359-380&amp;pmid=37127952&amp;doi=10.1038/s41570-020-0195-y&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0022"><label>22.</label><mixed-citation id="anie202100486-cit-0025"><named-content content-type="citation-string">
+Oganessian Y. T., Utyonkov V. K., Lobanov Y. V., Abdullin F. S., Polyakov A. N., Shirokovsky I. V., Tsyganov Y. S., Gulbekian G. G., Bogomolov S. L., Gikal B. N., Mezentsev A. N., Iliev S., Subbotin V. G., Sukhov A. M., Buklanov G. V., Subotic K., Itkis M. G., Moody K. J., Wild J. F., Stoyer N. J., Stoyer M. A., Lougheed R. W., Phys. Rev. Lett.
+1999, 83, 3154.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. Lett.&amp;author=Y. T. Oganessian&amp;author=V. K. Utyonkov&amp;author=Y. V. Lobanov&amp;author=F. S. Abdullin&amp;author=A. N. Polyakov&amp;volume=83&amp;publication_year=1999&amp;pages=3154&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0023"><label>23.</label><mixed-citation id="anie202100486-cit-0026"><named-content content-type="citation-string">
+Oganessian Y. T., Utyonkov V. K., Lobanov Y. V., Abdullin F. S., Polyakov A. N., Shirokovsky I. V., Tsyganov Y. S., Gulbekian G. G., Bogomolov S. L., Gikal B. N., Mezentsev A. N., Iliev S., Subbotin V. G., Sukhov A. M., Voinov A. A., Buklanov G. V., Subotic K., Zagrebaev V. I., Itkis M. G., Patin J. B., Moody K. J., Wild J. F., Stoyer M. A., Stoyer N. J., Shaughnessy D. A., Kenneally J. M., Wilk P. A., Lougheed R. W., Il′kaev R. I., Vesnovskii S. P., Phys. Rev. C
+2004, 70, 064609.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. C&amp;author=Y. T. Oganessian&amp;author=V. K. Utyonkov&amp;author=Y. V. Lobanov&amp;author=F. S. Abdullin&amp;author=A. N. Polyakov&amp;volume=70&amp;publication_year=2004&amp;pages=064609&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0024"><label>24.</label><mixed-citation id="anie202100486-cit-0027"><named-content content-type="citation-string">
+Giuliani S. A., Matheson Z., Nazarewicz W., Olsen E., Reinhard P.-G., Sadhukhan J., Schuetrumpf B., Schunck N., Schwerdtfeger P., Rev. Mod. Phys.
+2019, 91, 011001.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Mod. Phys.&amp;author=S. A. Giuliani&amp;author=Z. Matheson&amp;author=W. Nazarewicz&amp;author=E. Olsen&amp;author=P.-G. Reinhard&amp;volume=91&amp;publication_year=2019&amp;pages=011001&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0025"><label>25.</label><mixed-citation id="anie202100486-cit-0028"><named-content content-type="citation-string">
+Eichler R., Aksenov N. V., Belozerov A. V., Bozhikov G. A., Chepigin V. I., Dmitriev S. N., Dressler R., Gäggeler H. W., Gorshkov V. A., Haenssler F., Itkis M. G., Laube A., Lebedev V. Y., Malyshev O. N., Oganessian Y. T., Petrushkin O. V., Piguet D., Rasmussen P., Shishkin S. V., Shutov A. V., Svirikhin A. I., Tereshatov E. E., Vostokin G. K., Wegrzecki M., Yeremin A. V., Nature
+2007, 447, 72.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/nature05761"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="17476264"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nature&amp;author=R. Eichler&amp;author=N. V. Aksenov&amp;author=A. V. Belozerov&amp;author=G. A. Bozhikov&amp;author=V. I. Chepigin&amp;volume=447&amp;publication_year=2007&amp;pages=72&amp;pmid=17476264&amp;doi=10.1038/nature05761&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0026"><label>26.</label><mixed-citation id="anie202100486-cit-0029"><named-content content-type="citation-string">
+Eichler R., Aksenov N., Belozerov A., Bozhikov G., Chepigin V., Dmitriev S., Dressler R., Gäggeler H., Gorshkov A., Itkis M., Haenssler F., Laube A., Lebedev V., Malyshev O., Oganessian Y., Petrushkin O., Piguet D., Popeko A., Rasmussen P., Shishkin S., Serov A., Shutov A., Svirikhin A., Tereshatov E., Vostokin G., Wegrzecki M., Yeremin A., Angew. Chem. Int. Ed.
+2008, 47, 3262;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.200705019"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="18338360"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=R. Eichler&amp;author=N. Aksenov&amp;author=A. Belozerov&amp;author=G. Bozhikov&amp;author=V. Chepigin&amp;volume=47&amp;publication_year=2008&amp;pages=3262&amp;pmid=18338360&amp;doi=10.1002/anie.200705019&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0030"><named-content content-type="citation-string">
+Angew. Chem.
+2008, 120, 3306.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=120&amp;publication_year=2008&amp;pages=3306&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0027"><label>27.</label><mixed-citation id="anie202100486-cit-0031"><named-content content-type="citation-string">
+Türler A., Pershina V., Chem. Rev.
+2013, 113, 1237.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/cr3002438"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23402305"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Rev.&amp;author=A. Türler&amp;author=V. Pershina&amp;volume=113&amp;publication_year=2013&amp;pages=1237&amp;pmid=23402305&amp;doi=10.1021/cr3002438&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0028"><label>28.</label><mixed-citation id="anie202100486-cit-0032"><named-content content-type="citation-string">
+Seth M., Schwerdtfeger P., Dolg M., J. Chem. Phys.
+1997, 106, 3623.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;author=M. Seth&amp;author=P. Schwerdtfeger&amp;author=M. Dolg&amp;volume=106&amp;publication_year=1997&amp;pages=3623&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0029"><label>29.</label><mixed-citation id="anie202100486-cit-0033"><named-content content-type="citation-string">
+Pitzer K. S., J. Chem. Phys.
+1975, 63, 1032.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;author=K. S. Pitzer&amp;volume=63&amp;publication_year=1975&amp;pages=1032&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0030"><label>30.</label><mixed-citation id="anie202100486-cit-0034"><named-content content-type="citation-string">
+Trombach L., Ehlert S., Grimme S., Schwerdtfeger P., Mewes J.-M., Phys. Chem. Chem. Phys.
+2019, 21, 18048.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c9cp02455g"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31219481"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;author=L. Trombach&amp;author=S. Ehlert&amp;author=S. Grimme&amp;author=P. Schwerdtfeger&amp;author=J.-M. Mewes&amp;volume=21&amp;publication_year=2019&amp;pages=18048&amp;pmid=31219481&amp;doi=10.1039/c9cp02455g&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0031"><label>31.</label><mixed-citation id="anie202100486-cit-0035"><named-content content-type="citation-string">
+Mewes J.-M., Smits O. R., Kresse G., Schwerdtfeger P., Angew. Chem. Int. Ed.
+2019, 58, 17964;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.201906966"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6916354"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31596013"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=J.-M. Mewes&amp;author=O. R. Smits&amp;author=G. Kresse&amp;author=P. Schwerdtfeger&amp;volume=58&amp;publication_year=2019&amp;pages=17964&amp;pmid=31596013&amp;doi=10.1002/anie.201906966&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0036"><named-content content-type="citation-string">
+Angew. Chem.
+2019, 131, 18132.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=131&amp;publication_year=2019&amp;pages=18132&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0032"><label>32.</label><mixed-citation id="anie202100486-cit-0037"><named-content content-type="citation-string">
+Jones R. O., J. Chem. Phys.
+1979, 71, 1300.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;author=R. O. Jones&amp;volume=71&amp;publication_year=1979&amp;pages=1300&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0033"><label>33.</label><mixed-citation id="anie202100486-cit-0038"><named-content content-type="citation-string">
+Schwerdtfeger P., Li J., Pyykkö P., Theor. Chim. Acta
+1994, 87, 313.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Theor. Chim. Acta&amp;author=P. Schwerdtfeger&amp;author=J. Li&amp;author=P. Pyykkö&amp;volume=87&amp;publication_year=1994&amp;pages=313&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0034"><label>34.</label><mixed-citation id="anie202100486-cit-0039"><named-content content-type="citation-string">
+Paulus B., Rosciszewski K., Gaston N., Schwerdtfeger P., Stoll H., Phys. Rev. B
+2004, 70, 165106.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=B. Paulus&amp;author=K. Rosciszewski&amp;author=N. Gaston&amp;author=P. Schwerdtfeger&amp;author=H. Stoll&amp;volume=70&amp;publication_year=2004&amp;pages=165106&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0035"><label>35.</label><mixed-citation id="anie202100486-cit-0040"><named-content content-type="citation-string">
+Paulus B., Rosciszewski K., Chem. Phys. Lett.
+2004, 394, 96.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Phys. Lett.&amp;author=B. Paulus&amp;author=K. Rosciszewski&amp;volume=394&amp;publication_year=2004&amp;pages=96&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0036"><label>36.</label><mixed-citation id="anie202100486-cit-0041"><named-content content-type="citation-string">
+Gaston N., Andrae D., Paulus B., Wedig U., Jansen M., Phys. Chem. Chem. Phys.
+2010, 12, 681.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/b915967c"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="20066353"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;author=N. Gaston&amp;author=D. Andrae&amp;author=B. Paulus&amp;author=U. Wedig&amp;author=M. Jansen&amp;volume=12&amp;publication_year=2010&amp;pages=681&amp;pmid=20066353&amp;doi=10.1039/b915967c&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0037"><label>37.</label><mixed-citation id="anie202100486-cit-0042"><named-content content-type="citation-string">
+Lide D. R., CRC handbook of chemistry and physics, Vol. 85, CRC press, San Diego, 2004.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=CRC handbook of chemistry and physics, Vol. 85&amp;author=D. R. Lide&amp;publication_year=2004&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0038"><label>38.</label><mixed-citation id="anie202100486-cit-0043"><named-content content-type="citation-string">
+Smits O. R., Mewes J.-M., Jerabek P., Schwerdtfeger P., Angew. Chem. Int. Ed.
+2020, 59, 23636;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.202011976"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7814676"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32959952"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=O. R. Smits&amp;author=J.-M. Mewes&amp;author=P. Jerabek&amp;author=P. Schwerdtfeger&amp;volume=59&amp;publication_year=2020&amp;pages=23636&amp;pmid=32959952&amp;doi=10.1002/anie.202011976&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0044"><named-content content-type="citation-string">
+Angew. Chem.
+2020, 132, 23843.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=132&amp;publication_year=2020&amp;pages=23843&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0039"><label>39.</label><mixed-citation id="anie202100486-cit-0045"><named-content content-type="citation-string">
+Guinea F., Rose J. H., Smith J. R., Ferrante J., Appl. Phys. Lett.
+1984, 44, 53.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Appl. Phys. Lett.&amp;author=F. Guinea&amp;author=J. H. Rose&amp;author=J. R. Smith&amp;author=J. Ferrante&amp;volume=44&amp;publication_year=1984&amp;pages=53&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0040"><label>40.</label><mixed-citation id="anie202100486-cit-0046"><named-content content-type="citation-string">
+Hansen J.-P., Verlet L., Phys. Rev.
+1969, 184, 151.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev.&amp;author=J.-P. Hansen&amp;author=L. Verlet&amp;volume=184&amp;publication_year=1969&amp;pages=151&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0041"><label>41.</label><mixed-citation id="anie202100486-cit-0047"><named-content content-type="citation-string">
+Kataoka Y., Yamada Y., J. Comput. Chem. Jpn.
+2014, 13, 115.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Comput. Chem. Jpn.&amp;author=Y. Kataoka&amp;author=Y. Yamada&amp;volume=13&amp;publication_year=2014&amp;pages=115&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0042"><label>42.</label><mixed-citation id="anie202100486-cit-0048"><named-content content-type="citation-string">For a Lennard-Jones potential we have approximately MP=900 K eV<sup>−1</sup>. This value is rather high because many-body effects are neglected. For a Lennard-Jones two-body system the BP is close to the MP, and the high MP value reflects more the liquid-to-gas-phase transition.</named-content></mixed-citation></ref><ref id="anie202100486-bib-0043"><label>43.</label><mixed-citation id="anie202100486-cit-0049"><named-content content-type="citation-string">
+Grabowski B., Ismer L., Hickel T., Neugebauer J., Phys. Rev. B
+2009, 79, 134106.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=B. Grabowski&amp;author=L. Ismer&amp;author=T. Hickel&amp;author=J. Neugebauer&amp;volume=79&amp;publication_year=2009&amp;pages=134106&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0044"><label>44.</label><mixed-citation id="anie202100486-cit-0050"><named-content content-type="citation-string">
+Zhu L.-F., Grabowski B., Neugebauer J., Phys. Rev. B
+2017, 96, 224202.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=L.-F. Zhu&amp;author=B. Grabowski&amp;author=J. Neugebauer&amp;volume=96&amp;publication_year=2017&amp;pages=224202&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0045"><label>45.</label><mixed-citation id="anie202100486-cit-0051"><named-content content-type="citation-string">
+Mewes J.-M., Jerabek P., Smits O. R., Schwerdtfeger P., Angew. Chem. Int. Ed.
+2019, 58, 14260;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.201908327"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6790653"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31343819"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=J.-M. Mewes&amp;author=P. Jerabek&amp;author=O. R. Smits&amp;author=P. Schwerdtfeger&amp;volume=58&amp;publication_year=2019&amp;pages=14260&amp;pmid=31343819&amp;doi=10.1002/anie.201908327&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0052"><named-content content-type="citation-string">
+Angew. Chem.
+2019, 131, 14398.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=131&amp;publication_year=2019&amp;pages=14398&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0046"><label>46.</label><mixed-citation id="anie202100486-cit-0053"><named-content content-type="citation-string">
+Dorner F., Sukurma Z., Dellago C., Kresse G., Phys. Rev. Lett.
+2018, 121, 195701.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/PhysRevLett.121.195701"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30468598"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. Lett.&amp;author=F. Dorner&amp;author=Z. Sukurma&amp;author=C. Dellago&amp;author=G. Kresse&amp;volume=121&amp;publication_year=2018&amp;pages=195701&amp;pmid=30468598&amp;doi=10.1103/PhysRevLett.121.195701&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0047"><label>47.</label><mixed-citation id="anie202100486-cit-0054"><named-content content-type="citation-string">
+Mewes J.-M., Smits O. R., Phys. Chem. Chem. Phys.
+2020, 22, 24041.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/d0cp02884c"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33078780"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;author=J.-M. Mewes&amp;author=O. R. Smits&amp;volume=22&amp;publication_year=2020&amp;pages=24041&amp;pmid=33078780&amp;doi=10.1039/d0cp02884c&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0048"><label>48.</label><mixed-citation id="anie202100486-cit-0055"><named-content content-type="citation-string">
+Lennard-Jones J. E., Devonshire A. F., Proc. R. Soc. London Ser. A
+1938, 165, 1.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Proc. R. Soc. London Ser. A&amp;author=J. E. Lennard-Jones&amp;author=A. F. Devonshire&amp;volume=165&amp;publication_year=1938&amp;pages=1&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0049"><label>49.</label><mixed-citation id="anie202100486-cit-0056"><named-content content-type="citation-string">
+Calvo F., Pahl E., Wormit M., Schwerdtfeger P., Angew. Chem. Int. Ed.
+2013, 52, 7583;</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/anie.201302742"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23780699"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem. Int. Ed.&amp;author=F. Calvo&amp;author=E. Pahl&amp;author=M. Wormit&amp;author=P. Schwerdtfeger&amp;volume=52&amp;publication_year=2013&amp;pages=7583&amp;pmid=23780699&amp;doi=10.1002/anie.201302742&amp;"/></mixed-citation><mixed-citation id="anie202100486-cit-0057"><named-content content-type="citation-string">
+Angew. Chem.
+2013, 125, 7731.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Angew. Chem.&amp;volume=125&amp;publication_year=2013&amp;pages=7731&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0050"><label>50.</label><mixed-citation id="anie202100486-cit-0058"><named-content content-type="citation-string">
+Desclaux J. P., Pyykkö P., Chem. Phys. Lett.
+1976, 39, 300.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Phys. Lett.&amp;author=J. P. Desclaux&amp;author=P. Pyykkö&amp;volume=39&amp;publication_year=1976&amp;pages=300&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0051"><label>51.</label><mixed-citation id="anie202100486-cit-0059"><named-content content-type="citation-string">
+Schwarz W. H. E., Schwerdtfeger P., Snijders J. G., Baerends E. J., J. Phys. B
+1990, 23, 3225.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. B&amp;author=W. H. E. Schwarz&amp;author=P. Schwerdtfeger&amp;author=J. G. Snijders&amp;author=E. J. Baerends&amp;volume=23&amp;publication_year=1990&amp;pages=3225&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0052"><label>52.</label><mixed-citation id="anie202100486-cit-0060"><named-content content-type="citation-string">
+Takeuchi N., Chan C. T., Ho K. M., Phys. Rev. B
+1989, 40, 1565.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/physrevb.40.1565"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="9992010"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=N. Takeuchi&amp;author=C. T. Chan&amp;author=K. M. Ho&amp;volume=40&amp;publication_year=1989&amp;pages=1565&amp;pmid=9992010&amp;doi=10.1103/physrevb.40.1565&amp;"/></mixed-citation></ref><ref id="anie202100486-bib-0053"><label>53.</label><mixed-citation id="anie202100486-cit-0061"><named-content content-type="citation-string">
+Hermann A., Furthmüller J., Gäggeler H. W., Schwerdtfeger P., Phys. Rev. B
+2010, 82, 155116.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. B&amp;author=A. Hermann&amp;author=J. Furthmüller&amp;author=H. W. Gäggeler&amp;author=P. Schwerdtfeger&amp;volume=82&amp;publication_year=2010&amp;pages=155116&amp;"/></mixed-citation></ref></ref-list></sec></sec><sec id="_ad93_" xml:lang="en" sec-type="associated-data" disp-level="1"><title>Associated Data</title><sec id="_adsm93_" xml:lang="en" sec-type="supplementary-materials" disp-level="2"><title>Supplementary Materials</title><supplementary-material id="db_ds_supplementary-material1_reqid_" position="float"><caption><p>As a service to our authors and readers, this journal provides supporting information supplied by the authors. Such materials are peer reviewed and may be re‐organized for online delivery, but are not copy‐edited or typeset. Technical support issues arising from supporting information (other than missing files) should be addressed to the authors.</p></caption></supplementary-material><supplementary-material id="db_ds_supplementary-material2_reqid_" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path fc56/8048430/8493d081ef3e/ANIE-60-7703-s001.pdf?><?cloudpmc-bucket app?><?size 354088?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material><supplementary-material id="db_ds_supplementary-material3_reqid_" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s002.xlsx" mimetype="application" mime-subtype="octet-stream"><?cloudpmc-path fc56/8048430/6116223f5a57/ANIE-60-7703-s002.xlsx?><?cloudpmc-bucket app?><?size 31010?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material><supplementary-material id="db_ds_supplementary-material4_reqid_" position="float"><caption><p>Supplementary</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ANIE-60-7703-s003.zip" mimetype="application" mime-subtype="zip"><?cloudpmc-path fc56/8048430/05bff8fd4b41/ANIE-60-7703-s003.zip?><?cloudpmc-bucket app?><?size 357314?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec></sec></body></article>

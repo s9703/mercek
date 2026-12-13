@@ -17,7 +17,7 @@ def test_output_is_up_to_date() -> None:
 
 def test_only_verified_cards_are_output() -> None:
     assert [c["id"] for c in OUT] == [c["id"] for c in CURATED if c["verified"]]
-    assert {c["id"] for c in OUT} == {"og_melting", "og_semiconductor", "cn_noble_liquid"}
+    assert {c["id"] for c in OUT} == {"og_melting", "og_semiconductor", "cn_noble_liquid", "hg_melting"}
 
 
 def test_every_number_has_doi_locator_and_text_match() -> None:
@@ -40,13 +40,25 @@ def test_og_and_cn_never_measured() -> None:
 
 def test_excluded_cards_have_reasons() -> None:
     excluded = [c for c in CURATED if not c["verified"]]
-    assert {c["id"] for c in excluded} == {"au_colour", "hg_melting"}
+    assert {c["id"] for c in excluded} == {"au_colour"}
     assert all(c["exclusion_reason"] and c["claims"] == [] for c in excluded)
 
 
 def test_no_prose_in_output() -> None:
     for card in OUT:
         assert set(card) == {"id", "z", "source_id", "doi", "verified_on", "claims"}
+
+
+def test_hg_card_from_open_2021_source() -> None:
+    card = next(c for c in OUT if c["id"] == "hg_melting")
+    assert card["source_id"] == "mewes2021-g12" and card["doi"] == "10.1002/anie.202100486"
+    values = {c["id"]: (c["value"], c["status"]) for c in card["claims"]}
+    assert values == {
+        "melting_point_measured": (234, "measured"),
+        "melting_point_relativistic": (231, "calculated"),
+        "melting_point_nonrelativistic": (648, "calculated"),
+        "group12_nonrelativistic_melting": (650, "calculated"),
+    }
 
 
 def test_og_semiconductor_includes_uncertainty() -> None:

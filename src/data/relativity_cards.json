@@ -79,5 +79,50 @@
     "source_id": "mewes2019-cn",
     "verified_on": "2026-12-03",
     "z": 112
+  },
+  {
+    "claims": [
+      {
+        "id": "melting_point_measured",
+        "locator": "Tablo 2, Hg satırı, Exp. sütunu (deneysel)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "measured",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 234
+      },
+      {
+        "id": "melting_point_relativistic",
+        "locator": "Tablo 2, Hg satırı, SOR sütunu (spin–yörünge dahil görelilikli hesap)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 231
+      },
+      {
+        "id": "melting_point_nonrelativistic",
+        "locator": "Tablo 2, Hg satırı, NR sütunu (göreliliksiz hesap)",
+        "match": "Hg 234 231 181 648 −414",
+        "status": "calculated",
+        "uncertainty": null,
+        "unit": "K",
+        "value": 648
+      },
+      {
+        "id": "group12_nonrelativistic_melting",
+        "locator": "Özet (göreliliksiz hesapta bütün 12. grup elementleri)",
+        "match": "MPs and BPs of 650±30 K and 1250±20 K",
+        "status": "calculated",
+        "uncertainty": 30,
+        "unit": "K",
+        "value": 650
+      }
+    ],
+    "doi": "10.1002/anie.202100486",
+    "id": "hg_melting",
+    "source_id": "mewes2021-g12",
+    "verified_on": "2026-12-13",
+    "z": 80
   }
 ]

@@ -7,23 +7,14 @@ metni (düzyazı) burada yoktur; Aşama 5'te tr.ts'e girer.
 
 from __future__ import annotations
 
-import html
-import re
 import sys
 from typing import Any
 
 from mercek_pipeline.jsonio import load_json, write_json
 from mercek_pipeline.paths import CURATED_DIR, DATA_DIR
-from mercek_pipeline.sources import load_manifest, source_path
+from mercek_pipeline.sources import article_text
 
 NEVER_MEASURED = {112, 118}  # Og ve Cn: dökme hâlleri hiç ölçülmedi (KAYNAKLAR.md)
-
-
-def article_text(source_id: str) -> str:
-    (entry,) = load_manifest(source_id)["files"]
-    raw = source_path(source_id, entry["name"]).read_text(encoding="utf-8")
-    text = html.unescape(re.sub(r"<[^>]+>", "", raw))
-    return re.sub(r"\s+", " ", text)
 
 
 def check_card(card: dict[str, Any]) -> dict[str, Any]:
