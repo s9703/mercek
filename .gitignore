@@ -15,6 +15,10 @@ npm-debug.log*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+.playwright-mcp/
+
+# Test kapsamı
+coverage/
 
 # Python
 __pycache__/

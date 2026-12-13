@@ -1,0 +1,58 @@
+# Mercek
+
+Aynı 118 kimyasal elementi dört farklı bilimsel mercekten gösteren ve mercekler arasında elementlerin nasıl yer değiştirdiğini canlı olarak izleten, kaynaklı ve tamamen Türkçe etkileşimli periyodik sistem.
+
+![Mercek — Kuantum kulesi](docs/shots/ana-1440x900.png)
+
+## Mercekler ve özellikler
+
+- **1 — Kuantum kulesi (varsayılan, 3B):** Janet'in sol basamak düzeninden (`n + ℓ`, derinlik `ℓ`) hesaplanır; önden bakışta Janet tablosu görünür. İdeal (Madelung) dolum sırasından sapan 20 element işaretlenir.
+- **2 — Özellik uzayı:** Atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime/kaynama noktası gibi özellikler arasında seçilebilir X–Y dağılım grafiği (logaritmik ölçek ve "Veri yok" şeridi).
+- **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden deterministik olarak hesaplanan 2B izdüşüm haritası.
+- **4 — Klasik tablo:** 18 ve 32 sütunlu, üç farklı 3. grup seçeneğine (`IUPAC`, `La–Ac`, `Lu–Lr`) sahip tanıdık düzen.
+- **Katmanlar:** Kategori, blok veya sıralı özellik rengi; keşif yılı (`Zaman`) kaydırıcısı; 1 atm `Faz` sıcaklık kaydırıcısı; `Au`, `Hg`, `Cn`, `Og` için kaynaklı `Görelilik` vaka kartları.
+- **İnceleme paneli ve komşuluk kalıcılığı:** Seçilen elementin o mercekteki en yakın komşuları işaretlenir; mercek değiştiğinde hangi komşuların kalıcı, kopan veya yeni olduğu ve çapraz ilişkiler (`Li–Mg`, `Be–Al`, `B–Si`) gösterilir. Panelde kabuk diyagramı, orbital kutuları, 2B açısal orbital şekli ve izotop şeridi bulunur.
+- **Derinlik modu:** **Öğrenci** (sade görünüm, °C) ve **Teknik** (birimler, `ölçüm/hesap/tahmini/veri yok` durumları, anlamlı basamaklar, K/°C, tahmini değer anahtarı, doğrudan `/yontem` kaynak çapaları).
+- **Yöntem ve kaynaklar (`/yontem`):** Tüm merceklerin hesaplanma yöntemi, veri kaynakları, lisansları ve bilinen sınırlamalar.
+
+| Önden bakış (Janet) | İnceleme paneli | Özellik uzayı |
+|---|---|---|
+| ![Kuantum kulesi önden](docs/shots/kule-onden-1440x900.png) | ![İnceleme paneli](docs/shots/panel-kule-1440x900.png) | ![Özellik uzayı](docs/shots/ozellik-uzayi-1440x900.png) |
+
+## Geliştirme ve kurulum
+
+Gereksinimler: **Node.js** (Vite + React + TypeScript) ve isteğe bağlı olarak veri hattı için **uv** (Python).
+
+```bash
+npm ci
+npm run dev        # geliştirme sunucusu
+npm run build      # üretim derlemesi (dist/)
+npm run preview    # üretim paketini yerelde önizle
+```
+
+### Testler ve kontroller
+
+```bash
+npm run lint       # eslint . && tsc -b
+npm test           # Vitest birim testleri
+npm run test:e2e   # Playwright uçtan uca ve akıcılık testleri
+npm run test:data  # Python veri hattı pytest doğrulamaları (pipeline/)
+```
+
+Veri JSON'larını (`src/data/*.json`) sıfırdan yeniden üretmek için:
+
+```bash
+npm run data
+```
+
+## Belgeler
+
+- [PRODUCT.md](PRODUCT.md) — Ürün kapsamı, mercekler ve katmanlar
+- [DESIGN.md](DESIGN.md) — Görsel tasarım ilkeleri ve token'lar
+- [TERIMLER.md](TERIMLER.md) — Türkçe kimya terimleri sözlüğü
+- [docs/KAYNAKLAR.md](docs/KAYNAKLAR.md) — Bilimsel kaynak ve lisans kayıtları
+- [docs/DURUM.md](docs/DURUM.md) — Aşama geçmişi ve doğrulama durumu
+
+## Lisans ve kaynaklar
+
+Uygulama kodu [MIT Lisansı](LICENSE) ile lisanslanmıştır. Kullanılan bilimsel veri kümeleri ve açık erişimli makaleler kendi özgün lisanslarına ve atıf koşullarına tabidir (bkz. [docs/KAYNAKLAR.md](docs/KAYNAKLAR.md)); yerel yazı tipi `Atkinson Hyperlegible Next` [SIL Open Font License](public/fonts/atkinson-hyperlegible-next-LICENSE.txt) altındadır.
