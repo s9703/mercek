@@ -1,6 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import { PROPERTIES, type CategoryCode, type ClassicColumns, type Group3Option, type PropertyId } from '../lib/data.ts'
-import { trSentence, trUpper } from '../lib/tr.ts'
+import { trSentence } from '../lib/tr.ts'
 import { FAMILY_ORDER } from '../lenses/lines.ts'
 import type { BlockLetter, TowerView } from '../lenses/tower.ts'
 import { PROPERTY_3D_PRESETS, type Property3DPreset } from '../lenses/property.ts'
@@ -60,9 +60,11 @@ export function TowerOptions({ view, blockFocus, onViewChange, onBlockFocus }: T
             type="button"
             className={dock.segment}
             aria-pressed={blockFocus === b}
+            aria-label={`${b}${tr.tower.blockSuffix}`}
+            title={`${b}${tr.tower.blockSuffix}`}
             onClick={() => onBlockFocus(blockFocus === b ? null : b)}
           >
-            {trUpper(b)}
+            {b}
           </button>
         ))}
       </div>

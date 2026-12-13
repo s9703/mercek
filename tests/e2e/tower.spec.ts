@@ -17,7 +17,7 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     await expect(page.getByRole('button', { name: /Kuantum kulesi/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('S-bloğu')).toBeVisible()
+    await expect(page.getByText('s-bloğu')).toBeVisible()
 
     // Kulede He, Be'nin hemen üstünde (s-bloğu)
     const he = await tileBox(page, 'He')

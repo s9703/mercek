@@ -6,7 +6,7 @@ import {
   type ElementRecord,
   type PropertyId,
 } from '../lib/data.ts'
-import { trSentence, trUpper } from '../lib/tr.ts'
+import { trSentence } from '../lib/tr.ts'
 import { BLOCK_L, getTowerPositions } from '../lenses/tower.ts'
 import styles from './HoverProbe.module.css'
 
@@ -73,7 +73,7 @@ export function HoverProbe({
       items.push({ label: 'n + ℓ', value: String(tp.row) })
       items.push({
         label: tr.inspector.block,
-        value: `${trUpper(tp.block)}${tr.tower.blockSuffix} (ℓ = ${BLOCK_L[tp.block]})`,
+        value: `${tp.block}${tr.tower.blockSuffix} (ℓ = ${BLOCK_L[tp.block]})`,
       })
     }
     items.push({ label: tr.inspector.configuration, value: element.electron_configuration.shorthand })
@@ -92,7 +92,7 @@ export function HoverProbe({
     })
     items.push({
       label: tr.inspector.block,
-      value: `${trUpper(element.block)}${tr.tower.blockSuffix}`,
+      value: `${element.block}${tr.tower.blockSuffix}`,
     })
   }
 

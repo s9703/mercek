@@ -19,7 +19,7 @@ import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
 import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
-import { trSentence, trUpper } from './lib/tr.ts'
+import { trSentence } from './lib/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
 import {
   TOWER_CAMERAS,
@@ -1102,7 +1102,7 @@ export function App() {
     const label = tr.bar.optionsLabel[lens]
     if (lens === 'tower') {
       const view = towerView ? tr.tower[towerView] : tr.bar.freeView
-      const block = towerBlockFocus ? `, ${trUpper(towerBlockFocus)}${tr.tower.blockSuffix}` : ''
+      const block = towerBlockFocus ? `, ${towerBlockFocus}${tr.tower.blockSuffix}` : ''
       return `${label}: ${view}${block}`
     }
     if (lens === 'classic') {
@@ -1119,7 +1119,7 @@ export function App() {
       ? ''
       : pinnedLegend.kind === 'category'
         ? ` (${trSentence(tr.categories[pinnedLegend.code])})`
-        : ` (${trUpper(pinnedLegend.block)}${tr.tower.blockSuffix})`
+        : ` (${pinnedLegend.block}${tr.tower.blockSuffix})`
   const colorSummary = `${tr.layers.colorLabel}: ${tr.layers[colorMode]}${pinnedLegendText}`
 
   // Masaüstünde açık katmanların notları sol üstteki açıklamada durur (alt çubuk tek satır kalsın diye).

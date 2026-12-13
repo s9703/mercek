@@ -1,5 +1,4 @@
 import { ELEMENTS, LAYOUTS, type ElementRecord } from '../lib/data.ts'
-import { trUpper } from '../lib/tr.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
 
@@ -279,7 +278,7 @@ export function getTowerScene(
       depthGroup: groupId,
       // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
       at: { x: ext.xMin, y: top - 1.05, depth: ext.depth },
-      text: `${trUpper(ext.block)}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
+      text: `${ext.block}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
       anchor: 'start',
       tone: 'blockLabel',
     })

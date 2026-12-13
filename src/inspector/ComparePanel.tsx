@@ -1,6 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import type { ElementComparison } from '../lib/compare.ts'
-import { NBSP, formatNumber, formatQuantity, trSentence, trUpper } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { formatPanelValue, sentenceCase } from './format.ts'
 import inspectorStyles from './Inspector.module.css'
 import styles from './ComparePanel.module.css'
@@ -215,8 +215,8 @@ export function ComparePanel({
           </li>
           <li>
             {comparison.sameBlock
-              ? `${tr.compare.sameBlock}: ${trUpper(a.block)}${tr.inspector.blockSuffix}`
-              : `${tr.compare.diffBlock}: ${trUpper(a.block)}${tr.inspector.blockSuffix} / ${trUpper(b.block)}${tr.inspector.blockSuffix}`}
+              ? `${tr.compare.sameBlock}: ${a.block}${tr.inspector.blockSuffix}`
+              : `${tr.compare.diffBlock}: ${a.block}${tr.inspector.blockSuffix} / ${b.block}${tr.inspector.blockSuffix}`}
           </li>
           <li>
             {comparison.samePeriod

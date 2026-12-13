@@ -6,7 +6,7 @@ import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.
 import type { TimeRange } from '../lib/time.ts'
 import type { BlockLetter } from '../lenses/tower.ts'
 import dock from './CornerControl.module.css'
-import { NBSP, formatNumber, formatQuantity, trLower, trSentence, trUpper } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, trLower, trSentence } from '../lib/tr.ts'
 import styles from './ColorPanel.module.css'
 
 const CATEGORY_ORDER = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
@@ -179,7 +179,7 @@ export function ColorPanel({
                   onPointerLeave={() => onHoverLegend?.(null)}
                 >
                   <span className={styles.swatch} data-blok={b} aria-hidden="true" />
-                  {trUpper(b)}
+                  {b}
                   {tr.tower.blockSuffix}
                 </button>
               </li>
