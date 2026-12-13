@@ -1,5 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import { PROPERTIES, type DepthMode, type PropertyId } from '../lib/data.ts'
+import { trSentence } from '../lib/tr.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import dock from './CornerControl.module.css'
 import panel from './ColorPanel.module.css'
@@ -27,7 +28,7 @@ function AxisPicker({ label, value, log, onChange, onLogChange }: AxisPickerProp
       >
         {AXIS_PROPERTIES.map((p) => (
           <option key={p.id} value={p.id}>
-            {tr.properties[p.id]}
+            {trSentence(tr.properties[p.id])}
           </option>
         ))}
       </select>

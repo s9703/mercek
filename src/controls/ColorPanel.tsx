@@ -5,7 +5,7 @@ import { sequentialGradient, type ColorMode, type Domain } from '../lib/palette.
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, type Phase } from '../lib/phase.ts'
 import type { TimeRange } from '../lib/time.ts'
 import dock from './CornerControl.module.css'
-import { NBSP, formatNumber, formatQuantity, trLower } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, trLower, trSentence, trUpper } from '../lib/tr.ts'
 import styles from './ColorPanel.module.css'
 
 const CATEGORY_ORDER = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
@@ -109,7 +109,7 @@ export function ColorPanel({
             >
               {AXIS_PROPERTIES.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {tr.properties[p.id]}
+                  {trSentence(tr.properties[p.id])}
                 </option>
               ))}
             </select>
@@ -126,7 +126,7 @@ export function ColorPanel({
           {CATEGORY_ORDER.map((code) => (
             <li key={code} className={styles.chip}>
               <span className={styles.swatch} data-kategori={code} aria-hidden="true" />
-              {tr.categories[code]}
+              {trSentence(tr.categories[code])}
             </li>
           ))}
         </ul>
@@ -136,7 +136,7 @@ export function ColorPanel({
           {BLOCKS.map((b) => (
             <li key={b} className={styles.chip}>
               <span className={styles.swatch} data-blok={b} aria-hidden="true" />
-              {b}
+              {trUpper(b)}
               {tr.tower.blockSuffix}
             </li>
           ))}
@@ -145,7 +145,7 @@ export function ColorPanel({
       {mode === 'property' && (
         <div className={styles.scale}>
           <p className={styles.title}>
-            {tr.properties[property]}
+            {trSentence(tr.properties[property])}
             {domain?.log ? `${NBSP}(${trLower(tr.layers.log)})` : ''}
           </p>
           <div className={styles.bar} style={{ backgroundImage: sequentialGradient() }} aria-hidden="true" />
@@ -157,7 +157,7 @@ export function ColorPanel({
           )}
           <p className={styles.chip}>
             <span className={styles.swatch} data-yok="true" aria-hidden="true" />
-            {tr.layers.noData}
+            {trSentence(tr.layers.noData)}
           </p>
         </div>
       )}
@@ -189,12 +189,12 @@ export function ColorPanel({
             {PHASES.map((ph) => (
               <li key={ph} className={styles.chip}>
                 <span className={styles.swatch} data-faz={ph} aria-hidden="true" />
-                {PHASE_LABELS[ph]}
+                {trSentence(PHASE_LABELS[ph])}
               </li>
             ))}
             <li className={styles.chip}>
               <span className={styles.swatch} data-yok="true" aria-hidden="true" />
-              {tr.layers.noData}
+              {trSentence(tr.layers.noData)}
             </li>
           </ul>
           <p className={styles.note}>{tr.layers.phaseNote}</p>

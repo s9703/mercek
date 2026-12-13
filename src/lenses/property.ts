@@ -1,6 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, absentReasonLabel, type DepthMode, type PropertyId, type ScientificValue } from '../lib/data.ts'
-import { formatNumber } from '../lib/tr.ts'
+import { formatNumber, trSentence } from '../lib/tr.ts'
 import type { SceneSpec } from '../stage/scene.ts'
 import { buildScatterScene, niceTicks, resolveCollisions, scaleNormalize, type Scale, type ScatterAxis } from './scatter.ts'
 
@@ -55,7 +55,8 @@ function axisFor(prop: PropertyId, scale: Scale, depth: DepthMode): ScatterAxis 
     .map((v) => ({ at: scaleNormalize(toData(v), scale), label: formatNumber(v, { maximumFractionDigits: digits }) }))
     .filter((t) => t.at >= -1e-9 && t.at <= 1 + 1e-9)
   const parts = [shownUnit, scale.log ? tr.propertySpace.logSuffix : null].filter(Boolean)
-  return { title: parts.length ? `${tr.properties[prop]} (${parts.join(', ')})` : tr.properties[prop], ticks }
+  const label = trSentence(tr.properties[prop])
+  return { title: parts.length ? `${label} (${parts.join(', ')})` : label, ticks }
 }
 
 // Aynı eksen seçimi için konumlar aynı nesne olsun: derinlik değişince (yalnız etiketler) geçiş başlamaz.

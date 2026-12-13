@@ -1,6 +1,7 @@
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import type { DepthMode, PropertyId } from '../lib/data.ts'
+import { trSentence } from '../lib/tr.ts'
 import styles from './LensCaption.module.css'
 
 /**
@@ -32,7 +33,7 @@ export function LensCaption({
       )}
       {technical && (lens === 'tower' || lens === 'classic') && (
         <p className={styles.line}>
-          {tr.depth.technicalValuePrefix} {tr.properties[metric]}
+          {tr.depth.technicalValuePrefix} {trSentence(tr.properties[metric])}
         </p>
       )}
     </div>

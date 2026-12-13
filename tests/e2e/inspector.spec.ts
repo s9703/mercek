@@ -64,6 +64,6 @@ test.describe('inceleme paneli', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik')
     await page.locator('button[data-z="43"]').click()
-    await expect(page.locator('[data-inceleme]').getByText(/standart atom kütlesi yok; başvuru izotopu/)).toBeVisible()
+    await expect(page.locator('[data-inceleme]').getByText(/Standart atom kütlesi yok; başvuru izotopu/)).toBeVisible()
   })
 })

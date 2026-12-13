@@ -1,6 +1,6 @@
 import { tr } from '../i18n/tr.ts'
 import { RELATIVITY_CARDS_BY_Z, type DepthMode, type ElementRecord, type RelativityClaim } from '../lib/data.ts'
-import { NBSP, formatNumber, formatQuantity } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
 
@@ -59,7 +59,7 @@ export function RelativitySection({ element, depth, onOpenSource }: RelativitySe
                   <dd>
                     <span>{formatClaimValue(claim, depth)}</span>
                     <span className={styles.note}>
-                      {tr.status[claim.status]}
+                      {trSentence(tr.status[claim.status])}
                       {technical ? ` (${claim.locator})` : null}
                     </span>
                   </dd>

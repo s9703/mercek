@@ -1,7 +1,7 @@
 import rawIsotopes from '../data/isotopes.json'
 import { tr } from '../i18n/tr.ts'
 import type { DepthMode, ElementRecord, IsotopeRecord } from '../lib/data.ts'
-import { NBSP, formatNumber, formatPercent } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatPercent, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
 
@@ -134,7 +134,7 @@ export function IsotopeStrip({ element, depth, onOpenSource }: IsotopeStripProps
               {element.symbol}
             </span>
             <span className={styles.isotopeMeta}>
-              {tr.inspector.halfLifePrefix} {formatHalfLife(longest.half_life, longest.half_life_unit, longest.half_life_text)}
+              {trSentence(tr.inspector.halfLifePrefix)} {formatHalfLife(longest.half_life, longest.half_life_unit, longest.half_life_text)}
             </span>
           </p>
           {technical && longest.candidates.length > 1 ? (

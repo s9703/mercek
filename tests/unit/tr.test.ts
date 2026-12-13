@@ -6,6 +6,7 @@ import {
   formatScientific,
   trCompare,
   trLower,
+  trSentence,
   trUpper,
 } from '../../src/lib/tr.ts'
 
@@ -24,6 +25,15 @@ describe('trLower', () => {
   })
   it('İ harfini i yapar', () => {
     expect(trLower('İZMİR')).toBe('izmir')
+  })
+})
+
+describe('trSentence', () => {
+  it('yalnızca ilk harfi Türkçe kurallarla büyütür', () => {
+    expect(trSentence('reaktif ametaller')).toBe('Reaktif ametaller')
+    expect(trSentence('iyonlaşma enerjisi')).toBe('İyonlaşma enerjisi')
+    expect(trSentence('ışık')).toBe('Işık')
+    expect(trSentence('')).toBe('')
   })
 })
 

@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react'
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '../lib/data.ts'
-import { formatNumber } from '../lib/tr.ts'
+import { formatNumber, trSentence, trUpper } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
 import { DiagonalSection } from './DiagonalSection.tsx'
@@ -134,9 +134,9 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             label={tr.inspector.atomicMass}
             note={
               mass.value === null && iso
-                ? `${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`
+                ? trSentence(`${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`)
                 : mass.value === null
-                  ? tr.inspector.noStandardWeight
+                  ? trSentence(tr.inspector.noStandardWeight)
                   : technical
                     ? (() => {
                         const src = sourceInfo(mass.source)
@@ -172,9 +172,9 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                   })
                 : formatNumber(mass.value, { maximumFractionDigits: technical ? 6 : 3 })}
           </Row>
-          <Row label={tr.inspector.category}>{tr.categorySingular[element.category.code]}</Row>
+          <Row label={tr.inspector.category}>{trSentence(tr.categorySingular[element.category.code])}</Row>
           <Row label={tr.inspector.block}>
-            {element.block}
+            {trUpper(element.block)}
             {tr.inspector.blockSuffix}
           </Row>
           <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
@@ -293,7 +293,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 note={
                   status || sourceEl ? (
                     <>
-                      {status}
+                      {status ? trSentence(status) : null}
                       {status && sourceEl ? '; ' : null}
                       {sourceEl}
                     </>
@@ -343,7 +343,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                       <svg className={styles.stateSample} viewBox="0 0 20 6" aria-hidden="true">
                         <line x1="2" y1="3" x2="18" y2="3" className={styles[`line_${state}`]} />
                       </svg>
-                      {tr.inspector.neighborState[state]}
+                      {trSentence(tr.inspector.neighborState[state])}
                     </span>
                   ) : null}
                 </li>

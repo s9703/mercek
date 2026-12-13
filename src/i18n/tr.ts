@@ -119,7 +119,7 @@ export const tr = {
   propertySpace: {
     xLabel: 'X ekseni',
     yLabel: 'Y ekseni',
-    logShort: 'log',
+    logShort: 'Log',
     logSuffix: 'logaritmik',
     showEstimates: 'Tahminleri göster',
     strip: 'Veri yok',

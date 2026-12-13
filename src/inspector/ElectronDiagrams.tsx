@@ -2,7 +2,7 @@ import { tr } from '../i18n/tr.ts'
 import { shellCounts, valenceSubshells, type OrbitalBox } from '../lib/electrons.ts'
 import type { DepthMode, ElementRecord } from '../lib/data.ts'
 import { orbitalLobes, orbitalMetaForElement } from '../lib/orbitals.ts'
-import { formatNumber } from '../lib/tr.ts'
+import { formatNumber, trSentence } from '../lib/tr.ts'
 import styles from './ElectronDiagrams.module.css'
 
 const RING_START = 18
@@ -164,11 +164,11 @@ export function OrbitalShape({ element, depth }: { element: ElementRecord; depth
             <ul className={styles.signLegend}>
               <li>
                 <span className={styles.swatchPos} aria-hidden="true" />
-                {tr.inspector.orbitalShapePositive}
+                {trSentence(tr.inspector.orbitalShapePositive)}
               </li>
               <li>
                 <span className={styles.swatchNeg} aria-hidden="true" />
-                {tr.inspector.orbitalShapeNegative}
+                {trSentence(tr.inspector.orbitalShapeNegative)}
               </li>
             </ul>
           ) : null}

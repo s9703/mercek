@@ -19,6 +19,11 @@ export function trLower(text: string): string {
   return text.toLocaleLowerCase(LOCALE)
 }
 
+/** Türkçe kurallarla yalnızca ilk harfi büyütür: "ışık" → "Işık", "iyonlaşma" → "İyonlaşma". */
+export function trSentence(text: string): string {
+  return text ? trUpper(text.charAt(0)) + text.slice(1) : text
+}
+
 const collator = new Intl.Collator('tr')
 
 /** Türkçe alfabe sırasıyla karşılaştırma; `Array.prototype.sort` ile kullanılır. */

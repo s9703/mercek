@@ -1,7 +1,7 @@
 import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
 import { absentReasonLabel, formatPropertyShort, type DepthMode, type ScientificValue } from '../lib/data.ts'
-import { NBSP, formatNumber, formatQuantity, formatScientific, trUpper } from '../lib/tr.ts'
+import { NBSP, formatNumber, formatQuantity, formatScientific, trSentence } from '../lib/tr.ts'
 
 /** İnceleme panelinin saf biçimleme yardımcıları (docs/plan/ASAMA-5.md M4). */
 
@@ -93,5 +93,5 @@ export function sourceInfo(id: string): { name: string; title: string; url: stri
 
 /** Cümle içi yazılmış terimi etiket olarak büyük harfle başlatır (Türkçe kurallarıyla: "ışık" → "Işık"). */
 export function sentenceCase(text: string): string {
-  return text ? trUpper(text.charAt(0)) + text.slice(1) : text
+  return trSentence(text)
 }

@@ -26,7 +26,7 @@ test.describe('dağılım mercekleri', () => {
     await expect(page.locator('button[data-z]')).toHaveCount(118)
     await page.keyboard.press('2')
     await expect(page.getByRole('button', { name: /Özellik uzayı/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('atom yarıçapı (pm)')).toBeVisible()
+    await expect(page.getByText('Atom yarıçapı (pm)')).toBeVisible()
     await expect(page.getByText('Veri yok')).toBeVisible()
     await expect(page.locator('button[data-z]')).toHaveCount(118)
     await page.waitForTimeout(900)
@@ -42,9 +42,9 @@ test.describe('dağılım mercekleri', () => {
     const after = await fe.evaluate((el) => el.style.transform)
     expect(mid).not.toBe(before)
     expect(mid).not.toBe(after)
-    await expect(page.getByText('yoğunluk (g/cm³)')).toBeVisible()
+    await expect(page.getByText('Yoğunluk (g/cm³)')).toBeVisible()
     await page.getByRole('button', { name: 'X ekseni: logaritmik' }).click()
-    await expect(page.getByText('yoğunluk (g/cm³, logaritmik)')).toBeVisible()
+    await expect(page.getByText('Yoğunluk (g/cm³, logaritmik)')).toBeVisible()
   })
 
   test('Teknik modda şeritteki elementin ipucu nedeni söyler; tahminler kesikli çerçeve', async ({ page }) => {

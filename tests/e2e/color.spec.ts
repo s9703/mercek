@@ -5,11 +5,11 @@ test('renk katmanı: blok ve özellik kipleri, veri yok ve lejant', async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const panel = page.getByRole('region', { name: 'Katmanlar' })
-  await expect(panel.getByText('soy gazlar')).toBeVisible()
+  await expect(panel.getByText('Soy gazlar')).toBeVisible()
 
   await panel.getByRole('button', { name: 'Blok' }).click()
   await expect(page.locator('button[data-z="26"]')).toHaveAttribute('data-renk', 'blok')
-  await expect(panel.getByText('f-bloğu')).toBeVisible()
+  await expect(panel.getByText('F-bloğu')).toBeVisible()
 
   await panel.getByRole('button', { name: 'Özellik' }).click()
   await expect(page.locator('button[data-z="2"]')).toHaveAttribute('data-renk', 'deger')
