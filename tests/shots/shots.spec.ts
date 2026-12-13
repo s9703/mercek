@@ -35,8 +35,20 @@ const PAGES: readonly ShotPage[] = [
   { name: 'lejant-ozellik-klasik', url: '/?mercek=klasik&renk=ozellik', acilir: 'color' },
 ]
 
-for (const viewport of VIEWPORTS) {
-  for (const p of PAGES) {
+// Mobil (DESIGN.md §6.3): yarı açık inceleme sayfası, sahne sayfanın üstüne sığmış.
+const MOBILE_VIEWPORT = { width: 390, height: 844 } as const
+const MOBILE_PAGES: readonly ShotPage[] = [
+  { name: 'mobil-panel-kule', url: '/', secim: 26 },
+  { name: 'mobil-panel-klasik', url: '/?mercek=klasik', secim: 26 },
+]
+
+const RUNS = [
+  ...VIEWPORTS.map((viewport) => ({ viewport, pages: PAGES })),
+  { viewport: MOBILE_VIEWPORT, pages: MOBILE_PAGES },
+]
+
+for (const { viewport, pages } of RUNS) {
+  for (const p of pages) {
     test(`${p.name} ${viewport.width}x${viewport.height}`, async ({ page }) => {
       await page.setViewportSize(viewport)
       if (p.tema) {

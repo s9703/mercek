@@ -1,4 +1,12 @@
-import { forwardRef, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import {
+  forwardRef,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import { tr } from '../i18n/tr.ts'
 import type { IsoBridgeResult } from '../lib/bridges.ts'
 import type { ElementComparison } from '../lib/compare.ts'
@@ -34,7 +42,12 @@ interface InspectorProps {
   onClose: () => void
   onSelect: (z: number) => void
   onOpenSource?: (sourceId: string) => void
+  /** Mobilde yarı açık alt sayfanın yüksekliği (px); sahne bunun üstüne sığdırılır. Kapanınca 0. */
+  onSheetHeightChange?: (height: number) => void
 }
+
+/** Mobilde yarı açık sayfada gösterilen üç temel özellik: periyodik eğilimlerin klasik üçlüsü. */
+const PEEK_PROPERTIES: readonly PropertyId[] = ['atomic_radius', 'ionization_energy_1', 'en_pauling']
 
 const SUPERSCRIPT: Record<string, string> = {
   '0': '⁰',
@@ -204,6 +217,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     onClose,
     onSelect,
     onOpenSource,
+    onSheetHeightChange,
   },
   headingRef,
 ) {
@@ -316,6 +330,20 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       }
     }
   }
+
+  // Yarı açık sayfanın yüksekliği sahneye bildirilir (sürüklerken değil; tam açıkken son yarı açık değer kalır).
+  useLayoutEffect(() => {
+    const el = drawerRef.current
+    if (!mobileSheet || detent !== 'peek' || !el || !onSheetHeightChange) return
+    const report = () => {
+      if (dragRef.current === null) onSheetHeightChange(Math.round(el.getBoundingClientRect().height))
+    }
+    report()
+    const observer = new ResizeObserver(report)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [mobileSheet, detent, onSheetHeightChange])
+  useEffect(() => () => onSheetHeightChange?.(0), [onSheetHeightChange])
 
   const toggleDetent = () => {
     setDetent((prev) => (prev === 'peek' ? 'full' : 'peek'))
@@ -493,6 +521,31 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     </header>
   )
 
+  const peekContent = (
+    <>
+      {header}
+      <dl className={styles.peekGrid} aria-label={tr.inspector.keyProperties} data-temel-ozellikler="">
+        {PEEK_PROPERTIES.map((id) => {
+          const val = element.properties[id]
+          const status = statusNote(val, showEstimates)
+          return (
+            <div key={id}>
+              <dt>{sentenceCase(tr.properties[id])}</dt>
+              <dd className={styles.peekValue}>
+                <span data-ozellik={id}>{formatPanelValue(val, showEstimates, element.precision?.[id])}</span>
+              </dd>
+              <dd className={styles.note}>
+                {status ? trSentence(status) : null}
+                {status && val.value !== null ? '; ' : null}
+                {val.value !== null ? sourceLink(val.source) : null}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </>
+  )
+
   const singleContent = (
     <>
       {header}
@@ -663,7 +716,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       {sheetHandleBar}
       {mobileSheet ? (
         <div ref={scrollRef} className={styles.sheetScroll}>
-          {singleContent}
+          {detent === 'peek' ? peekContent : singleContent}
         </div>
       ) : (
         singleContent

@@ -46,6 +46,8 @@ export interface StageHandle {
   resetViewport: () => void
   focusElement: (z: number) => void
   focusElements: (zs: readonly number[]) => void
+  /** Elementin kutusu sahnenin görünür alanında değilse (ör. mobilde alt sayfanın altında) yakınlığı bozmadan kaydırır. */
+  ensureVisible: (z: number) => void
 }
 
 interface StageProps {
@@ -1051,6 +1053,26 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       focusElements: (zs: readonly number[]) => {
         focusElementsImpl(zs)
       },
+      ensureVisible: (z: number) => {
+        const s = anim.current
+        const scene = sceneRef.current
+        const p = scene.positions.get(z)
+        if (!s || !p || scene.pinnedIds?.has(z)) return
+        // Hedef bakış ve hedef sığdırmaya göre (geçiş sürerken de doğru): alan merkezine göre konum.
+        const avail = availableSize(s.size, scene)
+        const q = projectPoint(p, s.camTo)
+        const vp = s.vpTo
+        const x = (q.x + s.fitTo.offsetX) * s.fitTo.unit * vp.zoom + vp.panX
+        const y = (q.y + s.fitTo.offsetY) * s.fitTo.unit * vp.zoom + vp.panY
+        // Sığdırmayla aynı ölçü (kutunun yarısı, dünya biriminde 0,5): sığmış görünümde kenar kutuları kaydırma istemez.
+        const unit = s.fitTo.unit * vp.zoom
+        const halfW = Math.max(avail.w / 2 - 0.5 * unit + 1, 0)
+        const halfH = Math.max(avail.h / 2 - 0.5 * scene.cellAspect * unit + 1, 0)
+        const dx = x > halfW ? halfW - x : x < -halfW ? -halfW - x : 0
+        const dy = y > halfH ? halfH - y : y < -halfH ? -halfH - y : 0
+        if (dx === 0 && dy === 0) return
+        animateViewportTo({ zoom: vp.zoom, panX: vp.panX + dx, panY: vp.panY + dy })
+      },
     }),
     [animateViewportTo, focusElementsImpl],
   )
@@ -1136,21 +1158,27 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     }
   }, [topInset, applyTileSize, renderFrame])
 
-  // Alt paneller büyüyüp küçülünce geçişsiz yeniden sığdır.
+  // Alt paneller büyüyüp küçülünce yeniden sığdır: küçük değişimde geçişsiz, büyükte (mobilde alt sayfanın
+  // açılıp kapanması) yumuşakça.
   useLayoutEffect(() => {
     const s = anim.current
     if (!s) return
     const pad = getStagePad(s.size.w, sceneRef.current.rotatable)
     const bottom = Math.max(pad.bottom, bottomInset + 10)
     if (s.size.bottom === bottom) return
+    const large = Math.abs(s.size.bottom - bottom) >= 48
     s.size = { ...s.size, bottom }
+    if (large && s.tilePx > 0) {
+      startTransition(sceneRef.current, s.camTo, false)
+      return
+    }
     const fit = computeFit(sceneRef.current, s.camTo, s.size)
     s.fit = fit
     s.fitFrom = fit
     s.fitTo = fit
     applyTileSize()
     renderFrame()
-  }, [bottomInset, applyTileSize, renderFrame])
+  }, [bottomInset, applyTileSize, renderFrame, startTransition])
 
   // İnceleme çekmecesi açılıp kapanınca sahne kalan alana yumuşakça yeniden sığdırılır.
   useLayoutEffect(() => {

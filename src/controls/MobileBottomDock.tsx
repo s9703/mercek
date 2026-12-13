@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import styles from './MobileBottomDock.module.css'
@@ -8,6 +8,8 @@ export type MobileSheet = 'options' | 'layers' | null
 const LENSES: readonly LensId[] = ['tower', 'property', 'similarity', 'classic', 'lines']
 
 interface MobileBottomDockProps {
+  /** Alt çubuğun yüksekliği ölçülür; inceleme sayfası ve sahne bunun üstünde kalır. */
+  ref?: Ref<HTMLElement>
   lens: LensId
   sheet: MobileSheet
   onSheetChange: (next: MobileSheet) => void
@@ -26,6 +28,7 @@ interface MobileBottomDockProps {
  * Mercek geçişi tek dokunuşla yapılır; Seçenek ve Katman sayfaları sahnenin üst yarısını canlı bırakır.
  */
 export function MobileBottomDock({
+  ref,
   lens,
   sheet,
   onSheetChange,
@@ -74,7 +77,7 @@ export function MobileBottomDock({
         </section>
       )}
 
-      <nav className={styles.bar} aria-label={tr.controls.regionLabel}>
+      <nav ref={ref} className={styles.bar} aria-label={tr.controls.regionLabel}>
         <div className={styles.lensRail} role="group" aria-label={tr.lenses.groupLabel}>
           {LENSES.map((id) => (
             <button

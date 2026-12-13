@@ -500,7 +500,8 @@
   top: auto;
   left: 0;
   right: 0;
-  bottom: 0;
+  /* Mobil alt çubuğun üstünde durur (App, --alt-cubuk ölçülür). */
+  bottom: var(--alt-cubuk, 0px);
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -516,11 +517,48 @@
 }
 
 .sheetPeek {
-  height: 44dvh;
+  /* Yarı açık: içerik kadar (başlık, etiketli satırlar, üç temel özellik); sahne üstünde görünür kalır. */
+  height: auto;
+  max-height: 50dvh;
 }
 
 .sheetFull {
-  height: 90dvh;
+  /* Tam açık: üst çubuğun altına kadar */
+  height: calc(100dvh - var(--alt-cubuk, 0px) - 52px);
+}
+
+/* Yarı açık sayfadaki üç temel özellik: etiket, değer ve durum/kaynak satırları sütunlar arasında hizalı. */
+.peekGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  grid-auto-flow: column;
+  column-gap: var(--bosluk-3);
+  row-gap: 2px;
+  margin: 0;
+  padding-top: var(--bosluk-3);
+  border-top: 1px solid var(--cizgi);
+  font-size: var(--yazi-xs);
+  line-height: 1.3;
+}
+
+.peekGrid > div {
+  display: contents;
+}
+
+.peekGrid dt {
+  align-self: end;
+  color: var(--metin-ikincil);
+}
+
+.peekGrid dd {
+  margin: 0;
+}
+
+.peekValue {
+  color: var(--metin);
+  font-size: var(--yazi-md);
+  font-variant-numeric: tabular-nums;
 }
 
 .sheetDragging {
@@ -620,8 +658,11 @@
 
 @media (max-width: 860px) {
   .header {
-    align-items: center;
     gap: var(--bosluk-2);
+  }
+
+  .headerTop {
+    align-items: center;
   }
 
   .close {

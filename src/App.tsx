@@ -489,6 +489,8 @@ export function App() {
   // Alt çubuk sahneyi örtmesin: gerçek yüksekliği ölçülür (dar masaüstünde iki satıra kayabilir).
   const dockRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
+  // Mobilde yarı açık inceleme sayfasının yüksekliği: sahne sayfanın üstündeki alana sığdırılır.
+  const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
   useLayoutEffect(() => {
     const el = dockRef.current
@@ -959,6 +961,15 @@ export function App() {
     handleLinesViewChange,
   ])
 
+  // Mobilde sahne alt çubuğun (ve açıksa inceleme sayfasının) üstünde kalır; 58, sayfasız eski yerleşimi korur.
+  const mobileSheetOpen = isMobile && selectedElement !== null && !comparePicking && mobileSheetHeight > 0
+  const stageBottomInset = isMobile ? (mobileSheetOpen ? bottomInset + mobileSheetHeight : 58) : bottomInset
+  // Sayfa açılınca veya seçim değişince seçili kutu sayfanın üstünde görünür kalsın (yakınlaştırılmışsa kaydırılır).
+  useEffect(() => {
+    if (!mobileSheetOpen || selectedZ === null) return
+    stageRef.current?.ensureVisible(selectedZ)
+  }, [mobileSheetOpen, selectedZ, stageBottomInset])
+
   const isCameraRotatedCustom =
     (lens === 'tower' && (towerView !== 'oblique' || towerBlockFocus !== null)) ||
     (lens === 'property' && property3d && propertyView !== 'iso') ||
@@ -1174,7 +1185,7 @@ export function App() {
   return (
     <main
       aria-label={tr.app.title}
-      style={{ '--cekmece-payi': `${rightInset}px`, '--alt-cubuk': `${isMobile ? 0 : bottomInset}px` } as CSSProperties}
+      style={{ '--cekmece-payi': `${rightInset}px`, '--alt-cubuk': `${bottomInset}px` } as CSSProperties}
     >
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
@@ -1276,7 +1287,7 @@ export function App() {
         colorMode={colorMode}
         fills={fills}
         phases={phases}
-        bottomInset={isMobile ? 58 : bottomInset}
+        bottomInset={stageBottomInset}
         topInset={isMobile ? 0 : captionBottom}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
@@ -1367,6 +1378,7 @@ export function App() {
             onClose={handleCloseInspector}
             onSelect={handleSelectFromPanel}
             onOpenSource={openMethod}
+            onSheetHeightChange={setMobileSheetHeight}
           />
         </Suspense>
       ) : null}
@@ -1375,6 +1387,7 @@ export function App() {
 
       {isMobile ? (
         <MobileBottomDock
+          ref={dockRef}
           lens={lens}
           sheet={mobileSheet}
           onSheetChange={handleMobileSheetChange}
