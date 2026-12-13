@@ -24,12 +24,12 @@ Açık kalan son görsel kusurları kapatmak, yayından önce zorunlu görsel ve
 
 ## Görevler (her biri tek commit)
 
-- [ ] G1: Klasik + özellik renginde 1280 px'te kesilen kutu üst satırı | Dosyalar: `src/stage/*` | Test: ekran görüntüsü, ölçüm
-- [ ] G2: Canlı taramadaki `monotonous-spacing` bulgusu: düzelt ya da `DESIGN.md` §10'a gerekçeli istisna | Test: `npx impeccable detect` canlı
-- [ ] G3: Alt yol desteği ve Pages yayın iş akışı | Dosyalar: `src/lib/route.ts`, `src/App.tsx`, `public/404.html`, `src/styles/fonts.css`, `.github/workflows/yayin.yml`, `README.md`, `package.json` | Test: Vitest (yol ayrıştırma), `/mercek/` altında derlenmiş siteyle Playwright duman denemesi
-- [ ] G4: R3 ve R4 denetimi (`docs/review/ASAMA-9-gorsel.md`, `ASAMA-9-turkce.md`), ardından inşa rolünün yanıtları ve düzeltmeler | Test: ilgili e2e, ekran görüntüleri
-- [ ] G5: Bitti tanımının tamamı, akıcılık ölçümü, `docs/DURUM.md`; çekme isteği ve merge
-- [ ] G6: `v1.0` etiketi ve Türkçe sürüm notlarıyla GitHub sürümü
+- [x] G1: Klasik + özellik renginde 1280 px'te kesilen kutu üst satırı | Dosyalar: `src/stage/*` | Test: ekran görüntüsü, ölçüm
+- [x] G2: Canlı taramadaki `monotonous-spacing` bulgusu: düzelt ya da `DESIGN.md` §10'a gerekçeli istisna | Test: `npx impeccable detect` canlı
+- [x] G3: Alt yol desteği ve Pages yayın iş akışı | Dosyalar: `src/lib/route.ts`, `src/App.tsx`, `public/404.html`, `src/styles/fonts.css`, `.github/workflows/yayin.yml`, `README.md`, `package.json` | Test: Vitest (yol ayrıştırma), `/mercek/` altında derlenmiş siteyle Playwright duman denemesi
+- [x] G4: R3 ve R4 denetimi (`docs/review/ASAMA-9-gorsel.md`, `ASAMA-9-turkce.md`), ardından inşa rolünün yanıtları ve düzeltmeler | Test: ilgili e2e, ekran görüntüleri
+- [x] G5: Bitti tanımının tamamı, akıcılık ölçümü, `docs/DURUM.md`; çekme isteği ve merge
+- [x] G6: `v1.0` etiketi ve Türkçe sürüm notlarıyla GitHub sürümü
 
 ## Kabul kriterleri
 

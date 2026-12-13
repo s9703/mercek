@@ -4,9 +4,24 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 8 tamamlandı — toparlama, geçiş özeti, paylaşılabilir bağlantı** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-8.md`). v1 kapanışından sonra gelen dört büyük commit'in (Derinlik modunun kaldırılması, 5. mercek Kimyasal hatlar, karşılaştırma ve köprüler, 3B Özellik uzayı, mobil arayüz) bıraktığı görsel gerilemeler, kırık testler ve belge kayması onarıldı; imza özellik bütün tabloya genişletildi. Yayın etiketi (`v1.0`) öncesinde kalan: yeni arayüz metinleri için R3/R4 denetimi ve GitHub hesabındaki ödeme kilidi kalkınca CI'nin ilk gerçek çalıştırması.
+**Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor. `main` üzerinde `v1.0` etiketi ve GitHub sürümü var.
+
+**Canlı yayın kullanıcıyı bekliyor.** GitHub Pages iş akışı (`.github/workflows/yayin.yml`) hazır, ama çalışamıyor. Nedenleri:
+
+1. GitHub hesabı ödeme sorunu nedeniyle kilitli; Actions iş akışları başlamıyor.
+2. Depo ayarlarında Pages kaynağı "GitHub Actions" seçilmeli (Settings → Pages → Source). Bu ortamdan değiştirilemiyor; Pages API'si vekil sunucuda kapalı.
+
+İki adım yapılınca Actions sekmesinden "Yayın" iş akışı `v1.0` etiketiyle elle başlatılır. Site `https://s9703.github.io/mercek/` adresinde açılır.
 
 ## Tamamlanan aşamalar
+
+- **Aşama 9 — Yayın (v1.0)** (2026-12-13; kararları kullanıcı inşa rolüne bıraktı):
+  - **Görsel kusurlar:** Klasik + özellik renginde 1280 px'te kesilen değer satırı düzeldi. Kutudaki değer birimsiz ve kutuya göre yuvarlanmış; birim açıklama satırında. Canlı taramadaki satır uzunluğu, iç içe kart ve taralı kutu kontrastı bulguları düzeltildi; `monotonous-spacing` gerekçesiyle `DESIGN.md` §10'a yazıldı.
+  - **Alt yol ve yayın altyapısı:** Yönlendirme, 404 yönlendirmesi ve fontlar `BASE_URL`'e duyarlı (`src/lib/route.ts`). `npm run build:pages` `/mercek/` tabanıyla derler; `npm run test:pages` Pages benzeri yerel sunucuda dener. `yayin.yml` `v*` etiketinde ve elle başlatılır. `package.json` sürümü 1.0.0.
+  - **Türkçe denetim (R4, `docs/review/ASAMA-9-turkce.md`):** 36 madde yanıtlandı. Sayı ile birim arasında bölünmez boşluk; Vitest bütün `tr` metinlerini denetler. Eksi işareti U+2212. Sembol araması Türkçe harf kuralından bağımsız (`symbolKey`), ad araması Türkçe kurala bağlı. Doğrudan seslenme kaldırıldı. Tahmini değerler "Tahminler" kapalıyken kutuda ve ipucunda gizli. Pusula eksen adları anlamlı ("Sütun", "n + ℓ", "ℓ"). Kaynaksız "1,5 ile 2,0" cümlesi çıkarıldı. Keşif notları "elde edildi" ve "Antik Çağ". `TERIMLER.md`'ye yeni terimler eklendi.
+  - **Görsel denetim (R3, `docs/review/ASAMA-9-gorsel.md`):** 31 madde yanıtlandı. Sıkışık kutu düzeni yakınlaştırmasız CSS boyutuyla seçilir, eşik 52 px. Açılır listeler Arial yerine sayfa fontuyla çiziliyor. Pusula ve bağ üçgeni yazıları en az 11 px. Karşılaştırma tablosu kaydırmasız sığıyor. Kutu ve çekmece dışındaki gölgeler kaldırıldı. Telefonda Seçenek/Katman sayfası açıkken sahne yeniden sığıyor. Hakkında sayfası sadeleşti (başlık ölçüsü, Şekil 1 çerçeveleri, sıra numaraları, dar ekranda kaydırılabilir şekiller). Klasik'te köprü yayları ızgaranın üstünden geçiyor.
+  - **Ölçüm:** Örtülen sembol ölçümü 21 durumda 0. Akıcılık ölçümünde kule ↔ Klasik geçişinde ilk kareden sonra 20 ms'yi aşan kare 0–2.
+  - **Testler:** 120 Vitest, 45 Playwright e2e + 1 akıcılık, 2 alt yol denemesi, 184 pytest (+1 platforma bağlı atlanan); 40 standart ekran görüntüsü yeniden çekildi. `npx impeccable detect src/` temiz. Canlı taramada yalnızca gerekçesi `DESIGN.md` §10'da olan notlar kaldı (`monotonous-spacing`, `flat-type-hierarchy`, `repeating-stripes-gradient`).
 
 - **Aşama 8 sonrası — 1280×720 düzeni ve mobil alt sayfa** (2026-12-13, kullanıcı talebi; Stitch karşılaştırmasıyla seçilen panel yerleşimi):
   - **Panel kalan alana sığar:** İnceleme çekmecesi her masaüstü genişliğinde sahneyi daraltır; sahne kalan genişliğe yumuşakça yeniden sığar ve ortalanır (önceki "≤ 1320 px'te üstüne biner" kuralı kalktı). 1280 + Fe'de çekmecenin örttüğü sembol 15–44 → 0.
@@ -48,17 +63,23 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Açık denetim maddeleri
 
-- **Canlı sayfa taraması (ilk kez çalıştırıldı, 2026-12-13):** `npx impeccable detect http://localhost:5174` tek bulgu verdi: `monotonous-spacing` (açılış sayfasında ölçülen 21 boşluk değerinin 16'sı ≈ 4 px). Kaynak taraması (`src/`) temiz. Bulgunun Aşama 8'den önce de var olup olmadığı karşılaştırılmadı; R3'te ele alınmalı ya da gerekçesiyle `DESIGN.md`'ye istisna yazılmalı.
-- **Klasik + özellik rengi, 1280 px:** Kutunun üst satırında atom numarası ile değer yan yana sığmıyor ("1 13,6 …" kesiliyor; `docs/shots/lejant-ozellik-klasik-1280x720.png`). 1280×720 düzen işinden önce de var olup olmadığı karşılaştırılmadı; R3'te ele alınmalı.
-- **Aşama 8 sonrası R3/R4:** Geçiş özeti, komşuluk uyumu tablosu, Aşama 8 öncesi gelen yeni arayüz (karşılaştırma, köprüler, Kimyasal hatlar, mobil çubuklar, Hakkında sayfası) ve 1280×720 düzen işi (alt çubuk, yeni inceleme paneli sırası, mobil alt sayfa) görsel ve Türkçe denetimden geçmedi.
+Aşama 9 denetimlerinde ertelenen ya da bilim denetimine (R2) devredilen maddeler. Hiçbiri yayını engellemiyor; her biri raporda gerekçesiyle yazılı.
 
-*(Aşama 7 ve öncesi için kod ve veri düzeyinde açık madde yok — `ASAMA-1-plan.md`, `ASAMA-1-bilim.md`, `ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` bulgularının tamamı uygulandı. Yalnızca Chromium ortamına bağlı canlı tarayıcı kontrolü aşağıda kayıtlıdır.)*
+- **Telefon yerleşimi (R3 K3, Ö2c, Ö2d, M10):** 390 ve 360 px'te Özellik, Benzerlik, Hatlar ve Klasik'te semboller 3–11 px'e, kule kutuları 11–16 px'e iniyor. Masaüstünde panel açıkken ve Üstten bakışta bazı sahne kutuları da 11 px'in altında. Çözüm: mercek başına telefon yerleşimi ya da taban kutu boyutuyla kaydırılabilir sahne. Bu bir tasarım kararı. Şimdilik telefonda yakınlaştırma ve inceleme sayfası kullanılabilir. Dar kulede Üstten bakışta f-bloğu d- ve p-bloğuyla üst üste biniyor, satır etiketleri sıkışıyor; bu da aynı karara bağlı.
+- **Geçişte sıçrama (R3 Ö8):** Klasik → kule geçişinde 41/118 kutu ekranda hedefini en çok 77 px geçip geri dönüyor; kule → Klasik'te 6 kutu, en çok 18 px. Neden: konum, kamera ve sığdırma yayları tek tek sıçramasız, ama izdüşümleri ekranda değil. Çözüm geçiş motorunda: ekran uzayında ara değerleme ya da kamera ile sığdırmanın birlikte zamanlanması.
+- **R2 için notlar (R4'ten):**
+  - Calvo 2013'teki ≈355 K değeri `docs/KAYNAKLAR.md`'de DOI, sayfa ve birebir alıntıyla kayıtlı, ama `sources.json`'da kaydı yok.
+  - Soy gazların (He, Ne, Ar, Kr, Xe, Rn) kovalent yarıçapı `absent`/`unknown` işaretli. Cordero ve ark. 2008'de değer olup olmadığı kaynaktan doğrulanmalı; değer yoksa neden "kaynakta yok" olmalı (`docs/FIKIRLER.md`).
+- **Benzerlik haritasının yeniden üretimi:** Sabit tohuma rağmen bulut ortamında `npm run data` farklı UMAP koordinatları üretti. Depodaki `similarity.json` korunuyor; makineler arası eşitlik yalnızca üretildiği platformda denetleniyor (`MERCEK_SIMILARITY_EXACT=1`, `docs/FIKIRLER.md`).
 
-## Yayın öncesi yerel/CI kontrol listesi (ortam bağımlı)
+*(Aşama 8 ve öncesinin açık maddeleri kapandı: canlı tarama bulgusu `DESIGN.md` §10'da, Klasik + özellik 1280 px kesilmesi Aşama 9 G1'de, Aşama 8 sonrası R3/R4 Aşama 9'da.)*
 
-- **Canlı tarayıcı doğrulaması (Chromium gerektirir):** `npm run test:e2e`, `npm run shots` (1440×900, 1280×720, koyu/açık tema) ve `npx impeccable detect http://localhost:5173`.
-- **Tam Python veri testleri (`numpy` + `pytest` ortamında):** `npm run test:data` (14 test modülünün tamamı; `test_neighbors.py` ve `test_similarity.py` dahil).
-- **Sürüm etiketi ve yayın:** Kontroller geçtikten sonra `git tag v1.0` ve statik yayın (`dist/`).
+## Yayın sonrası kontrol listesi (kullanıcı)
+
+- [ ] GitHub hesabındaki ödeme kilidini kaldırmak (Actions ve CI bunu bekliyor).
+- [ ] Settings → Pages → Source: **GitHub Actions**.
+- [ ] Actions → "Yayın" iş akışını `v1.0` etiketiyle elle başlatmak; `https://s9703.github.io/mercek/` adresini açıp Yöntem ve Hakkında sayfalarına geçmek.
+- [ ] CI'nin (`ci.yml`) ilk gerçek çalıştırmasını izlemek.
 
 ## Kullanıcının vereceği kararlar
 
