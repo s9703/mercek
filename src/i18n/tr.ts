@@ -6,6 +6,7 @@
 export const tr = {
   app: {
     title: 'Mercek',
+    pageTitle: 'Mercek — Canlı Periyodik Sistem',
     stageLabel: 'Periyodik sistem sahnesi',
   },
   /** Kategori sınıfları (PubChem'in 10 sınıfı; TERIMLER.md §3, DESIGN.md §3.2). */
@@ -198,6 +199,9 @@ export const tr = {
     'smits2020-og': 'Smits ve ark. 2020',
     'glantschnig2010-au': 'Glantschnig ve Ambrosch-Draxl 2010',
     'pyykko1988-au': 'Pyykkö 1988',
+    'iupac-twg-1993': 'IUPAC/IUPAP 1993',
+    'iupac-jwp-2016': 'IUPAC/IUPAP 2016',
+    'openstax-chem2e': 'OpenStax Chemistry 2e',
   },
   /** İnceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4) */
   inspector: {
@@ -214,6 +218,8 @@ export const tr = {
     blockSuffix: '-bloğu',
     group: 'Grup',
     period: 'Periyot',
+    discoveryYear: 'Keşif yılı',
+    discoveryAncient: 'Antik çağ',
     configuration: 'Elektron dizilimi',
     configurationFull: 'Açık yazım',
     configurationCalculated: 'Dizilim ölçülmedi; hesaba dayanır.',
@@ -327,6 +333,17 @@ export const tr = {
       similarity: 'Benzerlik haritasında komşu, özgün çok boyutlu vektör uzayında en yakın dört elementtir.',
       property: 'Özellik uzayında komşu, seçili iki eksenin standartlaştırılmış değerlerine göre en yakın dört elementtir.',
     },
+    diagonalTitle: 'Çapraz ilişki',
+    diagonalPropertyCol: 'Ölçüt',
+    diagonalIonPrefix: 'İyonik kıyaslama:',
+    diagonalSourcePrefix: 'Kaynaklar:',
+    diagonalMetrics: {
+      en_pauling: 'Pauling elektronegatifliği',
+      covalent_radius: 'Kovalent yarıçap',
+      ionic_radius: 'İyonik yarıçap (Shannon)',
+      charge_radius_ratio: 'Yük/yarıçap oranı',
+      ionization_energy_1: 'Birinci iyonlaşma enerjisi',
+    },
   },
   announce: {
     lensTower: 'Mercek: Kuantum kulesi',
@@ -406,7 +423,7 @@ export const tr = {
       },
       {
         title: 'Benzerlik haritası',
-        body: 'ElementEmbeddings deposundaki Magpie (fiziksel-kimyasal özellik vektörleri, 103 element) ve Mat2Vec (malzeme bilimi literatüründen öğrenilen 200 boyutlu vektörler, 102 element) temsilleri sabit rastgelelik tohumlu UMAP ile iki boyuta indirgenir. İki boyutlu düzlem uzaklıkları bozduğundan komşuluklar özgün çok boyutlu uzayda kosinüs/Öklid uzaklığıyla hesaplanır. Vektörü olmayan elementler "Veri yok" şeridinde kalır.',
+        body: 'ElementEmbeddings deposundaki Magpie (fiziksel-kimyasal özellik vektörleri, 97 element) ve Mat2Vec (malzeme bilimi literatüründen öğrenilen 200 boyutlu vektörler, 118 element) temsilleri sabit rastgelelik tohumlu UMAP ile iki boyuta indirgenir. İki boyutlu düzlem uzaklıkları bozduğundan komşuluklar özgün çok boyutlu uzayda kosinüs/Öklid uzaklığıyla hesaplanır. Vektörü olmayan elementler "Veri yok" şeridinde kalır.',
       },
       {
         title: 'Klasik tablo',
@@ -430,8 +447,8 @@ export const tr = {
     sourceLinkLabel: 'Kaynağa git',
     limitationsTitle: 'Bilinen sınırlamalar ve yöntem notları',
     limitations: [
-      'Magpie vektörleri yalnızca Z = 1–103 aralığını kapsar ve üst kaynak (Ward ve ark. 2016) bazı eksik özelliklerde medyan doldurma içerir; Z = 104–118 "Veri yok" şeridinde gösterilir.',
-      'Mat2Vec vektörleri bilimsel makalelerdeki kelime birlikte-geçişlerinden öğrenildiği için nadir veya kısa ömürlü radyoaktif elementlerde metin sıklığına bağlı gürültü içerebilir.',
+      'Magpie vektörleri 97 elementi kapsar (21 element "Veri yok" şeridinde gösterilir) ve üst kaynak (Ward ve ark. 2016) bazı eksik özelliklerde medyan doldurma içerir.',
+      'Mat2Vec vektörleri bilimsel makalelerdeki kelime birlikte-geçişlerinden öğrenildiği için nadir veya kısa ömürlü radyoaktif elementlerde ve İngilizce kısa sözcüklerle çakışan sembollerde (In, As, At, I, C, K) metin sıklığına bağlı gürültü içerebilir.',
       'Yoğunluk değerleri PubChem\'den alınır: gazlar için standart sıcaklık ve basınç (0 °C, 1 atm), katı ve sıvılar için çoğunlukla 25 °C değerleridir. Astatin yoğunluğu kuramsal tahmin olduğu için "tahmini" olarak işaretlidir.',
       'Pauling elektronegatifliği soy gazlarda tanımsızdır; yalnızca bileşikleri bilinen ksenon ve kripton değerleri üst kaynakta (CRC / Allred 1961) yer alır. Allen elektronegatifliği alternatif ölçek olarak sunulur.',
       'Hidrojenin birinci iyonlaşma enerjisi QED kuramsal hesabı olduğu için "hesap", Rahm ve ark. (2016/2017) serbest atom yarıçapları "hesap", yarı-deneysel doldurmalar "tahmini" durumundadır.',
@@ -440,8 +457,9 @@ export const tr = {
       'Görelilik vaka kartları (Au, Hg, Cn, Og) yalnızca doğrulanmış hakemli kaynaklara dayanır. Kopernikyum ve oganessonun dökme hâli ölçülmemiştir; tüm değerler kuramsal hesaptır. Kopernikyum erime noktası yönteme duyarlıdır (PBEsol 283±11 K; PBE-D3 226±10 K). Cıvanın göreliliksiz erime noktası için Mewes ve Schwerdtfeger (2021) 648 K verirken daha eski Calvo ve ark. (2013) çalışması ≈355 K bulmuştur.',
       'İzotop şeridi NUBASE2020 (mendeleev) ve CIAAW 2026 başvuru izotoplarını birleştirir: 253 gözlemsel kararlı ve 35 doğal radyoaktif izotop listelenir. Doğada bulunan uzun ömürlü Ta-180m bir nükleer izomer olduğundan temel durum kararlı listesinde ayrı yer almaz.',
       'Lavrensiyumun (Z = 103) temel durum dizilimi [Rn] 5f¹⁴ 7s² 7p¹ olarak verilir; görelilikli kararlılaştırma Sato ve ark. (2015) iyonlaşma enerjisi ölçümüyle desteklenir.',
-      'Keşif yılları mendeleev paketindeki yalıtım yıllarına dayanır (ör. alüminyum 1825, kalsiyum 1808, silisyum 1824, flor 1886).',
+      'Keşif yılları bütün 118 elementte tek bir ölçütle — ilk gözlem (veya antik dönem) — verilir. Kaynaklar arasında fark bulunan 23 elementte (ör. He 1868, V 1801, Nd 1885, Pa 1913, Rf 1969, Db 1970, Nh 2004, Og 2002) birincil tarihî kayıtlar ve IUPAC/IUPAP (1993, 2016) raporları esas alınır; yalıtım veya tescil farkları Teknik derinlikte not olarak gösterilir.',
       'Faz katmanı 1 atm basıncı esas alır: karbon (4.098 K) ve arsenik (889 K) sıvı faz olmadan süblimleşir; helyum 1 atm\'de 0 K\'ye kadar sıvı kalır; kaynama noktası ölçülmemiş elementler erime sıcaklığının üstünde "veri yok" olarak taramalı gösterilir.',
+      'Çapraz ilişkiler 2. ve 3. periyottaki üç klasik çifti (Li–Mg, Be–Al, B–Si) kapsar; nitel özetler OpenStax Chemistry 2e (CC BY 4.0) kaynağından, sayısal kıyaslamalar (Pauling elektronegatifliği, kovalent yarıçap, birinci iyonlaşma enerjisi ve Shannon 1976 iyonik yarıçapları) mendeleev veritabanından hesaplanır.',
     ],
   },
 } as const

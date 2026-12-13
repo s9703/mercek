@@ -750,6 +750,7 @@ const LINK_CLASS = {
   kept: styles.linkKept,
   added: styles.linkAdded,
   lost: styles.linkLost,
+  diagonal: styles.linkDiagonal,
 } as const
 
 const SHAPE_CLASS = {

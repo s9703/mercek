@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": null,
+      "name": "PureApplChem_2016_88_139.pdf",
+      "sha256": null,
+      "stored": false,
+      "url": "https://doi.org/10.1515/pac-2015-0502"
+    },
+    {
+      "bytes": null,
+      "name": "PureApplChem_2016_88_155.pdf",
+      "sha256": null,
+      "stored": false,
+      "url": "https://doi.org/10.1515/pac-2015-0501"
+    }
+  ],
+  "id": "iupac-jwp-2016",
+  "retrieved": "2026-12-13",
+  "version": "Pure Appl. Chem. 88(1–2), 139–160 (2016)"
+}

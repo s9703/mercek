@@ -4,6 +4,7 @@ import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '.
 import { formatNumber } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
+import { DiagonalSection } from './DiagonalSection.tsx'
 import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx'
 import { IsotopeStrip } from './IsotopeStrip.tsx'
 import { RelativitySection } from './RelativitySection.tsx'
@@ -178,6 +179,42 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
           </Row>
           <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
           <Row label={tr.inspector.period}>{element.period}</Row>
+          <Row
+            label={tr.inspector.discoveryYear}
+            note={
+              technical
+                ? (() => {
+                    const src = sourceInfo(element.discovery.source)
+                    const srcLink = onOpenSource ? (
+                      <a
+                        href={`/yontem#kaynak-${element.discovery.source}`}
+                        title={src.title}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          onOpenSource(element.discovery.source)
+                        }}
+                      >
+                        {src.name}
+                      </a>
+                    ) : (
+                      src.name
+                    )
+                    return (
+                      <>
+                        {element.discovery.note_tr ? <span data-kesif-not="">{element.discovery.note_tr} </span> : null}
+                        {tr.inspector.sourcePrefix} {srcLink}
+                      </>
+                    )
+                  })()
+                : null
+            }
+          >
+            <span data-kesif-yili="">
+              {element.discovery.ancient || element.discovery.year === null
+                ? tr.inspector.discoveryAncient
+                : String(element.discovery.year)}
+            </span>
+          </Row>
         </dl>
       </section>
 
@@ -315,6 +352,8 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
           </ul>
         )}
       </section>
+
+      <DiagonalSection element={element} depth={depth} onSelect={onSelect} onOpenSource={onOpenSource} />
     </aside>
   )
 })

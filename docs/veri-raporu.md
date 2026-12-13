@@ -223,35 +223,35 @@ Lavrensiyum (Z = 103) `econf_overrides.csv` ile mendeleev/NIST ASD görelilikli 
 
 Beklenen farklar La, Ac (f) ve Lu, Lr (d): çıktı idealleştirilmiş Madelung dolumunu kullanır (K4).
 
-### Keşif yılı (mendeleev ile PubChem)
+### Keşif yılı (ilk gözlem kararı; mendeleev ve PubChem karşılaştırması)
 
-| Z | Sembol | mendeleev (birincil) | PubChem |
-|---|---|---|---|
-| 2 | He | 1895 | 1868 |
-| 9 | F | 1886 | 1670 |
-| 13 | Al | 1825 | antik |
-| 14 | Si | 1824 | 1854 |
-| 20 | Ca | 1808 | antik |
-| 23 | V | 1830 | 1801 |
-| 27 | Co | 1739 | 1735 |
-| 30 | Zn | antik | 1746 |
-| 34 | Se | 1818 | 1817 |
-| 39 | Y | 1789 | 1794 |
-| 44 | Ru | 1844 | 1827 |
-| 60 | Nd | 1925 | 1885 |
-| 76 | Os | 1804 | 1803 |
-| 77 | Ir | 1804 | 1803 |
-| 83 | Bi | antik | 1753 |
-| 86 | Rn | 1898 | 1900 |
-| 91 | Pa | 1917 | 1913 |
-| 95 | Am | 1945 | 1944 |
-| 100 | Fm | 1953 | 1952 |
-| 104 | Rf | 1969 | 1964 |
-| 105 | Db | 1970 | 1967 |
-| 113 | Nh | 2015 | 2004 |
-| 118 | Og | 2002 | 2006 |
+| Z | Sembol | Çıktı (ilk gözlem) | Kaynak | mendeleev | PubChem |
+|---|---|---|---|---|---|
+| 2 | He | 1868 | pubchem | 1895 | 1868 |
+| 9 | F | 1886 | mendeleev | 1886 | 1670 |
+| 13 | Al | 1825 | mendeleev | 1825 | antik |
+| 14 | Si | 1824 | mendeleev | 1824 | 1854 |
+| 20 | Ca | 1808 | mendeleev | 1808 | antik |
+| 23 | V | 1801 | pubchem | 1830 | 1801 |
+| 27 | Co | 1735 | pubchem | 1739 | 1735 |
+| 30 | Zn | antik | mendeleev | antik | 1746 |
+| 34 | Se | 1817 | pubchem | 1818 | 1817 |
+| 39 | Y | 1794 | pubchem | 1789 | 1794 |
+| 44 | Ru | 1844 | mendeleev | 1844 | 1827 |
+| 60 | Nd | 1885 | pubchem | 1925 | 1885 |
+| 76 | Os | 1803 | pubchem | 1804 | 1803 |
+| 77 | Ir | 1803 | pubchem | 1804 | 1803 |
+| 83 | Bi | antik | mendeleev | antik | 1753 |
+| 86 | Rn | 1900 | pubchem | 1898 | 1900 |
+| 91 | Pa | 1913 | pubchem | 1917 | 1913 |
+| 95 | Am | 1944 | pubchem | 1945 | 1944 |
+| 100 | Fm | 1952 | pubchem | 1953 | 1952 |
+| 104 | Rf | 1969 | iupac-twg-1993 | 1969 | 1964 |
+| 105 | Db | 1970 | iupac-twg-1993 | 1970 | 1967 |
+| 113 | Nh | 2004 | iupac-jwp-2016 | 2015 | 2004 |
+| 118 | Og | 2002 | iupac-jwp-2016 | 2002 | 2006 |
 
-Çıktı elementin yalıtım yılını esas alan mendeleev'i kullanır (Al 1825, Ca 1808, F 1886, Si 1824; PubChem bileşik tarihlerini verebiliyor).
+Çıktı ilk gözlem ilkesini kullanır (`pipeline/curated/discovery_years.csv`); 23 uyuşmazlıkta sınır notları Teknik modda gösterilir.
 
 ## 3. İkincil kaynakta olup birincilde olmayan değerler
 
@@ -516,7 +516,7 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 - Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
 - Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
-Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `glantschnig2010-au`, `iupac-pt`, `iupac-redbook-2005`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
+Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
 
 ## 10. Türkçe adlar
 

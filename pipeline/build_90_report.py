@@ -153,18 +153,19 @@ def main() -> int:
     L += table(["Z", "Sembol", "Madelung (çıktı)", "mendeleev"], rows)
     L += ["Beklenen farklar La, Ac (f) ve Lu, Lr (d): çıktı idealleştirilmiş Madelung dolumunu kullanır (K4).", ""]
 
-    L += ["### Keşif yılı (mendeleev ile PubChem)", ""]
+    L += ["### Keşif yılı (ilk gözlem kararı; mendeleev ve PubChem karşılaştırması)", ""]
     rows = []
     for e in elements:
         z, d = e["z"], e["discovery"]
+        m_y = md[z]["discovery_year"]
+        m_str = "antik" if m_y is None else str(int(m_y))
         p = pc[z]["YearDiscovered"]
-        p_ancient = p == "Ancient"
-        if d["ancient"] and p_ancient:
-            continue
-        if (d["ancient"] != p_ancient) or (not d["ancient"] and str(d["year"]) != p):
-            rows.append([z, sym[z], "antik" if d["ancient"] else str(d["year"]), "antik" if p_ancient else p])
-    L += table(["Z", "Sembol", "mendeleev (birincil)", "PubChem"], rows)
-    L += ["Çıktı elementin yalıtım yılını esas alan mendeleev'i kullanır (Al 1825, Ca 1808, F 1886, Si 1824; PubChem bileşik tarihlerini verebiliyor).", ""]
+        p_str = "antik" if p == "Ancient" else p
+        out_str = "antik" if d["ancient"] else str(d["year"])
+        if m_str != p_str or out_str != m_str:
+            rows.append([z, sym[z], out_str, d["source"], m_str, p_str])
+    L += table(["Z", "Sembol", "Çıktı (ilk gözlem)", "Kaynak", "mendeleev", "PubChem"], rows)
+    L += ["Çıktı ilk gözlem ilkesini kullanır (`pipeline/curated/discovery_years.csv`); 23 uyuşmazlıkta sınır notları Teknik modda gösterilir.", ""]
 
     L += ["## 3. İkincil kaynakta olup birincilde olmayan değerler", "",
           "Bu değerler otomatik doldurulmaz (K1); `absent/not_measured` kalırlar.", ""]

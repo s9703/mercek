@@ -34,7 +34,7 @@ export type Guide = GuideShape | GuideText
  */
 export interface NeighborLink {
   z: number
-  state: 'plain' | 'kept' | 'added' | 'lost'
+  state: 'plain' | 'kept' | 'added' | 'lost' | 'diagonal'
 }
 
 export interface SceneSpec {

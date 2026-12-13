@@ -8,6 +8,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1766
     },
@@ -146,8 +148,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1895
+      "criterion": "first_observation",
+      "note_tr": "Güneş tayfında ilk gözlem 1868 (P. Janssen ve N. Lockyer); yeryüzünde ilk yalıtım 1895'tedir (W. Ramsay).",
+      "source": "pubchem",
+      "year": 1868
     },
     "electron_configuration": {
       "full": "1s2",
@@ -284,6 +288,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1817
     },
@@ -427,6 +433,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1798
     },
@@ -570,6 +578,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1808
     },
@@ -718,6 +728,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -866,6 +878,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1772
     },
@@ -1014,6 +1028,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1774
     },
@@ -1162,6 +1178,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": "Elementin varlığı 1810'da önerildi (A.-M. Ampère); element hâlinde ilk gözlem ve yalıtım 1886'dadır (H. Moissan).",
       "source": "mendeleev",
       "year": 1886
     },
@@ -1310,6 +1328,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1898
     },
@@ -1458,6 +1478,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1807
     },
@@ -1611,6 +1633,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1808
     },
@@ -1764,6 +1788,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": "Şap bileşikleri antik çağda biliniyordu; metalik alüminyum ilk kez 1825'te (H. C. Ørsted) elde edildi.",
       "source": "mendeleev",
       "year": 1825
     },
@@ -1922,6 +1948,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": "Amorf silisyum ilk kez 1824'te (J. J. Berzelius) elde edildi; kristal silisyum 1854'tedir (H. Sainte-Claire Deville).",
       "source": "mendeleev",
       "year": 1824
     },
@@ -2080,6 +2108,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1669
     },
@@ -2238,6 +2268,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -2396,6 +2428,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1774
     },
@@ -2554,6 +2588,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1894
     },
@@ -2712,6 +2748,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1807
     },
@@ -2875,6 +2913,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": "Kireç bileşikleri antik çağda biliniyordu; metalik kalsiyum ilk kez 1808'de (H. Davy) elektrolizle elde edildi.",
       "source": "mendeleev",
       "year": 1808
     },
@@ -3038,6 +3078,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1879
     },
@@ -3206,6 +3248,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1791
     },
@@ -3374,8 +3418,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1830
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1801 (A. M. del Río); 1830'da (N. G. Sefström) yeniden keşfedilip adlandırıldı.",
+      "source": "pubchem",
+      "year": 1801
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d3 4s2",
@@ -3542,6 +3588,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1797
     },
@@ -3710,6 +3758,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1774
     },
@@ -3878,6 +3928,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -4046,8 +4098,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1739
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1735 (G. Brandt); bulgular 1739'da yayımlandı.",
+      "source": "pubchem",
+      "year": 1735
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d7 4s2",
@@ -4214,6 +4268,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1751
     },
@@ -4382,6 +4438,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -4550,6 +4608,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": "Metalik çinko antik dönemde Hindistan'da üretiliyordu; Avrupa'da ilk bağımsız yalıtım 1746'dadır (A. S. Marggraf).",
       "source": "mendeleev",
       "year": null
     },
@@ -4718,6 +4778,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1875
     },
@@ -4891,6 +4953,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1886
     },
@@ -5064,6 +5128,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -5237,8 +5303,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1818
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1817 (J. J. Berzelius ve J. G. Gahn); yayın 1818'dedir.",
+      "source": "pubchem",
+      "year": 1817
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p4",
@@ -5410,6 +5478,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1826
     },
@@ -5583,6 +5653,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1898
     },
@@ -5756,6 +5828,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1861
     },
@@ -5934,6 +6008,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1790
     },
@@ -6112,8 +6188,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1789
+      "criterion": "first_observation",
+      "note_tr": "Ytterby minerali 1789'da bulundu; yeni elementin oksidi ilk kez 1794'te (J. Gadolin) tanımlandı.",
+      "source": "pubchem",
+      "year": 1794
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d1 5s2",
@@ -6295,6 +6373,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1789
     },
@@ -6478,6 +6558,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1801
     },
@@ -6661,6 +6743,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1778
     },
@@ -6844,6 +6928,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1937
     },
@@ -7034,6 +7120,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": "İlk kesin yalıtım 1844 (K. E. Claus); 1827'deki erken çalışma (G. Osann) sonradan geri çekildi.",
       "source": "mendeleev",
       "year": 1844
     },
@@ -7217,6 +7305,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1803
     },
@@ -7400,6 +7490,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1803
     },
@@ -7578,6 +7670,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -7761,6 +7855,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1817
     },
@@ -7944,6 +8040,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1863
     },
@@ -8132,6 +8230,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -8320,6 +8420,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -8508,6 +8610,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1782
     },
@@ -8696,6 +8800,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1811
     },
@@ -8884,6 +8990,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1898
     },
@@ -9072,6 +9180,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1860
     },
@@ -9265,6 +9375,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1808
     },
@@ -9458,6 +9570,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1839
     },
@@ -9656,6 +9770,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1803
     },
@@ -9859,6 +9975,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1885
     },
@@ -10057,8 +10175,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1925
+      "criterion": "first_observation",
+      "note_tr": "Didimyumdan ilk ayrım 1885 (C. Auer von Welsbach); saf metal 1925'te elde edildi.",
+      "source": "pubchem",
+      "year": 1885
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f4 5s2 5p6 6s2",
@@ -10255,6 +10375,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1945
     },
@@ -10459,6 +10581,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1879
     },
@@ -10657,6 +10781,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1901
     },
@@ -10855,6 +10981,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1880
     },
@@ -11058,6 +11186,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1843
     },
@@ -11256,6 +11386,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1886
     },
@@ -11454,6 +11586,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1878
     },
@@ -11652,6 +11786,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1843
     },
@@ -11850,6 +11986,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1879
     },
@@ -12048,6 +12186,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1878
     },
@@ -12246,6 +12386,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1907
     },
@@ -12449,6 +12591,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1923
     },
@@ -12652,6 +12796,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1802
     },
@@ -12855,6 +13001,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1783
     },
@@ -13058,6 +13206,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1925
     },
@@ -13261,8 +13411,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1804
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1803 (S. Tennant); bildiri 1804'te sunuldu.",
+      "source": "pubchem",
+      "year": 1803
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d6 6s2",
@@ -13464,8 +13616,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1804
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1803 (S. Tennant); bildiri 1804'te sunuldu.",
+      "source": "pubchem",
+      "year": 1803
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d7 6s2",
@@ -13667,6 +13821,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1735
     },
@@ -13870,6 +14026,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -14073,6 +14231,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -14276,6 +14436,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1861
     },
@@ -14484,6 +14646,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": null,
       "source": "mendeleev",
       "year": null
     },
@@ -14692,6 +14856,8 @@
     },
     "discovery": {
       "ancient": true,
+      "criterion": "ancient",
+      "note_tr": "Eski çağlardan beri biliniyordu; kurşun ve kalaydan ayrı bir element olduğu 1753'te (C. F. Geoffroy) gösterildi.",
       "source": "mendeleev",
       "year": null
     },
@@ -14903,6 +15069,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1898
     },
@@ -15117,6 +15285,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1940
     },
@@ -15331,8 +15501,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1898
+      "criterion": "first_observation",
+      "note_tr": "Radyum emanasyonu (²²²Rn) 1900'de (F. E. Dorn) gözlendi; toryum emanasyonu (²²⁰Rn) 1899'da (E. Rutherford ve R. B. Owens) bildirilmişti.",
+      "source": "pubchem",
+      "year": 1900
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 6s2 6p6",
@@ -15545,6 +15717,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1939
     },
@@ -15762,6 +15936,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1898
     },
@@ -15981,6 +16157,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1899
     },
@@ -16205,6 +16383,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1828
     },
@@ -16423,8 +16603,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1917
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1913 (K. Fajans ve O. H. Göhring, ²³⁴ᵐPa); uzun ömürlü ²³¹Pa 1917–1918'de (O. Hahn ve L. Meitner) ayrıldı.",
+      "source": "pubchem",
+      "year": 1913
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f2 6s2 6p6 6d1 7s2",
@@ -16646,6 +16828,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1789
     },
@@ -16869,6 +17053,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1940
     },
@@ -17098,6 +17284,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1940
     },
@@ -17322,8 +17510,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1945
+      "criterion": "first_observation",
+      "note_tr": "İlk sentez 1944 (G. T. Seaborg ve ark.); bulgu 1945'te açıklandı.",
+      "source": "pubchem",
+      "year": 1944
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f7 6s2 6p6 7s2",
@@ -17546,6 +17736,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1944
     },
@@ -17775,6 +17967,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1949
     },
@@ -17999,6 +18193,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1950
     },
@@ -18221,6 +18417,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1952
     },
@@ -18443,8 +18641,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 1953
+      "criterion": "first_observation",
+      "note_tr": "İlk gözlem 1952 (A. Ghiorso ve ark., Ivy Mike enkazı); gizlilik nedeniyle daha sonra yayımlandı.",
+      "source": "pubchem",
+      "year": 1952
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f12 6s2 6p6 7s2",
@@ -18665,6 +18865,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1955
     },
@@ -18887,6 +19089,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1957
     },
@@ -19109,6 +19313,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1961
     },
@@ -19338,7 +19544,9 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
+      "criterion": "first_observation",
+      "note_tr": "IUPAC/IUPAP (1993) kesin ilk gözlem olarak 1969 Dubna ve Berkeley çalışmalarını paylaştırdı; 1964 iddiası yetersiz bulundu.",
+      "source": "iupac-twg-1993",
       "year": 1969
     },
     "electron_configuration": {
@@ -19564,7 +19772,9 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
+      "criterion": "first_observation",
+      "note_tr": "IUPAC/IUPAP (1993) kesin ilk gözlem olarak 1970 Dubna ve Berkeley çalışmalarını paylaştırdı; 1967–1968 ön gözlemleri kesin kabul edilmedi.",
+      "source": "iupac-twg-1993",
       "year": 1970
     },
     "electron_configuration": {
@@ -19791,6 +20001,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1974
     },
@@ -20019,6 +20231,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1976
     },
@@ -20247,6 +20461,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1984
     },
@@ -20476,6 +20692,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1982
     },
@@ -20704,6 +20922,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1994
     },
@@ -20932,6 +21152,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1994
     },
@@ -21159,6 +21381,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1996
     },
@@ -21388,8 +21612,10 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
-      "year": 2015
+      "criterion": "first_observation",
+      "note_tr": "İlk sentez gözlemi 2004 (RIKEN, K. Morita ve ark.); IUPAC/IUPAP tescili 2015–2016'dadır.",
+      "source": "iupac-jwp-2016",
+      "year": 2004
     },
     "electron_configuration": {
       "full": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f14 5s2 5p6 5d10 5f14 6s2 6p6 6d10 7s2 7p1",
@@ -21621,6 +21847,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 1998
     },
@@ -21854,6 +22082,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 2003
     },
@@ -22085,6 +22315,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 2000
     },
@@ -22318,6 +22550,8 @@
     },
     "discovery": {
       "ancient": false,
+      "criterion": "first_observation",
+      "note_tr": null,
       "source": "mendeleev",
       "year": 2010
     },
@@ -22550,7 +22784,9 @@
     },
     "discovery": {
       "ancient": false,
-      "source": "mendeleev",
+      "criterion": "first_observation",
+      "note_tr": "İlk sentez gözlemi 2002 (Dubna–Livermore); kesin yayın 2006'da, IUPAC/IUPAP tescili 2016'dadır.",
+      "source": "iupac-jwp-2016",
       "year": 2002
     },
     "electron_configuration": {

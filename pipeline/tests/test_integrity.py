@@ -10,6 +10,7 @@ from mercek_pipeline.paths import DATA_DIR, PIPELINE_DIR, REPO_DIR
 EXPECTED_DATA = {
     "sources.json", "elements.json", "properties.json", "layouts.json",
     "similarity.json", "neighbors.json", "relativity_cards.json", "isotopes.json",
+    "diagonals.json",
 }
 NETWORK_MODULES = {"urllib", "http", "requests", "socket", "httpx", "aiohttp"}
 

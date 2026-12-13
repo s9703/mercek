@@ -1,3 +1,4 @@
+import rawDiagonals from '../data/diagonals.json'
 import rawElements from '../data/elements.json'
 import rawLayouts from '../data/layouts.json'
 import rawProperties from '../data/properties.json'
@@ -43,7 +44,9 @@ export interface ElementRecord {
   discovery: {
     year: number | null
     ancient: boolean
+    criterion?: 'first_observation' | 'ancient'
     source: string
+    note_tr?: string | null
   }
   standard_atomic_weight: {
     exists: boolean
@@ -118,6 +121,28 @@ export interface RelativityCard {
   claims: RelativityClaim[]
 }
 
+export interface DiagonalMetric {
+  id: 'en_pauling' | 'covalent_radius' | 'ionic_radius' | 'charge_radius_ratio' | 'ionization_energy_1'
+  v1: number
+  v2: number
+  unit: string | null
+  source: string
+  status: ValueStatus
+}
+
+export interface DiagonalPair {
+  id: string
+  z1: number
+  z2: number
+  ion1: { charge: number; coordination: string }
+  ion2: { charge: number; coordination: string }
+  source_id: string
+  locator: string
+  summary_student_tr: string
+  summary_technical_tr: string
+  metrics: DiagonalMetric[]
+}
+
 export interface LayoutPosition {
   z: number
   col: number
@@ -170,6 +195,15 @@ export const RELATIVITY_CARDS_BY_Z: ReadonlyMap<number, readonly RelativityCard[
   return m
 })()
 export const RELATIVITY_Z_SET: ReadonlySet<number> = new Set(RELATIVITY_CARDS_BY_Z.keys())
+export const DIAGONAL_PAIRS = rawDiagonals as unknown as readonly DiagonalPair[]
+export const DIAGONAL_BY_Z: ReadonlyMap<number, { pair: DiagonalPair; partnerZ: number; isFirst: boolean }> = (() => {
+  const m = new Map<number, { pair: DiagonalPair; partnerZ: number; isFirst: boolean }>()
+  for (const pair of DIAGONAL_PAIRS) {
+    m.set(pair.z1, { pair, partnerZ: pair.z2, isFirst: true })
+    m.set(pair.z2, { pair, partnerZ: pair.z1, isFirst: false })
+  }
+  return m
+})()
 
 /** Erişilebilir element adı: "Demir, atom numarası 26, geçiş metali" (DESIGN.md §8). */
 export function accessibleElementName(element: ElementRecord): string {

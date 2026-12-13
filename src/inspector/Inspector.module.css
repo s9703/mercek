@@ -343,3 +343,43 @@
   color: inherit;
   text-underline-offset: 2px;
 }
+
+/* Çapraz ilişkiler (Li–Mg, Be–Al, B–Si; DESIGN.md §6.3) */
+.diagonalPartnerRow {
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+  margin-bottom: var(--bosluk-2);
+}
+
+.diagonalTable {
+  width: 100%;
+  margin-top: var(--bosluk-2);
+  border-collapse: collapse;
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.diagonalTable th,
+.diagonalTable td {
+  padding: var(--bosluk-1) var(--bosluk-2) var(--bosluk-1) 0;
+  border-bottom: 1px solid var(--cizgi);
+  text-align: left;
+  font-weight: 400;
+}
+
+.diagonalTable thead th {
+  color: var(--metin-ikincil);
+  font-weight: 600;
+}
+
+.diagonalTable thead th:not(:first-child),
+.diagonalTable td {
+  text-align: right;
+  padding-right: 0;
+  padding-left: var(--bosluk-2);
+}
+
+.diagonalTable tbody th {
+  color: var(--metin-ikincil);
+}
+

@@ -13,6 +13,7 @@
   width: min(32rem, 100%);
   max-height: calc(100vh - 2 * var(--bosluk-4));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--bosluk-4);
   border: 1px solid var(--cizgi-guclu);
   border-radius: var(--yaricap-panel);

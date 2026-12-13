@@ -70,17 +70,29 @@ def test_lanthanides_and_actinides_are_15_each() -> None:
 def test_ancient_elements() -> None:
     for e in ELEMENTS:
         d = e["discovery"]
-        assert d["source"] == "mendeleev"
+        assert d["source"] in SOURCE_IDS
+        assert d["criterion"] in {"first_observation", "ancient"}
         if d["ancient"]:
             assert d["year"] is None
+            assert d["criterion"] == "ancient"
         else:
             assert isinstance(d["year"], int) and 1500 < d["year"] < 2100
+            assert d["criterion"] == "first_observation"
     assert BY_SYMBOL["Au"]["discovery"]["ancient"] is True
-    # R2 #5: yalıtım yılları; Al ve Ca antik çağ değil, F 1886, Si 1824.
-    assert BY_SYMBOL["Al"]["discovery"] == {"year": 1825, "ancient": False, "source": "mendeleev"}
-    assert BY_SYMBOL["Ca"]["discovery"] == {"year": 1808, "ancient": False, "source": "mendeleev"}
-    assert BY_SYMBOL["F"]["discovery"] == {"year": 1886, "ancient": False, "source": "mendeleev"}
-    assert BY_SYMBOL["Si"]["discovery"] == {"year": 1824, "ancient": False, "source": "mendeleev"}
+    # İlk gözlem standardı (2026-12-13 kullanıcı kararı):
+    assert BY_SYMBOL["He"]["discovery"]["year"] == 1868
+    assert BY_SYMBOL["He"]["discovery"]["note_tr"] is not None
+    assert BY_SYMBOL["Al"]["discovery"]["year"] == 1825
+    assert BY_SYMBOL["Ca"]["discovery"]["year"] == 1808
+    assert BY_SYMBOL["F"]["discovery"]["year"] == 1886
+    assert BY_SYMBOL["Si"]["discovery"]["year"] == 1824
+    assert BY_SYMBOL["V"]["discovery"]["year"] == 1801
+    assert BY_SYMBOL["Nd"]["discovery"]["year"] == 1885
+    assert BY_SYMBOL["Pa"]["discovery"]["year"] == 1913
+    assert BY_SYMBOL["Rf"]["discovery"]["year"] == 1969 and BY_SYMBOL["Rf"]["discovery"]["source"] == "iupac-twg-1993"
+    assert BY_SYMBOL["Db"]["discovery"]["year"] == 1970 and BY_SYMBOL["Db"]["discovery"]["source"] == "iupac-twg-1993"
+    assert BY_SYMBOL["Nh"]["discovery"]["year"] == 2004 and BY_SYMBOL["Nh"]["discovery"]["source"] == "iupac-jwp-2016"
+    assert BY_SYMBOL["Og"]["discovery"]["year"] == 2002 and BY_SYMBOL["Og"]["discovery"]["source"] == "iupac-jwp-2016"
 
 
 def test_group_null_only_for_f_rows() -> None:

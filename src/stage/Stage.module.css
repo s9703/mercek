@@ -117,3 +117,10 @@
   stroke-dasharray: var(--komsu-nokta);
   opacity: var(--opaklik-kopan);
 }
+
+.linkDiagonal {
+  stroke: var(--metin-ikincil);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-kesik);
+}
+

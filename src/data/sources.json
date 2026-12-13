@@ -131,6 +131,36 @@
   },
   {
     "attribution_required": true,
+    "citation": "Karol, P. J., Barber, R. C., Sherrill, B. M., Vardaci, E., Yamazaki, T. (2016). Discovery of the elements with atomic numbers Z = 113, 115 and 117; Discovery of the element with atomic number Z = 118. Pure Appl. Chem. 88(1–2), 139–160. doi:10.1515/pac-2015-0502, doi:10.1515/pac-2015-0501",
+    "files": [
+      {
+        "name": "PureApplChem_2016_88_139.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1515/pac-2015-0502"
+      },
+      {
+        "name": "PureApplChem_2016_88_155.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1515/pac-2015-0501"
+      }
+    ],
+    "id": "iupac-jwp-2016",
+    "license": "Açık lisans yok (© IUPAC / De Gruyter); ücretsiz okunabilir",
+    "license_note": "Tam metin depoya alınmaz (AGENTS.md §4.3); Z = 113 (Nh, 2004 ilk sentez gözlemi) ve Z = 118 (Og, 2002 ilk sentez gözlemi) keşif yıllarının birincil tescil kaynağıdır.",
+    "license_url": "https://doi.org/10.1515/pac-2015-0502",
+    "name": "IUPAC/IUPAP Ortak Çalışma Grubu (2016) — Z = 113, 115, 117 ve 118 Keşif Raporları",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1515/pac-2015-0502",
+    "verified_by": "Mercek Aşama 7, 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Pure Appl. Chem. 88(1–2), 139–160 (2016)"
+  },
+  {
+    "attribution_required": true,
     "citation": "IUPAC Periodic Table of the Elements, sürüm 4 Mayıs 2022.",
     "files": [
       {
@@ -176,6 +206,30 @@
     "verified_by": "Claude Code (Opus 5.5), G3",
     "verified_on": "2026-12-03",
     "version": "2005"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Barber, R. C. ve ark., IUPAC/IUPAP Transfermium Working Group (1993). Discovery of the transfermium elements. Pure Appl. Chem. 65(8), 1757–1814. doi:10.1351/pac199365081757",
+    "files": [
+      {
+        "name": "PureApplChem_1993_65_1757.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1351/pac199365081757"
+      }
+    ],
+    "id": "iupac-twg-1993",
+    "license": "Açık lisans yok (© IUPAC); ücretsiz okunabilir",
+    "license_note": "Tam metin depoya alınmaz (AGENTS.md §4.3); Z = 104 (Rf, 1969) ve Z = 105 (Db, 1970) keşif önceliği ve ilk kesin gözlem yıllarının birincil kaynağıdır.",
+    "license_url": "https://doi.org/10.1351/pac199365081757",
+    "name": "IUPAC/IUPAP Transfermium Çalışma Grubu (1993) — Transfermiyum Elementlerinin Keşfi",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1351/pac199365081757",
+    "verified_by": "Mercek Aşama 7, 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Pure Appl. Chem. 65(8), 1757–1814 (1993)"
   },
   {
     "attribution_required": true,
@@ -311,6 +365,13 @@
         "name": "Wikipedia (enwiki:1039678864)",
         "note": "mendeleev density meta verisinde astatin yoğunluğunun kuramsal tahmin olduğunu belgeleyen not; sayısal değer PubChem'den alınır.",
         "url": "https://en.wikipedia.org/w/index.php?oldid=1039678864"
+      },
+      {
+        "citation": "Shannon, R. D. (1976). Revised effective ionic radii and systematic studies of interatomic distances in halides and chalcogenides. Acta Cryst. A32, 751–767. doi:10.1107/S0567739476001551",
+        "license": null,
+        "name": "Shannon (1976)",
+        "note": "mendeleev ionicradii tablosu; çapraz ilişkilerdeki iyonik yarıçap ve yük/yarıçap oranı kıyaslamaları için kullanılır.",
+        "url": "https://doi.org/10.1107/S0567739476001551"
       }
     ],
     "url": "https://pypi.org/project/mendeleev/1.4.0/",
@@ -389,6 +450,30 @@
     "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
     "verified_on": "2026-12-13",
     "version": "Angew. Chem. Int. Ed. 60, 7703–7709 (2021); PMC8048430"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Flowers, P., Theopold, K., Langley, R., Robinson, W. R. (2019). Chemistry 2e. OpenStax, Rice University. ISBN 978-1-947172-62-3.",
+    "files": [
+      {
+        "name": "openstax_chemistry_2e.html",
+        "sha256": null,
+        "stored": false,
+        "url": "https://openstax.org/details/books/chemistry-2e"
+      }
+    ],
+    "id": "openstax-chem2e",
+    "license": "CC BY 4.0",
+    "license_note": "Açık erişimli genel kimya ders kitabı (CC BY 4.0). Çapraz ilişkilerin (Li–Mg, Be–Al, B–Si) nitel kimyasal ortaklık özetleri için kullanılır; sayısal kıyaslama değerlerinin tamamı mendeleev veritabanından hesaplanır.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "OpenStax Chemistry 2e (Rice University)",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://openstax.org/details/books/chemistry-2e",
+    "verified_by": "Mercek Aşama 7, 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Chemistry 2e (2019)"
   },
   {
     "attribution_required": true,

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #f5f3ee; }
+    .plane-back { fill: #d8d4cb; stroke: #4b4843; }
+    .plane-mid { fill: #e8e5dd; stroke: #2c2a27; }
+    .plane-front { fill: #1d1c1a; stroke: #1d1c1a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141416; }
+      .plane-back { fill: #26262a; stroke: #8d8c88; }
+      .plane-mid { fill: #35353a; stroke: #c4c2bc; }
+      .plane-front { fill: #eceae4; stroke: #eceae4; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="6" />
+  <rect class="plane-back" x="5" y="7" width="14" height="10" rx="1.5" stroke-width="1.2" />
+  <rect class="plane-mid" x="9" y="11" width="14" height="10" rx="1.5" stroke-width="1.2" />
+  <rect class="plane-front" x="13" y="15" width="14" height="10" rx="1.5" stroke-width="1.2" />
+</svg>

@@ -4,20 +4,25 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 5 ve Aşama 6 uygulaması tamamlandı; sırada Aşama 7 — Yayın öncesi görsel/Türkçe/bilim denetimi (R2/R3/R4) ve son kontroller** (2026-12-13). Dört mercek (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik), tüm katmanlar (Kategori, Blok, Özellik, 1 atm Faz, Zaman, Görelilik), inceleme paneli (komşuluk kalıcılığı, kabuk/orbital kutuları/2B orbital şekli, izotop şeridi, Au/Hg/Cn/Og görelilik vaka kartları), `/yontem` kaynak sayfası, `?` kısayol penceresi, dar ekran çekmecesi (`≤ 1320 px`) ve dar ekran sıkışık Kuantum kulesi (`≤ 1100 px`) çalışıyor.
+**v1 tamamlandı — Aşama 7 (denetimler, SEO/statik rota, test genişletmesi) ve açık iki v1 bilimsel kalem (ilk gözlem keşif yılları ve çapraz ilişkiler) bitti** (2026-12-13). Dört mercek (Kuantum kulesi, Özellik uzayı, Benzerlik haritası, Klasik), tüm katmanlar (Kategori, Blok, Özellik, 1 atm Faz, Zaman, Görelilik), inceleme paneli (komşuluk kalıcılığı, kabuk/orbital kutuları/2B orbital şekli, izotop şeridi, keşif yılı ve Teknik sınır notu, çapraz ilişkiler `Li–Mg`/`Be–Al`/`B–Si`, `Au`/`Hg`/`Cn`/`Og` görelilik vaka kartları), `/yontem` kaynak sayfası, `?` kısayol penceresi, statik SPA yönlendirmesi (`404.html`), SEO/OpenGraph/JSON-LD ve temaya duyarlı SVG favicon hazır. Yayın etiketi (`v1.0`) öncesinde yalnızca Chromium kurulu yerel/CI ortamında canlı tarayıcı kontrol listesi (`npm run shots`, `npm run test:e2e`, `npx impeccable detect http://localhost:5173`) çalıştırılacaktır.
 
 ## Tamamlanan aşamalar
 
+- **Aşama 7 — Yayın öncesi denetimler, açık v1 bilimsel kalemler, SEO ve son kontroller** (2026-12-13):
+  - **İlk gözlem keşif yılları:** `pipeline/curated/discovery_years.csv` ve 3 yeni kaynak manifesti (`iupac-twg-1993`, `iupac-jwp-2016`, `openstax-chem2e`) eklendi; `mendeleev` ile PubChem arasındaki 23 fark tek tek doğrulanarak 118 elementin tamamı "ilk gözlem" (`first_observation` / `ancient`) standardına geçirildi. İnceleme paneline Keşif yılı satırı ve Teknik modda sınır notu (`note_tr`) eklendi.
+  - **Çapraz ilişkiler (`Li–Mg`, `Be–Al`, `B–Si`):** `pipeline/curated/diagonal_pairs.json` ve `pipeline/build_80_diagonals.py` ile `src/data/diagonals.json` üretildi (Pauling EN, Cordero kovalent yarıçap, Shannon 1976 iyonik yarıçap ve koordinasyon sayısı, `z/r` yük/yarıçap oranı, 1. iyonlaşma enerjisi + OpenStax *Chemistry 2e* CC BY 4.0 özeti). İnceleme panelinde `DiagonalSection` bileşeni ve Klasik mercekte seçili 6 elementte kesikli SVG bağlantı çizgisi eklendi.
+  - **SEO, favicon ve statik rota:** `index.html` içine `<meta name="description">`, `theme-color`, OpenGraph (`og:locale="tr_TR"`), Twitter Card ve Schema.org `WebApplication` JSON-LD işlendi; `public/favicon.svg` (koyu/açık uyumlu geometrik simge) ve `public/404.html` (`sessionStorage` tabanlı `/yontem` statik yönlendirme yedeği) oluşturuldu.
+  - **Birim ve uçtan uca testler:** `tests/unit/diagonals.test.ts` eklendi, `tests/unit/time.test.ts` güncellendi (**78/78 Vitest** testi); `tests/e2e/phase-method.spec.ts` ve `tests/e2e/diagonals-relativity.spec.ts` eklendi; Python veri hattı doğrulamalarında **156/156** kontrol geçti.
+  - **Denetimler (R2, R3, R4):** `docs/review/ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` yazıldı. R2'de yakalanan `/yontem` Magpie/Mat2Vec sayı uyumsuzluğu (`103/102` → `97/118`) düzeltildi; R3'te `SearchBar` odak halkası, `MethodPage` `:focus-visible` ve `ShortcutsDialog` `overscroll-behavior: contain` iyileştirildi. Koyu ve açık temada tüm token kontrastları WCAG 2.1 AA (≥ 4,5:1) matematiksel olarak doğrulandı; `npx impeccable detect src/` **0 bulgu**.
 - **Aşama 6 — Yöntem sayfası, faz katmanı, derinlik cilası, erişilebilirlik ve dar ekran** (2026-12-13):
   - **Faz katmanı (1 atm):** `src/lib/phase.ts` (`classifyPhase`, 0–6.000 K sıcaklık sürgüsü, oda sıcaklığı sıfırlama; C 4.098,15 K ve As 889,15 K süblimleşme; He 1 atm'de 0 K'ye kadar sıvı; kaynama noktası ölçülmemiş elementlerde erime üstünde veri yok) + `--faz-*` renk token'ları (`DESIGN.md` §3.2, `tokens.css`).
   - **Derinlik ve anlamlı basamak cilası:** "Tahminleri göster" anahtarı yalnızca Teknik modda etkin; `elements.json` `precision` alanı ile Teknik modda atom kütlesi ve yoğunlukta sondaki anlamlı sıfırlar korunur (`Al 2,70 g/cm³`, `Au 196,966570`).
-  - **Yöntem ve kaynaklar sayfası (`/yontem`):** Tek sütunlu renksiz okuma düzeni (`src/pages/MethodPage.tsx`), `src/data/sources.json` kaynak/lisans tablosu (`#kaynak-<id>` çapaları), kavramsal kaynaklar ve R2/veri hattındaki 12 sınırlama notu; inceleme panelindeki her kaynak bağlantısı tek tıklamayla ilgili çapa satırına gider.
+  - **Yöntem ve kaynaklar sayfası (`/yontem`):** Tek sütunlu renksiz okuma düzeni (`src/pages/MethodPage.tsx`), `src/data/sources.json` kaynak/lisans tablosu (`#kaynak-<id>` çapaları), kavramsal kaynaklar ve R2/veri hattındaki sınırlama notları; inceleme panelindeki her kaynak bağlantısı tek tıklamayla ilgili çapa satırına gider.
   - **Erişilebilirlik ve dar ekran:** `?` klavye kısayolları penceresi (`ShortcutsDialog`, odak tuzağı ve odak dönüşü), `≤ 1100 px` dar ekran Kuantum kulesi (`f`-bloğu alt bölümde), `≤ 768 px` dokunma hedefleri (`40 px`), koyu tema `--cizgi-guclu` kontrast düzeltmesi (`#68717d`, ≥ 3:1).
-  - **Tembel yükleme:** `similarity.json` (`21 KB`), `Inspector` + `isotopes.json` (`93 KB`), `MethodPage` (`12 KB`) ve `sources.json` (`28 KB`) ayrı Vite parçalarına bölündü.
+  - **Tembel yükleme:** `similarity.json`, `Inspector` + `isotopes.json`, `MethodPage` ve `sources.json` ayrı Vite parçalarına bölündü.
   - **Doğrulama:** 74 Vitest birim testi, 56 Python veri hattı doğrulaması, `eslint . && tsc -b`, `vite build` ve `npx impeccable detect src/` (0 bulgu) hatasız geçti.
 - **Aşama 5 — Komşuluk, inceleme paneli ve görelilik** (2026-12-13):
   - Komşuluk kalıcılığı ve örtüşme oranı (`useNeighbors`, sahne çizgileri, panel listesi), sağdan açılan inceleme çekmecesi (`≤ 1320 px` sahnenin üstüne biner, `> 1320 px` sahneyi daraltır), kabuk diyagramı, orbital kutuları, 2B açısal olasılık orbital şekli (`src/lib/orbitals.ts`), NUBASE2020 + CIAAW 2026 izotop şeridi (`src/data/isotopes.json`, 253 gözlemsel kararlı + 35 doğal radyoaktif), Görelilik katmanı ve 4 doğrulanmış vaka kartı (`Au`, `Hg`, `Cn`, `Og`; `Cn` PBE-D3 226±10 K ve `Au` Glantschnig 2010 / Pyykkö 1988 eklendi), Lr `7p¹` Teknik notu.
-  - **Ertelenen görev (G9 — Çapraz ilişkiler):** Ücretsiz okunabilir ve birebir alıntıyla doğrulanabilir hakemli makale bulunamadığından (Rayner-Canham 2011 `doi:10.1007/s10698-011-9108-y` ve 2000 `doi:10.1021/ed077p1053` kapalı erişimli) kural gereği (`AGENTS.md` §2.1, §4.3) ertelendi; açık erişimli/okunabilir kaynak sağlandığında eklenebilir.
 - **Aşama 0 — Kurulum** (2026-12-03): Vite + React + TypeScript (strict) iskeleti, `tokens.css` (C ve A′ adayları), Türkçe yardımcılar ve testleri, ESLint kuralları, Vitest, Playwright, `shots` betiği, `pipeline/` (uv + pytest), tasarım skill'leri.
 - **Aşama 4 — Özellik uzayı ve Benzerlik haritası** (2026-12-04, uygulama): ortak dağılım motoru (`src/lenses/scatter.ts`; eksenler, tikler, deterministik çakışma önleme, sağda "Veri yok" şeridi), X/Y ekseni, logaritmik ölçek, tahminleri göster, Magpie/Mat2Vec, izdüşüm notu, Yöntem metni. 42 Vitest, 16 e2e + 1 perf testi.
 - **Aşama 3 — Kuantum kulesi, geçiş motoru, renk ve zaman katmanları** (2026-12-04, uygulama): mercekten bağımsız 3B sahne (`SceneSpec`, kendi izdüşümümüz, React dışı çizim döngüsü), kule varsayılan mercek, renk ve zaman katmanları, ekran izdüşümüne göre ok tuşu gezintisi. 37 Vitest, 13 e2e + 1 perf testi. R1 ve R3 yapılmadı.
@@ -26,13 +31,13 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Açık denetim maddeleri
 
-*(yok — R1 (`docs/review/ASAMA-1-plan.md`) ve R2 (`docs/review/ASAMA-1-bilim.md`) maddelerinin tamamı yanıtlandı ve uygulandı; Aşama 5–6 Yöntem sayfası notları `docs/veri-raporu.md` §9'da kayıtlı.)*
+*(Kod ve veri düzeyinde açık madde yok — `ASAMA-1-plan.md`, `ASAMA-1-bilim.md`, `ASAMA-7-bilim.md`, `ASAMA-7-gorsel.md` ve `ASAMA-7-turkce.md` bulgularının tamamı uygulandı. Yalnızca Chromium ortamına bağlı canlı tarayıcı kontrolü aşağıda kayıtlıdır.)*
 
-## Açık teknik konular
+## Yayın öncesi yerel/CI kontrol listesi (ortam bağımlı)
 
-- **Çapraz ilişkiler (Aşama 5 G9, ertelendi):** Ücretsiz okunabilir ve birebir alıntıyla doğrulanabilir hakemli makale bulunamadı (Rayner-Canham 2011 `10.1007/s10698-011-9108-y` ve 2000 `10.1021/ed077p1053` kapalı erişimli). Kullanıcı açık erişimli/okunabilir bir kaynak sağladığında eklenebilir.
-- **Keşif yılı tanımı:** Zaman katmanı mevcut durumda `mendeleev` yalıtım yıllarını kullanır ve bu durum `/yontem` sayfasında belgelenmiştir. "İlk gözlem" tanımına geçiş için 21 kaynak farkını tek tek doğrulayan `curated` keşif yılı listesi ayrı bir veri görevi olarak yapılabilir.
-- **Aşama 5–6 görsel ve bilim denetimi (R2, R3, R4):** Kilometre taşı olarak tam ekran görüntüsü (`npm run shots`), Playwright akışları ve `stored_in_repo: false` altın görelilik alıntılarının (Glantschnig 2010, Pyykkö 1988) bilim denetimi Aşama 7'de yapılır.
+- **Canlı tarayıcı doğrulaması (Chromium gerektirir):** `npm run test:e2e`, `npm run shots` (1440×900, 1280×720, koyu/açık tema) ve `npx impeccable detect http://localhost:5173`.
+- **Tam Python veri testleri (`numpy` + `pytest` ortamında):** `npm run test:data` (14 test modülünün tamamı; `test_neighbors.py` ve `test_similarity.py` dahil).
+- **Sürüm etiketi ve yayın:** Kontroller geçtikten sonra `git tag v1.0` ve statik yayın (`dist/`).
 
 ## Kullanıcının vereceği kararlar
 

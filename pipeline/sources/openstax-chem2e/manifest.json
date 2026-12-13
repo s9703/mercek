@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": null,
+      "name": "openstax_chemistry_2e.html",
+      "sha256": null,
+      "stored": false,
+      "url": "https://openstax.org/details/books/chemistry-2e"
+    }
+  ],
+  "id": "openstax-chem2e",
+  "retrieved": "2026-12-13",
+  "version": "Chemistry 2e (OpenStax, Rice University, 2019)"
+}

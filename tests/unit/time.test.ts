@@ -21,4 +21,17 @@ describe('zaman katmanı', () => {
   it('son yılda hiçbir element dışarıda kalmaz', () => {
     expect(undiscoveredAt(ELEMENTS, timeRange(ELEMENTS).max).size).toBe(0)
   })
+
+  it('ilk gözlem standardı: He 1868 (1869\'da bilinir), Nh 2004 ve Og 2002 sınır notlarıyla gelir', () => {
+    const he = ELEMENTS_BY_Z.get(2)!
+    const nh = ELEMENTS_BY_Z.get(113)!
+    const og = ELEMENTS_BY_Z.get(118)!
+    expect(he.discovery.year).toBe(1868)
+    expect(he.discovery.note_tr).toContain('1895')
+    expect(undiscoveredAt(ELEMENTS, 1869).has(2)).toBe(false)
+    expect(nh.discovery.year).toBe(2004)
+    expect(nh.discovery.source).toBe('iupac-jwp-2016')
+    expect(og.discovery.year).toBe(2002)
+    expect(og.discovery.source).toBe('iupac-jwp-2016')
+  })
 })

@@ -20,6 +20,7 @@ import { getClassicScene } from './lenses/classic.ts'
 import { TOWER_CAMERAS, getTowerScene, madelungAnomalies, type TowerView } from './lenses/tower.ts'
 import { LensCaption } from './controls/LensCaption.tsx'
 import {
+  DIAGONAL_BY_Z,
   ELEMENTS,
   ELEMENTS_BY_Z,
   PROPERTIES,
@@ -53,9 +54,21 @@ const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
 
 const METHOD_PATH = '/yontem'
 const SOURCE_HASH_PREFIX = '#kaynak-'
+const REDIRECT_KEY = 'mercek:redirect'
 
 function readRoute(): { page: 'stage' | 'method'; sourceId: string | null } {
   if (typeof window === 'undefined') return { page: 'stage', sourceId: null }
+  try {
+    const redirected = window.sessionStorage.getItem(REDIRECT_KEY)
+    if (redirected) {
+      window.sessionStorage.removeItem(REDIRECT_KEY)
+      if (redirected.startsWith('/')) {
+        window.history.replaceState(null, '', redirected)
+      }
+    }
+  } catch {
+    // Depolama erişimi kısıtlı ortamlarda sessizce geçilir.
+  }
   const isMethod = window.location.pathname.replace(/\/+$/, '') === METHOD_PATH
   const hash = window.location.hash
   const sourceId = isMethod && hash.startsWith(SOURCE_HASH_PREFIX) ? decodeURIComponent(hash.slice(SOURCE_HASH_PREFIX.length)) : null
@@ -164,12 +177,16 @@ export function App() {
     setTheme(next)
   }, [])
 
-  // Tarayıcı geri/ileri tuşlarıyla / ↔ /yontem senkronizasyonu
+  // Tarayıcı geri/ileri tuşlarıyla / ↔ /yontem senkronizasyonu ve belge başlığı
   useEffect(() => {
     const onPopState = () => setRoute(readRoute())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => {
+    document.title = route.page === 'method' ? `${tr.method.pageTitle} — ${tr.app.title}` : tr.app.pageTitle
+  }, [route.page])
 
   const openMethod = useCallback((sourceId?: string) => {
     const hash = sourceId ? `${SOURCE_HASH_PREFIX}${encodeURIComponent(sourceId)}` : ''
@@ -269,6 +286,14 @@ export function App() {
               showEstimates: effectiveShowEstimates,
             }
   const neighbors = useNeighbors(neighborSpec, selectedZ)
+  const stageNeighborLinks = useMemo(() => {
+    const base = neighbors?.links ?? null
+    if (lens !== 'classic' || selectedZ === null) return base
+    const diag = DIAGONAL_BY_Z.get(selectedZ)
+    if (!diag) return base
+    if (base?.some((l) => l.z === diag.partnerZ)) return base
+    return [...(base ?? []), { z: diag.partnerZ, state: 'diagonal' as const }]
+  }, [neighbors, lens, selectedZ])
   const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
 
   const tileNotes =
@@ -579,7 +604,7 @@ export function App() {
         tileNotes={tileNotes}
         dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
         relativityIds={relativityOn ? RELATIVITY_Z_SET : null}
-        neighborLinks={neighbors?.links ?? null}
+        neighborLinks={stageNeighborLinks}
         selectedZ={selectedZ}
         focusedZ={focusedZ}
         matchedIds={searchResult ? searchResult.matchedIds : null}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "li_mg",
+    "z1": 3,
+    "z2": 12,
+    "ion1": { "charge": 1, "coordination": "VI" },
+    "ion2": { "charge": 2, "coordination": "VI" },
+    "source_id": "openstax-chem2e",
+    "locator": "Bölüm 10 (iyonik ikame) ve Bölüm 18.1–18.3 (periyodiklik)",
+    "summary_student_tr": "Lityum ve magnezyum farklı gruplarda yer alsa da atom ve iyon boyutları birbirine çok yakındır. Bu nedenle ikisi de azotla doğrudan nitrür oluşturur, oksijenle normal oksit verir ve doğal silikat minerallerinde birbirinin yerini alabilir.",
+    "summary_technical_tr": "Periyot boyunca sağa gidildikçe yarıçapın küçülmesi ve grup boyunca aşağı inildikçe büyümesi birbirini büyük ölçüde dengeler. Altı koordinasyonlu Li⁺ ve Mg²⁺ iyon yarıçaplarının yakınlığı, karbonat ve hidroksitlerinin ısıl bozunması ile halojenürlerinin kısmi kovalent karakterinde benzerlik doğurur."
+  },
+  {
+    "id": "be_al",
+    "z1": 4,
+    "z2": 13,
+    "ion1": { "charge": 2, "coordination": "IV" },
+    "ion2": { "charge": 3, "coordination": "IV" },
+    "source_id": "openstax-chem2e",
+    "locator": "Bölüm 14.4 (amfoter hidroksitler) ve Bölüm 18.1–18.3",
+    "summary_student_tr": "Berilyum ve alüminyum, elektronegatiflikleri ve yük yoğunlukları neredeyse eşit olduğundan kimyasal olarak birbirine benzer. İkisinin de oksit ve hidroksitleri hem asitlerle hem bazlarla tepkime veren amfoter yapıdadır; yüzeylerinde koruyucu oksit tabakası oluşur.",
+    "summary_technical_tr": "Dört koordinasyonlu Be²⁺ ve Al³⁺ iyonlarının yük/yarıçap oranları ve Pauling/Allen elektronegatiflikleri çok yakındır. Yüksek kutuplayıcı güçleri nedeniyle halojenürleri (BeCl₂, AlCl₃) köprülü, kovalent karakterli yapılar oluşturur ve kolayca hidrolize uğrar."
+  },
+  {
+    "id": "b_si",
+    "z1": 5,
+    "z2": 14,
+    "ion1": { "charge": 3, "coordination": "VI" },
+    "ion2": { "charge": 4, "coordination": "VI" },
+    "source_id": "openstax-chem2e",
+    "locator": "Bölüm 18.1 (periyodiklik) ve Bölüm 18.6 (yarı metaller)",
+    "summary_student_tr": "Bor ve silisyum, yarı metal özellikleri ve yakın elektronegatiflikleriyle benzer kimya sergiler. İkisi de kovalent ağ yapılı katılar, uçucu kovalent hidrürler (boranlar ve silanlar) ve zayıf asidik oksitler oluşturur.",
+    "summary_technical_tr": "Pauling elektronegatiflikleri, birinci iyonlaşma enerjileri ve yüksek yük/yarıçap oranları bor ile silisyumda güçlü kovalent bağlanmayı baskın kılar. Oksitleri (B₂O₃ ve SiO₂) asidik ağ yapıları kurar; halojenürleri suda hızla hidroliz olur."
+  }
+]

@@ -142,10 +142,31 @@ def category(z: int, raw: str, overrides: dict[int, dict[str, str]]) -> dict[str
     return result
 
 
-def discovery(year: int | None) -> dict[str, Any]:
-    if year is None:
-        return {"year": None, "ancient": True, "source": "mendeleev"}
-    return {"year": int(year), "ancient": False, "source": "mendeleev"}
+def discovery(z: int, md_year: int | None, overrides: dict[int, dict[str, str]]) -> dict[str, Any]:
+    if z in overrides:
+        o = overrides[z]
+        ancient = o["ancient"].strip().lower() == "true"
+        raw_year = o["year"].strip()
+        if ancient:
+            if raw_year:
+                raise ValueError(f"Z={z}: ancient=true iken discovery year dolu olamaz.")
+            year = None
+        else:
+            year = int(raw_year)
+        criterion = o["criterion"].strip()
+        if criterion not in {"first_observation", "ancient"}:
+            raise ValueError(f"Z={z}: geçersiz keşif ölçütü {criterion!r}")
+        note_tr = o["note_tr"].strip() or None
+        return {
+            "year": year,
+            "ancient": ancient,
+            "criterion": criterion,
+            "source": o["source"].strip(),
+            "note_tr": note_tr,
+        }
+    if md_year is None:
+        return {"year": None, "ancient": True, "criterion": "ancient", "source": "mendeleev", "note_tr": None}
+    return {"year": int(md_year), "ancient": False, "criterion": "first_observation", "source": "mendeleev", "note_tr": None}
 
 
 def reference_isotope(z: int) -> dict[str, Any]:
@@ -354,6 +375,7 @@ def build() -> list[dict[str, Any]]:
     names = {int(r["z"]): r for r in read_curated_csv("names_tr.csv")}
     overrides = {int(r["z"]): r for r in read_curated_csv("category_overrides.csv")}
     econf_overrides = {int(r["z"]): r for r in read_curated_csv("econf_overrides.csv")}
+    discovery_overrides = {int(r["z"]): r for r in read_curated_csv("discovery_years.csv")}
     status_overrides = load_curated_index("status_overrides.csv")
     absent_reasons = load_curated_index("absent_reasons.csv")
     literature = load_curated_index("literature_values.csv")
@@ -389,7 +411,7 @@ def build() -> list[dict[str, Any]]:
                 "category": category(z, pc["GroupBlock"], overrides),
                 "superheavy": z >= SUPERHEAVY_MIN_Z,
                 "sublimes": sublimes(phases.get(z)),
-                "discovery": discovery(md["discovery_year"]),
+                "discovery": discovery(z, md["discovery_year"], discovery_overrides),
                 "standard_atomic_weight": {"exists": has_standard_weight, "source": "ciaaw"},
                 "reference_isotope": None if has_standard_weight else reference_isotope(z),
                 "sources": {
