@@ -89,6 +89,5 @@
     right: var(--bosluk-3);
     max-width: none;
     z-index: 40010;
-    box-shadow: var(--golge-kutu);
   }
 }

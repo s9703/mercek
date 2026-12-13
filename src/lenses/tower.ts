@@ -278,44 +278,39 @@ export function getTowerScene(
       key: `block-${ext.block}`,
       depthGroup: groupId,
       // Eğik bakışta düzlemin üst kenarı sağa doğru yükselir; etiket kutulara binmesin.
-      at: { x: ext.xMin, y: top - 1.05, depth: ext.depth },
-      text: `${ext.block}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
-      anchor: 'start',
+      // Dar düzende f-bloğunun üstü p- ve d-bloğunun altına denk gelir: ad bloğun altına yazılır.
+      // Sağ uca hizalanır: eğik bakışta blok sağa doğru alçalır, sola uzanan yazı kutulara binmez.
+      at:
+        compact && ext.block === 'f'
+          ? { x: ext.xMax, y: bottom + 0.95, depth: ext.depth }
+          : { x: ext.xMin, y: top - 1.05, depth: ext.depth },
+      // Dar düzende blok genişliği tam adı taşımaz (s-bloğu iki sütundur): yalnızca blok harfi yazılır.
+      text: compact ? ext.block : `${ext.block}${labels.blockSuffix} (${labels.lPrefix}${ext.l})`,
+      anchor: compact && ext.block === 'f' ? 'end' : 'start',
       tone: 'blockLabel',
     })
   }
-  for (let row = 1; row <= 8; row += 1) {
-    let right: TowerPoint | null = null
+  // Satır etiketleri s-bloğunun sağ kenarında tek sütundur (satır n + ℓ bütün bloklarda aynıdır).
+  // 8. satırın s-bloğunda elementi yoktur; etiket Og'un yanına yazılınca s- veya f-bloğunun altında kalıyordu.
+  const sExt = getTowerBlockExtents(positions).find((e) => e.block === 's')!
+  const rowY = (row: number) => {
     for (const p of positions.values()) {
-      if (compact && p.block === 'f') continue
-      if (p.row === row && (right === null || p.x > right.x)) right = p
+      if (p.row === row && p.block !== 'f') return p.y
     }
-    if (!right) continue
+    return null
+  }
+  for (let row = 1; row <= 8; row += 1) {
+    const y = rowY(row)
+    if (y === null) continue
     guides.push({
       kind: 'text',
       key: `row-${row}`,
-      at: { x: right.x + 0.62, y: right.y, depth: right.depth },
-      text: `${labels.rowPrefix}${row}`,
+      at: { x: sExt.xMax + 0.12, y, depth: sExt.depth },
+      // Dar düzende satırlar sıkışıktır: önek yalnızca ilk satırda, diğerlerinde eksen işareti gibi sayı.
+      text: compact && row > 1 ? String(row) : `${labels.rowPrefix}${row}`,
       anchor: 'start',
       tone: 'axis',
     })
-  }
-  if (compact) {
-    for (const row of [7, 8]) {
-      let rightF: TowerPoint | null = null
-      for (const p of positions.values()) {
-        if (p.block === 'f' && p.row === row && (rightF === null || p.x > rightF.x)) rightF = p
-      }
-      if (!rightF) continue
-      guides.push({
-        kind: 'text',
-        key: `row-f-${row}`,
-        at: { x: rightF.x + 0.62, y: rightF.y, depth: rightF.depth },
-        text: `${labels.rowPrefix}${row}`,
-        anchor: 'start',
-        tone: 'axis',
-      })
-    }
   }
   return {
     id: compact ? 'tower-compact' : 'tower',

@@ -195,16 +195,15 @@ export const tr = {
     areNeighbors: 'Bu mercekte doğrudan komşu',
     notNeighbors: 'Bu mercekte doğrudan komşu değil',
     diagonalPair: 'Klasik çapraz ilişki çifti',
-    propertyCol: 'Özellik',
     deltaCol: 'Fark (Δ)',
     triangleTitle: 'Van Arkel–Ketelaar bağ üçgeni',
     triangleAria: 'İki elementin ortalama elektronegatiflik ve elektronegatiflik farkına göre bağ karakteri üçgeni',
-    triangleAxisX: 'Ortalama elektronegatiflik (χ̄)',
+    triangleAxisX: 'Ortalama elektronegatiflik',
     triangleAxisY: 'Elektronegatiflik farkı (|⁠Δχ⁠|)',
     triangleMetallic: 'Metalik',
     triangleCovalent: 'Kovalent',
     triangleIonic: 'İyonik',
-    triangleMeanLabel: 'Ortalama (χ̄)',
+    triangleMeanLabel: 'Ortalama elektronegatiflik',
     triangleDiffLabel: 'Elektronegatiflik farkı (|⁠Δχ⁠|)',
     triangleUnavailable:
       'En az bir elementin Pauling elektronegatifliği tanımsız veya eksik olduğu için bağ üçgeni konumu hesaplanamaz.',
@@ -371,7 +370,7 @@ export const tr = {
     anomaly: 'Gerçek dizilim ideal (Madelung) dolum sırasından sapar.',
     shellsCounts: 'Kabuklardaki elektron sayısı, içten dışa:',
     boxes: 'Orbital kutuları',
-    boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar gösterilir.',
+    boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar gösterilir.',
     boxesElectrons: 'elektron',
     boxesOrbitals: 'orbital',
     orbitalShape: 'Orbital tipinin şekli (açısal kısım; elemente özgü değildir)',
@@ -469,6 +468,8 @@ export const tr = {
     diagonalSourcePrefix: 'Kaynaklar:',
     /** Kaynak ile yer bilgisi arasında (iç içe parantez yerine): "Ölçüm; Tablo 2, Hg satırı" */
     locatorSep: ';',
+    /** Element düğmelerinin erişilebilir adı: "Mangan (Mn)" ({ad} ve {sembol} yerine konur) */
+    elementButtonLabel: '{ad} ({sembol})',
     diagonalMetrics: {
       en_pauling: 'Pauling elektronegatifliği',
       covalent_radius: 'Kovalent yarıçap',
@@ -652,22 +653,18 @@ export const tr = {
     originalityLead: 'Mercek\'e özgü olan, bu parçaların bir araya getirilme biçimi ve veri disiplinidir:',
     pillars: [
       {
-        index: '01',
         title: 'Komşuluk kalıcılığı ve korunan komşuluk',
         body: 'Bir element seçilip mercek değiştirildiğinde yalnızca kutular akmaz; o elementin önceki mercekteki komşularından hangilerinin yanında kaldığı (kalıcı), hangilerinin uzaklaştığı (kopan) ve hangilerinin eklendiği (yeni) doğrudan sahne çizgileri ve tek bir korunan komşuluk oranıyla izlenir. Benzerlik haritasında komşular 2B düzlemde değil, özgün çok boyutlu vektör uzayında hesaplanır.',
       },
       {
-        index: '02',
         title: 'Janet tabanlı Kuantum kulesi ve Klasik tablonun ikincil konumu',
         body: 'Klasik 18 sütunlu tablo açılış görünümü değil, isteğe bağlı bir karşılaştırma merceğidir. Varsayılan Kuantum kulesi blokları üst üste ortalayıp birbirini kapatmak yerine Janet sütunlarında yan yana tutar ve yalnızca derinliği ℓ eksenine ayırır; böylece önden bakıldığında 1929 Janet tablosu olduğu gibi görünür ve helyum s-bloğunda berilyumun üstünde görünür.',
       },
       {
-        index: '03',
         title: '118 kalıcı nesne ve "Veri yok" şeridi',
         body: 'Hiçbir mercekte, katmanda veya zaman filtresinde bir element sahneden kaldırılmaz. Seçili özelliği ölçülmemiş elementler gizlenmek ya da uydurma medyan değerlerle doldurulmak yerine sağdaki "Veri yok" şeridinde kalır; henüz keşfedilmemiş elementler ise yalnızca dış çizgiyle görünür.',
       },
       {
-        index: '04',
         title: '3B özellik uzayı, eş değer köprüleri ve bağ üçgeni',
         body: 'WebGL yükü olmadan HTML kutularla 3B özellik dağılımı ve aile hatları üzerinde 3B özellik kabartması kurulur. Eş değer köprüleri farklı ailelerde aynı değer bandına giren elementleri bağlar; iki element karşılaştırması ise bütün beş mercekte yan yana farkları ve Pauling ölçeğinde Van Arkel–Ketelaar bağ üçgenini gösterir.',
       },
@@ -741,10 +738,11 @@ export const tr = {
       },
     ],
     specimenAria: 'Ölçüm, Hesap, Tahmini ve Veri yok kutu durumlarının görsel karşılaştırması',
-    specimenCaption: 'Şekil 4. Mercek\'te verinin değer durumu yalnızca metinle değil, kutu biçimiyle de ayırt edilir.',
+    specimenCaption:
+      'Şekil 4. Ölçüm ve hesap değerleri aynı kutuyla çizilir; hesap değeri inceleme panelinde ve kutunun ipucunda "hesap" etiketiyle ayrılır. Tahmini ve eksik değerler kutu biçimiyle de ayırt edilir.',
     specimens: [
-      { kind: 'measured' as const, z: '26', symbol: 'Fe', name: 'Demir', state: 'Ölçüm', note: 'Deneysel veri; dolu çerçeve' },
-      { kind: 'calculated' as const, z: '26', symbol: 'Fe', name: 'Demir', state: 'Hesap', note: 'Kuramsal model; açık etiket' },
+      { kind: 'measured' as const, z: '26', symbol: 'Fe', name: 'Demir', state: 'Ölçüm', note: 'Deneysel veri; dolu kutu' },
+      { kind: 'calculated' as const, z: '26', symbol: 'Fe', name: 'Demir', state: 'Hesap', note: 'Kuramsal model; "hesap" etiketi' },
       { kind: 'estimated' as const, z: '85', symbol: 'At', name: 'Astatin', state: 'Tahmini', note: 'Kesikli çerçeve; varsayılan gizli' },
       { kind: 'absent' as const, z: '118', symbol: 'Og', name: 'Oganesson', state: 'Veri yok', note: 'Taramalı şerit; sahneden silinmez' },
     ],

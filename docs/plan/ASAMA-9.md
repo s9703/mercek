@@ -20,6 +20,7 @@ Açık kalan son görsel kusurları kapatmak, yayından önce zorunlu görsel ve
 | Claude artifact olarak yayın | Yapılmaz | Derlenmiş paket 734 KB'lık küçültülmüş JavaScript ve ikili font dosyaları içeriyor. Bunlar yayınlamadan önce baştan sona okunamaz. |
 | Sosyal önizleme görseli (`og:image`), site haritası | v1 sonrasına (`docs/FIKIRLER.md`) | Yayının önünde değil; mutlak alan adı Pages açıldıktan sonra kesinleşir. |
 | Telefonda kulenin küçük kalması | v1 sonrasına | Genişlik sınırlı; ayrı bir tasarım kararı gerektirir. |
+| Telefonda beş merceğin okunabilirliği (R3 K3) | **v1 sonrasına**, bağımsız parçalar şimdi | R3, 390 ve 360 px'te Özellik, Benzerlik, Hatlar ve Klasik'te sembollerin 6–9 px'e, dokunma hedeflerinin 11–16 px'e indiğini gösterdi. Çözüm (sembol en az 11 px, dokunma hedefi en az 24 px) her mercek için ayrı telefon yerleşimi ya da kaydırılabilir sahne demektir; bu, kule için zaten ertelenmiş olan tasarım kararının aynısıdır. Karardan bağımsız iki kusur şimdi düzeltilir: Klasik'te hücreye sığmayan "57–71" yazısı gizlenir, sığdırma yazıların piksel genişliğini hesaba katar (hat etiketleri ekran dışına taşmaz). Telefonda sahne yakınlaştırılarak okunabilir. |
 
 ## Görevler (her biri tek commit)
 
@@ -45,4 +46,4 @@ Açık kalan son görsel kusurları kapatmak, yayından önce zorunlu görsel ve
 
 ## Kapsam dışı
 
-v2 maddeleri, yeni mercek veya veri, `og:image`, site haritası, telefonda kule yerleşimi.
+v2 maddeleri, yeni mercek veya veri, `og:image`, site haritası, telefonda mercek yerleşimleri (kule dahil, R3 K3).

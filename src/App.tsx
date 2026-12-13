@@ -202,6 +202,8 @@ export function App() {
   const [year, setYear] = useState<number>(initial.year ?? TIME_START)
   const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
   const [showEstimates, setShowEstimates] = useState<boolean>(false)
+  // Kutularda değer satırı görünüyor mu: "Gösterilen değer" satırı yalnızca o zaman yazılır (R3 Ö1).
+  const [tileValuesVisible, setTileValuesVisible] = useState(true)
   const [bridgesOn, setBridgesOn] = useState<boolean>(false)
   const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
@@ -483,6 +485,7 @@ export function App() {
   const [bottomInset, setBottomInset] = useState(0)
   // Mobilde yarı açık inceleme sayfasının yüksekliği: sahne sayfanın üstündeki alana sığdırılır.
   const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
+  const [dockSheetHeight, setDockSheetHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
   useLayoutEffect(() => {
     const el = dockRef.current
@@ -953,9 +956,12 @@ export function App() {
     handleLinesViewChange,
   ])
 
-  // Mobilde sahne alt çubuğun (ve açıksa inceleme sayfasının) üstünde kalır; 58, sayfasız eski yerleşimi korur.
+  // Mobilde sahne alt çubuğun (ve açıksa inceleme, Seçenek ya da Katman sayfasının) üstünde kalır;
+  // 58, sayfasız eski yerleşimi korur.
   const mobileSheetOpen = isMobile && selectedElement !== null && !comparePicking && mobileSheetHeight > 0
-  const stageBottomInset = isMobile ? (mobileSheetOpen ? bottomInset + mobileSheetHeight : 58) : bottomInset
+  const dockSheetOpen = isMobile && mobileSheet !== null && dockSheetHeight > 0
+  const coveringSheet = Math.max(mobileSheetOpen ? mobileSheetHeight : 0, dockSheetOpen ? dockSheetHeight : 0)
+  const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58) : bottomInset
   // Sayfa açılınca veya seçim değişince seçili kutu sayfanın üstünde görünür kalsın (yakınlaştırılmışsa kaydırılır).
   useEffect(() => {
     if (!mobileSheetOpen || selectedZ === null) return
@@ -1275,6 +1281,7 @@ export function App() {
         onViewportInfo={setViewportInfo}
         onDoubleReset={handleResetAll}
         onTouchLoupe={setTouchLoupeActive}
+        onTileValuesVisible={setTileValuesVisible}
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
@@ -1304,6 +1311,7 @@ export function App() {
         <LensCaption
           lens={lens}
           metric={metricProperty}
+          metricVisible={tileValuesVisible}
           property3d={property3d}
           lines3d={lines3d}
           similarityLoading={lens === 'similarity' && !similarityReady}
@@ -1390,6 +1398,7 @@ export function App() {
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
+          onSheetHeightChange={setDockSheetHeight}
         />
       ) : (
         <BottomBar

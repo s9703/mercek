@@ -145,8 +145,8 @@
   padding: var(--bosluk-1) var(--bosluk-3) var(--bosluk-2);
   list-style: none;
   border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi-guclu);
   background-color: var(--yuzey);
-  box-shadow: var(--golge-kutu);
 }
 
 .resultBtn {
@@ -224,7 +224,6 @@
   border: 1px solid var(--cizgi-guclu);
   border-radius: var(--yaricap-panel);
   background-color: var(--yuzey);
-  box-shadow: var(--golge-kutu);
   display: flex;
   flex-direction: column;
   gap: var(--bosluk-3);

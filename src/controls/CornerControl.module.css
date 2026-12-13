@@ -46,7 +46,10 @@
 .segment {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--bosluk-2);
+  /* Tek harfli düğmeler (s, p, d, f) de en az 28 px: WCAG 2.5.8 hedef boyutu. */
+  min-width: 28px;
   min-height: 28px;
   padding: 0 var(--bosluk-3);
   border: 1px solid transparent;

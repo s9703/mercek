@@ -19,7 +19,6 @@
   border-radius: var(--yaricap-panel);
   background-color: var(--yuzey);
   color: var(--metin);
-  box-shadow: var(--golge-cekmece);
 }
 
 .header {

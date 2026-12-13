@@ -22,6 +22,11 @@ import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
 import { sourceHref } from '../lib/route.ts'
 
+/** Sembol ile ad ekran okuyucuda tek sözcük ("MnMangan") okunmasın diye düğmeye ayrı ad verilir. */
+function elementButtonLabel(name: string, symbol: string): string {
+  return tr.inspector.elementButtonLabel.replace('{ad}', name).replace('{sembol}', symbol)
+}
+
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
 type SheetDetent = 'peek' | 'full'
@@ -600,7 +605,12 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
               if (!n) return null
               return (
                 <li key={z} data-komsu-liste={state ?? 'plain'}>
-                  <button type="button" className={styles.neighbor} onClick={() => onSelect(z)}>
+                  <button
+                    type="button"
+                    className={styles.neighbor}
+                    aria-label={elementButtonLabel(n.name_tr, n.symbol)}
+                    onClick={() => onSelect(z)}
+                  >
                     <span className={styles.neighborSymbol} translate="no">
                       {n.symbol}
                     </span>
@@ -638,7 +648,12 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 if (!target) return null
                 return (
                   <li key={m.z} data-kopru-liste={m.z}>
-                    <button type="button" className={styles.neighbor} onClick={() => onSelect(m.z)}>
+                    <button
+                      type="button"
+                      className={styles.neighbor}
+                      aria-label={elementButtonLabel(target.name_tr, target.symbol)}
+                      onClick={() => onSelect(m.z)}
+                    >
                       <span className={styles.neighborSymbol} translate="no">
                         {target.symbol}
                       </span>
