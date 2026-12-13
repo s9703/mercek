@@ -3,6 +3,7 @@ import { RELATIVITY_CARDS_BY_Z, type ElementRecord, type RelativityClaim } from 
 import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 const KELVIN_OFFSET = 273.15
 const NEVER_MEASURED_Z = new Set([112, 118])
@@ -30,7 +31,7 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
   if (!cards || cards.length === 0) return null
 
   const summaryMap = tr.inspector.relativitySummaries as Readonly<
-    Record<number, { student: string; technical: string }>
+    Record<number, { technical: string }>
   >
   const summary = summaryMap[element.z]
   const claimLabels = tr.inspector.relativityClaims as Readonly<Record<string, string>>
@@ -52,7 +53,8 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
                   <dd>
                     <span>{formatClaimValue(claim)}</span>
                     <span className={styles.note}>
-                      {trSentence(tr.status[claim.status])} ({claim.locator})
+                      {trSentence(tr.status[claim.status])}
+                      {tr.inspector.locatorSep} {claim.locator}
                     </span>
                   </dd>
                 </div>
@@ -61,7 +63,7 @@ export function RelativitySection({ element, onOpenSource }: RelativitySectionPr
             <p className={styles.relativitySource}>
               {onOpenSource ? (
                 <a
-                  href={`/yontem#kaynak-${card.source_id}`}
+                  href={sourceHref(card.source_id)}
                   title={src.title}
                   onClick={(e) => {
                     e.preventDefault()

@@ -275,6 +275,7 @@
   max-width: 70ch;
   font-size: var(--yazi-xs);
   color: var(--metin-ikincil);
+  text-wrap: pretty;
 }
 
 .overlap {
@@ -511,9 +512,8 @@
   border-top: 1px solid var(--cizgi-guclu);
   border-radius: var(--yaricap-panel) var(--yaricap-panel) 0 0;
   animation: sheetIn var(--hareket-cekmece) var(--egri-yavaslayan);
-  transition:
-    height 240ms var(--egri-yavaslayan),
-    transform 220ms var(--egri-yavaslayan);
+  /* Yükseklik canlandırılmaz (AGENTS.md §3.3); yalnızca sürükleme sonrası transform döner. */
+  transition: transform var(--hareket-cekmece) var(--egri-yavaslayan);
 }
 
 .sheetPeek {
@@ -610,8 +610,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 30px;
+  width: 40px;
+  height: 38px;
   padding: 0;
   border: 1px solid var(--cizgi);
   border-radius: var(--yaricap-ic);
@@ -631,13 +631,13 @@
 
 .sheetDetentBtn {
   justify-self: end;
-  min-height: 30px;
-  padding: 0 var(--bosluk-2);
+  min-height: 38px;
+  padding: 0 var(--bosluk-3);
   border: 1px solid var(--cizgi);
   border-radius: var(--yaricap-ic);
   background: transparent;
   color: var(--metin-ikincil);
-  font-size: var(--yazi-2xs);
+  font-size: var(--yazi-xs);
   font-weight: 500;
   cursor: pointer;
 }

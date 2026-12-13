@@ -20,6 +20,12 @@ import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx
 import { IsotopeStrip } from './IsotopeStrip.tsx'
 import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
+
+/** Sembol ile ad ekran okuyucuda tek sözcük ("MnMangan") okunmasın diye düğmeye ayrı ad verilir. */
+function elementButtonLabel(name: string, symbol: string): string {
+  return tr.inspector.elementButtonLabel.replace('{ad}', name).replace('{sembol}', symbol)
+}
 
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
@@ -426,7 +432,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     const src = sourceInfo(sourceId)
     return onOpenSource ? (
       <a
-        href={`/yontem#kaynak-${sourceId}`}
+        href={sourceHref(sourceId)}
         title={src.title}
         onClick={(e) => {
           e.preventDefault()
@@ -579,7 +585,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       <Section
         id="komsu"
         title={tr.inspector.neighbors}
-        note={`(${lensName} ${tr.inspector.neighborsIn})`}
+        note={`(${tr.inspector.neighborsIn} ${lensName})`}
         closed={closedSections}
         onToggle={toggleSection}
       >
@@ -599,7 +605,12 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
               if (!n) return null
               return (
                 <li key={z} data-komsu-liste={state ?? 'plain'}>
-                  <button type="button" className={styles.neighbor} onClick={() => onSelect(z)}>
+                  <button
+                    type="button"
+                    className={styles.neighbor}
+                    aria-label={elementButtonLabel(n.name_tr, n.symbol)}
+                    onClick={() => onSelect(z)}
+                  >
                     <span className={styles.neighborSymbol} translate="no">
                       {n.symbol}
                     </span>
@@ -637,7 +648,12 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                 if (!target) return null
                 return (
                   <li key={m.z} data-kopru-liste={m.z}>
-                    <button type="button" className={styles.neighbor} onClick={() => onSelect(m.z)}>
+                    <button
+                      type="button"
+                      className={styles.neighbor}
+                      aria-label={elementButtonLabel(target.name_tr, target.symbol)}
+                      onClick={() => onSelect(m.z)}
+                    >
                       <span className={styles.neighborSymbol} translate="no">
                         {target.symbol}
                       </span>

@@ -2,7 +2,15 @@ import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
 import { absentReasonLabel, type ElementRecord, type ScientificValue } from '../lib/data.ts'
 import { shellCounts } from '../lib/electrons.ts'
-import { NBSP, formatNumber, formatQuantity, formatScientific, trSentence } from '../lib/tr.ts'
+import {
+  NBSP,
+  formatNumber,
+  formatPercent,
+  formatQuantity,
+  formatScientific,
+  formatScientificSignificant,
+  trSentence,
+} from '../lib/tr.ts'
 
 /** İnceleme panelinin saf biçimleme yardımcıları (docs/plan/ASAMA-5.md M4). */
 
@@ -95,4 +103,48 @@ export function shellCountsText(element: ElementRecord): string {
   return `${tr.inspector.shellsCounts} ${shellCounts(element)
     .map((n) => formatNumber(n))
     .join(', ')}`
+}
+
+const HALF_LIFE_UNITS: Readonly<Record<string, string>> = tr.inspector.halfLifeUnits
+
+/** mendeleev yarılanma süresi birimlerinden 10¹⁵ yıl ve üstü: birim → 10'un kuvveti */
+const HUGE_YEAR_EXPONENT: Readonly<Record<string, number>> = { Pyear: 15, Eyear: 18, Zyear: 21, Yyear: 24 }
+
+/** Yarılanma süresini Türkçe sayı ve birimle biçimler. */
+export function formatHalfLife(value: number | null, unit: string | null, rawText: string | null): string {
+  if (rawText) {
+    // CIAAW biçimi: "80(60) s", "4.21(16) Ma", "15.7(4) Ma" → Türkçe ondalık + birim
+    const cleaned = rawText.replace(/\([^)]+\)/g, '').trim()
+    const match = /^(\d+(?:\.\d+)?)\s*(Ma|ka|a|d|h|min|s|ms)$/.exec(cleaned)
+    if (match) {
+      const n = Number(match[1])
+      const unitMap: Readonly<Record<string, string>> = {
+        ms: tr.inspector.halfLifeUnits.msec,
+        s: tr.inspector.halfLifeUnits.sec,
+        min: tr.inspector.halfLifeUnits.minute,
+        h: tr.inspector.halfLifeUnits.hour,
+        d: tr.inspector.halfLifeUnits.day,
+        a: tr.inspector.halfLifeUnits.year,
+        ka: tr.inspector.halfLifeUnits.kyear,
+        Ma: tr.inspector.halfLifeUnits.Myear,
+      }
+      return `${formatNumber(n, { maximumFractionDigits: 3 })}${NBSP}${unitMap[match[2]!] ?? match[2]}`
+    }
+    return rawText
+  }
+  if (value === null || !unit) return tr.element.noDataDash
+  // 10¹⁵ yıl ve üstü bilimsel gösterimle yazılır ("2,25 × 10²⁴ yıl"; AGENTS.md §5):
+  // katrilyon, kentilyon gibi sayı adları okurun çoğuna yabancıdır.
+  const yearExp = HUGE_YEAR_EXPONENT[unit]
+  if (yearExp !== undefined) {
+    return `${formatScientificSignificant(value * 10 ** yearExp)}${NBSP}${tr.inspector.halfLifeUnits.year}`
+  }
+  const label = HALF_LIFE_UNITS[unit] ?? unit
+  return `${formatNumber(value, { maximumFractionDigits: 3 })}${NBSP}${label}`
+}
+
+/** Doğal bolluk yüzdesi. Çok küçük bolluklar anlamlı basamakla yazılır: ³He "%0,0002" (sıfıra yuvarlanmaz). */
+export function formatAbundance(abundance: number): string {
+  if (abundance > 0 && abundance < 0.001) return formatPercent(abundance, { maximumSignificantDigits: 2 })
+  return formatPercent(abundance, { maximumFractionDigits: abundance < 0.1 ? 3 : 2 })
 }

@@ -24,9 +24,9 @@
 
 .compass {
   display: block;
-  width: 68px;
-  height: 68px;
   user-select: none;
+  /* Eksen adları ("Sütun", "Yükseklik") çember dışına çıkar; konumları kutu içinde sınırlanır. */
+  overflow: visible;
 }
 
 .compassRing {
@@ -58,7 +58,7 @@
 
 .axisText {
   fill: var(--metin);
-  font-size: 9px;
+  font-size: var(--yazi-2xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -172,10 +172,16 @@
   width: 38px;
   height: 38px;
   user-select: none;
+  overflow: visible;
+}
+
+/* 38 px'lik mobil pusulada eksen adları okunamayacak kadar küçülür; bakış adı altta yazılıdır. */
+.compassCompact .axisText {
+  display: none;
 }
 
 .compactLabel {
-  font-size: 9px;
+  font-size: var(--yazi-2xs);
   font-weight: 600;
   color: var(--metin-ikincil);
   line-height: 1.1;

@@ -4,11 +4,15 @@ import {
   formatNumber,
   formatQuantity,
   formatScientific,
+  formatScientificSignificant,
+  symbolKey,
+  symbolQueryKey,
   trCompare,
   trLower,
   trSentence,
   trUpper,
 } from '../../src/lib/tr.ts'
+import { tr } from '../../src/i18n/tr.ts'
 
 describe('trUpper', () => {
   it('noktalı i harfini İ yapar', () => {
@@ -70,5 +74,43 @@ describe('formatScientific', () => {
   it('bilimsel gösterimi Türkçe ondalık virgül ve üst simgeyle biçimler', () => {
     expect(formatScientific(6.02e23, 2)).toBe(`6,02${NBSP}×${NBSP}10²³`)
     expect(formatScientific(0.00008988, 2)).toBe(`8,99${NBSP}×${NBSP}10⁻⁵`)
+  })
+})
+
+describe('R4 Türkçe denetimi (Aşama 9)', () => {
+  it('negatif sayılarda eksi işareti U+2212 kullanılır', () => {
+    expect(formatNumber(-268.93, { maximumFractionDigits: 1 })).toBe('\u2212268,9')
+    expect(formatQuantity(-0.5, '°C')).toBe(`\u22120,5${NBSP}°C`)
+    expect(formatNumber(4.22)).toBe('4,22')
+  })
+
+  it('sembol anahtarı Latin harflidir; sorgudaki ı ve İ i sayılır', () => {
+    expect(symbolKey('I')).toBe('i')
+    expect(symbolKey('In')).toBe('in')
+    expect(symbolQueryKey('ı')).toBe('i')
+    expect(symbolQueryKey('İ')).toBe('i')
+    expect(symbolQueryKey('Ir')).toBe('ir')
+  })
+
+  it('anlamlı basamakla bilimsel gösterim sondaki sıfırları yazmaz', () => {
+    expect(formatScientificSignificant(7.91e20)).toBe(`7,91${NBSP}×${NBSP}10²⁰`)
+    expect(formatScientificSignificant(2e15)).toBe(`2${NBSP}×${NBSP}10¹⁵`)
+  })
+
+  it('tr.ts içinde sayı ile birim arasında düz boşluk yoktur (AGENTS.md §5)', () => {
+    const offenders: string[] = []
+    const walk = (value: unknown, path: string) => {
+      if (typeof value === 'string') {
+        if (/\d (K|°C|atm|px|pm|eV|nm|kJ\/mol|g\/cm³)(?![\p{L}])/u.test(value)) offenders.push(`${path}: ${value}`)
+      } else if (value && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`)
+      }
+    }
+    walk(tr, 'tr')
+    expect(offenders).toEqual([])
+  })
+
+  it('başlıkta İngilizce tarzı büyük harf yoktur', () => {
+    expect(tr.app.pageTitle).toBe('Mercek — Canlı periyodik sistem')
   })
 })

@@ -5,6 +5,7 @@ import type { Theme } from '../lib/theme.ts'
 import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
 import { LensMatrix } from './LensMatrix.tsx'
 import styles from './MethodPage.module.css'
+import { pathFor } from '../lib/route.ts'
 
 interface UpstreamSource {
   name: string
@@ -67,7 +68,7 @@ export function MethodPage({ theme, onThemeChange, onBack, onOpenAbout, focusSou
           </button>
           {onOpenAbout ? (
             <a
-              href="/hakkinda"
+              href={pathFor('about')}
               className={styles.navLink}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

@@ -3,6 +3,7 @@ import type { TowerView } from '../lenses/tower.ts'
 import { ELEMENTS, PROPERTIES, type ClassicColumns, type Group3Option, type PropertyId } from './data.ts'
 import type { ColorMode } from './palette.ts'
 import { ROOM_TEMP_K } from './phase.ts'
+import { symbolKey } from './tr.ts'
 
 /**
  * Paylaşılabilir bağlantı: sahnenin durumu adres çubuğuna yazılır ve açılışta okunur.
@@ -52,11 +53,6 @@ export const DEFAULT_AXES: Readonly<{ x: PropertyId; y: PropertyId }> = {
   y: 'ionization_energy_1',
 }
 
-/**
- * Element sembolleri Latin harflidir ve Türkçe kurala göre küçültülmemelidir: "I" (iyot) Türkçede
- * "ı" olur. Bu yüzden burada bilerek İngilizce yerel ayar kullanılır (yalnızca sembol karşılaştırması).
- */
-const symbolKey = (symbol: string) => symbol.toLocaleLowerCase('en-US')
 const SYMBOL_TO_Z = new Map(ELEMENTS.map((e) => [symbolKey(e.symbol), e.z]))
 const Z_TO_SYMBOL = new Map(ELEMENTS.map((e) => [e.z, e.symbol]))
 const PROPERTY_IDS = new Set<string>(PROPERTIES.map((p) => p.id))

@@ -63,13 +63,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.placeholderTextCompact {
-  fill: var(--metin-ikincil);
-  font-size: var(--yazi-2xs);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
 /* 3B blok tepsisi: üst yüz ve altındaki kalınlık (DESIGN.md §6.4) */
 .plane {
   fill: var(--duzlem-ust);
@@ -224,7 +217,6 @@
   background-color: var(--yuzey);
   color: var(--metin);
   font-size: var(--yazi-xs);
-  box-shadow: var(--golge-kutu);
 }
 
 .pickBannerText {

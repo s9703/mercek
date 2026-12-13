@@ -31,6 +31,7 @@ Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Y
 | `--tarama` | `rgba(231, 230, 227, 0.11)` | Süper ağır elementlerde diyagonal tarama çizgisi |
 | `--secim-zemin` | `#3A414A` | Metin seçimi arka planı |
 | `--golge-kutu` | `0 1px 1px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.32)` | Element kutusunun kalkma gölgesi (§5, §6.1) |
+| `--golge-cekmece` | `-8px 0 24px rgba(0,0,0,.35)` | İnceleme çekmecesinin tek yumuşak gölgesi (§5, §6.3) |
 | `--duzlem-ust` | `#23272D` | 3B blok tepsisinin üst yüzü (§6.4) |
 | `--duzlem-kenar` | `#0F1113` | Tepsinin kalınlığı (yan yüzler) |
 | `--duzlem-cizgi` | `#4A5059` | Tepsinin kenar çizgisi |
@@ -61,6 +62,7 @@ Sıcak, mat bir kâğıt zemini. Kategori ve blok tonları aynı ton açıların
 | `--tarama` | `rgba(28, 27, 24, 0.10)` | Diyagonal tarama |
 | `--secim-zemin` | `#DDD7CA` | Metin seçimi arka planı |
 | `--golge-kutu` | `0 1px 1px rgba(28,27,24,.14), 0 3px 8px rgba(28,27,24,.10)` | Kutu gölgesi |
+| `--golge-cekmece` | `-8px 0 24px rgba(28,27,24,.12)` | Çekmece gölgesi |
 | `--duzlem-ust` | `#E8E4DA` | Tepsi üst yüzü |
 | `--duzlem-kenar` | `#CDC6B6` | Tepsi kalınlığı |
 | `--duzlem-cizgi` | `#B3AC9D` | Tepsi kenar çizgisi |
@@ -142,7 +144,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
   - Açık lisans (OFL), kendi sunucumuzdan servis
 - **Seçilen font:** Atkinson Hyperlegible Next (OFL), `public/fonts/` altından `latin` + `latin-ext` alt kümeleriyle servis edilir (`ℓ` dahil). Adaylar (Fira Sans, Source Sans 3, Libre Franklin) 2026-12-04'te elendi.
 - **Yasak:** Inter, Roboto, Arial, Open Sans, Space Grotesk, Geist, Instrument Serif/Sans; veri etiketlerinde monospace.
-- **Ölçek:** Modüler bir ölçek (1,2 oranı) kullanılır; 12/14/16/18/24/30/36… gibi hazır Tailwind ölçeği kullanılmaz. Değerler `tokens.css` içinde tanımlanır: `--yazi-2xs: 0.694rem`, `--yazi-xs: 0.833rem`, `--yazi-md: 1rem`, `--yazi-lg: 1.2rem`, `--yazi-xl: 1.44rem` (bütün işlevsel metinler ≥ 11 px okunaklılık eşiğinin üstündedir). `--yazi-2xs` yalnızca kutu içi etiketlerde ve eksen etiketlerinde kullanılır; paragraf metni en az `--yazi-xs`'tir.
+- **Ölçek:** Modüler bir ölçek (1,2 oranı) kullanılır; 12/14/16/18/24/30/36… gibi hazır Tailwind ölçeği kullanılmaz. Değerler `tokens.css` içinde tanımlanır: `--yazi-2xs: 0.694rem`, `--yazi-xs: 0.833rem`, `--yazi-md: 1rem`, `--yazi-lg: 1.2rem`, `--yazi-xl: 1.44rem` (bütün işlevsel metinler ≥ 11 px okunaklılık eşiğinin üstündedir). `--yazi-2xs` kutu içi etiketlerde, eksen ve şekil etiketlerinde ve yardımcı küçük etiketlerde (durum ve kaynak satırı, kısayol tuşu, düğme altı bakış adı, tablo başlığı) kullanılır; paragraf metni ve düğme yazısı en az `--yazi-xs`'tir. 11 px'in altında yazı yoktur: SVG şekilleri küçülerek yazıyı bu eşiğin altına indirmez (gerekirse doğal boyutta yatay kaydırılır).
 - **Köşe yarıçapı ve boşluk token'ları (`tokens.css`):** `--yaricap-kutu: 3px`, `--yaricap-ic: 3px`, `--yaricap-panel: 6px` (3 px iç boşlukla eş merkezli); `--bosluk-1: 3px`, `--bosluk-2: 6px`, `--bosluk-3: 10px`, `--bosluk-4: 16px`, `--bosluk-5: 24px`; `--opaklik-sonuk: 0.34`, `--opaklik-duzlem: 0.92` (3B blok tepsisinin üst yüzü; neredeyse opak ki arkadaki blok tepsinin altından okunmasın).
 - **Satır uzunluğu:** Paneldeki açıklamalarda en fazla ~70 karakter.
 
@@ -163,7 +165,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 | Derinlik | İçerik |
 |---|---|
 | Öğrenci | Atom numarası, sembol, ad |
-| Teknik | Atom numarası, sembol, ad, seçili katmanın değeri (birimli) |
+| Teknik | Atom numarası, sembol, ad, seçili katmanın değeri (kutuda birimsiz; birim açıklama satırında, aşağıya bakın) |
 
 | Durum | Görünüm |
 |---|---|
@@ -178,7 +180,11 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli durumlarda (sönük, veri yok, henüz keşfedilmemiş) gölge yoktur, çünkü gölge içi boş bir çerçeveyi dolu gösterirdi.
 
-**Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
+**Taralı kutularda yazı (2026-12-13):** Süper ağır ve veri yok kutularında numara, değer ve ad birincil metin rengindedir (`--metin`); ikincil renk, tarama çizgisinin açık tonu üstünde 4,5:1'in altına iniyordu.
+
+**Kutudaki değer (2026-12-13):** Kutunun üst satırında atom numarası solda, gösterilen değer sağdadır. Değer kutuda **birimsiz** ve kutuya göre yuvarlanmış yazılır: 100 ve üstü tam sayı, 10 ve üstü bir ondalık, daha küçükler en çok iki ondalık; 0,01'den küçük pozitif değerler (gazların yoğunluğu) "<0,01". Birim sahne açıklamasında her zaman görünür ("Gösterilen değer: Birinci iyonlaşma enerjisi (eV)") ve renk ölçeğinde yazılıdır; tam değer, birimi ve durumu ipucunda ve inceleme panelinde durur. Kutuda sayılar orantılı rakamla yazılır (kutular arasında hizalama yoktur); yatay iç pay 2 px'tir. Gerekçe: 1280×720'de birimli değer 11 özelliğin 9'unda kutuya sığmıyor, kesilip atom numarasıyla birleşiyordu (118 kutunun 106'sına kadar).
+
+**Küçük kutu (3B bakış, 32 sütun, panel açıkken):** Kutu 52 px'ten darsa (tam düzenin sığdığı en küçük yükseklik: iç pay, numara, sembol ve ad satırı) ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Düzen kararı kutunun yakınlaştırmasız CSS boyutuna göre verilir; yakınlaştırma kutuyu yalnızca büyütür, içeriğini değiştirmez. Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: 40 px'ten alçak kutuda önce atom numarası, 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
 ### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
 
@@ -210,7 +216,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 - **Kutular her zaman izleyiciye dönüktür** (billboard). Döndürme kutuyu eğmez; yalnızca konumu, perspektif ölçeği ve derinlik sırası değişir. Metin hiçbir açıda yamulmaz ve kule arkadan görülse de aynalanmaz ("d" hiçbir zaman "b" olmaz). Kutu boyutu bakış açısının kosinüsünün mutlak değeriyle küçülür, en az %50'ye kadar.
 - **Derinlik ipucu perspektif ölçeği ve blok tepsileridir.** Uzaklık için opaklık, bulanıklık, sis veya uzaklığa bağlı gölge kullanılmaz (opaklık "sönük" durumuna ayrılmıştır; kutu gölgesi her uzaklıkta aynıdır, §5).
 - **Blok tepsileri:** Her blok kalınlığı olan bir tepsi olarak çizilir: üst yüz `--duzlem-ust` (`--opaklik-duzlem`) ve `--duzlem-cizgi` kenarı; altında 0,35 hücre kalınlığında, `--duzlem-kenar` dolgulu bir gövde (üst ve alt yüzün sekiz köşesinin izdüşümündeki dışbükey zarf). Bloklar arasında 1,2 hücrelik derinlik boşluğu vardır (`TOWER_BLOCK_SPACING`); böylece hiçbir hazır bakışta bir blok ötekinin son sütununu örtmez. Etiket tepsinin sol üst köşesinin üstündedir ("s-bloğu"; Teknik modda "s-bloğu (ℓ = 0)").
-- **Satır etiketleri** her satırın en sağdaki elementinin yanında durur (Öğrenci: sayı; Teknik: "n + ℓ = 4").
+- **Satır etiketleri** s-bloğunun sağ kenarında tek sütun hâlinde durur ("n + ℓ = 4"); s-bloğunda elementi olmayan 8. satır da aynı sütundadır. Dar düzende (≤ 1.100 px) ayrı satırlara inen f-bloğunun satır adları bloğun solunda, blok adı altında yazılır; böylece etiketler başka bir bloğun kutularının altında kalmaz.
 - **Varsayılan bakış eğiktir:** sapma −0,35 rad, eğim 0,5 rad, uzaklık 36 (2026-12-13). Kule s-bloğu tarafından görülür; s- ve p-blokları (H, He ve ana grup elementleri) öne ve büyük gelir, kule ekranı doldurur. Önden bakış Janet tablosunu, yandan bakış (sapma 0,72) blok basamaklarını gösterir.
 - **Dar ekran yerleşimi (≤ 1100 px):** f-bloğu, d, p ve s bloklarının altına taşınır; toplam genişlik 32 sütundan 18 sütuna iner ve element kutuları okunaklı boyutta kalır. `n + ℓ` satır etiketleri iki bölümde de korunur.
 - **Sürükleyerek döndürme "tutup çevirme"dir:** sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne döner (piksel başına 0,006 rad yatay, 0,004 rad dikey; eğim −0,3…1,3 rad arasında sınırlı). Bırakınca sahne kısa bir süre süzülür (§7). Döndürme bitince sahne yalnızca kule ekrandan belirgin taşıyorsa ya da gereksiz küçük kalıyorsa yumuşakça yeniden sığdırılır; aksi hâlde olduğu yerde kalır ve zıplamaz.
@@ -237,7 +243,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 ### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
 
-- **`/yontem`:** Tek sütunlu, en fazla 70 karakter genişliğinde, tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
+- **`/yontem`:** Tek sütunlu, satırları en fazla ~70 karakter olan (her metin bloğu kendi puntosuna göre `max-width: 34em`; `70ch` Türkçe metinde 100 karakteri aşıyordu), tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
 - **Kısayol penceresi (`?`):** Sahnenin ortasında açılan renksiz, ince çerçeveli iletişim penceresi (`role="dialog"`, `aria-modal="true"`). Tuşlar ve işlevleri iki sütunlu düz bir listedir; `Esc` ya da kapat düğmesiyle kapanır ve odağı önceki öğeye döndürür.
 
 ## 7. Hareket
@@ -302,6 +308,10 @@ Bunlardan biri görülürse hatadır.
 ## 10. İstisnalar
 
 *(Bir yasak bilinçli olarak çiğnenirse buraya gerekçesiyle yazılır. Gerekçesiz istisna yoktur.)*
+
+- **`monotonous-spacing` (canlı `impeccable` taraması, 2026-12-13):** Dedektör her sayfada "~4 px, 21–22 ölçümün 16–17'si" bildiriyor. Sayfalardaki hesaplanmış iç pay, dış pay ve aralık değerleri tek tek sayıldığında boşluklar tanımlı ölçeğe dağılıyor: Hakkında'da 3, 6, 10, 16, 24, 36, 48 ve 72 px; Yöntem'de 3, 6, 10, 16, 24 ve 48 px; ana sahnede baskın değerler kutu içi 2 px ile kontrol grubu 6 ve 10 px (§4 boşluk token'ları). Dedektörün örneklediği 4 px'lik değerler, sahnede yoğun veri ızgarasının (kutular arası) ve kontrol gruplarının bilinçli sıkı gruplamasından geliyor; gruplar arası ayrım ince çizgi ve 10–24 px'lik boşluklarla yapılıyor (§5 "Boşluk ritmi"). Bulgu ritim eksikliğine değil örneklemeye işaret ettiği için istisna olarak kabul edildi; öteki bütün canlı tarama bulguları (satır uzunluğu, iç içe kart, kontrast) düzeltildi.
+- **`flat-type-hierarchy` (canlı tarama tavsiye notu, 2026-12-13):** Dedektör ardışık başlık boyutları arasında en az 1,25 kat fark bekliyor. Mercek'in yazı ölçeği bilinçli olarak 1,2 oranlıdır (§4); başlıklar boyutun yanında ağırlıkla (600–700) ve üstlerindeki boşlukla ayrılır. Hakkında başlığı R3 Ö9 gereği Yöntem'le aynı `--yazi-xl` boyutuna indirildi: daha büyük bir adım, yasaklı karşılama başlığına (hero) geri döner.
+- **`repeating-stripes-gradient` (canlı tarama tavsiye notu, 2026-12-13):** Hakkında Şekil 4'teki "Veri yok" örneği ve sahnedeki taramalı kutular `--tarama` desenini kullanır. Bu desen süs değildir; veri durumunu (veri yok, süper ağır element) renkten bağımsız kodlar (§6.1).
 
 ## Ek: Aşama 8 bileşenleri (2026-12-13)
 

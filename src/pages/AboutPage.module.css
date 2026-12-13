@@ -80,10 +80,10 @@
 
 .title {
   margin: 0;
-  font-size: calc(var(--yazi-xl) * 1.35);
+  font-size: var(--yazi-xl);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -98,7 +98,7 @@
 
 .lead {
   margin: 0;
-  font-size: var(--yazi-lg);
+  font-size: var(--yazi-md);
   line-height: 1.55;
   color: var(--metin-ikincil);
 }
@@ -166,23 +166,12 @@
 }
 
 .pillarItem {
-  display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: var(--bosluk-3);
   padding: var(--bosluk-4) 0;
   border-top: 1px solid var(--cizgi);
-  align-items: baseline;
 }
 
 .pillarItem:last-child {
   border-bottom: 1px solid var(--cizgi);
-}
-
-.pillarIndex {
-  font-size: var(--yazi-xs);
-  font-weight: 600;
-  color: var(--metin-ikincil);
-  font-variant-numeric: tabular-nums;
 }
 
 .pillarContent {
@@ -249,10 +238,6 @@
   flex-shrink: 0;
 }
 
-.miniSvg {
-  display: block;
-  flex-shrink: 0;
-}
 
 .lensName {
   margin: 0;
@@ -294,13 +279,15 @@
   gap: var(--bosluk-2);
 }
 
+.diagramScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
 .diagramSvg {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap-panel);
-  background-color: var(--yuzey);
 }
 
 .figcaption {
@@ -316,8 +303,7 @@
   stroke-width: 1;
 }
 
-.diagRowBox {
-  fill: var(--zemin);
+.diagRule {
   stroke: var(--cizgi);
   stroke-width: 1;
 }
@@ -489,17 +475,15 @@
   opacity: var(--opaklik-kopan);
 }
 
-/* 4 veri durumu numune şeridi */
+/* 4 veri durumu numune şeridi: kutular sahnedeki gibi doğrudan sayfa zemininde durur
+   (çerçeveli zemin içinde kutu, iç içe kart sayılıyordu; DESIGN.md §5). */
 .specimenGrid {
   margin: 0;
-  padding: var(--bosluk-4);
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--bosluk-4);
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap-panel);
-  background-color: var(--yuzey);
 }
 
 .specimenItem {
@@ -639,8 +623,8 @@
 
 .factValue {
   margin: 0;
-  font-size: var(--yazi-md);
-  font-weight: 600;
+  font-size: var(--yazi-xs);
+  font-weight: 500;
   color: var(--metin);
   font-variant-numeric: tabular-nums;
 }
@@ -701,13 +685,25 @@
     font-size: var(--yazi-xl);
   }
 
-  .pillarItem {
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: var(--bosluk-2);
-  }
-
   .backBtn,
   .lensAction {
     min-height: 40px;
   }
+
+  /* Şekiller dar ekranda küçülmez (yazılar 11 px'in altına inerdi); doğal boyutta yatay kaydırılır. */
+  .diagramSvg {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Satır uzunluğu (DESIGN.md §4, §6.7): her metin bloğu kendi punto boyuna göre ~70 karakterle sınırlı.
+   `ch` "0" rakamının genişliğidir; Türkçe metinde 70ch satır başına 100 karakteri aşıyordu. */
+.article :where(p, li, dd, figcaption, blockquote) {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.article :where(h1, h2, h3) {
+  text-wrap: balance;
 }

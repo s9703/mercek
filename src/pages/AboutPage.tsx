@@ -7,8 +7,9 @@ import type { Theme } from '../lib/theme.ts'
 import { formatNumber } from '../lib/tr.ts'
 import { madelungAnomalies } from '../lenses/tower.ts'
 import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
-import { LensMiniSchematic, NeighborDiagram, ProjectionDiagram, TowerSectionDiagram } from './AboutDiagrams.tsx'
+import { NeighborDiagram, ProjectionDiagram, TowerSectionDiagram } from './AboutDiagrams.tsx'
 import styles from './AboutPage.module.css'
+import { pathFor } from '../lib/route.ts'
 
 const ANOMALY_COUNT = madelungAnomalies().size
 const SOURCE_COUNT = (rawSources as readonly unknown[]).length
@@ -24,7 +25,7 @@ interface AboutPageProps {
 /**
  * Hakkında sayfası (/hakkinda).
  * Mercek tasarım dilinde (DESIGN.md) asimetrik iki sütunlu editoryal monografi:
- * geliştirme amacı, bilimsel özgünlük ayrımı, dört mercek dizini ve veri dürüstlüğü ilkeleri.
+ * geliştirme amacı, bilimsel özgünlük ayrımı, beş mercek dizini ve veri dürüstlüğü ilkeleri.
  */
 export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMethod }: AboutPageProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null)
@@ -50,7 +51,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
             {tr.about.backToStage}
           </button>
           <a
-            href="/yontem"
+            href={pathFor('method')}
             className={styles.navLink}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -101,10 +102,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
 
             <ol className={styles.pillarList}>
               {tr.about.pillars.map((pillar) => (
-                <li key={pillar.index} className={styles.pillarItem}>
-                  <span className={styles.pillarIndex} aria-hidden="true">
-                    {pillar.index}
-                  </span>
+                <li key={pillar.title} className={styles.pillarItem}>
                   <div className={styles.pillarContent}>
                     <h3 className={styles.pillarTitle}>{pillar.title}</h3>
                     <p className={styles.body}>{pillar.body}</p>
@@ -133,7 +131,6 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
                   <div className={styles.lensHead}>
                     <div className={styles.lensIdentity}>
                       <span className={styles.lensKey}>{item.key}</span>
-                      <LensMiniSchematic lens={item.id} />
                       <h3 className={styles.lensName}>{item.name}</h3>
                     </div>
                     <button type="button" className={styles.lensAction} onClick={() => onOpenLens(item.id)}>
@@ -209,7 +206,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
               {tr.about.backToStage}
             </button>
             <a
-              href="/yontem"
+              href={pathFor('method')}
               className={styles.navLink}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

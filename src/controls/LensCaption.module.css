@@ -5,6 +5,9 @@
   z-index: 40000;
   /* Sağ üstteki yöntem, kısayol, tema ve arama grubu ve açıksa inceleme çekmecesi için yer bırakılır. */
   max-width: min(44rem, calc(100vw - 31rem - var(--cekmece-payi, 0px)));
+  /* Sahne zemini: yakınlaştırılan kutular yazının altından geçerken iki yazı karışmaz (çerçeve ya da kart değil). */
+  padding-bottom: var(--bosluk-1);
+  background-color: var(--zemin);
   pointer-events: none;
 }
 

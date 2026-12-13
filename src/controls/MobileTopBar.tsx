@@ -6,6 +6,7 @@ import { trSentence } from '../lib/tr.ts'
 import colorStyles from './ColorPanel.module.css'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import styles from './MobileTopBar.module.css'
+import { pathFor } from '../lib/route.ts'
 
 interface MobileTopBarProps {
   lensLabel: string
@@ -212,7 +213,7 @@ export function MobileTopBar({
 
             <div className={styles.menuLinks}>
               <a
-                href="/hakkinda"
+                href={pathFor('about')}
                 className={styles.menuLink}
                 onClick={(event) => {
                   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -224,7 +225,7 @@ export function MobileTopBar({
                 <span>{tr.controls.aboutLink}</span>
               </a>
               <a
-                href="/yontem"
+                href={pathFor('method')}
                 className={styles.menuLink}
                 onClick={(event) => {
                   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

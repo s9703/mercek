@@ -39,3 +39,21 @@ test('renk katmanı: blok ve özellik kipleri, veri yok ve lejant', async ({ pag
   await expect(colorButton).toHaveAttribute('aria-expanded', 'false')
   await expect(colorButton).toHaveText(/Halojenler/)
 })
+
+// R4 K5: "Tahminler" kapalıyken tahmini değer kutuda ve ipucunda ölçüm gibi görünmez.
+test('tahmini değer kutuda gizlidir; ipucu değer durumunu adıyla yazar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/?mercek=klasik&renk=ozellik')
+  const pr = page.locator('button[data-z="59"]')
+  // Praseodimin birinci iyonlaşma enerjisi tahminidir (veri hattında `estimated`).
+  await expect(pr).toContainText('—')
+  await expect(pr).toHaveAttribute('title', /birinci iyonlaşma enerjisi: tahmini \(gizli\)/)
+  await expect(pr).not.toHaveAttribute('data-tahmini', 'true')
+  // Hidrojenin değeri kuramsal hesaptır: ipucunda "hesap" yazar.
+  await expect(page.locator('button[data-z="1"]')).toHaveAttribute('title', /eV, hesap\)/)
+
+  await page.getByRole('button', { name: 'Tahminler', exact: true }).click()
+  await expect(pr).toContainText('5,47')
+  await expect(pr).toHaveAttribute('title', /5,47\u00a0eV, tahmini\)/)
+  await expect(pr).toHaveAttribute('data-tahmini', 'true')
+})

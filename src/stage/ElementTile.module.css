@@ -4,7 +4,7 @@
   left: 0;
   width: var(--kutu-genislik);
   height: var(--kutu-yukseklik);
-  padding: var(--bosluk-1) 3px;
+  padding: var(--bosluk-1) 2px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -62,6 +62,13 @@
     transparent 100%
   );
   background-size: 7px 7px;
+}
+
+/* Taralı kutularda (süper ağır, veri yok) küçük yazılar birincil renkte: ikincil renk tarama
+   çizgisinin açık tonu üstünde 4,5:1'in altına iniyordu (canlı tarama, 2026-12-13). */
+.tile[data-superheavy='true'] :is(.z, .metric, .name, .compactMetric),
+.tile[data-renk='yok'] :is(.z, .metric, .name, .compactMetric) {
+  color: var(--metin);
 }
 
 /* Tahmini değer (DESIGN.md §6.1): kesikli çerçeve */
@@ -170,7 +177,8 @@
   font-size: var(--yazi-2xs);
   font-weight: 500;
   color: var(--metin-ikincil);
-  font-variant-numeric: tabular-nums;
+  /* Kutuda sayılar kutular arasında hizalanmaz; orantılı rakamlar dar kutuda değerin sığmasını sağlar. */
+  font-variant-numeric: proportional-nums;
   text-align: left;
 }
 
@@ -178,7 +186,7 @@
   font-size: var(--yazi-2xs);
   font-weight: 500;
   color: var(--metin-ikincil);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;

@@ -24,6 +24,22 @@ export function trSentence(text: string): string {
   return text ? trUpper(text.charAt(0)) + text.slice(1) : text
 }
 
+/**
+ * Element sembolü anahtarı. Semboller Latin harflidir ve Türkçe kurala göre küçültülmez:
+ * "I" (iyot) Türkçede "ı" olur. Bu yüzden yalnızca burada bilerek İngilizce yerel ayar kullanılır.
+ */
+export function symbolKey(symbol: string): string {
+  return symbol.toLocaleLowerCase('en-US')
+}
+
+/**
+ * Sembolle karşılaştırılacak sorgu anahtarı. Türk klavyesinde I tuşu "ı" verdiği için
+ * "ı" ve "İ" de "i" sayılır: "i", "I", "ı" → iyot (I).
+ */
+export function symbolQueryKey(query: string): string {
+  return symbolKey(query.replace(/[ıİ]/g, 'i'))
+}
+
 const collator = new Intl.Collator('tr')
 
 /** Türkçe alfabe sırasıyla karşılaştırma; `Array.prototype.sort` ile kullanılır. */
@@ -33,7 +49,8 @@ export function trCompare(a: string, b: string): number {
 
 /** Sayıyı Türkçe biçimler: 2.54 → "2,54", 1064 → "1.064". */
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(LOCALE, options).format(value)
+  // Eksi işareti kısa çizgi değil U+2212'dir: farklarla ("Δ −0,04") aynı görünür, satır sonunda kopmaz.
+  return new Intl.NumberFormat(LOCALE, options).format(value).replace(/^-/, '\u2212')
 }
 
 /** Sayı + bölünmez boşluk + birim: (1064, "°C") → "1.064 °C". */
@@ -69,6 +86,18 @@ function toSuperscript(exp: number): string {
     .split('')
     .map((ch) => SUPERSCRIPT_DIGITS[ch] ?? ch)
     .join('')
+}
+
+/**
+ * Anlamlı basamakla bilimsel gösterim: (7.91e20) → "7,91 × 10²⁰", (2e15) → "2 × 10¹⁵".
+ * Sondaki sıfırlar yazılmaz (kaynaktaki basamak sayısı korunur).
+ */
+export function formatScientificSignificant(value: number, significantDigits = 3): string {
+  if (value === 0) return formatNumber(0)
+  const exp = Math.floor(Math.log10(Math.abs(value)))
+  const mantissa = value / 10 ** exp
+  const mantissaStr = formatNumber(mantissa, { maximumSignificantDigits: significantDigits })
+  return `${mantissaStr}${NBSP}×${NBSP}10${toSuperscript(exp)}`
 }
 
 /** Bilimsel gösterim (AGENTS.md §5): 6.02e23 → "6,02 × 10²³", 8.988e-5 → "8,99 × 10⁻⁵". */

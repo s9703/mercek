@@ -76,6 +76,8 @@ interface StageProps {
   undiscoveredIds: ReadonlySet<number> | null
   tileNotes: ReadonlyMap<number, string> | null
   dashedIds: ReadonlySet<number> | null
+  /** "Tahminler" anahtarı (kutudaki değer ve ipucu buna göre yazılır) */
+  showEstimates?: boolean
   /** Görelilik katmanı açıkken köşeden işaretlenecek elementler */
   relativityIds?: ReadonlySet<number> | null
   /** Seçili elementten komşularına çizilecek çizgiler (kalıcı / yeni / kopan) */
@@ -96,8 +98,10 @@ interface StageProps {
   onViewportInfo?: (info: StageViewportInfo) => void
   /** Boş sahneye çift tıklandığında tam görünüm sıfırlama */
   onDoubleReset?: () => void
-  /** Dokunmatik uzun basma büyüteci (optik nişangâh) etkinleşince / kapanınca */
+  /** Dokunmatik uzun basma büyüteci etkinleşince / kapanınca */
   onTouchLoupe?: (active: boolean) => void
+  /** Kutularda değer satırı görünüyor mu (sıkışık ve yalnızca sembollü kutularda görünmez) */
+  onTileValuesVisible?: (visible: boolean) => void
 }
 
 /** Bir dünya biriminin ne kadarını kutu kaplar (geri kalanı aralık). */
@@ -132,9 +136,13 @@ function clampPitch(pitch: number): number {
   return Math.min(PITCH_MAX, Math.max(PITCH_MIN, pitch))
 }
 
-/** Histerezisli eşikler: yakınlaştırırken veya döndürürken titreme olmasın. */
-const COMPACT_ENTER = 45
-const COMPACT_EXIT = 49
+/**
+ * Histerezisli eşikler: yakınlaştırırken veya döndürürken titreme olmasın.
+ * Tam düzen (numara, sembol, ad) 52 px yükseklik ister: 2 × 3 px iç pay + 2 px çerçeve + 11,1 px
+ * numara satırı + 20,2 px sembol + 12,2 px ad. 48 px'lik kutuda adın alt uzantıları kesiliyordu (R3 K2).
+ */
+const COMPACT_ENTER = 52
+const COMPACT_EXIT = 55
 const MINI_EXPAND_ENTER = 1.95
 const MINI_EXPAND_EXIT = 1.78
 
@@ -210,11 +218,16 @@ function availableSize(size: StageSize, scene: SceneSpec) {
 
 /** Kılavuz yazısının yaklaşık genişliği (dünya birimi / karakter); sığdırmada yazının ucu da hesaba katılır. */
 const TEXT_WORLD_PER_CHAR = 0.13
+/** Kılavuz yazılarının harf başına yaklaşık piksel genişliği (--yazi-2xs; blok etiketi --yazi-xs). */
+const TEXT_PX_PER_CHAR = 6.4
+const BLOCK_TEXT_PX_PER_CHAR = 7.6
 
-function guidePoints(guides: readonly Guide[]): WorldPoint[] {
+function guidePoints(guides: readonly Guide[], unit = Infinity): WorldPoint[] {
   return guides.flatMap((g) => {
     if (g.kind !== 'text') return g.points
-    const w = g.text.length * TEXT_WORLD_PER_CHAR
+    // Yazı ekranda sabit piksel boyutundadır: birim küçüldükçe (telefon) dünya genişliği büyür.
+    const px = g.tone === 'blockLabel' ? BLOCK_TEXT_PX_PER_CHAR : TEXT_PX_PER_CHAR
+    const w = g.text.length * Math.max(TEXT_WORLD_PER_CHAR, px / unit)
     const x0 = g.anchor === 'start' ? g.at.x : g.anchor === 'end' ? g.at.x - w : g.at.x - w / 2
     return [
       { ...g.at, x: x0 },
@@ -250,11 +263,20 @@ function computeFit(
   for (const [z, p] of scene.positions) {
     if (!pinned?.has(z)) activePositions.push(p)
   }
-  const points = [...activePositions, ...guidePoints(scene.guides), ...cubeCornerPoints(scene)]
+  const base = [...activePositions, ...cubeCornerPoints(scene)]
+  const fitWith = (unit: number) =>
+    fitToViewport(
+      projectedBounds([...base, ...guidePoints(scene.guides, unit)], cam, 0.5, 0.5 * scene.cellAspect),
+      avail.w,
+      avail.h,
+    )
 
   // Sığdırma hedef bakışın gerçek izdüşümüne göre yapılır (hazır bakışlar ekranı doldurur).
   // Serbest sürüklemede sığdırma sabit kalır (settleRotation), bu yüzden döndürürken zıplama olmaz.
-  return fitToViewport(projectedBounds(points, cam, 0.5, 0.5 * scene.cellAspect), avail.w, avail.h)
+  // Yazı genişliği birime bağlı olduğundan sığdırma birkaç adımda yakınsatılır.
+  let fit = fitWith(Infinity)
+  for (let i = 0; i < 3; i++) fit = fitWith(fit.unit)
+  return fit
 }
 
 /** Ekran noktalarının dışbükey örtüsü (monoton zincir); kalınlıklı tepsi siluetleri için. */
@@ -456,6 +478,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     undiscoveredIds,
     tileNotes,
     dashedIds,
+    showEstimates = false,
     relativityIds,
     neighborLinks,
     bridgeLinks = null,
@@ -468,6 +491,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     onViewportInfo,
     onDoubleReset,
     onTouchLoupe,
+    onTileValuesVisible,
   },
   ref,
 ) {
@@ -505,15 +529,18 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const onCameraFrameRef = useRef(onCameraFrame)
   const onViewportInfoRef = useRef(onViewportInfo)
   const onTouchLoupeRef = useRef(onTouchLoupe)
+  const onTileValuesVisibleRef = useRef(onTileValuesVisible)
+  const tileValuesVisibleRef = useRef<boolean | null>(null)
   const lastVpInfoRef = useRef<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
   useLayoutEffect(() => {
     onCameraFrameRef.current = onCameraFrame
     onViewportInfoRef.current = onViewportInfo
     onTouchLoupeRef.current = onTouchLoupe
-  }, [onCameraFrame, onViewportInfo, onTouchLoupe])
+    onTileValuesVisibleRef.current = onTileValuesVisible
+  }, [onCameraFrame, onViewportInfo, onTouchLoupe, onTileValuesVisible])
 
-  // Dokunmatik uzun basma optik nişangâh (Dokunmatik Mercek)
+  // Dokunmatik uzun basma büyüteci
   const loupeTimerRef = useRef<number | null>(null)
   const loupeStateRef = useRef<{
     active: boolean
@@ -591,11 +618,24 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     }
   }
 
-  const syncDetailThresholds = useCallback((effectiveTilePx: number, zoom: number) => {
-    const nextCompact = compactRef.current ? effectiveTilePx < COMPACT_EXIT : effectiveTilePx < COMPACT_ENTER
+  /**
+   * Kutu düzeni (sıkışık ↔ tam) kutunun yakınlaştırmasız CSS boyutuna göre seçilir: yakınlaştırma
+   * yalnızca `scale` ile büyütür, kutunun içi aynı kalır. Etkin boyuta göre seçilince 29 px'lik
+   * kutu %210'da tam düzene geçiyor ve yazılar kutudan taşıyordu (R3 K1).
+   */
+  const syncDetailThresholds = useCallback((cssTilePx: number, zoom: number) => {
+    const nextCompact = compactRef.current ? cssTilePx < COMPACT_EXIT : cssTilePx < COMPACT_ENTER
     if (nextCompact !== compactRef.current) {
       compactRef.current = nextCompact
       setCompact(nextCompact)
+    }
+    // Sıkışık kutuda değer satırı yalnızca kutu yüksekliği ≥ 29 px iken görünür (ElementTile.module.css @container).
+    const aspect = anim.current?.aspect ?? 1
+    const valuesVisible =
+      sceneRef.current.tileContent !== 'symbol' && (!nextCompact || Math.round(cssTilePx * aspect) >= 29)
+    if (valuesVisible !== tileValuesVisibleRef.current) {
+      tileValuesVisibleRef.current = valuesVisible
+      onTileValuesVisibleRef.current?.(valuesVisible)
     }
     const nextExpanded = expandedMiniRef.current ? zoom >= MINI_EXPAND_EXIT : zoom >= MINI_EXPAND_ENTER
     if (nextExpanded !== expandedMiniRef.current) {
@@ -623,7 +663,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     layer.style.setProperty('--kutu-genislik', `${tilePx}px`)
     layer.style.setProperty('--kutu-yukseklik', `${Math.round(tilePx * s.aspect)}px`)
     s.tilePx = tilePx
-    syncDetailThresholds(tilePx * s.vp.zoom, s.vp.zoom)
+    syncDetailThresholds(tilePx, s.vp.zoom)
   }, [syncDetailThresholds])
 
   const renderFrame = useCallback(() => {
@@ -782,7 +822,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     }
 
     // 4) Eş-değer köprüleri
-    for (const targetZ of bridgesRef.current ?? []) {
+    // Klasik tabloda yaylar dolu ızgaranın üstünden geçer (tepe noktası tablonun üst kenarının üstünde);
+    // aksi hâlde kutuların altındaki SVG katmanında çoğu görünmez kalıyordu.
+    const bridgeList = bridgesRef.current ?? []
+    let gridTop: number | null = null
+    if (bridgeList.length > 0 && activeScene.id.startsWith('classic')) {
+      gridTop = Infinity
+      for (const [z, q] of s.screen) if (!pinnedIds?.has(z)) gridTop = Math.min(gridTop, q.y - halfH * fitScale)
+    }
+    for (const targetZ of bridgeList) {
       const node = bridgeRefs.current.get(targetZ)
       const to = s.screen.get(targetZ)
       if (!node || !from || !to) continue
@@ -790,9 +838,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       const my = (from.y + to.y) / 2
       const dist = Math.hypot(to.x - from.x, to.y - from.y)
       const lift = Math.min(56, Math.max(16, dist * 0.16))
+      // İkinci dereceden Bézier'in tepesi (uçların ortası ile denetim noktasının ortası) ızgaranın 12 px üstünde.
+      const ctrlY = gridTop !== null && Number.isFinite(gridTop) ? Math.min(my - lift, 2 * (gridTop - 12) - my) : my - lift
       node.setAttribute(
         'd',
-        `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} Q ${mx.toFixed(1)} ${(my - lift).toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`,
+        `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} Q ${mx.toFixed(1)} ${ctrlY.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`,
       )
     }
 
@@ -882,6 +932,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         const q = toScreen(g.at)
         node.setAttribute('x', q.x.toFixed(1))
         node.setAttribute('y', q.y.toFixed(1))
+        if (g.tone === 'placeholderText') {
+          // Yer tutucu yazısı ("57–71") hücreye sığmıyorsa gizlenir; kesik çerçeve kalır.
+          const fits = g.text.length * TEXT_PX_PER_CHAR <= unitZoom * q.scale * 0.9 - 2
+          node.style.visibility = fits ? '' : 'hidden'
+        }
       } else {
         const pts = g.points.map(toScreen)
         if (g.points.length === 2) {
@@ -923,7 +978,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         s.vp = { ...s.vpTo }
         s.pinnedProgress = 1
         s.raf = null
-        syncDetailThresholds(s.tilePx * s.vp.zoom, s.vp.zoom)
+        syncDetailThresholds(s.tilePx, s.vp.zoom)
         renderFrame()
         emitViewportInfo(s.vp)
         setMoving(false)
@@ -972,7 +1027,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         s.vp = s.vpTo
         s.pinnedProgress = 1
         s.guideAlpha = 1
-        syncDetailThresholds(s.tilePx * s.vp.zoom, s.vp.zoom)
+        syncDetailThresholds(s.tilePx, s.vp.zoom)
         renderFrame()
         emitViewportInfo(s.vp)
         return
@@ -1442,7 +1497,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         return
       }
 
-      // Tek parmak dokunmatik uzun basma: "Dokunmatik Mercek" optik nişangâhını hazırla
+      // Tek parmak dokunmatik uzun basma: büyüteci hazırla
       if (event.pointerType === 'touch' && pointersRef.current.size === 1) {
         clearLoupeTimer()
         const startX = event.clientX
@@ -1841,7 +1896,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
           />
         )}
 
-        {/* Dokunmatik uzun basma optik nişangâhı (Dokunmatik Mercek) */}
+        {/* Dokunmatik uzun basma büyüteci */}
         <g ref={loupeGroupRef} style={{ display: 'none' }} data-dokunmatik-mercek="">
           <circle ref={loupeOuterRef} className={styles.loupeOuter} r="22" />
           <circle ref={loupeInnerRef} className={styles.loupeRing} r="13" />
@@ -1870,6 +1925,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             undiscovered={undiscoveredIds?.has(element.z) ?? false}
             note={tileNotes?.get(element.z) ?? null}
             estimated={dashedIds?.has(element.z) ?? false}
+            showEstimates={showEstimates}
             relativityMarked={relativityIds?.has(element.z) ?? false}
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}

@@ -21,7 +21,7 @@ const turkishCaseRules = [
 ]
 
 export default defineConfig([
-  globalIgnores(['dist', 'node_modules', 'pipeline', 'playwright-report', 'test-results', '.agents', '.claude']),
+  globalIgnores(['dist', 'dist-pages', 'node_modules', 'pipeline', 'playwright-report', 'test-results', '.agents', '.claude']),
   {
     files: ['**/*.{ts,tsx,js}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],

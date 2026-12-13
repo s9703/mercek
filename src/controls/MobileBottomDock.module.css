@@ -16,7 +16,6 @@
   max-height: min(52dvh, 420px);
   border-top: 1px solid var(--cizgi-guclu);
   background-color: var(--yuzey);
-  box-shadow: 0 -8px 24px color-mix(in oklab, var(--zemin) 45%, transparent);
   animation: sheetRise var(--hareket-cekmece) var(--egri-yavaslayan);
 }
 
@@ -81,6 +80,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--bosluk-2);
+}
+
+/* Masaüstü şeridindeki dikey ayraçlar, alt alta sarılan mobil düzende tek başına kalıyordu. */
+.optionsWrap > span[aria-hidden='true']:empty {
+  display: none;
 }
 
 .note {

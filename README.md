@@ -8,7 +8,7 @@ Aynı 118 kimyasal elementi beş farklı bilimsel mercekten gösteren ve mercekl
 
 - **1 — Kuantum kulesi (varsayılan, 3B):** Janet'in sol basamak düzeninden (`n + ℓ`, derinlik `ℓ`) hesaplanır; önden bakışta Janet tablosu görünür. İdeal (Madelung) dolum sırasından sapan 20 element işaretlenir.
 - **2 — Özellik uzayı:** Atom yarıçapı, birinci iyonlaşma enerjisi, elektronegatiflik, yoğunluk, erime/kaynama noktası gibi özellikler arasında seçilebilir X–Y (isteğe bağlı 3B'de X–Y–Z) dağılım grafiği (logaritmik ölçek ve "Veri yok" şeridi).
-- **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden deterministik olarak hesaplanan 2B izdüşüm haritası.
+- **3 — Benzerlik haritası:** ElementEmbeddings (Magpie / Mat2Vec) vektörlerinden sabit rastgelelik tohumuyla hesaplanan 2B izdüşüm haritası.
 - **4 — Klasik tablo:** 18 ve 32 sütunlu, üç farklı 3. grup seçeneğine (`IUPAC`, `La–Ac`, `Lu–Lr`) sahip tanıdık düzen.
 - **5 — Kimyasal hatlar:** On kimyasal aile atom numarası sırasıyla paralel hatlar hâlinde; 3B'de seçilen özellik hattın yüksekliği olur.
 - **Geçiş özeti:** Mercek değişince bütün tablo için korunan komşuluk oranı ve bütün komşularını değiştiren elementler (ör. "Klasik → Kuantum kulesi: korunan komşuluk %98. Bütün komşuları değişen: He"). Yöntem sayfasında aynı hesap bütün mercek çiftleri için tablo olarak verilir.
@@ -43,13 +43,26 @@ npm run test:e2e   # Playwright uçtan uca ve akıcılık testleri
 npm run test:data  # Python veri hattı pytest doğrulamaları (pipeline/)
 ```
 
-Aynı denetimler her push'ta GitHub Actions ile çalışır (`.github/workflows/ci.yml`).
+Aynı denetimler ana dala her push'ta, çekme isteklerinde ve elle başlatılınca GitHub Actions ile çalışır (`.github/workflows/ci.yml`).
+
+Alt yolda yayın denemesi (site `/mercek/` tabanıyla derlenir ve GitHub Pages gibi davranan yerel sunucuda açılır):
+
+```bash
+npm run build:pages   # dist-pages/ (taban yolu /mercek/)
+npm run test:pages    # Playwright: sayfalar, derin bağlantılar, 404 yönlendirmesi, fontlar
+```
 
 Veri JSON'larını (`src/data/*.json`) sıfırdan yeniden üretmek için:
 
 ```bash
 npm run data
 ```
+
+## Yayın
+
+Site statiktir ve GitHub Pages proje sitesi olarak yayınlanır: `https://s9703.github.io/mercek/`. Bütün yollar derlemenin taban yolundan türetilir (`src/lib/route.ts`); bilinmeyen yollarda derlemenin ürettiği `404.html` istenen adresi saklayıp siteye döner ve uygulama adresi geri yükler.
+
+Yayın, sürüm etiketiyle (`git tag v1.0 && git push origin v1.0`) ya da Actions sekmesinden elle başlatılan **Yayın** iş akışıyla (`.github/workflows/yayin.yml`) yapılır. Ön koşul: depo ayarlarında **Settings → Pages → Source: GitHub Actions**.
 
 ## Belgeler
 

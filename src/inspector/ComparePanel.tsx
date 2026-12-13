@@ -26,7 +26,8 @@ function formatDelta(delta: number | null, unit: string | null): string {
 /** Van Arkel–Ketelaar bağ üçgeni SVG (veriden türetilmiş koordinatlar). */
 function BondTriangle({ comparison }: { comparison: ElementComparison }) {
   const { triangle, a, b } = comparison
-  const W = 316
+  // Çekmecenin iç genişliği (320 − 2 × 16 px): şekil masaüstünde 1:1 çizilir, yazılar 11 px'in altına inmez.
+  const W = 288
   const H = 196
   const padL = 36
   const padR = 16
@@ -239,7 +240,6 @@ export function ComparePanel({
           <table className={styles.table}>
             <thead>
               <tr>
-                <th scope="col">{tr.compare.propertyCol}</th>
                 <th scope="col" translate="no">
                   {a.symbol}
                 </th>
@@ -249,10 +249,15 @@ export function ComparePanel({
                 <th scope="col">{tr.compare.deltaCol}</th>
               </tr>
             </thead>
-            <tbody>
-              {comparison.rows.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{sentenceCase(tr.properties[row.id])}</th>
+            {/* Özellik adı kendi satırında (tbody başlığı), altında iki değer ve fark: 288 px'e yatay kaydırmasız sığar. */}
+            {comparison.rows.map((row) => (
+              <tbody key={row.id}>
+                <tr>
+                  <th scope="rowgroup" colSpan={3} className={styles.propRow}>
+                    {sentenceCase(tr.properties[row.id])}
+                  </th>
+                </tr>
+                <tr>
                   <td>
                     {row.id === 'atomic_mass' && row.valA.value !== null
                       ? formatNumber(row.valA.value, { maximumFractionDigits: row.precisionA ?? 4 })
@@ -269,8 +274,8 @@ export function ComparePanel({
                       : formatDelta(row.delta, row.unit)}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              </tbody>
+            ))}
           </table>
         </div>
       </section>

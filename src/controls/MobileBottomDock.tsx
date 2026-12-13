@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode, type Ref } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import styles from './MobileBottomDock.module.css'
@@ -17,6 +17,8 @@ interface MobileBottomDockProps {
   captionText: string
   layersActive: boolean
   iupacFallbackToLuLr: boolean
+  /** Açık Seçenek/Katman sayfasının yüksekliği (kapalıyken 0); sahne bunun üstüne sığdırılır. */
+  onSheetHeightChange?: (height: number) => void
   /** Merceğe özgü seçenekler (bakış, sütun, eksenler, vektör, hatlar; LensOptions.tsx) */
   lensOptions: ReactNode
   /** Katmanlar alt sayfası içeriği (ColorPanel embedded) */
@@ -38,7 +40,38 @@ export function MobileBottomDock({
   iupacFallbackToLuLr,
   lensOptions,
   layersContent,
+  onSheetHeightChange,
 }: MobileBottomDockProps) {
+  const railRef = useRef<HTMLDivElement>(null)
+  const sheetRef = useRef<HTMLElement>(null)
+
+  // Sayfa açıkken yüksekliği bildirilir; inceleme sayfasında olduğu gibi sahne kalan alana sığar.
+  useLayoutEffect(() => {
+    const el = sheetRef.current
+    if (!onSheetHeightChange) return
+    if (sheet === null || !el) {
+      onSheetHeightChange(0)
+      return
+    }
+    const report = () => onSheetHeightChange(Math.round(el.getBoundingClientRect().height))
+    report()
+    const observer = new ResizeObserver(report)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [sheet, onSheetHeightChange])
+  useEffect(() => () => onSheetHeightChange?.(0), [onSheetHeightChange])
+
+  // Etkin mercek düğmesi şeridin görünen kısmında tutulur (dar ekranda "Hatlar" sağda kalabilir).
+  useEffect(() => {
+    const rail = railRef.current
+    const btn = rail?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!rail || !btn) return
+    const r = rail.getBoundingClientRect()
+    const b = btn.getBoundingClientRect()
+    if (b.left < r.left) rail.scrollLeft += b.left - r.left
+    else if (b.right > r.right) rail.scrollLeft += b.right - r.right
+  }, [lens])
+
   const toggleSheet = (target: Exclude<MobileSheet, null>) => {
     onSheetChange(sheet === target ? null : target)
   }
@@ -47,6 +80,7 @@ export function MobileBottomDock({
     <div className={styles.dockWrap}>
       {sheet !== null && (
         <section
+          ref={sheetRef}
           className={styles.sheet}
           aria-label={sheet === 'options' ? tr.mobile.optionsTitle : tr.mobile.layersTitle}
         >
@@ -78,7 +112,7 @@ export function MobileBottomDock({
       )}
 
       <nav ref={ref} className={styles.bar} aria-label={tr.controls.regionLabel}>
-        <div className={styles.lensRail} role="group" aria-label={tr.lenses.groupLabel}>
+        <div ref={railRef} className={styles.lensRail} role="group" aria-label={tr.lenses.groupLabel}>
           {LENSES.map((id) => (
             <button
               key={id}

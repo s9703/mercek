@@ -42,7 +42,9 @@ import {
   type ClassicColumns,
   type Group3Option,
   type PropertyId,
+  metricCaptionName,
 } from './lib/data.ts'
+import { pageFromPath, pathFor, sourceHref, sourceIdFromHash, type AppPage } from './lib/route.ts'
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
 import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
@@ -73,12 +75,7 @@ const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
 const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
 const LazyAboutPage = lazy(() => import('./pages/AboutPage.tsx'))
 
-const METHOD_PATH = '/yontem'
-const ABOUT_PATH = '/hakkinda'
-const SOURCE_HASH_PREFIX = '#kaynak-'
 const REDIRECT_KEY = 'mercek:redirect'
-
-type AppPage = 'stage' | 'method' | 'about'
 
 function readRoute(): { page: AppPage; sourceId: string | null } {
   if (typeof window === 'undefined') return { page: 'stage', sourceId: null }
@@ -93,12 +90,8 @@ function readRoute(): { page: AppPage; sourceId: string | null } {
   } catch {
     // Depolama erişimi kısıtlı ortamlarda sessizce geçilir.
   }
-  const pathname = window.location.pathname.replace(/\/+$/, '')
-  if (pathname === ABOUT_PATH) return { page: 'about', sourceId: null }
-  const isMethod = pathname === METHOD_PATH
-  const hash = window.location.hash
-  const sourceId = isMethod && hash.startsWith(SOURCE_HASH_PREFIX) ? decodeURIComponent(hash.slice(SOURCE_HASH_PREFIX.length)) : null
-  return { page: isMethod ? 'method' : 'stage', sourceId }
+  const page = pageFromPath(window.location.pathname)
+  return { page, sourceId: page === 'method' ? sourceIdFromHash(window.location.hash) : null }
 }
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
@@ -209,6 +202,8 @@ export function App() {
   const [year, setYear] = useState<number>(initial.year ?? TIME_START)
   const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
   const [showEstimates, setShowEstimates] = useState<boolean>(false)
+  // Kutularda değer satırı görünüyor mu: "Gösterilen değer" satırı yalnızca o zaman yazılır (R3 Ö1).
+  const [tileValuesVisible, setTileValuesVisible] = useState(true)
   const [bridgesOn, setBridgesOn] = useState<boolean>(false)
   const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
   const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
@@ -281,20 +276,19 @@ export function App() {
   }, [route.page])
 
   const openMethod = useCallback((sourceId?: string) => {
-    const hash = sourceId ? `${SOURCE_HASH_PREFIX}${encodeURIComponent(sourceId)}` : ''
-    window.history.pushState(null, '', `${METHOD_PATH}${hash}`)
+    window.history.pushState(null, '', sourceId ? sourceHref(sourceId) : pathFor('method'))
     setRoute({ page: 'method', sourceId: sourceId ?? null })
     setAnnouncement(tr.announce.methodOpened)
   }, [])
 
   const openAbout = useCallback(() => {
-    window.history.pushState(null, '', ABOUT_PATH)
+    window.history.pushState(null, '', pathFor('about'))
     setRoute({ page: 'about', sourceId: null })
     setAnnouncement(tr.announce.aboutOpened)
   }, [])
 
   const closeSubpage = useCallback(() => {
-    window.history.pushState(null, '', '/')
+    window.history.pushState(null, '', pathFor('stage'))
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(tr.announce.stageOpened)
   }, [])
@@ -302,7 +296,7 @@ export function App() {
   const openLensFromAbout = useCallback((next: LensId) => {
     setLens(next)
     setTowerBlockFocus(null)
-    window.history.pushState(null, '', '/')
+    window.history.pushState(null, '', pathFor('stage'))
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
@@ -491,6 +485,7 @@ export function App() {
   const [bottomInset, setBottomInset] = useState(0)
   // Mobilde yarı açık inceleme sayfasının yüksekliği: sahne sayfanın üstündeki alana sığdırılır.
   const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
+  const [dockSheetHeight, setDockSheetHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
   useLayoutEffect(() => {
     const el = dockRef.current
@@ -961,9 +956,12 @@ export function App() {
     handleLinesViewChange,
   ])
 
-  // Mobilde sahne alt çubuğun (ve açıksa inceleme sayfasının) üstünde kalır; 58, sayfasız eski yerleşimi korur.
+  // Mobilde sahne alt çubuğun (ve açıksa inceleme, Seçenek ya da Katman sayfasının) üstünde kalır;
+  // 58, sayfasız eski yerleşimi korur.
   const mobileSheetOpen = isMobile && selectedElement !== null && !comparePicking && mobileSheetHeight > 0
-  const stageBottomInset = isMobile ? (mobileSheetOpen ? bottomInset + mobileSheetHeight : 58) : bottomInset
+  const dockSheetOpen = isMobile && mobileSheet !== null && dockSheetHeight > 0
+  const coveringSheet = Math.max(mobileSheetOpen ? mobileSheetHeight : 0, dockSheetOpen ? dockSheetHeight : 0)
+  const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58) : bottomInset
   // Sayfa açılınca veya seçim değişince seçili kutu sayfanın üstünde görünür kalsın (yakınlaştırılmışsa kaydırılır).
   useEffect(() => {
     if (!mobileSheetOpen || selectedZ === null) return
@@ -1037,7 +1035,7 @@ export function App() {
             ? lines3d
               ? tr.lines.caption3d
               : tr.lines.caption2d
-            : `${tr.layers.metricValuePrefix} ${trSentence(tr.properties[metricProperty])}`
+            : `${tr.layers.metricValuePrefix} ${metricCaptionName(metricProperty)}`
 
   const layersActive =
     colorMode !== 'category' ||
@@ -1235,7 +1233,7 @@ export function App() {
           leading={
             <>
               <a
-                href={ABOUT_PATH}
+                href={pathFor('about')}
                 className={searchStyles.utilBtn}
                 aria-label={tr.controls.aboutAria}
                 onClick={(event) => {
@@ -1247,7 +1245,7 @@ export function App() {
                 {tr.controls.aboutLink}
               </a>
               <a
-                href={METHOD_PATH}
+                href={pathFor('method')}
                 className={searchStyles.utilBtn}
                 aria-label={tr.controls.methodAria}
                 onClick={(event) => {
@@ -1283,6 +1281,7 @@ export function App() {
         onViewportInfo={setViewportInfo}
         onDoubleReset={handleResetAll}
         onTouchLoupe={setTouchLoupeActive}
+        onTileValuesVisible={setTileValuesVisible}
         metricProperty={metricProperty}
         colorMode={colorMode}
         fills={fills}
@@ -1294,6 +1293,7 @@ export function App() {
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={dashedIds}
+        showEstimates={showEstimates}
         relativityIds={relativityOn ? RELATIVITY_Z_SET : null}
         neighborLinks={stageNeighborLinks}
         bridgeLinks={stageBridgeLinks}
@@ -1311,6 +1311,7 @@ export function App() {
         <LensCaption
           lens={lens}
           metric={metricProperty}
+          metricVisible={tileValuesVisible}
           property3d={property3d}
           lines3d={lines3d}
           similarityLoading={lens === 'similarity' && !similarityReady}
@@ -1397,6 +1398,7 @@ export function App() {
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
+          onSheetHeightChange={setDockSheetHeight}
         />
       ) : (
         <BottomBar

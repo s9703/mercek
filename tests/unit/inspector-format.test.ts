@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { ELEMENTS_BY_Z } from '../../src/lib/data.ts'
-import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from '../../src/inspector/format.ts'
+import {
+  configParts,
+  formatAbundance,
+  formatHalfLife,
+  formatPanelValue,
+  sentenceCase,
+  sourceInfo,
+  statusNote,
+} from '../../src/inspector/format.ts'
 
 const fe = ELEMENTS_BY_Z.get(26)!
 const tc = ELEMENTS_BY_Z.get(43)!
@@ -59,5 +67,23 @@ describe('inceleme paneli biçimleme (tek teknik standart)', () => {
     expect(statusNote(est, false)).toBe('tahmini (gizli)')
     expect(formatPanelValue(est, true)).not.toBe('—')
     expect(statusNote(est, true)).toBe('tahmini')
+  })
+})
+
+describe('izotop şeridi biçimleme (R4 K4, M5)', () => {
+  const N = '\u00a0'
+  it('çok küçük doğal bolluk sıfıra yuvarlanmaz: ³He %0,0002', () => {
+    expect(formatAbundance(0.0002)).toBe('%0,0002')
+    expect(formatAbundance(0.004)).toBe('%0,004')
+    expect(formatAbundance(99.9998)).toBe('%100')
+    expect(formatAbundance(92.58)).toBe('%92,58')
+  })
+
+  it('10¹⁵ yıl ve üstü yarılanma süreleri bilimsel gösterimle yazılır', () => {
+    expect(formatHalfLife(2.25, 'Yyear', null)).toBe(`2,25${N}×${N}10²⁴${N}yıl`)
+    expect(formatHalfLife(791, 'Eyear', null)).toBe(`7,91${N}×${N}10²⁰${N}yıl`)
+    expect(formatHalfLife(2, 'Pyear', null)).toBe(`2${N}×${N}10¹⁵${N}yıl`)
+    expect(formatHalfLife(441, 'Tyear', null)).toBe(`441${N}trilyon yıl`)
+    expect(formatHalfLife(3.5, 'hour', null)).toBe(`3,5${N}saat`)
   })
 })

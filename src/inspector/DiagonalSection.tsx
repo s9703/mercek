@@ -3,6 +3,7 @@ import { DIAGONAL_BY_Z, ELEMENTS_BY_Z, type DiagonalMetric, type ElementRecord }
 import { formatNumber, formatQuantity } from '../lib/tr.ts'
 import { sourceInfo } from './format.ts'
 import styles from './Inspector.module.css'
+import { sourceHref } from '../lib/route.ts'
 
 const CHARGE_SUP: Readonly<Record<number, string>> = {
   1: '⁺',
@@ -99,24 +100,28 @@ export function DiagonalSection({ element, onSelect, onOpenSource }: DiagonalSec
       </p>
       <p className={styles.relativitySource}>
         <span>{tr.inspector.diagonalSourcePrefix}</span>
+        {/* İç içe parantez olmasın: "OpenStax Chemistry 2e; Bölüm 10 (iyonik ikame) …; mendeleev" */}
+        <span>
+          {onOpenSource ? (
+            <a
+              href={sourceHref(pair.source_id)}
+              title={textSrc.title}
+              onClick={(e) => {
+                e.preventDefault()
+                onOpenSource(pair.source_id)
+              }}
+            >
+              {textSrc.name}
+            </a>
+          ) : (
+            textSrc.name
+          )}
+          {tr.inspector.locatorSep} {pair.locator}
+          {tr.inspector.locatorSep}
+        </span>
         {onOpenSource ? (
           <a
-            href={`/yontem#kaynak-${pair.source_id}`}
-            title={textSrc.title}
-            onClick={(e) => {
-              e.preventDefault()
-              onOpenSource(pair.source_id)
-            }}
-          >
-            {textSrc.name}
-          </a>
-        ) : (
-          <span>{textSrc.name}</span>
-        )}
-        <span>({pair.locator})</span>
-        {onOpenSource ? (
-          <a
-            href="/yontem#kaynak-mendeleev"
+            href={sourceHref('mendeleev')}
             title={numSrc.title}
             onClick={(e) => {
               e.preventDefault()

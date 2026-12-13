@@ -1,5 +1,5 @@
 import type { ElementRecord } from './data.ts'
-import { trCompare, trLower } from './tr.ts'
+import { symbolKey, symbolQueryKey, trCompare, trLower } from './tr.ts'
 
 export interface SearchResult {
   matchedIds: ReadonlySet<number>
@@ -35,20 +35,23 @@ export function searchElements(
     return { matchedIds: new Set(ordered), orderedIds: ordered }
   }
 
+  // Adlar Türkçe kuralla, Latin harfli semboller ayrı anahtarla karşılaştırılır (AGENTS.md §5):
+  // "i" yazınca iyot (I) indiyumdan (In) önce gelir.
   const q = trLower(trimmed)
+  const qSym = symbolQueryKey(trimmed)
   const exactSymbol: ElementRecord[] = []
   const exactName: ElementRecord[] = []
   const prefixMatch: ElementRecord[] = []
   const containsMatch: ElementRecord[] = []
 
   for (const el of elements) {
-    const sym = trLower(el.symbol)
+    const sym = symbolKey(el.symbol)
     const name = trLower(el.name_tr)
-    if (sym === q) {
+    if (sym === qSym) {
       exactSymbol.push(el)
     } else if (name === q) {
       exactName.push(el)
-    } else if (name.startsWith(q) || sym.startsWith(q)) {
+    } else if (name.startsWith(q) || sym.startsWith(qSym)) {
       prefixMatch.push(el)
     } else if (name.includes(q)) {
       containsMatch.push(el)

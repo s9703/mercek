@@ -35,9 +35,12 @@ interface ViewportHudProps {
   onFocusSelection: () => void
 }
 
-const COMPASS_CX = 34
-const COMPASS_CY = 34
-const COMPASS_R = 20
+/** Pusula geometrisi: masaüstünde eksen adlarına yer açan geniş kutu; mobilde yalnızca eksenler. */
+const COMPASS_WIDE = { w: 88, h: 76, cx: 44, cy: 38, r: 17 } as const
+const COMPASS_SMALL = { w: 68, h: 68, cx: 34, cy: 34, r: 20 } as const
+/** Eksen adının nokta ile arasındaki boşluk ve kutu kenarına olan en küçük payı (px). */
+const LABEL_GAP = 5
+const LABEL_EDGE = 1
 
 const AXIS_VECS: ReadonlyArray<{ id: 'x' | 'y' | 'z'; vec: WorldPoint }> = [
   { id: 'x', vec: { x: 1, y: 0, depth: 0 } },
@@ -74,15 +77,15 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
   const dotRefs = useRef<Record<'x' | 'y' | 'z', SVGCircleElement | null>>({ x: null, y: null, z: null })
   const textRefs = useRef<Record<'x' | 'y' | 'z', SVGTextElement | null>>({ x: null, y: null, z: null })
 
+  const geom = compact ? COMPASS_SMALL : COMPASS_WIDE
+
   const drawCompass = (cam: Camera) => {
     // Pusula ortografiğe yakın sabit uzaklıkla çizilir ki eksenler bozulmasın.
     const orthoCam: Camera = { yaw: cam.yaw, pitch: cam.pitch, distance: 80 }
     for (const axis of AXIS_VECS) {
       const q = projectPoint(axis.vec, orthoCam)
-      const ex = COMPASS_CX + q.x * COMPASS_R
-      const ey = COMPASS_CY + q.y * COMPASS_R
-      const lx = COMPASS_CX + q.x * (COMPASS_R + 8.5)
-      const ly = COMPASS_CY + q.y * (COMPASS_R + 8.5)
+      const ex = geom.cx + q.x * geom.r
+      const ey = geom.cy + q.y * geom.r
       const inFront = q.viewDepth <= 0.05
       const opacity = inFront ? '1' : '0.45'
 
@@ -101,18 +104,34 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
       }
       const txt = textRefs.current[axis.id]
       if (txt) {
-        txt.setAttribute('x', lx.toFixed(1))
-        txt.setAttribute('y', ly.toFixed(1))
+        // Eksen adı noktadan dışa doğru yaslanır (sağa giden eksende sola dayalı, sola gidende sağa dayalı);
+        // böylece nokta yazının üstüne binmez. Kutudan taşmasın diye yatayda sınırlanır.
+        const len = q.x * q.x + q.y * q.y
+        const ux = len > 1e-6 ? q.x / Math.sqrt(len) : 0
+        const uy = len > 1e-6 ? q.y / Math.sqrt(len) : -1
+        const textW =
+          typeof txt.getComputedTextLength === 'function' ? txt.getComputedTextLength() : txt.textContent!.length * 6.4
+        const clampX = (x: number) => Math.min(Math.max(x, LABEL_EDGE), geom.w - LABEL_EDGE - textW)
+        const sideways = Math.abs(ux) > 0.35
+        const wanted = !sideways ? ex - textW / 2 : ux > 0 ? ex + LABEL_GAP : ex - LABEL_GAP - textW
+        // Yana sığmıyorsa yazı noktanın altına ya da üstüne, ortalanarak alınır.
+        const fitsSideways = sideways && Math.abs(clampX(wanted) - wanted) < 1
+        const x0 = fitsSideways ? wanted : clampX(sideways ? ex - textW / 2 : wanted)
+        const ly = fitsSideways ? ey + uy * LABEL_GAP : ey + (uy >= 0 ? 1 : -1) * (LABEL_GAP + 5)
+        txt.setAttribute('x', x0.toFixed(1))
+        txt.setAttribute('y', Math.min(Math.max(ly, 6), geom.h - 6).toFixed(1))
         txt.style.opacity = opacity
       }
     }
   }
 
-  useImperativeHandle(ref, () => ({ updateCamera: drawCompass }), [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useImperativeHandle(ref, () => ({ updateCamera: drawCompass }), [compact])
 
   useEffect(() => {
     if (is3d) drawCompass(camera)
-  }, [is3d, camera])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [is3d, camera, compact])
 
   const labels = compassLabels ?? { x: 'X', y: 'Y', z: 'Z' }
   const activePreset = viewPresets?.find((p) => p.active) ?? null
@@ -127,32 +146,32 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
   const compassSvg = (
     <svg
       className={compact ? styles.compassCompact : styles.compass}
-      viewBox="0 0 68 68"
-      width={compact ? '38' : '68'}
-      height={compact ? '38' : '68'}
+      viewBox={`0 0 ${geom.w} ${geom.h}`}
+      width={compact ? 38 : geom.w}
+      height={compact ? 38 : geom.h}
       role="img"
       aria-label={tr.viewport.compassAria}
     >
-      <circle cx={COMPASS_CX} cy={COMPASS_CY} r={COMPASS_R + 1} className={styles.compassRing} />
-      <circle cx={COMPASS_CX} cy={COMPASS_CY} r="1.8" className={styles.compassOrigin} />
+      <circle cx={geom.cx} cy={geom.cy} r={geom.r + 1} className={styles.compassRing} />
+      <circle cx={geom.cx} cy={geom.cy} r="1.8" className={styles.compassOrigin} />
       {AXIS_VECS.map((axis) => (
         <g key={axis.id}>
           <line
             ref={(n) => {
               lineRefs.current[axis.id] = n
             }}
-            x1={COMPASS_CX}
-            y1={COMPASS_CY}
-            x2={COMPASS_CX}
-            y2={COMPASS_CY}
+            x1={geom.cx}
+            y1={geom.cy}
+            x2={geom.cx}
+            y2={geom.cy}
             className={axis.id === 'y' ? styles.axisLineStrong : styles.axisLine}
           />
           <circle
             ref={(n) => {
               dotRefs.current[axis.id] = n
             }}
-            cx={COMPASS_CX}
-            cy={COMPASS_CY}
+            cx={geom.cx}
+            cy={geom.cy}
             r="2.2"
             className={styles.axisDot}
           />
@@ -160,10 +179,10 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
             ref={(n) => {
               textRefs.current[axis.id] = n
             }}
-            x={COMPASS_CX}
-            y={COMPASS_CY}
+            x={geom.cx}
+            y={geom.cy}
             className={styles.axisText}
-            textAnchor="middle"
+            textAnchor="start"
             dominantBaseline="central"
           >
             {labels[axis.id]}
