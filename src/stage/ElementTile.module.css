@@ -64,6 +64,13 @@
   background-size: 7px 7px;
 }
 
+/* Taralı kutularda (süper ağır, veri yok) küçük yazılar birincil renkte: ikincil renk tarama
+   çizgisinin açık tonu üstünde 4,5:1'in altına iniyordu (canlı tarama, 2026-12-13). */
+.tile[data-superheavy='true'] :is(.z, .metric, .name, .compactMetric),
+.tile[data-renk='yok'] :is(.z, .metric, .name, .compactMetric) {
+  color: var(--metin);
+}
+
 /* Tahmini değer (DESIGN.md §6.1): kesikli çerçeve */
 .tile[data-tahmini='true'] {
   border-style: dashed;

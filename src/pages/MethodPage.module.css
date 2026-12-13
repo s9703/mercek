@@ -367,3 +367,14 @@
   text-align: left;
   font-weight: 400;
 }
+
+/* Satır uzunluğu (DESIGN.md §4, §6.7): her metin bloğu kendi punto boyuna göre ~70 karakterle sınırlı.
+   `ch` "0" rakamının genişliğidir; Türkçe metinde 70ch satır başına 100 karakteri aşıyordu. */
+.article :where(p, li, dd, figcaption, blockquote) {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.article :where(h1, h2, h3) {
+  text-wrap: balance;
+}

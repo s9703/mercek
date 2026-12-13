@@ -489,17 +489,15 @@
   opacity: var(--opaklik-kopan);
 }
 
-/* 4 veri durumu numune şeridi */
+/* 4 veri durumu numune şeridi: kutular sahnedeki gibi doğrudan sayfa zemininde durur
+   (çerçeveli zemin içinde kutu, iç içe kart sayılıyordu; DESIGN.md §5). */
 .specimenGrid {
   margin: 0;
-  padding: var(--bosluk-4);
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--bosluk-4);
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap-panel);
-  background-color: var(--yuzey);
 }
 
 .specimenItem {
@@ -710,4 +708,15 @@
   .lensAction {
     min-height: 40px;
   }
+}
+
+/* Satır uzunluğu (DESIGN.md §4, §6.7): her metin bloğu kendi punto boyuna göre ~70 karakterle sınırlı.
+   `ch` "0" rakamının genişliğidir; Türkçe metinde 70ch satır başına 100 karakteri aşıyordu. */
+.article :where(p, li, dd, figcaption, blockquote) {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.article :where(h1, h2, h3) {
+  text-wrap: balance;
 }

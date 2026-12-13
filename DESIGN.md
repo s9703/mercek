@@ -178,6 +178,8 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli durumlarda (sönük, veri yok, henüz keşfedilmemiş) gölge yoktur, çünkü gölge içi boş bir çerçeveyi dolu gösterirdi.
 
+**Taralı kutularda yazı (2026-12-13):** Süper ağır ve veri yok kutularında numara, değer ve ad birincil metin rengindedir (`--metin`); ikincil renk, tarama çizgisinin açık tonu üstünde 4,5:1'in altına iniyordu.
+
 **Kutudaki değer (2026-12-13):** Kutunun üst satırında atom numarası solda, gösterilen değer sağdadır. Değer kutuda **birimsiz** ve kutuya göre yuvarlanmış yazılır: 100 ve üstü tam sayı, 10 ve üstü bir ondalık, daha küçükler en çok iki ondalık; 0,01'den küçük pozitif değerler (gazların yoğunluğu) "<0,01". Birim sahne açıklamasında her zaman görünür ("Gösterilen değer: Birinci iyonlaşma enerjisi (eV)") ve renk ölçeğinde yazılıdır; tam değer, birimi ve durumu ipucunda ve inceleme panelinde durur. Kutuda sayılar orantılı rakamla yazılır (kutular arasında hizalama yoktur); yatay iç pay 2 px'tir. Gerekçe: 1280×720'de birimli değer 11 özelliğin 9'unda kutuya sığmıyor, kesilip atom numarasıyla birleşiyordu (118 kutunun 106'sına kadar).
 
 **Küçük kutu (3B bakış, 32 sütun):** Kutu 48 px'ten darsa ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: Teknik'te 40 px'ten alçak kutuda önce atom numarası, her derinlikte 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
@@ -239,7 +241,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 ### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
 
-- **`/yontem`:** Tek sütunlu, en fazla 70 karakter genişliğinde, tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
+- **`/yontem`:** Tek sütunlu, satırları en fazla ~70 karakter olan (her metin bloğu kendi puntosuna göre `max-width: 34em`; `70ch` Türkçe metinde 100 karakteri aşıyordu), tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
 - **Kısayol penceresi (`?`):** Sahnenin ortasında açılan renksiz, ince çerçeveli iletişim penceresi (`role="dialog"`, `aria-modal="true"`). Tuşlar ve işlevleri iki sütunlu düz bir listedir; `Esc` ya da kapat düğmesiyle kapanır ve odağı önceki öğeye döndürür.
 
 ## 7. Hareket
@@ -304,6 +306,8 @@ Bunlardan biri görülürse hatadır.
 ## 10. İstisnalar
 
 *(Bir yasak bilinçli olarak çiğnenirse buraya gerekçesiyle yazılır. Gerekçesiz istisna yoktur.)*
+
+- **`monotonous-spacing` (canlı `impeccable` taraması, 2026-12-13):** Dedektör her sayfada "~4 px, 21–22 ölçümün 16–17'si" bildiriyor. Sayfalardaki hesaplanmış iç pay, dış pay ve aralık değerleri tek tek sayıldığında boşluklar tanımlı ölçeğe dağılıyor: Hakkında'da 3, 6, 10, 16, 24, 36, 48 ve 72 px; Yöntem'de 3, 6, 10, 16, 24 ve 48 px; ana sahnede baskın değerler kutu içi 2 px ile kontrol grubu 6 ve 10 px (§4 boşluk token'ları). Dedektörün örneklediği 4 px'lik değerler, sahnede yoğun veri ızgarasının (kutular arası) ve kontrol gruplarının bilinçli sıkı gruplamasından geliyor; gruplar arası ayrım ince çizgi ve 10–24 px'lik boşluklarla yapılıyor (§5 "Boşluk ritmi"). Bulgu ritim eksikliğine değil örneklemeye işaret ettiği için istisna olarak kabul edildi; öteki bütün canlı tarama bulguları (satır uzunluğu, iç içe kart, kontrast) düzeltildi.
 
 ## Ek: Aşama 8 bileşenleri (2026-12-13)
 
