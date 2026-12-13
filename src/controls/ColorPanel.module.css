@@ -13,11 +13,15 @@
   background-color: var(--yuzey);
   color: var(--metin-ikincil);
   font-size: var(--yazi-xs);
+  /* İnceleme çekmecesi açıkken sola kayar (DESIGN.md §6.3). */
+  translate: calc(-1 * var(--cekmece-payi, 0px)) 0;
+  transition: translate var(--hareket-cekmece) var(--egri-yavaslayan);
 }
 
 .legend[data-yigili='true'] {
   right: auto;
   left: var(--bosluk-4);
+  translate: none;
 }
 
 .chips {

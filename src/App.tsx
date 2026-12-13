@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { CornerControl } from './controls/CornerControl.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
@@ -27,6 +27,7 @@ import { getSimilarityScene, similarityNotes, type VectorSet } from './lenses/si
 import { PropertyOptions, SimilarityOptions } from './controls/LensOptions.tsx'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { useNeighbors } from './inspector/useNeighbors.ts'
+import { Inspector } from './inspector/Inspector.tsx'
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic'
 
@@ -169,9 +170,23 @@ export function App() {
               showEstimates,
             }
   const neighbors = useNeighbors(neighborSpec, selectedZ)
+  const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
 
   const tileNotes =
     depth !== 'technical' ? null : lens === 'property' ? propertyScene.notes : lens === 'similarity' ? similarityNotes(vectors) : null
+
+  // İnceleme çekmecesinin genişliği tokens.css'ten okunur (--cekmece-genislik); dar ekranda ekranı aşmaz.
+  const [drawerWidth, setDrawerWidth] = useState(0)
+  useLayoutEffect(() => {
+    const read = () => {
+      const token = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cekmece-genislik'))
+      setDrawerWidth(Math.min(Number.isFinite(token) ? token : 0, window.innerWidth))
+    }
+    read()
+    window.addEventListener('resize', read)
+    return () => window.removeEventListener('resize', read)
+  }, [])
+  const rightInset = selectedZ !== null ? drawerWidth : 0
 
   // Alttaki köşe kontrolü ve renk paneli sahneyi örtmesin: gerçek yükseklikleri ölçülür.
   const dockRef = useRef<HTMLElement | null>(null)
@@ -184,7 +199,7 @@ export function App() {
       const dock = dockRef.current?.getBoundingClientRect()
       const panel = colorPanelRef.current?.getBoundingClientRect()
       if (dock && panel) {
-        const fits = dock.width + panel.width + 48 <= window.innerWidth
+        const fits = dock.width + panel.width + 48 <= window.innerWidth - rightInset
         setPanelStackBottom(fits ? null : Math.round(window.innerHeight - dock.top + 8))
       }
       const h = Math.max(
@@ -202,7 +217,7 @@ export function App() {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [])
+  }, [rightInset])
 
   const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
   const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
@@ -270,6 +285,33 @@ export function App() {
       }
       return z
     })
+  }, [])
+
+  const handleCloseInspector = useCallback(() => {
+    setSelectedZ(null)
+    setAnnouncement(tr.announce.selectionCleared)
+  }, [])
+
+  // Odak: panel açılınca başlığına, kapanınca elementin kutusuna (DESIGN.md §6.3; prompts/05).
+  const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null)
+  const prevSelectedRef = useRef<number | null>(selectedZ)
+  useEffect(() => {
+    const prev = prevSelectedRef.current
+    prevSelectedRef.current = selectedZ
+    if (prev === null && selectedZ !== null) {
+      inspectorHeadingRef.current?.focus({ preventScroll: true })
+    } else if (prev !== null && selectedZ === null) {
+      const tile = document.querySelector<HTMLButtonElement>(`button[data-z="${prev}"]`)
+      if (tile && !tile.contains(document.activeElement)) tile.focus({ preventScroll: true })
+    }
+  }, [selectedZ])
+
+  // Paneldeki komşu listesinden seçim: seçim değişir, panel açık kalır (aynı elemente tıklamak kapatmaz).
+  const handleSelectFromPanel = useCallback((z: number) => {
+    setFocusedZ(z)
+    setSelectedZ(z)
+    const el = ELEMENTS_BY_Z.get(z)
+    if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
   }, [])
 
   const handleCloseSearch = useCallback(() => {
@@ -349,7 +391,7 @@ export function App() {
   }, [searchOpen, selectedZ, handleCloseSearch, handleLensChange])
 
   return (
-    <main aria-label={tr.app.title}>
+    <main aria-label={tr.app.title} style={{ '--cekmece-payi': `${rightInset}px` } as CSSProperties}>
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
@@ -375,6 +417,8 @@ export function App() {
         colorMode={colorMode}
         fills={fills}
         bottomInset={bottomInset}
+        rightInset={rightInset}
+        onBackgroundClick={selectedZ !== null ? handleCloseInspector : undefined}
         undiscoveredIds={undiscovered}
         tileNotes={tileNotes}
         dashedIds={lens === 'property' ? propertyScene.estimatedIds : null}
@@ -387,6 +431,19 @@ export function App() {
       />
 
       <LensCaption lens={lens} depth={depth} metric={metricProperty} />
+      {selectedElement ? (
+        <Inspector
+          ref={inspectorHeadingRef}
+          element={selectedElement}
+          depth={depth}
+          lens={lens}
+          lensName={tr.lenses[lens]}
+          anomaly={ANOMALIES.has(selectedElement.z)}
+          neighbors={neighbors}
+          onClose={handleCloseInspector}
+          onSelect={handleSelectFromPanel}
+        />
+      ) : null}
       <ColorPanel
         ref={colorPanelRef}
         stackBottom={panelStackBottom}

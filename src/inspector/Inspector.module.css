@@ -1,0 +1,248 @@
+/* İnceleme çekmecesi (DESIGN.md §6.3): sağdan açılır, sayfa değişmez. */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40001;
+  width: min(var(--cekmece-genislik), 100vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--bosluk-4) var(--bosluk-4) var(--bosluk-5);
+  background-color: var(--yuzey);
+  border-left: 1px solid var(--cizgi);
+  box-shadow: var(--golge-cekmece);
+  animation: drawerIn var(--hareket-cekmece) var(--egri-yavaslayan);
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding-bottom: var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.title {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--bosluk-3);
+  row-gap: var(--bosluk-1);
+  align-items: baseline;
+}
+
+.symbol {
+  grid-row: 1 / span 2;
+  font-size: var(--yazi-xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  align-self: center;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--yazi-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.name:focus {
+  outline: none;
+}
+
+.name:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 1px;
+}
+
+.ordinal {
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.close {
+  flex-shrink: 0;
+  padding: var(--bosluk-1) var(--bosluk-3);
+  font-size: var(--yazi-xs);
+  background: transparent;
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  cursor: pointer;
+  transition: background-color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.close:hover {
+  background-color: var(--yuzey-etkin);
+}
+
+.section {
+  padding-top: var(--bosluk-4);
+}
+
+.section h3 {
+  margin: 0 0 var(--bosluk-2);
+  font-size: var(--yazi-md);
+  font-weight: 600;
+}
+
+.headingNote {
+  font-size: var(--yazi-xs);
+  font-weight: 400;
+  color: var(--metin-ikincil);
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 42%) 1fr;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-1) 0;
+  font-size: var(--yazi-xs);
+  line-height: 1.35;
+}
+
+.row dt {
+  color: var(--metin-ikincil);
+}
+
+.row dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.note a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.config {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.config sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.configLine {
+  margin: 0;
+  font-size: var(--yazi-md);
+}
+
+.configFull {
+  margin: var(--bosluk-2) 0 0;
+  font-size: var(--yazi-xs);
+}
+
+.remark {
+  margin: var(--bosluk-2) 0 0;
+  max-width: 70ch;
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.overlap {
+  margin: var(--bosluk-2) 0;
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.neighbors {
+  margin: var(--bosluk-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.neighbors li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  border-top: 1px solid var(--cizgi);
+}
+
+.neighbors li:last-child {
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.neighbor {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bosluk-3);
+  flex: 1;
+  padding: var(--bosluk-2) 0;
+  font-size: var(--yazi-xs);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.neighbor:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.neighborSymbol {
+  min-width: 2.2em;
+  font-weight: 700;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+}
+
+.stateSample {
+  width: 20px;
+  height: 6px;
+  overflow: visible;
+}
+
+.stateSample line {
+  stroke-linecap: round;
+}
+
+.line_kept {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-kalin);
+}
+
+.line_added {
+  stroke: var(--metin);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-kesik);
+}
+
+.line_lost {
+  stroke: var(--metin-ikincil);
+  stroke-width: var(--komsu-ince);
+  stroke-dasharray: var(--komsu-nokta);
+}

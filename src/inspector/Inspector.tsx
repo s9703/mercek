@@ -1,0 +1,236 @@
+import { forwardRef, type ReactNode } from 'react'
+import { tr } from '../i18n/tr.ts'
+import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '../lib/data.ts'
+import { formatNumber } from '../lib/tr.ts'
+import type { NeighborView } from './useNeighbors.ts'
+import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
+import styles from './Inspector.module.css'
+
+export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic'
+
+interface InspectorProps {
+  element: ElementRecord
+  depth: DepthMode
+  lens: InspectorLens
+  lensName: string
+  anomaly: boolean
+  neighbors: NeighborView | null
+  onClose: () => void
+  onSelect: (z: number) => void
+}
+
+const SUPERSCRIPT: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+}
+
+function sup(n: number): string {
+  return String(n)
+    .split('')
+    .map((c) => SUPERSCRIPT[c] ?? c)
+    .join('')
+}
+
+function Configuration({ text }: { text: string }) {
+  return (
+    <span className={styles.config} translate="no">
+      {configParts(text).map((p, i) =>
+        p.kind === 'core' ? (
+          <span key={i}>{p.text}</span>
+        ) : (
+          <span key={i}>
+            {p.n}
+            {p.letter}
+            <sup>{p.electrons}</sup>
+          </span>
+        ),
+      )}
+    </span>
+  )
+}
+
+function Row({ label, children, note }: { label: string; children: ReactNode; note?: ReactNode }) {
+  return (
+    <div className={styles.row}>
+      <dt>{label}</dt>
+      <dd>
+        <span>{children}</span>
+        {note ? <span className={styles.note}>{note}</span> : null}
+      </dd>
+    </div>
+  )
+}
+
+/**
+ * Sağdan açılan inceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4).
+ * Panel başlığı odak alır (tabIndex -1); kapanınca odak sahnedeki kutuya döner (App).
+ */
+export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function Inspector(
+  { element, depth, lens, lensName, anomaly, neighbors, onClose, onSelect },
+  headingRef,
+) {
+  const technical = depth === 'technical'
+  const econf = element.electron_configuration
+  const mass = element.properties.atomic_mass
+  const iso = element.reference_isotope
+  const diff = neighbors?.diff ?? null
+  const states = diff?.overlap
+    ? [
+        ...diff.kept.map((z) => ({ z, state: 'kept' as const })),
+        ...diff.added.map((z) => ({ z, state: 'added' as const })),
+        ...diff.lost.map((z) => ({ z, state: 'lost' as const })),
+      ]
+    : (diff?.kept ?? []).map((z) => ({ z, state: null }))
+
+  return (
+    <aside className={styles.drawer} aria-labelledby="inceleme-baslik" data-inceleme="">
+      <header className={styles.header}>
+        <div className={styles.title}>
+          <span className={styles.symbol} translate="no">
+            {element.symbol}
+          </span>
+          <h2 id="inceleme-baslik" ref={headingRef} tabIndex={-1} className={styles.name}>
+            {element.name_tr}
+          </h2>
+          <span className={styles.ordinal}>
+            {element.z}
+            {tr.inspector.ordinalSuffix}
+          </span>
+        </div>
+        <button type="button" className={styles.close} onClick={onClose}>
+          {tr.inspector.close}
+        </button>
+      </header>
+
+      <section className={styles.section} aria-labelledby="inceleme-kimlik">
+        <h3 id="inceleme-kimlik">{tr.inspector.identity}</h3>
+        <dl className={styles.list}>
+          <Row label={tr.inspector.atomicNumber}>{element.z}</Row>
+          <Row
+            label={tr.inspector.atomicMass}
+            note={
+              mass.value === null && iso
+                ? `${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`
+                : mass.value === null
+                  ? tr.inspector.noStandardWeight
+                  : technical
+                    ? `${tr.inspector.sourcePrefix} ${sourceInfo(mass.source).name}`
+                    : null
+            }
+          >
+            {mass.value === null ? tr.element.noDataDash : formatNumber(mass.value, { maximumFractionDigits: 6 })}
+          </Row>
+          <Row label={tr.inspector.category}>{tr.categorySingular[element.category.code]}</Row>
+          <Row label={tr.inspector.block}>
+            {element.block}
+            {tr.inspector.blockSuffix}
+          </Row>
+          <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
+          <Row label={tr.inspector.period}>{element.period}</Row>
+        </dl>
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-dizilim">
+        <h3 id="inceleme-dizilim">{tr.inspector.configuration}</h3>
+        <p className={styles.configLine}>
+          <Configuration text={econf.shorthand} />
+        </p>
+        {technical && econf.full !== econf.shorthand ? (
+          <p className={styles.configFull}>
+            <span className={styles.note}>{tr.inspector.configurationFull}</span> <Configuration text={econf.full} />
+          </p>
+        ) : null}
+        {anomaly ? <p className={styles.remark}>{tr.inspector.anomaly}</p> : null}
+        {econf.status === 'calculated' ? <p className={styles.remark}>{tr.inspector.configurationCalculated}</p> : null}
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-ozellik">
+        <h3 id="inceleme-ozellik">{tr.inspector.properties}</h3>
+        <dl className={styles.list}>
+          {PROPERTIES.filter((p) => p.id !== 'atomic_mass').map((p) => {
+            const val = element.properties[p.id]
+            const status = statusNote(val, depth)
+            const source = technical && val.value !== null ? sourceInfo(val.source) : null
+            return (
+              <Row
+                key={p.id}
+                label={sentenceCase(tr.properties[p.id])}
+                note={
+                  status || source ? (
+                    <>
+                      {status}
+                      {status && source ? '; ' : null}
+                      {source ? (
+                        source.url ? (
+                          <a href={source.url} title={source.title} target="_blank" rel="noreferrer">
+                            {source.name}
+                          </a>
+                        ) : (
+                          source.name
+                        )
+                      ) : null}
+                    </>
+                  ) : null
+                }
+              >
+                <span data-ozellik={p.id}>{formatPanelValue(val, depth)}</span>
+              </Row>
+            )
+          })}
+        </dl>
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-komsu">
+        <h3 id="inceleme-komsu">
+          {tr.inspector.neighbors}{' '}
+          <span className={styles.headingNote}>
+            ({lensName} {tr.inspector.neighborsIn})
+          </span>
+        </h3>
+        {technical ? <p className={styles.remark}>{tr.inspector.neighborRule[lens]}</p> : null}
+        {diff?.overlap ? (
+          <p className={styles.overlap} data-ortusme={`${diff.overlap.kept}/${diff.overlap.previous}`}>
+            {tr.inspector.overlap}: {diff.overlap.kept}/{diff.overlap.previous}
+            {technical ? <span className={styles.note}> ({tr.inspector.overlapNote})</span> : null}
+          </p>
+        ) : null}
+        {states.length === 0 ? (
+          <p className={styles.remark}>{tr.inspector.noNeighbors}</p>
+        ) : (
+          <ul className={styles.neighbors}>
+            {states.map(({ z, state }) => {
+              const n = ELEMENTS_BY_Z.get(z)
+              if (!n) return null
+              return (
+                <li key={z} data-komsu-liste={state ?? 'plain'}>
+                  <button type="button" className={styles.neighbor} onClick={() => onSelect(z)}>
+                    <span className={styles.neighborSymbol} translate="no">
+                      {n.symbol}
+                    </span>
+                    <span>{n.name_tr}</span>
+                  </button>
+                  {state ? (
+                    <span className={styles.state} data-durum={state}>
+                      <svg className={styles.stateSample} viewBox="0 0 20 6" aria-hidden="true">
+                        <line x1="2" y1="3" x2="18" y2="3" className={styles[`line_${state}`]} />
+                      </svg>
+                      {tr.inspector.neighborState[state]}
+                    </span>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
+    </aside>
+  )
+})

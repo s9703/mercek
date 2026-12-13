@@ -7,7 +7,8 @@ const VIEWPORTS = [
   { width: 1280, height: 720 },
 ] as const
 
-type ShotPage = { name: string; url: string; tema?: 'acik' }
+/** `secim`: sayfa açıldıktan sonra tıklanacak elementler (inceleme paneli); `tus`: ardından basılacak tuşlar */
+type ShotPage = { name: string; url: string; tema?: 'acik'; secim?: number; tus?: string[] }
 
 const PAGES: readonly ShotPage[] = [
   { name: 'ana', url: '/' },
@@ -24,6 +25,9 @@ const PAGES: readonly ShotPage[] = [
   { name: 'ana-acik', url: '/', tema: 'acik' },
   { name: 'klasik-acik', url: '/?mercek=klasik', tema: 'acik' },
   { name: 'ozellik-uzayi-acik', url: '/?mercek=ozellik', tema: 'acik' },
+  { name: 'panel-kule', url: '/', secim: 11 },
+  { name: 'panel-klasik-kuleye', url: '/?mercek=klasik&derinlik=teknik', secim: 11, tus: ['1'] },
+  { name: 'panel-benzerlik-acik', url: '/?mercek=benzerlik', secim: 5, tema: 'acik' },
 ]
 
 for (const viewport of VIEWPORTS) {
@@ -37,6 +41,12 @@ for (const viewport of VIEWPORTS) {
       await page.waitForLoadState('networkidle')
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(100)
+      if (p.secim !== undefined) {
+        await page.locator(`button[data-z="${p.secim}"]`).click()
+        for (const key of p.tus ?? []) await page.keyboard.press(key)
+        // Çekmece ve sahnenin yeniden sığdırılması bitsin.
+        await page.waitForTimeout(900)
+      }
       await page.screenshot({
         path: `docs/shots/${p.name}-${viewport.width}x${viewport.height}.png`,
         fullPage: false,

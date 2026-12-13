@@ -38,6 +38,10 @@
   --komsu-nokta: 0.5 5;
   --opaklik-kopan: 0.75;
   --hareket-durum: 120ms;
+  --hareket-cekmece: 220ms;
+
+  /* İnceleme çekmecesi (DESIGN.md §6.3) */
+  --cekmece-genislik: 380px;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -57,6 +61,7 @@
 
   /* Derinlik: kutu gölgesi ve 3B blok tepsileri (DESIGN.md §6.1, §6.4) */
   --golge-kutu: 0 1px 1px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.32);
+  --golge-cekmece: -8px 0 24px rgba(0, 0, 0, 0.35);
   --duzlem-ust: #23272d;
   --duzlem-kenar: #0f1113;
   --duzlem-cizgi: #4a5059;
@@ -139,6 +144,7 @@
   --secim-zemin: #ddd7ca;
 
   --golge-kutu: 0 1px 1px rgba(28, 27, 24, 0.14), 0 3px 8px rgba(28, 27, 24, 0.1);
+  --golge-cekmece: -8px 0 24px rgba(28, 27, 24, 0.12);
   --duzlem-ust: #e8e4da;
   --duzlem-kenar: #cdc6b6;
   --duzlem-cizgi: #b3ac9d;
@@ -207,5 +213,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --hareket-durum: 0ms;
+    --hareket-cekmece: 0ms;
   }
 }

@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from 'react'
 import type { DepthMode, ElementRecord, PropertyId } from '../lib/data.ts'
@@ -31,6 +32,10 @@ interface StageProps {
   fills: ReadonlyMap<number, string | null> | null
   /** Alttaki sabit panellerin kapladığı yükseklik (px); sahne bunun üstüne sığdırılır */
   bottomInset: number
+  /** Sağdaki inceleme çekmecesinin genişliği (px); açıkken sahne kalan alana sığdırılır */
+  rightInset: number
+  /** Sahnenin boş yerine tıklandı (sürükleme değil) */
+  onBackgroundClick?: () => void
   undiscoveredIds: ReadonlySet<number> | null
   tileNotes: ReadonlyMap<number, string> | null
   dashedIds: ReadonlySet<number> | null
@@ -113,7 +118,7 @@ interface AnimState {
   guideAlpha: number
   start: number
   raf: number | null
-  size: { w: number; h: number; bottom: number }
+  size: { w: number; h: number; bottom: number; right: number }
   aspect: number
   tilePx: number
   screen: Map<number, { x: number; y: number }>
@@ -127,8 +132,8 @@ function lerpFit(a: Fit, b: Fit, t: number): Fit {
   return { unit: lerp(a.unit, b.unit, t), offsetX: lerp(a.offsetX, b.offsetX, t), offsetY: lerp(a.offsetY, b.offsetY, t) }
 }
 
-function availableSize(size: { w: number; h: number; bottom: number }) {
-  return { w: Math.max(size.w - PAD.left - PAD.right, 240), h: Math.max(size.h - PAD.top - size.bottom, 200) }
+function availableSize(size: { w: number; h: number; bottom: number; right: number }) {
+  return { w: Math.max(size.w - PAD.left - PAD.right - size.right, 240), h: Math.max(size.h - PAD.top - size.bottom, 200) }
 }
 
 /** Sığdırmaya kılavuzlar da (eksen yazıları, şerit etiketi, blok düzlemleri) katılır; paneller altında kalmasın. */
@@ -140,7 +145,7 @@ function computeFit(
   targets: ReadonlyMap<number, WorldPoint>,
   cam: Camera,
   aspect: number,
-  size: { w: number; h: number; bottom: number },
+  size: { w: number; h: number; bottom: number; right: number },
   guides: readonly Guide[] = [],
 ): Fit {
   const avail = availableSize(size)
@@ -189,6 +194,8 @@ export function Stage({
   colorMode,
   fills,
   bottomInset,
+  rightInset,
+  onBackgroundClick,
   undiscoveredIds,
   tileNotes,
   dashedIds,
@@ -221,6 +228,8 @@ export function Stage({
     lastY: number
   } | null>(null)
   const inertiaRef = useRef<number | null>(null)
+  /** Son işaretçi bırakışı bir sürüklemeydi: ardından gelen tıklama "boş yere tıklama" sayılmaz. */
+  const justDraggedRef = useRef(false)
   const [compact, setCompact] = useState(false)
   // Tek ve sabit ref fonksiyonu: memo'lu kutular gereksiz yere yeniden çizilmesin.
   // 118 kutu hiç kaldırılmaz (AGENTS.md §2.3); z, kutunun data-z özniteliğinden okunur.
@@ -250,7 +259,7 @@ export function Stage({
       guideAlpha: 1,
       start: 0,
       raf: null,
-      size: { w: 1440, h: 900, bottom: PAD.bottom },
+      size: { w: 1440, h: 900, bottom: PAD.bottom, right: 0 },
       aspect: scene.cellAspect,
       tilePx: 0,
       screen: new Map(),
@@ -470,6 +479,14 @@ export function Stage({
     renderFrame()
   }, [bottomInset, applyTileSize, renderFrame])
 
+  // İnceleme çekmecesi açılıp kapanınca sahne kalan alana yumuşakça yeniden sığdırılır.
+  useLayoutEffect(() => {
+    const s = anim.current
+    if (!s || s.size.right === rightInset) return
+    s.size = { ...s.size, right: rightInset }
+    startTransition(sceneRef.current, s.camTo, false)
+  }, [rightInset, startTransition])
+
   // Sıkışık düzen, odak veya seçim değişince konumları ve derinlik sırasını yeniden yaz.
   useLayoutEffect(() => {
     selectedRef.current = selectedZ
@@ -589,6 +606,7 @@ export function Stage({
   const onPointerUp = useCallback(() => {
     const drag = dragRef.current
     dragRef.current = null
+    justDraggedRef.current = drag?.moved ?? false
     const s = anim.current
     if (!drag?.moved || !s) return
     // Son hareketten bu yana bekleme olduysa hız sıfırlanır (tutup bırakınca süzülmez).
@@ -628,6 +646,18 @@ export function Stage({
 
   useEffect(() => stopInertia, [stopInertia])
 
+  const onClick = useCallback(
+    (event: MouseEvent<HTMLDivElement>) => {
+      if (justDraggedRef.current) {
+        justDraggedRef.current = false
+        return
+      }
+      if ((event.target as Element).closest('button')) return
+      onBackgroundClick?.()
+    },
+    [onBackgroundClick],
+  )
+
   return (
     <div
       ref={containerRef}
@@ -639,6 +669,7 @@ export function Stage({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onClick={onClick}
     >
       <svg className={styles.svgLayer} aria-hidden="true">
         <g ref={guideGroupRef}>

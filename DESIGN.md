@@ -179,9 +179,11 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 ### 6.3 İnceleme çekmecesi
 
-- Sağdan açılır, yaklaşık 380 px genişliktedir. Sayfa değişmez.
-- `Esc` ile ve dışına tıklayarak kapanır.
-- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz.
+- Sağdan açılır, `--cekmece-genislik` (380 px; dar ekranda ekran genişliği) genişliktedir. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
+- Element seçilince (tıklama ya da `Enter`) açılır; `Esc`, "Kapat" düğmesi ya da sahnenin boş yerine tıklama kapatır ve seçimi kaldırır. Odak açılınca panel başlığına, kapanınca elementin kutusuna döner. Seçim ve panel mercek değişince korunur.
+- Açıkken sahne kalan alana yumuşakça yeniden sığdırılır; sağ üstteki tema ve arama grubu ile renk paneli çekmece genişliği kadar sola kayar (`translate`). Renk paneli köşe kontrolünün yanına sığmazsa onun üstüne yığılır.
+- Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum (Öğrenci modunda yalnızca ölçüm olmayanlar) ve Teknik modda kaynağın kısa adı (bağlantı) yazılır.
+- Komşu listesi düz bir listedir; mercek değişmişse her satırda durum yazılır ve yanında sahnedeki çizginin küçük bir örneği bulunur.
 
 ### 6.4 3B sahne (Kuantum kulesi)
 

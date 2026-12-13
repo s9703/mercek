@@ -30,7 +30,7 @@ Projeyi benzerlerinden ayıran özelliği yapmak: seçili elementin komşuları 
 
 - [x] **G1: Komşuluk modeli ve kalıcılık.** `src/lib/neighbors.ts` | Test: Vitest (her mercek, Klasik seçenekleri, özellik uzayında veri yok, kalıcı/kopan/yeni, örtüşme)
 - [x] **G2: Komşuluk çizgileri.** `Stage.tsx`, `scene.ts`, `tokens.css`, `DESIGN.md` §6.6 | Test: e2e (seçince çizgi sayısı, mercek değişince durumlar)
-- [ ] **G3: İnceleme paneli.** `src/inspector/Inspector.tsx`, açma/kapama, odak, sahnenin sağdan daralması; kimlik, elektron dizilimi, özellikler, komşular | Test: Vitest (biçimleme), e2e (klavye, odak, Esc, mercek değişince korunma)
+- [x] **G3: İnceleme paneli.** `src/inspector/Inspector.tsx`, açma/kapama, odak, sahnenin sağdan daralması; kimlik, elektron dizilimi, özellikler, komşular | Test: Vitest (biçimleme), e2e (klavye, odak, Esc, mercek değişince korunma)
 - [ ] **G4: Kabuk diyagramı ve orbital kutuları.** | Test: Vitest (Hund: N, O, Cr, Cu; kabuk toplamları = Z)
 - [ ] **G5: Orbital tipinin şekli.** `src/lib/orbitals.ts` | Test: Vitest (analitik değerler, normalizasyon)
 - [ ] **G6: İzotop verisi ve şeridi.** `pipeline/build_70_isotopes.py`, `src/data/isotopes.json`, panel şeridi | Test: pytest (118 element, örnek izotoplar), Vitest
