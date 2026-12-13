@@ -1,0 +1,86 @@
+/* Kabuk diyagramı ve orbital kutuları (DESIGN.md §6.3): renksiz; nötr çizgi ve metin tonları. */
+.figure {
+  margin: var(--bosluk-2) 0 0;
+}
+
+.shells {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+}
+
+.nucleus {
+  fill: var(--yuzey-etkin);
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+}
+
+.nucleusText {
+  fill: var(--metin);
+  font-size: var(--yazi-2xs);
+  font-weight: 700;
+}
+
+.dot {
+  fill: var(--metin);
+}
+
+.caption,
+.note {
+  margin: var(--bosluk-2) 0 0;
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.boxList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3) var(--bosluk-4);
+  margin: var(--bosluk-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boxList li {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.subshell {
+  min-width: 2.4em;
+  font-size: var(--yazi-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.subshell sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.boxes {
+  display: block;
+  overflow: visible;
+}
+
+.box {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+}
+
+.arrow line,
+.arrow polyline {
+  fill: none;
+  stroke: var(--metin);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

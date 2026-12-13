@@ -4,6 +4,7 @@ import { ELEMENTS_BY_Z, PROPERTIES, type DepthMode, type ElementRecord } from '.
 import { formatNumber } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, sourceInfo, statusNote } from './format.ts'
+import { OrbitalBoxes, ShellDiagram } from './ElectronDiagrams.tsx'
 import styles from './Inspector.module.css'
 
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic'
@@ -150,6 +151,18 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         ) : null}
         {anomaly ? <p className={styles.remark}>{tr.inspector.anomaly}</p> : null}
         {econf.status === 'calculated' ? <p className={styles.remark}>{tr.inspector.configurationCalculated}</p> : null}
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-kabuk">
+        <h3 id="inceleme-kabuk">{tr.inspector.shells}</h3>
+        {technical ? null : <p className={styles.remark}>{tr.inspector.shellsStudent}</p>}
+        <ShellDiagram element={element} />
+      </section>
+
+      <section className={styles.section} aria-labelledby="inceleme-kutu">
+        <h3 id="inceleme-kutu">{tr.inspector.boxes}</h3>
+        {technical ? null : <p className={styles.remark}>{tr.inspector.boxesNote}</p>}
+        <OrbitalBoxes element={element} />
       </section>
 
       <section className={styles.section} aria-labelledby="inceleme-ozellik">
