@@ -574,6 +574,214 @@ export const tr = {
     aboutOpened: 'Hakkında sayfası açıldı.',
     stageOpened: 'Periyodik sistem sahnesine dönüldü.',
   },
+  /** "Nasıl kullanılır?" rehberi (DESIGN.md §6.7): her denetimin ne işe yaradığı; terim adları arayüzdekiyle aynıdır. */
+  help: {
+    buttonLabel: 'Nasıl kullanılır?',
+    buttonAria: 'Merceklerin, seçeneklerin ve katmanların ne işe yaradığını anlatan rehberi aç',
+    title: 'Nasıl kullanılır?',
+    close: 'Kapat',
+    intro:
+      'Mercek, aynı 118 elementi farklı düzenlerde gösterir. Ekranın altındaki çubukta mercek, merceğe özgü seçenekler ve renk ile katmanlar seçilir; bir elemente tıklanınca inceleme paneli açılır (masaüstünde sağda, telefonda alttan). Aşağıda her düğmenin ne işe yaradığı sırasıyla anlatılır.',
+    shortcutsNote: 'Klavye kısayolları sağ üstteki ? düğmesiyle (veya ? tuşuyla) açılan pencerede listelenir.',
+    sections: [
+      {
+        id: 'temel',
+        title: 'Temel kullanım',
+        items: [
+          {
+            term: 'Element seçmek',
+            desc: 'Bir kutuya tıklamak elementi seçer ve inceleme panelini açar. Seçili elementin bu mercekteki komşuları çizgiyle bağlanır. Boş alana tıklamak veya Esc seçimi kaldırır.',
+          },
+          {
+            term: 'Element ara',
+            desc: 'Üst çubuktaki arama alanına (veya / tuşuyla) ad, sembol ya da atom numarası yazılır; eşleşen elementler öne çıkar, ötekiler söner.',
+          },
+          {
+            term: 'Döndürme ve yakınlaştırma',
+            desc: '3B görünümlerde sürükleme sahneyi döndürür, tekerlek imlecin olduğu yere yakınlaştırır; Boşluk + sürükleme veya sağ tuş sahneyi kaydırır. Sahnenin sağ üstündeki Odaklan düğmesi seçili elementi ortalar, Sıfırla görünümü başa döndürür.',
+          },
+          {
+            term: 'Telefonda',
+            desc: 'Mercek seçenekleri alttaki Seçenek, renk ve katmanlar Katman düğmesiyle açılır. Tema, Bağlantı, Keşifler, Hakkında ve Yöntem sağ üstteki menüdedir. Basılı tutup sürüklemek büyüteç açar; parmak kalkınca altındaki element seçilir.',
+          },
+          {
+            term: 'Geçiş özeti',
+            desc: 'Mercek değişince elementler yeni konumlarına akar; sol üstte, önceki merceğe göre komşulukların yüzde kaçının korunduğu ve bütün komşularını değiştiren elementler yazılır.',
+          },
+        ],
+      },
+      {
+        id: 'mercekler',
+        title: 'Mercekler (1–5)',
+        items: [
+          {
+            term: 'Kuantum kulesi',
+            desc: 'Varsayılan 3B görünüm. Elementler elektron dolum sırasına (n + ℓ) göre basamaklanır; s, p, d ve f blokları önden arkaya ayrı düzlemlerdedir. Helyumun neden berilyumun üstünde durduğu burada görülür.',
+          },
+          {
+            term: 'Özellik uzayı',
+            desc: 'Elementler seçilen iki (2B) veya üç (3B) özelliğin değerine göre bir grafiğe yerleşir; örneğin atom yarıçapı ile birinci iyonlaşma enerjisi. Değeri olmayan elementler sağdaki "Veri yok" şeridinde durur.',
+          },
+          {
+            term: 'Benzerlik haritası',
+            desc: 'Çok sayıda özellikten oluşan bir "parmak izine" göre birbirine benzeyen elementler yan yana toplanır. Harita bir izdüşümdür; uzaklıklar yaklaşıktır.',
+          },
+          {
+            term: 'Klasik',
+            desc: 'Okullardan tanıdık periyodik tablo; öteki merceklerle karşılaştırmak içindir.',
+          },
+          {
+            term: 'Kimyasal hatlar',
+            desc: 'On kimyasal aile (alkali metaller, halojenler vb.) ayrı yatay hatlara dizilir. 3B kipte her element seçilen özelliğin değeri kadar yükselir.',
+          },
+        ],
+      },
+      {
+        id: 'secenekler',
+        title: 'Mercek seçenekleri',
+        items: [
+          {
+            term: 'Bakış: Önden, Eğik, Yandan, Üstten',
+            desc: 'Kuantum kulesine hazır açılardan bakar. Önden kule düz bir tablo gibi görünür (satırlar n + ℓ, sütunlar alt kabuktaki sıra); Yandan s, p, d ve f düzlemlerinin arka arkaya dizilişi, Üstten sütunlarla düzlemler görünür; Eğik üçünü birlikte gösterir.',
+          },
+          {
+            term: 'Blok odağı: s, p, d, f',
+            desc: 'Kulede seçilen bloğa yakınlaşır. Tümü bütün kuleyi yeniden gösterir.',
+          },
+          {
+            term: 'Tablo: 18 sütun, 32 sütun',
+            desc: '18 sütunda lantanit ve aktinitler tablonun altına ayrı satırlar olarak alınır; 32 sütunda tablonun içinde, yerlerinde durur.',
+          },
+          {
+            term: '3. grup seçeneği: IUPAC, La–Ac, Lu–Lr',
+            desc: '3. grubun altına hangi elementlerin yazılacağı kaynaktan kaynağa değişir. IUPAC, IUPAC tablosundaki yer tutuculu gösterimdir (32 sütunda Lu–Lr kullanılır); La–Ac lantan ile aktinyumu, Lu–Lr lutesyum ile lavrensiyumu 3. gruba koyar.',
+          },
+          {
+            term: 'Boyut: 2B, 3B',
+            desc: 'Özellik uzayında ve Kimyasal hatlarda düz ve üç boyutlu görünüm arasında geçer.',
+          },
+          {
+            term: 'X, Y ve Z ekseni',
+            desc: 'Özellik uzayında her eksene hangi özelliğin konacağı seçilir. Log, o ekseni logaritmik ölçeğe geçirir; değerleri çok geniş aralığa yayılan özelliklerde (ör. yoğunluk) küçük değerleri ayırt etmeyi kolaylaştırır.',
+          },
+          {
+            term: 'Hazır uzaylar',
+            desc: 'Anlamlı eksen üçlülerini tek seçimle kurar: Periyodik eğilimler, Isıl özellikler, Bağ eğilimi, Mendeleev numarası ve kütle.',
+          },
+          {
+            term: 'Eğilim çizgisi: Periyot, Grup',
+            desc: '2B Özellik uzayında aynı periyottaki (veya aynı gruptaki) elementleri atom numarası sırasıyla çizgiyle birleştirir; özelliğin periyot boyunca nasıl değiştiği izlenir.',
+          },
+          {
+            term: 'Gerçek konumlar',
+            desc: 'Özellik uzayında, okunabilirlik için hafifçe kaydırılan üst üste binen kutuları gerçek sayısal konumlarına geri koyar.',
+          },
+          {
+            term: 'Vektör: Magpie, Mat2Vec',
+            desc: 'Benzerlik haritasının hangi "parmak izine" göre çizileceğini seçer. Magpie, elementlerin tablolanmış fiziksel ve kimyasal özelliklerinden oluşan vektördür (97 element). Mat2Vec, malzeme bilimi makalelerindeki kelime kullanımından öğrenilen 200 boyutlu vektördür (118 element): literatürde benzer bağlamlarda geçen elementler yakın düşer.',
+          },
+          {
+            term: 'Hat filtresi',
+            desc: 'Kimyasal hatlarda yalnızca seçilen aileleri öne çıkarır; Tüm hatlar filtreyi kaldırır.',
+          },
+          {
+            term: 'Hat sırası: Ailelere göre, Mendeleev sırası',
+            desc: 'Ailelere göre, her aileyi ayrı hatta atom numarası sırasıyla dizer. Mendeleev sırası, Villars–Pettifor Mendeleev numarasına (Pettifor\'un kimyasal ölçeği) göre bütün elementleri tek sürekli diziye koyar: atom numarasından farklı olarak kimyasal davranışı benzeyen elementler yan yana gelir.',
+          },
+          {
+            term: 'Yükseklik ölçütü',
+            desc: '3B Kimyasal hatlarda elementlerin hangi özelliğin değerine göre yükseleceğini seçer. Verisi olmayan element 0 sayılmaz, taban düzleminde ayrı durur.',
+          },
+        ],
+      },
+      {
+        id: 'katmanlar',
+        title: 'Renk ve katmanlar',
+        items: [
+          {
+            term: 'Renk: Kategori',
+            desc: 'Kutuları kimyasal aileye göre (alkali metaller, geçiş metalleri, soy gazlar vb.) renklendirir. Lejanttaki bir adın üzerine gelmek o aileyi vurgular, tıklamak sabitler.',
+          },
+          {
+            term: 'Renk: Blok',
+            desc: 'Kutuları s, p, d ve f bloğuna, yani son elektronun girdiği alt kabuğa göre renklendirir.',
+          },
+          {
+            term: 'Renk: Özellik',
+            desc: 'Seçilen özelliğin değerini sıralı bir renk ölçeğiyle gösterir (varsayılan: birinci iyonlaşma enerjisi); lejant hangi rengin hangi değere karşılık geldiğini yazar. Logaritmik, çok geniş aralıklı değerleri sıkıştırır.',
+          },
+          {
+            term: 'Renk: Faz',
+            desc: '1\u00A0atm basınçta, seçilen sıcaklıkta her elementin katı, sıvı veya gaz olduğunu gösterir. Sıcaklık kaydırıcıyla veya hazır referanslarla (0\u00A0K, Sıvı N₂, Oda, Su kaynama, Demir erime, Güneş yüzeyi) değiştirilir.',
+          },
+          {
+            term: 'Zaman',
+            desc: 'Bir keşif yılı seçilir; o yıldan sonra keşfedilen elementler yalnızca dış çizgiyle görünür. Tablonun tarih boyunca nasıl dolduğu izlenir.',
+          },
+          {
+            term: 'Görelilik',
+            desc: 'Ağır atomlarda çekirdeğe yakın elektronlar ışık hızına yaklaşacak kadar hızlıdır; bu görelilik etkisinin özellikleri belirgin biçimde değiştirdiği doğrulanmış elementler (Au, Hg, Cn, Og) köşedeki küçük işaretle gösterilir. Ayrıntı inceleme panelindeki Görelilik etkisi bölümündedir.',
+          },
+          {
+            term: 'Tahminler',
+            desc: 'Ölçülmemiş, yalnızca tahmin edilmiş değerleri de gösterir. Varsayılan olarak kapalıdır; açılınca tahmini değerli kutular kesikli çerçeveyle ayrılır.',
+          },
+          {
+            term: 'Köprüler',
+            desc: 'Klasik ve Kimyasal hatlarda, seçili elementle farklı ailelerden olduğu hâlde aynı özellikte çok yakın değer taşıyan (ölçek aralığının ±%3 içinde) elementleri yay çizgisiyle bağlar. Ölçüt, Renk: Özellik açıksa o özellik, 3B hatlarda yükseklik ölçütü, öteki durumlarda Pauling elektronegatifliğidir.',
+          },
+          {
+            term: 'Odak',
+            desc: 'Bir element seçiliyken ona çizgiyle bağlı olmayan elementleri soldurur; böylece yalnızca komşuları, karşılaştırılan element ve köprüler okunur.',
+          },
+        ],
+      },
+      {
+        id: 'inceleme',
+        title: 'İnceleme ve karşılaştırma',
+        items: [
+          {
+            term: 'İnceleme paneli',
+            desc: 'Seçili elementin elektron dizilimi, orbital kutuları, bu mercekteki komşuları, temel özellikleri, izotopları ve atomik yayma tayfı. Her değerin yanında ölçüm, hesap veya tahmini olduğu ve kaynağı yazar; kaynak adı Yöntem sayfasındaki kayda götürür.',
+          },
+          {
+            term: 'Karşılaştır (veya Shift + tık)',
+            desc: 'İki elementi yan yana koyar: aynı aile, blok ve periyotta olup olmadıkları, özellik farkları ve Van Arkel–Ketelaar bağ üçgenindeki yerleri (iki elementin bağının metalik, kovalent veya iyonik karaktere yakınlığı).',
+          },
+          {
+            term: 'Komşuluk yolu',
+            desc: 'Karşılaştırılan iki element arasında, sahnedeki merceğin komşuluklarından geçen en kısa yol. Panelde aynı yolun beş mercekteki adım sayısı yazılır: iki element bir mercekte yan yana, ötekinde birbirinden uzak olabilir.',
+          },
+        ],
+      },
+      {
+        id: 'araclar',
+        title: 'Üst çubuktaki araçlar',
+        items: [
+          {
+            term: 'Keşifler',
+            desc: 'Adım adım ilerleyen rehberli anlatımlar (ör. Helyum neden iki yerde); her adım ilgili merceği ve katmanı kendisi açar.',
+          },
+          {
+            term: 'Bağlantı',
+            desc: 'Geçerli görünümün (mercek, seçenekler, katmanlar ve seçili element) adresini panoya kopyalar; bağlantıyı açan kişi aynı görünümü görür.',
+          },
+          {
+            term: 'Dışa aktar',
+            desc: 'Sahnedeki görünümü SVG (ölçeklenebilir çizim) veya PNG (resim) olarak indirir.',
+          },
+          {
+            term: 'Hakkında ve Yöntem',
+            desc: 'Hakkında, sitenin amacını ve merceklerin neyi gösterip neyi gizlediğini anlatır. Yöntem, her merceğin nasıl hesaplandığını ve bütün veri kaynaklarını listeler.',
+          },
+          {
+            term: 'Tema',
+            desc: 'Görünümün renk dünyasını değiştirir: Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon. Seçim tarayıcıda saklanır.',
+          },
+        ],
+      },
+    ],
+  },
   shortcuts: {
     title: 'Klavye kısayolları',
     close: 'Kapat',

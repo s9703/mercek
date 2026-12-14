@@ -18,6 +18,7 @@ import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import searchStyles from './controls/SearchBar.module.css'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
+import { HelpDialog } from './controls/HelpDialog.tsx'
 import { ThemePicker } from './controls/ThemePicker.tsx'
 import { TopUtilityMenus } from './controls/TopUtilityMenus.tsx'
 import { LensCaption, type ActiveJourneyState } from './controls/LensCaption.tsx'
@@ -142,6 +143,7 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const [mobileSheet, setMobileSheet] = useState<MobileSheet>(null)
   const [touchLoupeActive, setTouchLoupeActive] = useState(false)
   const [route, setRoute] = useState(readRoute)
@@ -230,6 +232,9 @@ export function App() {
     setRoute({ page: 'method', sourceId: sourceId ?? null })
     setAnnouncement(tr.announce.methodOpened)
   }, [])
+
+  const openHelp = useCallback(() => setHelpOpen(true), [])
+  const closeHelp = useCallback(() => setHelpOpen(false), [])
 
   const openAbout = useCallback(() => {
     window.history.pushState(null, '', pathFor('about'))
@@ -765,6 +770,8 @@ export function App() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (route.page !== 'stage') return
+      // Rehber açıkken tuşları pencere yönetir (Esc onu kapatır); sahne kısayolları çalışmaz.
+      if (helpOpen) return
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target as HTMLElement | null
       const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.tagName === 'SELECT'
@@ -851,6 +858,7 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [
     route.page,
+    helpOpen,
     shortcutsOpen,
     searchOpen,
     mobileSheet,
@@ -1204,6 +1212,7 @@ export function App() {
           onCopyLink={handleCopyLink}
           linkCopied={linkCopied}
           onStartJourney={handleStartJourney}
+          onOpenHelp={openHelp}
         />
       ) : (
         <SearchBar
@@ -1226,6 +1235,15 @@ export function App() {
                 onExportSvg={handleExportSvg}
                 onExportPng={handleExportPng}
               />
+              <button
+                type="button"
+                className={searchStyles.utilBtn}
+                aria-label={tr.help.buttonAria}
+                aria-expanded={helpOpen}
+                onClick={() => setHelpOpen((prev) => !prev)}
+              >
+                {tr.help.buttonLabel}
+              </button>
               <a
                 href={pathFor('about')}
                 className={searchStyles.utilBtn}
@@ -1387,6 +1405,7 @@ export function App() {
       ) : null}
 
       <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      <HelpDialog open={helpOpen} onClose={closeHelp} />
 
       {isMobile ? (
         <MobileBottomDock

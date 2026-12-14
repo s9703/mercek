@@ -4,6 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
 **Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
 
 - **Üzerine gelme kartı yanlış elementi gösteriyordu:** Bir kutuya tıklayınca panel açılıyor, sahne yeniden sığıyor ve imlecin altına başka bir kutu geliyordu; tarayıcı bunun için "pointerenter" verdiğinden kart Hg seçiliyken "Ar Argon" gösteriyordu (v2.0 eleştirisi §2.6). Sahne yeniden sığınca (mercek, panel, boyut) kart susturulur, imleç gerçekten kımıldayınca yeniden çalışır (`Stage.tsx`, `hoverArmedRef`).

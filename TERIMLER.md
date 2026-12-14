@@ -105,6 +105,7 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | Köprüler, eş değer köprüsü | Seçili elementle farklı ailelerde aynı değer bandına (±%3) giren elementleri bağlayan yay çizgileri | |
 | yapısal karşılaştırma | İki element karşılaştırmasında aile, blok, periyot ve komşuluk ortaklıkları ve farkları | yapısal ortaklıklar |
 | Odaklan | Seçili elementi ortalayıp yakınlaştıran düğme | |
+| Nasıl kullanılır? | Merceklerin, seçeneklerin ve katmanların ne işe yaradığını anlatan rehber penceresi ve onu açan düğme | Yardım, Kılavuz |
 | Odak, odak görünümü | Bir element seçilince ona çizgiyle bağlı olmayan elementlerin solduğu görünüm; alt çubuktaki anahtarın adı "Odak". Solan kutu "solgun"dur ("sönük" arama ve zaman filtresine ayrılmıştır). "Odaklan" düğmesiyle karıştırılmasın diye düğme adı fiil değil addır. | spot ışığı, vurgu kipi |
 | Komşuluk yolu, adım | İki element arasında, o merceğin komşuluklarından geçen en kısa zincir; her komşuluk bir "adım"dır ("Bu mercekte 3 adım"). Yol yoksa "Yol yok". | bağlantı zinciri, atlama, hop |
 | büyüteç | Mobilde basılı tutup sürükleyince açılan hassas seçim aracı | optik nişangâh |
@@ -156,3 +157,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-14 | Yeni terim: Komşuluk yolu, adım, "Yol yok". | İnşa rolü önerisi (Aşama 10, G6) |
 | 2026-12-14 | "Zemin rengi" yerine "Tema"; tema adları Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon; siyanotip. | Kullanıcı ("farklı temalar" isteği, 2026-12-14); adlar inşa rolü önerisi |
 | 2026-12-14 | Yeni terimler: gerçek konumlar, eğilim çizgisi, rehberli keşifler (Keşifler), dışa aktar, Mendeleev sırası (Pettifor), 3B bulut, atomik yayma tayfı, fiziksel sıcaklık referansları. | Kullanıcı (v1.1–v2.0 iyileştirme isteği, 2026-12-14) |
+| 2026-12-14 | Yeni terim: Nasıl kullanılır? (rehber penceresi). | Kullanıcı ("Nasıl kullanılır?" düğmesi önerisi, 2026-12-14) |
