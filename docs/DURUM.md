@@ -14,6 +14,18 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - **Gece eki (kullanıcı uyurken, aynı PR):** telefonda kule büyütüldü (eğik bakış yaw −0,45, kulede sağ pay 56 → 16 px, f-bloğu 10 satır aşağıda; 390 px'te Fe kutusu 10 → 13 px). İnceleme panelinin başı etiket kartı oldu (çerçeve, büyük sembol). 176 Vitest, 114 Playwright, 2 alt yol, 190 pytest, lint, build.
 - **Açık kalan:** telefonda kule hâlâ genişliğe takılıyor (18 sütun 390 px'e sığmak zorunda); üstten bakışta telefonda 6 f-bloğu sembolü p-bloğunun arkasında kalıyor (bu oturumdan önce de 7 idi).
 
+**Tam ekran düzeninde hata ayıklama** (2026-12-14 gece, Claude Code; kullanıcı uyurken, PR 7'nin dalına ayrı PR). Beş mercek, bütün seçenekler, altı tema, rehber, klavye ve 1920–360 px arası on iki boyut tarandı:
+
+- **Kule ara boyutlarda başlığın arkasındaydı:** Sol üst başlık ve lejant zeminli kutu olarak sahnenin üstünde durur. 1024×768'de 38, 900×700'de 61, 1120×600'de 10 element görünmüyordu (eski "paneller kutulara binmez" testi `elementFromPoint` kullandığından `pointer-events: none` başlığı görmüyordu). Sığdırma (`Stage.computeFit`, `avoidCorner`) kutular başlık köşesine girerse köşenin basamaklarının (yazı bloğu, dar lejant sütunu) altındaki ya da sağındaki alanı seçer. Başlığın zemini yalnızca yazılarındadır.
+- **Pusula:** eksen adları üst üste biniyordu; ad, öteki adlara, uçlara ve çizgilere binmeyen yere konur.
+- **Açık kalan paneller:** Menü ve Bakış/Renk/Katmanlar odak klavyeyle dışarı geçince kapanır ("/" ile arama); kapanırken gelen Esc aramayı kapatır.
+- **Zaman şeridi:** Zaman açıkken alt çubukta kaydırıcı, yıl ve "Bu yılda bilinen: N element" (telefonda da). Önceden yıl yalnızca Katmanlar panelindeydi.
+- **Odak halkası:** mürekkep zeminli mercek şeridinde görünmüyordu (altı temada); şeritte zemin tonunda, içe çizilir.
+- **Yakınlaştırma:** `will-change: transform` kutuları ilk ölçeğinde boyuyordu, %400'de semboller bulanıktı. Yakınlaştırılmış sahne durunca (`data-yakin`) katman bırakılır.
+- **Dar ekran menüsü:** Esc ile kapanır, rehber kapanınca odak menü düğmesine döner, Keşifler ve Sayfalar başlıkları var. Telefonda karşılaştırma ipucunda "Shift + tık" yazmaz.
+- **Testler:** `tests/e2e/design-regressions.spec.ts` (8 test, hepsi eski kodda kırmızı ya da yeni davranışı denetler). 176 Vitest, 68 Playwright (e2e + akıcılık), 2 alt yol, 190 pytest (+1 atlanan), lint, build.
+- **Açık kalan:** Yatay telefonda (844×390) kule küçük, inceleme sayfası açılınca sahne ≈60 px'e iner. Telefonda Özellik uzayı ve Benzerlik haritası kutuları ≈8–10 px (çizim alanı 32 × 17,5 birim, genişliğe takılıyor; dikey çizim alanı çakışma payını bozar). 3B Özellik uzayında kutular küçük, "Veri yok" rayı büyük. Klasik'te 1440 px'te uzun adlar üç noktayla kısalıyor (yazı 11 px altına inmiyor).
+
 **Yeniden tasarım: "Ayıraç etiketi" ve metinler** (2026-12-14 akşam, Claude Code; kullanıcı isteği: tasarım ve Hakkında/Yöntem metinleri "AI slop" gibi duruyordu). Araştırma ve yön önizlemeleri proje dosyalarında `mercek/tasarim-arastirma/`.
 
 - **Skill'ler:** `pbakaus/impeccable` depoya eklendi (`.claude/skills/impeccable/`, Apache 2.0; telemetri `.impeccable/config.json` ile kapalı, kancalar kurulmadı). Türkçe metinler için kullanıcı hesabına `turkce-sade-yazim` skill'i kaydedildi. `theclaymethod/unslop` (yalnız İngilizce) ve `taste-skill` (şirket sitesi kuralları Mercek'le çelişiyor) elendi.
