@@ -56,6 +56,31 @@ class Source:
     extra: dict[str, str] = field(default_factory=dict)
 
 
+# NIST Handbook of Basic Atomic Spectroscopic Data, "Strong Lines" tabloları (Z = 1–99).
+# NIST Standart Referans Verisi (SRD 108): telif ABD Ticaret Bakanlığı'nda (15 U.S.C. §290e). Sayfalar depoya
+# alınmaz; yalnızca sağlama toplamları ve görünür bölgedeki çizgilerin olgusal değerleri
+# (pipeline/curated/nist_handbook_lines.json) saklanır. build_85_spectra.py bu dosyayı okur.
+NIST_HANDBOOK_TABLES = "https://physics.nist.gov/PhysRefData/Handbook/Tables/"
+NIST_HANDBOOK_NAMES: tuple[str, ...] = (
+    "hydrogen", "helium", "lithium", "beryllium", "boron", "carbon", "nitrogen", "oxygen", "fluorine", "neon",
+    "sodium", "magnesium", "aluminum", "silicon", "phosphorus", "sulfur", "chlorine", "argon", "potassium",
+    "calcium", "scandium", "titanium", "vanadium", "chromium", "manganese", "iron", "cobalt", "nickel", "copper",
+    "zinc", "gallium", "germanium", "arsenic", "selenium", "bromine", "krypton", "rubidium", "strontium",
+    "yttrium", "zirconium", "niobium", "molybdenum", "technetium", "ruthenium", "rhodium", "palladium", "silver",
+    "cadmium", "indium", "tin", "antimony", "tellurium", "iodine", "xenon", "cesium", "barium", "lanthanum",
+    "cerium", "praseodymium", "neodymium", "promethium", "samarium", "europium", "gadolinium", "terbium",
+    "dysprosium", "holmium", "erbium", "thulium", "ytterbium", "lutetium", "hafnium", "tantalum", "tungsten",
+    "rhenium", "osmium", "iridium", "platinum", "gold", "mercury", "thallium", "lead", "bismuth", "polonium",
+    "astatine", "radon", "francium", "radium", "actinium", "thorium", "protactinium", "uranium", "neptunium",
+    "plutonium", "americium", "curium", "berkelium", "californium", "einsteinium",
+)
+
+
+def nist_handbook_file_name(z: int) -> str:
+    """Depodaki dosya adı: atom numarası + NIST'in (ABD İngilizcesi) element adı, ör. 001-hydrogen.htm."""
+    return f"{z:03d}-{NIST_HANDBOOK_NAMES[z - 1]}.htm"
+
+
 REMOTE_SOURCES: tuple[Source, ...] = (
     Source(
         "pubchem",
@@ -205,6 +230,44 @@ def fetch_remote(source: Source) -> None:
     write_manifest(source_dir, source.id, records, source.extra)
 
 
+def fetch_nist_handbook() -> None:
+    """NIST Handbook sayfalarını indirir, depoya yazmaz; görünür çizgileri curated dosyasına çıkarır."""
+    from mercek_pipeline.nist_spectra import VISIBLE_NM, visible_lines
+
+    source_dir = SOURCES_DIR / "nist-handbook"
+    source_dir.mkdir(parents=True, exist_ok=True)
+    records = []
+    lines_by_z: dict[str, list[dict[str, object]]] = {}
+    for z, name in enumerate(NIST_HANDBOOK_NAMES, start=1):
+        url = f"{NIST_HANDBOOK_TABLES}{name}table2_a.htm"
+        data = download(url)
+        records.append(
+            {"name": nist_handbook_file_name(z), "url": url, "sha256": sha256_bytes(data), "bytes": len(data), "stored": False}
+        )
+        lines_by_z[str(z)] = visible_lines(data)
+        print(f"  nist-handbook/{nist_handbook_file_name(z)}: {len(data)} bayt, {len(lines_by_z[str(z)])} görünür çizgi")
+    # Manifest tek bir toplu kayıt taşır (src/data/sources.json'a girer, ana pakette yer kaplamasın);
+    # sayfa başına sağlama toplamları curated dosyasındadır.
+    corpus = hashlib.sha256("".join(r["sha256"] for r in records).encode("ascii")).hexdigest()
+    corpus_record = {
+        "name": "strong_lines_z1_99",
+        "url": f"{NIST_HANDBOOK_TABLES}<ad>table2_a.htm",
+        "sha256": corpus,
+        "bytes": sum(r["bytes"] for r in records),
+        "stored": False,
+    }
+    write_manifest(source_dir, "nist-handbook", [corpus_record], {"version": "NIST Standard Reference Database 108 (Strong Lines, Z = 1–99)"})
+    curated = {
+        "source": "nist-handbook",
+        "note": "Her sayfanın 380–750 nm arasındaki çizgileri; dalga boyu havada, Å. manifest.json'daki sha256, sayfa özetlerinin (pages, Z sırasıyla) birleşiminin özetidir.",
+        "range_nm": list(VISIBLE_NM),
+        "pages": {str(z): r for z, r in enumerate(records, start=1)},
+        "elements": lines_by_z,
+    }
+    text = json.dumps(curated, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    (PIPELINE_DIR / "curated" / "nist_handbook_lines.json").write_text(text, encoding="utf-8")
+
+
 def snapshot_mendeleev() -> None:
     """mendeleev paketindeki elements.db dosyasını kopyalar (ağ gerekmez)."""
     installed = version("mendeleev")
@@ -231,7 +294,7 @@ def snapshot_mendeleev() -> None:
 def main(argv: list[str]) -> int:
     """Kaynak kimlikleri verilirse yalnızca onları indirir (ör. `fetch_sources.py pubchem`)."""
     wanted = set(argv)
-    known = {s.id for s in REMOTE_SOURCES} | {"mendeleev"}
+    known = {s.id for s in REMOTE_SOURCES} | {"mendeleev", "nist-handbook"}
     if wanted - known:
         sys.exit(f"Bilinmeyen kaynak: {sorted(wanted - known)}")
     print("Kaynaklar indiriliyor…")
@@ -240,6 +303,8 @@ def main(argv: list[str]) -> int:
             fetch_remote(source)
     if not wanted or "mendeleev" in wanted:
         snapshot_mendeleev()
+    if not wanted or "nist-handbook" in wanted:
+        fetch_nist_handbook()
     print("Bitti. Değişiklikleri git diff ile inceleyin.")
     return 0
 

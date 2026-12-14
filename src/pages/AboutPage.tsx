@@ -156,15 +156,14 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
             </div>
             <div className={styles.main}>
               <ul className={styles.lensList}>
-                {JOURNEYS.map((j, idx) => (
+                {JOURNEYS.map((j) => (
                   <li key={j.id} className={styles.lensRow}>
                     <div className={styles.lensHead}>
                       <div className={styles.lensIdentity}>
-                        <span className={styles.lensKey}>{idx + 1}</span>
                         <h3 className={styles.lensName}>{j.title}</h3>
                       </div>
                       <button type="button" className={styles.lensAction} onClick={() => onStartJourney(j.id)}>
-                        {tr.about.openInLens}
+                        {tr.journeys.start}
                       </button>
                     </div>
                     <p className={styles.body}>{j.summary}</p>

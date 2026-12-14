@@ -516,7 +516,7 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 - Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
 - Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
-Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `ciaaw`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
+Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `calvo2013-hg`, `ciaaw`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
 
 ## 10. Türkçe adlar
 

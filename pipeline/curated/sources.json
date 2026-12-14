@@ -331,17 +331,17 @@
     "attribution_required": true,
     "citation": "Sansonetti, J. E., Martin, W. C. (2005). Handbook of Basic Atomic Spectroscopic Data. J. Phys. Chem. Ref. Data 34(4), 1559–2259. National Institute of Standards and Technology (NIST). doi:10.1063/1.1800011",
     "id": "nist-handbook",
-    "license": "ABD hükümeti eseri (kamu malı); atıf istenir",
-    "license_note": "Z = 1–99 için Strong Lines (table2_a.htm) tablolarından 380–750 nm görünür emisyon çizgileri derlenir; ham gövdenin SHA-256 özeti pipeline/sources/nist-handbook/manifest.json dosyasında kayıtlıdır.",
+    "license": "NIST Standart Referans Verisi (SRD 108): telif ABD Ticaret Bakanlığı adına korunur (15 U.S.C. §290e); ücretsiz çevrimiçi erişim, yalnızca olgusal değerler atıfla kullanılır (kullanıcı kararı, 2026-12-14)",
+    "license_note": "Z = 1–99 Strong Lines (table2_a.htm) sayfaları depoya alınmaz; yalnızca 380–750 nm arasındaki çizgilerin olgusal değerleri (dalga boyu, şiddet, iyonlaşma basamağı) pipeline/curated/nist_handbook_lines.json içinde, sayfaların SHA-256 özetleri pipeline/sources/nist-handbook/manifest.json içinde saklanır.",
     "license_url": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
     "name": "NIST Handbook of Basic Atomic Spectroscopic Data (Strong Lines)",
     "retrieved": "2026-12-14",
     "stored_in_repo": false,
     "upstream": [],
     "url": "https://physics.nist.gov/PhysRefData/Handbook/index.html",
-    "verified_by": "Mercek v2.0 veri hattı (build_85_spectra.py), 2026-12-14",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14: sayfalar ve SRD telif beyanı okundu",
     "verified_on": "2026-12-14",
-    "version": "J. Phys. Chem. Ref. Data 34(4), 1559–2259 (NIST PML)"
+    "version": "NIST Standard Reference Database 108; J. Phys. Chem. Ref. Data 34(4), 1559–2259 (2005)"
   },
   {
     "attribution_required": true,

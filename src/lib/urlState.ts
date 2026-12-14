@@ -123,7 +123,7 @@ export const DEFAULT_AXES: Readonly<{ x: PropertyId; y: PropertyId; z: PropertyI
   z: 'en_pauling',
 }
 
-export const DEFAULT_COLOR_PROP: PropertyId = 'en_pauling'
+export const DEFAULT_COLOR_PROP: PropertyId = 'ionization_energy_1'
 export const DEFAULT_ELEVATION_PROP: PropertyId = 'ionization_energy_1'
 
 const SYMBOL_TO_Z = new Map(ELEMENTS.map((e) => [symbolKey(e.symbol), e.z]))

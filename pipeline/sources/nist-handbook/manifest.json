@@ -1,23 +1,14 @@
 {
-  "id": "nist-handbook",
-  "title": "NIST Handbook of Basic Atomic Spectroscopic Data — Strong Lines (Z = 1–99)",
-  "url": "https://physics.nist.gov/PhysRefData/Handbook/index.html",
-  "table_url_pattern": "https://physics.nist.gov/PhysRefData/Handbook/Tables/<element_name_en>table2_a.htm",
-  "license": "ABD hükümeti eseri (kamu malı); atıf istenir",
-  "retrieved": "2026-12-14",
-  "fetched_elements": 99,
-  "measured_visible_elements": 97,
-  "visible_range_nm": [
-    380.0,
-    750.0
-  ],
-  "max_lines_per_element": 24,
   "files": [
     {
-      "name": "strong_lines_z1_99_corpus",
-      "url": "https://physics.nist.gov/PhysRefData/Handbook/index.html",
-      "sha256": "5cea052ce274cfe85b4a4743a6818781623f1a3e3bbe7d116a7c910a23b68ad1",
-      "stored": false
+      "bytes": 2545042,
+      "name": "strong_lines_z1_99",
+      "sha256": "621fb4fabb28e406cc38142ec77119f28fa36c64b2cdb7cde944f7d5f905fc91",
+      "stored": false,
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/<ad>table2_a.htm"
     }
-  ]
+  ],
+  "id": "nist-handbook",
+  "retrieved": "2026-12-14",
+  "version": "NIST Standard Reference Database 108 (Strong Lines, Z = 1–99)"
 }
