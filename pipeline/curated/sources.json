@@ -331,7 +331,7 @@
     "attribution_required": true,
     "citation": "Sansonetti, J. E., Martin, W. C. (2005). Handbook of Basic Atomic Spectroscopic Data. J. Phys. Chem. Ref. Data 34(4), 1559–2259. National Institute of Standards and Technology (NIST). doi:10.1063/1.1800011",
     "id": "nist-handbook",
-    "license": "NIST Standart Referans Verisi (SRD 108): telif ABD Ticaret Bakanlığı adına korunur (15 U.S.C. §290e); ücretsiz çevrimiçi erişim, atıfla kullanılır (kullanıcı onayı bekliyor)",
+    "license": "NIST Standart Referans Verisi (SRD 108): telif ABD Ticaret Bakanlığı adına korunur (15 U.S.C. §290e); ücretsiz çevrimiçi erişim, yalnızca olgusal değerler atıfla kullanılır (kullanıcı kararı, 2026-12-14)",
     "license_note": "Z = 1–99 Strong Lines (table2_a.htm) sayfaları depoya alınmaz; yalnızca 380–750 nm arasındaki çizgilerin olgusal değerleri (dalga boyu, şiddet, iyonlaşma basamağı) pipeline/curated/nist_handbook_lines.json içinde, sayfaların SHA-256 özetleri pipeline/sources/nist-handbook/manifest.json içinde saklanır.",
     "license_url": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
     "name": "NIST Handbook of Basic Atomic Spectroscopic Data (Strong Lines)",
