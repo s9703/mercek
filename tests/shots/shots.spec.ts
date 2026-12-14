@@ -1,7 +1,7 @@
 import { test } from '@playwright/test'
 
 // Standart ekran görüntüleri (AGENTS.md §8): varsayılan mercek (Kuantum kulesi) ve Klasik.
-// `tema: 'acik'` olan sayfalar açık temayla (DESIGN.md §2.1) alınır.
+// `tema` verilen sayfalar o temayla (DESIGN.md §2.1–§2.2) alınır.
 const VIEWPORTS = [
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
@@ -9,9 +9,19 @@ const VIEWPORTS = [
 
 /**
  * `secim`: sayfa açıldıktan sonra tıklanacak element (inceleme paneli); `tus`: ardından basılacak tuşlar;
- * `acilir`: alt çubukta açılacak panel (`data-acilir` değeri, ör. renk lejantı)
+ * `acilir`: alt çubukta açılacak panel (`data-acilir` değeri, ör. renk lejantı);
+ * `karsilastir`: seçimden sonra Shift + tıkla karşılaştırılacak element; `temaSecici`: tema seçicisi açılır
  */
-type ShotPage = { name: string; url: string; tema?: 'acik'; secim?: number; tus?: string[]; acilir?: string }
+type ShotPage = {
+  name: string
+  url: string
+  tema?: 'acik' | 'tahta' | 'mavi' | 'projeksiyon'
+  secim?: number
+  karsilastir?: number
+  tus?: string[]
+  acilir?: string
+  temaSecici?: boolean
+}
 
 const PAGES: readonly ShotPage[] = [
   { name: 'ana', url: '/' },
@@ -33,6 +43,14 @@ const PAGES: readonly ShotPage[] = [
   { name: 'panel-benzerlik-acik', url: '/?mercek=benzerlik', secim: 5, tema: 'acik' },
   { name: 'lejant-acik', url: '/', acilir: 'color' },
   { name: 'lejant-ozellik-klasik', url: '/?mercek=klasik&renk=ozellik', acilir: 'color' },
+  // Aşama 10: temalar, odak görünümü ve komşuluk yolu
+  { name: 'tahta-panel-kule', url: '/', secim: 11, tema: 'tahta' },
+  { name: 'mavi-klasik', url: '/?mercek=klasik', secim: 26, tema: 'mavi' },
+  { name: 'projeksiyon-klasik', url: '/?mercek=klasik&renk=blok', tema: 'projeksiyon' },
+  { name: 'tema-secici', url: '/', temaSecici: true },
+  { name: 'odak-klasik', url: '/?mercek=klasik', secim: 26 },
+  { name: 'yol-klasik-acik', url: '/?mercek=klasik', secim: 2, karsilastir: 4, tema: 'acik' },
+  { name: 'yol-kule', url: '/', secim: 11, karsilastir: 17 },
 ]
 
 // Mobil (DESIGN.md §6.3): yarı açık inceleme sayfası, sahne sayfanın üstüne sığmış.
@@ -60,11 +78,18 @@ for (const { viewport, pages } of RUNS) {
       await page.waitForTimeout(100)
       if (p.secim !== undefined) {
         await page.locator(`button[data-z="${p.secim}"]`).click()
+        if (p.karsilastir !== undefined) {
+          await page.locator(`button[data-z="${p.karsilastir}"]`).click({ modifiers: ['Shift'] })
+        }
         for (const key of p.tus ?? []) await page.keyboard.press(key)
         // Çekmece ve sahnenin yeniden sığdırılması bitsin.
         await page.waitForTimeout(900)
       }
       if (p.acilir) await page.locator(`[data-acilir="${p.acilir}"]`).click()
+      if (p.temaSecici) {
+        await page.getByRole('button', { name: /^Tema:/ }).click()
+        await page.waitForTimeout(200)
+      }
       await page.screenshot({
         path: `docs/shots/${p.name}-${viewport.width}x${viewport.height}.png`,
         fullPage: false,

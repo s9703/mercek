@@ -14,7 +14,9 @@ Aynı 118 kimyasal elementi beş farklı bilimsel mercekten gösteren ve mercekl
 - **Geçiş özeti:** Mercek değişince bütün tablo için korunan komşuluk oranı ve bütün komşularını değiştiren elementler (ör. "Klasik → Kuantum kulesi: korunan komşuluk %98. Bütün komşuları değişen: He"). Yöntem sayfasında aynı hesap bütün mercek çiftleri için tablo olarak verilir.
 - **Katmanlar:** Kategori, blok veya sıralı özellik rengi; keşif yılı (`Zaman`) kaydırıcısı; 1 atm `Faz` sıcaklık kaydırıcısı; `Au`, `Hg`, `Cn`, `Og` için kaynaklı `Görelilik` vaka kartları.
 - **İnceleme paneli ve komşuluk kalıcılığı:** Seçilen elementin o mercekteki en yakın komşuları işaretlenir; mercek değiştiğinde hangi komşuların kalıcı, kopan veya yeni olduğu ve çapraz ilişkiler (`Li–Mg`, `Be–Al`, `B–Si`) gösterilir. Panelde kabuk diyagramı, orbital kutuları, 2B açısal orbital şekli ve izotop şeridi bulunur.
-- **Karşılaştırma ve köprüler:** İki elementin özellikleri yan yana, Van Arkel–Ketelaar üçgeninde konum; başka ailelerden aynı değere yakın elementler.
+- **Odak görünümü:** Bir element seçilince ona çizgiyle bağlı olmayan elementler solar; 118 kutu yerinde kalır. Alt çubuktaki `Odak` anahtarıyla kapatılır (`odak=0`).
+- **Karşılaştırma, komşuluk yolu ve köprüler:** İki elementin özellikleri yan yana, Van Arkel–Ketelaar üçgeninde konum; iki element arasındaki en kısa komşuluk yolu ve her mercekte adım sayısı (ör. He–Be: kulede 1, Klasik'te 21 adım); başka ailelerden aynı değere yakın elementler.
+- **Beş tema:** Koyu, Kâğıt, Kara tahta, Mavi baskı ve Projeksiyon. Her tema kendi renkleri ve biçim değerleriyle (çerçeve kalınlığı, köşe yarıçapı, gölge) ayrı bir ortam için tasarlanmıştır; kontrast oranları Vitest ile denetlenir.
 - **Tek teknik standart:** Birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, anlamlı basamaklar ve doğrudan `/yontem` kaynak çapaları her zaman görünür.
 - **Paylaşılabilir bağlantı:** Görünüm ve seçili element adres çubuğuna yazılır (`/?mercek=klasik&el=Au`).
 - **Yöntem ve kaynaklar (`/yontem`):** Tüm merceklerin hesaplanma yöntemi, veri kaynakları, lisansları ve bilinen sınırlamalar.
@@ -22,6 +24,8 @@ Aynı 118 kimyasal elementi beş farklı bilimsel mercekten gösteren ve mercekl
 | Önden bakış (Janet) | İnceleme paneli | Özellik uzayı |
 |---|---|---|
 | ![Kuantum kulesi önden](docs/shots/kule-onden-1440x900.png) | ![İnceleme paneli](docs/shots/panel-kule-1440x900.png) | ![Özellik uzayı](docs/shots/ozellik-uzayi-1440x900.png) |
+| **Komşuluk yolu (He–Be, Kâğıt)** | **Kara tahta** | **Mavi baskı** |
+| ![Komşuluk yolu](docs/shots/yol-klasik-acik-1440x900.png) | ![Kara tahta teması](docs/shots/tahta-panel-kule-1440x900.png) | ![Mavi baskı teması](docs/shots/mavi-klasik-1440x900.png) |
 
 ## Geliştirme ve kurulum
 

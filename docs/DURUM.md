@@ -4,6 +4,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Aşama 10 tamamlandı — odak görünümü, temalar ve komşuluk yolu** (2026-12-14, plan ve kayıt: `docs/plan/ASAMA-10.md`; dal `claude/ui-themes-focus-effect-gkzv94`, henüz `main`'e birleşmedi). v1 yayın durumu aşağıda değişmeden duruyor.
+
 **Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor; Aşama 9 `main`'e birleştirildi (s9703/mercek#2). `v1.0` etiketi ve GitHub sürümü bu oturumdan oluşturulamadı: oturumun git vekili etiket gönderimini (HTTP 403), GitHub API'si de sürüm oluşturmayı bu oturum türü için reddediyor. İkisi kullanıcıya kaldı (aşağıdaki kontrol listesi); sürüm notları `docs/SURUM-NOTLARI-v1.0.md` içinde hazır.
 
 **Canlı yayın kullanıcıyı bekliyor.** GitHub Pages iş akışı (`.github/workflows/yayin.yml`) hazır, ama çalışamıyor. Nedenleri:
@@ -14,6 +16,16 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 İki adım yapılıp `v1.0` etiketi gönderilince "Yayın" iş akışı kendiliğinden başlar (ya da Actions sekmesinden elle başlatılır). Site `https://s9703.github.io/mercek/` adresinde açılır.
 
 ## Tamamlanan aşamalar
+
+- **Aşama 10 — Odak görünümü, temalar ve komşuluk yolu** (2026-12-14; kullanıcı isteği: odaklanma efekti ve "emek gösterilmiş" temalar, gerisi inşa rolüne bırakıldı):
+  - **Ön çalışma:** heydamir/unslop, erkamyaman/unslop-anything ve Leonxlnx/taste-skill kuralları okundu; sitenin denetimi plana yazıldı (D1–D4). İndirilen denetim betiği güvenilmeyen kod olduğu için çalıştırılmadı, kurallar elle uygulandı.
+  - **Odak görünümü (kullanıcı isteği):** Seçili element, çizgiyle bağlı komşuları (kalıcı, yeni, kopan, çapraz), karşılaştırılan element, köprüler ve komşuluk yolu dışındaki kutular `--opaklik-odak` ile solar; üzerine gelinen solgun kutu okunacak kadar belirir. 118 kutu DOM'da kalır. Alt çubukta ve mobilde `Odak` anahtarı, adreste `odak=0`. `DESIGN.md` §6.8.
+  - **Beş tema:** Koyu, Kâğıt ve üç yeni tema: Kara tahta (yeşil-siyah zemin, tebeşir tonları, gölgesiz 1,5 px çerçeve), Mavi baskı (siyanotip: koyu mavi zemin, pastel çerçeveler, keskin köşeler) ve Projeksiyon (sınıf projektörü için açık zemin, 2 px çerçeve, kalın komşuluk çizgileri). Renkler OKLCH'de ortak ton açılarıyla üretildi; her tema biçim değerlerini de taşır. `tests/unit/themes.test.ts` her temada metin ≥ 7:1, ikincil metin ≥ 4,5:1, çerçeve ≥ 3:1, kategori çiftlerinin ayırt edilebilirliğini ve token kümesinin eşitliğini denetler. `DESIGN.md` §2.2, §10 (Mavi baskı zemini için istisna).
+  - **Tema seçici:** Sağ üstte "Tema: <ad>" düğmesi; panelde her tema kendi token'larıyla çizilmiş dört kutuluk önizleme, adı ve dünyası. Ok tuşları temayı hemen uygular; destekleyen tarayıcıda 180 ms çapraz solma (azaltılmış harekette anında). `meta theme-color` temaya uyar. Eski "Açık" saklama değeri çalışır. `DESIGN.md` §6.9.
+  - **Komşuluk yolu (sürpriz):** Shift + tıkla karşılaştırılan iki element arasında, sahnedeki merceğin komşuluk ağında en kısa yol. Sahnede karşılaştırma çizgisi yolun düğümlerinden kesikli geçer ve yol odak kümesine girer; panelde yolun sembolleri ve beş merceğin adım sayısı tablosu (He–Be: kulede 1, Klasik'te 21; Na–Cl: kulede 3, Klasik'te 18; Kimyasal hatlarda aileler arası "Yol yok"). Yeni veri yok; yöntem `/yontem` sayfasında. `DESIGN.md` §6.10.
+  - **Sadeleşme:** Sağ üstte Hakkında ve Yöntem çerçevesiz, `?` tuş başlığı biçiminde; tema seçicide renkli kare kaldırıldı. Kule merceğinde üzerine gelme kartı artık açıklamanın arkasında kalmıyor (önceden kalma kusur).
+  - **Testler:** 157 Vitest, 53 Playwright e2e + 1 akıcılık (ilk kareden sonra 20 ms'yi aşan kare 2), 2 alt yol denemesi, 184 pytest (+1 platforma bağlı atlanan); 54 standart ekran görüntüsü (yeni: üç tema, tema seçici, odak, iki komşuluk yolu). `npx impeccable detect src/` temiz; canlı taramada yalnızca §10'daki `monotonous-spacing` istisnası.
+  - **Denetim:** Bu aşamada yeni bilimsel veri ya da kaynak yok; R2 gerekmez. Yeni temalar ve metinler için görsel ve Türkçe denetim (R3, R4) bir sonraki kilometre taşında önerilir.
 
 - **Aşama 9 — Yayın (v1.0)** (2026-12-13; kararları kullanıcı inşa rolüne bıraktı):
   - **Görsel kusurlar:** Klasik + özellik renginde 1280 px'te kesilen değer satırı düzeldi. Kutudaki değer birimsiz ve kutuya göre yuvarlanmış; birim açıklama satırında. Canlı taramadaki satır uzunluğu, iç içe kart ve taralı kutu kontrastı bulguları düzeltildi; `monotonous-spacing` gerekçesiyle `DESIGN.md` §10'a yazıldı.
