@@ -4,7 +4,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
-**Aşama 10 tamamlandı — odak görünümü, temalar ve komşuluk yolu** (2026-12-14, plan ve kayıt: `docs/plan/ASAMA-10.md`; dal `claude/ui-themes-focus-effect-gkzv94`, henüz `main`'e birleşmedi). v1 yayın durumu aşağıda değişmeden duruyor.
+**Aşama 10 tamamlandı — odak görünümü, temalar ve komşuluk yolu** (2026-12-14, plan ve kayıt: `docs/plan/ASAMA-10.md`; `main`'e ileri sarmayla birleştirildi). v1 yayın durumu aşağıda değişmeden duruyor.
 
 **Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor; Aşama 9 `main`'e birleştirildi (s9703/mercek#2). `v1.0` etiketi ve GitHub sürümü bu oturumdan oluşturulamadı: oturumun git vekili etiket gönderimini (HTTP 403), GitHub API'si de sürüm oluşturmayı bu oturum türü için reddediyor. İkisi kullanıcıya kaldı (aşağıdaki kontrol listesi); sürüm notları `docs/SURUM-NOTLARI-v1.0.md` içinde hazır.
 
