@@ -1,6 +1,7 @@
 .probe {
   position: fixed;
-  top: 64px;
+  /* Açıklama satırları uzayınca (ör. kule, dar ekran) kart açıklamanın altına iner. */
+  top: max(64px, calc(var(--prob-ust, 0px) + var(--bosluk-2)));
   left: var(--bosluk-4);
   z-index: 39980;
   pointer-events: none;

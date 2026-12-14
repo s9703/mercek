@@ -1381,6 +1381,7 @@ export function App() {
         showEstimates={showEstimates}
         anomaly={hoveredElement !== null && ANOMALIES.has(hoveredElement.z)}
         forceVisible={touchLoupeActive}
+        topInset={isMobile ? 0 : captionBottom}
       />
 
       <ViewportHud

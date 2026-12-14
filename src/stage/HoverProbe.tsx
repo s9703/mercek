@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import {
@@ -26,6 +27,8 @@ interface HoverProbeProps {
   anomaly: boolean
   /** Dokunmatik uzun basma büyüteci etkinse mobilde üst şeritte göster */
   forceVisible?: boolean
+  /** Mercek açıklamasının alt kenarı (px); kart bunun altına yerleşir, açıklamanın arkasında kalmaz */
+  topInset?: number
 }
 
 function formatMetric(el: ElementRecord, prop: PropertyId, showEstimates: boolean): string {
@@ -56,6 +59,7 @@ export function HoverProbe({
   showEstimates,
   anomaly,
   forceVisible = false,
+  topInset = 0,
 }: HoverProbeProps) {
   if (!element) return null
 
@@ -102,6 +106,7 @@ export function HoverProbe({
       aria-hidden="true"
       data-canli-prob=""
       data-dokunmatik={forceVisible ? 'true' : undefined}
+      style={topInset > 0 ? ({ '--prob-ust': `${topInset}px` } as CSSProperties) : undefined}
     >
       <div className={styles.head}>
         <span className={styles.symbol} translate="no">
