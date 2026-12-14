@@ -1,3 +1,4 @@
+import type { GeneratedSimilarityDataset } from '../data/types.generated.ts'
 import { tr } from '../i18n/tr.ts'
 import type { SceneSpec } from '../stage/scene.ts'
 import { buildScatterScene } from './scatter.ts'
@@ -9,16 +10,7 @@ import { buildScatterScene } from './scatter.ts'
 
 export type VectorSet = 'magpie' | 'mat2vec'
 
-interface SimPoint {
-  z: number
-  x: number | null
-  y: number | null
-  status: string
-}
-
-type SimData = Record<VectorSet, { points: SimPoint[] }>
-
-let simData: SimData | null = null
+let simData: GeneratedSimilarityDataset | null = null
 let simPromise: Promise<void> | null = null
 const scenes = new Map<VectorSet, SceneSpec>()
 
@@ -31,7 +23,7 @@ export function loadSimilarity(): Promise<void> {
   if (simData !== null) return Promise.resolve()
   if (!simPromise) {
     simPromise = import('../data/similarity.json').then((mod) => {
-      simData = mod.default as unknown as SimData
+      simData = mod.default
     })
   }
   return simPromise
@@ -50,7 +42,7 @@ export function getSimilarityScene(vectors: VectorSet): SceneSpec | null {
   return scene
 }
 
-/** Vektörü olmayan elementlerin ipucu notu (Teknik mod). */
+/** Vektörü olmayan elementlerin ipucu notu. */
 export function similarityNotes(vectors: VectorSet): ReadonlyMap<number, string> | null {
   if (!simData) return null
   const out = new Map<number, string>()

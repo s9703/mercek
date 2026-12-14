@@ -1,6 +1,22 @@
 [
   {
     "attribution_required": true,
+    "citation": "Calvo, F., Pahl, E., Wormit, M., Schwerdtfeger, P. (2013). Evidence for Low-Temperature Melting of Mercury owing to Relativity. Angew. Chem. Int. Ed. 52, 7583–7585. doi:10.1002/anie.201302742",
+    "id": "calvo2013-hg",
+    "license": "Açık lisans yok (© Wiley-VCH)",
+    "license_note": "Tam metin depoya alınmaz (açık lisansı olmayan makaleler için proje kuralı); cıva görelilik kartında tarihsel yöntem karşılaştırması için s. 3 birebir alıntısıyla (göreliliksiz 355 K, görelilikli 250 K) atıflanır.",
+    "license_url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.201302742",
+    "name": "Calvo, Pahl, Wormit, Schwerdtfeger (2013) — Evidence for Low-Temperature Melting of Mercury owing to Relativity",
+    "retrieved": "2026-12-13",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1002/anie.201302742",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
+    "verified_on": "2026-12-13",
+    "version": "Angew. Chem. Int. Ed. 52, 7583–7585 (2013)"
+  },
+  {
+    "attribution_required": true,
     "citation": "IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW), Standard Atomic Weights, www.ciaaw.org.",
     "id": "ciaaw",
     "license": "Açık lisans yok (© CIAAW); olgusal veri",
@@ -310,6 +326,22 @@
     "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
     "verified_on": "2026-12-13",
     "version": "Angew. Chem. Int. Ed. 60, 7703–7709 (2021); PMC8048430"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Sansonetti, J. E., Martin, W. C. (2005). Handbook of Basic Atomic Spectroscopic Data. J. Phys. Chem. Ref. Data 34(4), 1559–2259. National Institute of Standards and Technology (NIST). doi:10.1063/1.1800011",
+    "id": "nist-handbook",
+    "license": "ABD hükümeti eseri (kamu malı); atıf istenir",
+    "license_note": "Z = 1–99 için Strong Lines (table2_a.htm) tablolarından 380–750 nm görünür emisyon çizgileri derlenir; ham gövdenin SHA-256 özeti pipeline/sources/nist-handbook/manifest.json dosyasında kayıtlıdır.",
+    "license_url": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+    "name": "NIST Handbook of Basic Atomic Spectroscopic Data (Strong Lines)",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://physics.nist.gov/PhysRefData/Handbook/index.html",
+    "verified_by": "Mercek v2.0 veri hattı (build_85_spectra.py), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "J. Phys. Chem. Ref. Data 34(4), 1559–2259 (NIST PML)"
   },
   {
     "attribution_required": true,

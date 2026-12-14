@@ -115,6 +115,16 @@
   opacity: var(--opaklik-odak-uzerinde);
 }
 
+/* Karşılaştırma komşuluk yolunda doğrudan yol üzerinde olmayan ikincil komşular: yol öne çıksın diye ara opaklık */
+.tile[data-odak-ara='true'] {
+  opacity: 0.54;
+}
+
+.tile[data-odak-ara='true']:hover,
+.tile[data-odak-ara='true']:focus-visible {
+  opacity: 0.9;
+}
+
 /* 10 mat mineral pigment kategorisi (DESIGN.md §3.2) */
 .tile[data-kategori='alkali_metal'] {
   --tile-bg: var(--kat-alkali_metal-zemin);
@@ -241,7 +251,7 @@
   line-height: 1;
 }
 
-/* Teknik derinlikte üç satır: numara, sembol, değer */
+/* Dar kutuda üç satır: numara, sembol, değer */
 .compact:has(.compactMetric) .symbol {
   font-size: min(var(--yazi-md), calc(var(--kutu-ic) - 2 * var(--yazi-2xs)));
 }

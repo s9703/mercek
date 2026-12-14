@@ -1,6 +1,7 @@
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, type CategoryCode, type ElementRecord, type PropertyId } from '../lib/data.ts'
 import { formatNumber, trSentence } from '../lib/tr.ts'
+import type { LinesOrderMode } from '../lib/urlState.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { Guide, SceneSpec } from '../stage/scene.ts'
 import { CLASSIC_CAMERA } from './classic.ts'
@@ -9,7 +10,10 @@ import { niceTicks, scaleNormalize, type Scale } from './scatter.ts'
 
 /**
  * Kimyasal hatlar (5. mercek):
- * 10 kimyasal aile, atom numarası sırasıyla paralel yatay hatlar hâlinde dizilir.
+ * İki sıralama desteklenir:
+ * - Ailelere göre (varsayılan): 10 kimyasal aile atom numarası sırasıyla paralel yatay hatlar hâlinde dizilir.
+ * - Mendeleev sırası (Villars–Pettifor): 118 element tek sürekli kimyasal dizide (1–118) sıralanır ve
+ *   altı okunabilir şeritte (1–20, 21–40, …, 101–118) gösterilir.
  * 2B kipte düz şematik hatlar, 3B kipte seçili özellik boyunca dikey kabartma (irtifa) açılır;
  * verisi eksik elementler sahte 0 atanmadan taban düzlemde ayrıştırılır.
  */
@@ -49,6 +53,7 @@ const ELEV_SPAN = 9.4
 
 export interface LinesLensOptions {
   is3d: boolean
+  order?: LinesOrderMode
   elevationProp: PropertyId
   elevationLog: boolean
   showEstimates: boolean
@@ -62,14 +67,49 @@ export interface LinesScene {
   notes: ReadonlyMap<number, string>
 }
 
-const TRACKS: readonly { code: CategoryCode; members: readonly ElementRecord[] }[] = FAMILY_ORDER.map((code) => ({
-  code,
+interface LineTrack {
+  id: string
+  label: string
+  members: readonly ElementRecord[]
+}
+
+const FAMILY_TRACKS: readonly LineTrack[] = FAMILY_ORDER.map((code) => ({
+  id: code,
+  label: trSentence(tr.categories[code]),
   members: ELEMENTS.filter((e) => e.category.code === code).sort((a, b) => a.z - b.z),
 }))
 
-const MAX_TRACK_LEN = Math.max(...TRACKS.map((t) => t.members.length))
+/** Villars–Pettifor Mendeleev numarasına göre tek sürekli dizi (1–118). */
+export const MENDELEEV_SEQUENCE: readonly ElementRecord[] = [...ELEMENTS].sort((a, b) => {
+  const ma = a.properties.mendeleev_number.value ?? 1000 + a.z
+  const mb = b.properties.mendeleev_number.value ?? 1000 + b.z
+  return ma - mb || a.z - b.z
+})
+
+const MENDELEEV_BAND_SIZE = 20
+const MENDELEEV_TRACKS: readonly LineTrack[] = (() => {
+  const tracks: LineTrack[] = []
+  for (let start = 0; start < MENDELEEV_SEQUENCE.length; start += MENDELEEV_BAND_SIZE) {
+    const slice = MENDELEEV_SEQUENCE.slice(start, start + MENDELEEV_BAND_SIZE)
+    const first = start + 1
+    const last = start + slice.length
+    tracks.push({
+      id: `mendeleev-${first}-${last}`,
+      label: `${tr.lines.mendeleevBandPrefix} ${first}–${last}`,
+      members: slice,
+    })
+  }
+  return tracks
+})()
 
 export function getLinesScene(o: LinesLensOptions): LinesScene {
+  const order: LinesOrderMode = o.order ?? 'category'
+  const tracks = order === 'mendeleev' ? MENDELEEV_TRACKS : FAMILY_TRACKS
+  const maxTrackLen = Math.max(...tracks.map((t) => t.members.length))
+  const startX = order === 'mendeleev' ? -((maxTrackLen - 1) * STEP_X) / 2 + 1.4 : START_X
+  const rowStep2d = order === 'mendeleev' ? 2.1 : ROW_STEP_2D
+  const depthStep3d = order === 'mendeleev' ? 2.8 : DEPTH_STEP_3D
+
   const positions = new Map<number, WorldPoint>()
   const guides: Guide[] = []
   const estimatedIds = new Set<number>()
@@ -77,16 +117,16 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
   const notes = new Map<number, string>()
 
   if (!o.is3d) {
-    const midRow = (TRACKS.length - 1) / 2
-    for (let r = 0; r < TRACKS.length; r += 1) {
-      const track = TRACKS[r]!
-      const y = (r - midRow) * ROW_STEP_2D
-      const xStart = START_X - 0.55
-      const xEnd = START_X + Math.max(0, track.members.length - 1) * STEP_X + 0.55
+    const midRow = (tracks.length - 1) / 2
+    for (let r = 0; r < tracks.length; r += 1) {
+      const track = tracks[r]!
+      const y = (r - midRow) * rowStep2d
+      const xStart = startX - 0.55
+      const xEnd = startX + Math.max(0, track.members.length - 1) * STEP_X + 0.55
 
       guides.push({
         kind: 'shape',
-        key: `line-track-${track.code}`,
+        key: `line-track-${track.id}`,
         points: [
           { x: xStart, y, depth: 0 },
           { x: xEnd, y, depth: 0 },
@@ -95,22 +135,22 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
       })
       guides.push({
         kind: 'text',
-        key: `line-label-${track.code}`,
-        at: { x: START_X - 1.15, y, depth: 0 },
-        text: trSentence(tr.categories[track.code]),
+        key: `line-label-${track.id}`,
+        at: { x: startX - 1.15, y, depth: 0 },
+        text: track.label,
         anchor: 'end',
         tone: 'series',
       })
 
       for (let i = 0; i < track.members.length; i += 1) {
         const el = track.members[i]!
-        positions.set(el.z, { x: START_X + i * STEP_X, y, depth: 0 })
+        positions.set(el.z, { x: startX + i * STEP_X, y, depth: 0 })
       }
     }
 
     return {
       scene: {
-        id: 'lines-2d',
+        id: `lines-2d-${order}`,
         positions,
         camera: CLASSIC_CAMERA,
         cellAspect: 1,
@@ -124,7 +164,7 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
     }
   }
 
-  // 3B kabartma kipi: X = hat sırası, depth = aile hattı, Y = seçili özellik irtifası (yukarı eksi Y).
+  // 3B kabartma kipi: X = hat sırası, depth = hat, Y = seçili özellik irtifası (yukarı eksi Y).
   const rawValues = new Map<number, number | null>()
   const validValues: number[] = []
   for (const el of ELEMENTS) {
@@ -145,11 +185,11 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
       ? { min: Math.min(...validValues), max: Math.max(...validValues), log: o.elevationLog }
       : { min: 0, max: 1, log: false }
 
-  const midRow = (TRACKS.length - 1) / 2
-  const frontDepth = -midRow * DEPTH_STEP_3D - 0.9
-  const backDepth = midRow * DEPTH_STEP_3D + 0.9
-  const leftEdge = START_X - 0.8
-  const rightEdge = START_X + (MAX_TRACK_LEN - 1) * STEP_X + 0.8
+  const midRow = (tracks.length - 1) / 2
+  const frontDepth = -midRow * depthStep3d - 0.9
+  const backDepth = midRow * depthStep3d + 0.9
+  const leftEdge = startX - 0.8
+  const rightEdge = startX + (maxTrackLen - 1) * STEP_X + 0.8
 
   // Taban düzlem çerçevesi (veri yok katmanı)
   guides.push({
@@ -164,15 +204,15 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
     tone: 'plane',
   })
 
-  for (let r = 0; r < TRACKS.length; r += 1) {
-    const track = TRACKS[r]!
-    const depth = (r - midRow) * DEPTH_STEP_3D
-    const xStart = START_X - 0.5
-    const xEnd = START_X + Math.max(0, track.members.length - 1) * STEP_X + 0.5
+  for (let r = 0; r < tracks.length; r += 1) {
+    const track = tracks[r]!
+    const depth = (r - midRow) * depthStep3d
+    const xStart = startX - 0.5
+    const xEnd = startX + Math.max(0, track.members.length - 1) * STEP_X + 0.5
 
     guides.push({
       kind: 'shape',
-      key: `lines-3d-track-${track.code}`,
+      key: `lines-3d-track-${track.id}`,
       points: [
         { x: xStart, y: BASE_Y_3D, depth },
         { x: xEnd, y: BASE_Y_3D, depth },
@@ -181,16 +221,16 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
     })
     guides.push({
       kind: 'text',
-      key: `lines-3d-label-${track.code}`,
-      at: { x: START_X - 1.25, y: BASE_Y_3D, depth },
-      text: trSentence(tr.categories[track.code]),
+      key: `lines-3d-label-${track.id}`,
+      at: { x: startX - 1.25, y: BASE_Y_3D, depth },
+      text: track.label,
       anchor: 'end',
       tone: 'series',
     })
 
     for (let i = 0; i < track.members.length; i += 1) {
       const el = track.members[i]!
-      const x = START_X + i * STEP_X
+      const x = startX + i * STEP_X
       const v = rawValues.get(el.z) ?? null
       if (v === null) {
         positions.set(el.z, { x, y: BASE_Y_3D, depth })
@@ -264,7 +304,7 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
 
   return {
     scene: {
-      id: `lines-3d-${o.elevationProp}-${o.elevationLog}-${o.showEstimates}`,
+      id: `lines-3d-${order}-${o.elevationProp}-${o.elevationLog}-${o.showEstimates}`,
       positions,
       camera: o.camera ?? LINES_3D_CAMERA,
       cellAspect: 1,

@@ -235,6 +235,19 @@ export function ColorPanel({
               {tr.layers.phaseRoomTemp}
             </button>
           </div>
+          <div className={styles.head} role="group" aria-label={tr.phaseBar.presetsLabel}>
+            {tr.phaseBar.presets.map((pr) => (
+              <button
+                key={pr.id}
+                type="button"
+                className={dock.segment}
+                aria-pressed={Math.abs(phaseTempK - pr.tempK) < 1}
+                onClick={() => onPhaseTempChange(pr.tempK)}
+              >
+                {pr.label}
+              </button>
+            ))}
+          </div>
           <ul className={styles.chips}>
             {PHASES.map((ph) => (
               <li key={ph} className={styles.chip}>

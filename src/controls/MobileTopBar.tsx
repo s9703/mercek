@@ -22,6 +22,9 @@ interface MobileTopBarProps {
   onSubmitFirst: () => void
   onOpenAbout: () => void
   onOpenMethod: () => void
+  onCopyLink?: () => void
+  linkCopied?: boolean
+  onStartJourney?: (id: string) => void
 }
 
 function SearchIcon() {
@@ -81,6 +84,9 @@ export function MobileTopBar({
   onSubmitFirst,
   onOpenAbout,
   onOpenMethod,
+  onCopyLink,
+  linkCopied = false,
+  onStartJourney,
 }: MobileTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -212,6 +218,33 @@ export function MobileTopBar({
             </div>
 
             <div className={styles.menuLinks}>
+              {onCopyLink ? (
+                <button
+                  type="button"
+                  className={styles.menuLink}
+                  onClick={() => {
+                    onCopyLink()
+                    setMenuOpen(false)
+                  }}
+                >
+                  <span>{linkCopied ? tr.share.copied : tr.share.copyLink}</span>
+                </button>
+              ) : null}
+              {onStartJourney
+                ? tr.journeys.items.map((j) => (
+                    <button
+                      key={j.id}
+                      type="button"
+                      className={styles.menuLink}
+                      onClick={() => {
+                        setMenuOpen(false)
+                        onStartJourney(j.id)
+                      }}
+                    >
+                      <span>{j.title}</span>
+                    </button>
+                  ))
+                : null}
               <a
                 href={pathFor('about')}
                 className={styles.menuLink}

@@ -9,6 +9,7 @@ import { madelungAnomalies } from '../lenses/tower.ts'
 import { ThemePicker } from '../controls/ThemePicker.tsx'
 import { NeighborDiagram, ProjectionDiagram, TowerSectionDiagram } from './AboutDiagrams.tsx'
 import styles from './AboutPage.module.css'
+import { JOURNEYS } from '../lib/journeys.ts'
 import { pathFor } from '../lib/route.ts'
 
 const ANOMALY_COUNT = madelungAnomalies().size
@@ -20,6 +21,7 @@ interface AboutPageProps {
   onBack: () => void
   onOpenLens: (lens: LensId) => void
   onOpenMethod: () => void
+  onStartJourney?: (id: string) => void
 }
 
 /**
@@ -27,7 +29,7 @@ interface AboutPageProps {
  * Mercek tasarım dilinde (DESIGN.md) asimetrik iki sütunlu editoryal monografi:
  * geliştirme amacı, bilimsel özgünlük ayrımı, beş mercek dizini ve veri dürüstlüğü ilkeleri.
  */
-export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMethod }: AboutPageProps) {
+export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMethod, onStartJourney }: AboutPageProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null)
 
   useEffect(() => {
@@ -144,6 +146,34 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
             </ul>
           </div>
         </section>
+
+        {onStartJourney ? (
+          <section className={styles.band} aria-labelledby="hakkinda-kesifler">
+            <div className={styles.rail}>
+              <h2 id="hakkinda-kesifler" className={styles.heading}>
+                {tr.journeys.menuLabel}
+              </h2>
+            </div>
+            <div className={styles.main}>
+              <ul className={styles.lensList}>
+                {JOURNEYS.map((j, idx) => (
+                  <li key={j.id} className={styles.lensRow}>
+                    <div className={styles.lensHead}>
+                      <div className={styles.lensIdentity}>
+                        <span className={styles.lensKey}>{idx + 1}</span>
+                        <h3 className={styles.lensName}>{j.title}</h3>
+                      </div>
+                      <button type="button" className={styles.lensAction} onClick={() => onStartJourney(j.id)}>
+                        {tr.about.openInLens}
+                      </button>
+                    </div>
+                    <p className={styles.body}>{j.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
 
         <section className={styles.band} aria-labelledby="hakkinda-durustluk">
           <div className={styles.rail}>

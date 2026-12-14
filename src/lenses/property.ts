@@ -1,12 +1,14 @@
 import { tr } from '../i18n/tr.ts'
 import { ELEMENTS, PROPERTIES, absentReasonLabel, type PropertyId, type ScientificValue } from '../lib/data.ts'
 import { formatNumber, trSentence } from '../lib/tr.ts'
-import type { Camera } from '../stage/projection.ts'
+import type { PropertyTrendMode } from '../lib/urlState.ts'
+import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { SceneSpec } from '../stage/scene.ts'
 import {
   SCATTER_3D_CAMERA,
   buildScatterScene,
   niceTicks,
+  plotToWorld,
   resolveCollisions,
   resolveCollisions3D,
   scaleNormalize,
@@ -72,8 +74,18 @@ export interface PropertyLensOptions {
   yLog: boolean
   zLog?: boolean
   showEstimates: boolean
+  /** true ise çakışma giderme kapatılır; kutular gerçek sayısal koordinatlarında durur. */
+  exactPositions?: boolean
+  /** 2B kipte periyot veya grup eğilim çizgileri */
+  trendMode?: PropertyTrendMode
   camera?: Camera
   selectedZ?: number | null
+}
+
+export interface PropertyTrendPath {
+  key: string
+  points: readonly WorldPoint[]
+  emphasized: boolean
 }
 
 export interface PropertyScene {
@@ -82,6 +94,10 @@ export interface PropertyScene {
   estimatedIds: ReadonlySet<number>
   /** Şeritteki elementlerin eksen başına "veri yok" nedeni */
   notes: ReadonlyMap<number, string>
+  /** Çakışma giderme uygulandığında en az bir kutu yer değiştirdi mi */
+  hadCollisions: boolean
+  /** 2B kipte isteğe bağlı periyot/grup eğilim çizgileri */
+  trendPaths: readonly PropertyTrendPath[]
 }
 
 /** Dağılıma katılabilen değer: ölçüm ya da hesap; tahmini yalnızca istenirse; log eksende pozitif. */
@@ -111,10 +127,55 @@ function axisFor(prop: PropertyId, scale: Scale, tickTarget = 6): ScatterAxis {
   return { title: parts.length ? `${label} (${parts.join(', ')})` : label, ticks }
 }
 
+/** 2B Özellik uzayında aynı periyot veya gruptaki elementleri artan atom numarası sırasıyla birleştirir. */
+export function buildPropertyTrendPaths(
+  points: ReadonlyMap<number, ScatterPoint | null>,
+  mode: PropertyTrendMode,
+  selectedZ: number | null,
+): PropertyTrendPath[] {
+  if (mode === 'off') return []
+  const selectedEl = selectedZ !== null ? ELEMENTS.find((e) => e.z === selectedZ) ?? null : null
+  const activeBucket =
+    selectedEl === null
+      ? null
+      : mode === 'period'
+        ? selectedEl.period
+        : selectedEl.group
+
+  const buckets = new Map<number, number[]>()
+  for (const e of ELEMENTS) {
+    if (!points.get(e.z)) continue
+    const bucket = mode === 'period' ? e.period : e.group
+    if (bucket === null) continue
+    const list = buckets.get(bucket)
+    if (list) list.push(e.z)
+    else buckets.set(bucket, [e.z])
+  }
+
+  const paths: PropertyTrendPath[] = []
+  for (const [bucket, zs] of [...buckets.entries()].sort((a, b) => a[0] - b[0])) {
+    if (zs.length < 2) continue
+    zs.sort((a, b) => a - b)
+    const worldPts: WorldPoint[] = []
+    for (const z of zs) {
+      const pt = points.get(z)
+      if (pt) worldPts.push(plotToWorld(pt.nx, pt.ny))
+    }
+    if (worldPts.length < 2) continue
+    paths.push({
+      key: `${mode}-${bucket}`,
+      points: worldPts,
+      emphasized: activeBucket === null || activeBucket === bucket,
+    })
+  }
+  return paths
+}
+
 let cache: {
   key: string
   points: Map<number, ScatterPoint | null>
   estimated: Set<number>
+  hadCollisions: boolean
   xs: Scale
   ys: Scale
   zs: Scale | null
@@ -125,12 +186,15 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
   const is3d = Boolean(o.is3d && o.z)
   const zProp = o.z ?? 'en_pauling'
   const zLog = Boolean(o.zLog)
+  const exact = Boolean(o.exactPositions)
+  const trendMode: PropertyTrendMode = !is3d && o.trendMode ? o.trendMode : 'off'
   const key = is3d
-    ? `3d|${o.x}|${o.y}|${zProp}|${o.xLog}|${o.yLog}|${zLog}|${o.showEstimates}`
-    : `2d|${o.x}|${o.y}|${o.xLog}|${o.yLog}|${o.showEstimates}`
+    ? `3d|${o.x}|${o.y}|${zProp}|${o.xLog}|${o.yLog}|${zLog}|${o.showEstimates}|${exact}`
+    : `2d|${o.x}|${o.y}|${o.xLog}|${o.yLog}|${o.showEstimates}|${exact}`
 
   if (cache?.key !== key) {
     const estimated = new Set<number>()
+    let hadCollisions = false
     if (is3d) {
       const raw = new Map<number, { x: number; y: number; z: number } | null>()
       for (const e of ELEMENTS) {
@@ -158,10 +222,19 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
       for (const [elZ, p] of raw) {
         if (p) norm.set(elZ, { nx: scaleNormalize(p.x, xs), ny: scaleNormalize(p.y, ys), nz: scaleNormalize(p.z, zs) })
       }
-      const resolved = resolveCollisions3D(norm)
+      const finalPts = exact ? norm : resolveCollisions3D(norm)
+      if (!exact) {
+        for (const [elZ, p] of norm) {
+          const r = finalPts.get(elZ)
+          if (r && (Math.abs(r.nx - p.nx) > 1e-4 || Math.abs(r.ny - p.ny) > 1e-4 || Math.abs(r.nz - p.nz) > 1e-4)) {
+            hadCollisions = true
+            break
+          }
+        }
+      }
       const points = new Map<number, ScatterPoint | null>()
-      for (const elZ of raw.keys()) points.set(elZ, resolved.get(elZ) ?? null)
-      cache = { key, points, estimated, xs, ys, zs }
+      for (const elZ of raw.keys()) points.set(elZ, finalPts.get(elZ) ?? null)
+      cache = { key, points, estimated, hadCollisions, xs, ys, zs }
     } else {
       const raw = new Map<number, { x: number; y: number } | null>()
       for (const e of ELEMENTS) {
@@ -177,10 +250,19 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
       const ys: Scale = { min: Math.min(...present.map((p) => p.y)), max: Math.max(...present.map((p) => p.y)), log: o.yLog }
       const norm = new Map<number, { nx: number; ny: number }>()
       for (const [elZ, p] of raw) if (p) norm.set(elZ, { nx: scaleNormalize(p.x, xs), ny: scaleNormalize(p.y, ys) })
-      const resolved = resolveCollisions(norm)
+      const finalPts = exact ? norm : resolveCollisions(norm)
+      if (!exact) {
+        for (const [elZ, p] of norm) {
+          const r = finalPts.get(elZ)
+          if (r && (Math.abs(r.nx - p.nx) > 1e-4 || Math.abs(r.ny - p.ny) > 1e-4)) {
+            hadCollisions = true
+            break
+          }
+        }
+      }
       const points = new Map<number, ScatterPoint | null>()
-      for (const elZ of raw.keys()) points.set(elZ, resolved.get(elZ) ?? null)
-      cache = { key, points, estimated, xs, ys, zs: null }
+      for (const elZ of raw.keys()) points.set(elZ, finalPts.get(elZ) ?? null)
+      cache = { key, points, estimated, hadCollisions, xs, ys, zs: null }
     }
   }
 
@@ -197,6 +279,7 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
   })
   c.positions ??= built.positions
   const scene: SceneSpec = { ...built, positions: c.positions }
+  const trendPaths = buildPropertyTrendPaths(c.points, trendMode, o.selectedZ ?? null)
 
   const notes = new Map<number, string>()
   for (const e of ELEMENTS) {
@@ -212,5 +295,5 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
     }
     notes.set(e.z, parts.join('; '))
   }
-  return { scene, estimatedIds: c.estimated, notes }
+  return { scene, estimatedIds: c.estimated, notes, hadCollisions: c.hadCollisions, trendPaths }
 }

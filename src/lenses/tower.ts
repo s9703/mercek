@@ -200,7 +200,7 @@ export type TowerView = 'front' | 'oblique' | 'side' | 'top'
 /** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
 export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   front: { yaw: 0, pitch: 0, distance: 48 },
-  oblique: { yaw: -0.35, pitch: 0.48, distance: 38 },
+  oblique: { yaw: -0.32, pitch: 0.44, distance: 34 },
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
   side: { yaw: 0.72, pitch: 0.2, distance: 78 },
   // Üstten eğik kat planı: dört ℓ bloğu (s, p, d, f) paralel basamaklar hâlinde ayrılır.
@@ -230,7 +230,8 @@ export function getTowerScene(
     : (cachedWidePositions ??= getTowerPositions(false))
   const guides: Guide[] = []
   const depthGroups: Array<{ id: string; center: WorldPoint }> = []
-  for (const ext of getTowerBlockExtents(positions)) {
+  const extents = getTowerBlockExtents(positions)
+  for (const ext of extents) {
     const top = ext.yMin
     const bottom = ext.yMax
     const groupId = `block-${ext.block}`
@@ -291,8 +292,10 @@ export function getTowerScene(
     })
   }
   // Satır etiketleri s-bloğunun sağ kenarında tek sütundur (satır n + ℓ bütün bloklarda aynıdır).
-  // 8. satırın s-bloğunda elementi yoktur; etiket Og'un yanına yazılınca s- veya f-bloğunun altında kalıyordu.
-  const sExt = getTowerBlockExtents(positions).find((e) => e.block === 's')!
+  // 8. satırın s-bloğunda elementi yoktur; etiket boşlukta asılı kalmasın diye p-bloğu sağ kenarından
+  // etikete ince kılavuz çizgisi bağlanır.
+  const sExt = extents.find((e) => e.block === 's')!
+  const pExt = extents.find((e) => e.block === 'p')!
   const rowY = (row: number) => {
     for (const p of positions.values()) {
       if (p.row === row && p.block !== 'f') return p.y
@@ -302,6 +305,17 @@ export function getTowerScene(
   for (let row = 1; row <= 8; row += 1) {
     const y = rowY(row)
     if (y === null) continue
+    if (row === 8) {
+      guides.push({
+        kind: 'shape',
+        key: 'row-8-leader',
+        tone: 'placeholder',
+        points: [
+          { x: pExt.xMax + 0.08, y, depth: pExt.depth },
+          { x: sExt.xMax, y, depth: sExt.depth },
+        ],
+      })
+    }
     guides.push({
       kind: 'text',
       key: `row-${row}`,

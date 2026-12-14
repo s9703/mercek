@@ -31,14 +31,19 @@ UMAP_PARAMS = {
     "min_dist": 0.3,
     "init": "spectral",
     "n_epochs": 500,
+    "n_jobs": 1,
     "random_state": 42,
     "transform_seed": 42,
 }
 
 
 def umap_2d(emb: Embedding) -> np.ndarray:
+    import os
     import umap
 
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    os.environ.setdefault("MKL_NUM_THREADS", "1")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # random_state verilince paralellik kapanır uyarısı
         reducer = umap.UMAP(metric=emb.metric, **UMAP_PARAMS)

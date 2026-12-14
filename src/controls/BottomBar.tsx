@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
+import { PHASE_MAX_K, PHASE_MIN_K, type Phase } from '../lib/phase.ts'
 import type { TimeRange } from '../lib/time.ts'
+import { formatQuantity, trSentence } from '../lib/tr.ts'
+import colorStyles from './ColorPanel.module.css'
 import dock from './CornerControl.module.css'
 import styles from './BottomBar.module.css'
 
@@ -27,6 +30,12 @@ const COLOR: PopoverId = 'color'
  */
 const DENSITIES = ['0', '1', '2'] as const
 
+export interface PhaseBarState {
+  tempK: number
+  counts: Readonly<Record<Phase, number>>
+  onTempChange: (tempK: number) => void
+}
+
 interface BottomBarProps {
   ref?: Ref<HTMLElement>
   lens: LensId
@@ -39,6 +48,8 @@ interface BottomBarProps {
   colorSummary: string
   /** Renk kipi, seçenekleri ve lejant (açılır panelde) */
   colorContent: ReactNode
+  /** Faz renk kipi açıkken alt çubukta her zaman görünür sıcaklık şeridi */
+  phaseBar?: PhaseBarState | null
   timeOn: boolean
   year: number
   range: TimeRange
@@ -75,8 +86,8 @@ function Chevron({ open }: { open: boolean }) {
 
 /**
  * Masaüstü alt çubuğu (DESIGN.md §6.2): mercek seçimi, merceğe özgü seçenekler, renk (lejant açılır
- * panelde), zaman ve öteki katmanlar tek ince satırda. Açılır paneller kipsizdir: Esc, dışarı tıklama
- * veya düğmeye yeniden basma kapatır; odak düğmede kalır, Tab panelin içine geçer.
+ * panelde), zaman ve öteki katmanlar tek ince satırda. Faz kipi açıkken sıcaklık kaydırıcısı,
+ * fiziksel referans noktaları ve canlı katı/sıvı/gaz sayımları çubukta doğrudan görünür.
  */
 export function BottomBar({
   ref,
@@ -86,6 +97,7 @@ export function BottomBar({
   optionsSummary,
   colorSummary,
   colorContent,
+  phaseBar = null,
   timeOn,
   year,
   range,
@@ -196,8 +208,60 @@ export function BottomBar({
 
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
 
+  const phaseTempText = phaseBar
+    ? `${formatQuantity(Math.round(phaseBar.tempK), 'K', { maximumFractionDigits: 0 })} (${formatQuantity(
+        Math.round(phaseBar.tempK - 273.15),
+        '°C',
+        { maximumFractionDigits: 0 },
+      )})`
+    : ''
+
   return (
     <nav ref={setNavRef} className={styles.bar} aria-label={tr.controls.regionLabel} data-alt-cubuk="">
+      {phaseBar ? (
+        <div className={styles.phaseStrip} role="group" aria-label={tr.phaseBar.regionLabel} data-faz-seridi="">
+          <input
+            type="range"
+            className={styles.phaseRange}
+            aria-label={tr.layers.phaseTempLabel}
+            aria-valuetext={phaseTempText}
+            min={PHASE_MIN_K}
+            max={PHASE_MAX_K}
+            step={1}
+            value={Math.round(phaseBar.tempK)}
+            onChange={(event) => phaseBar.onTempChange(Number(event.target.value))}
+          />
+          <span className={styles.phaseTemp}>{phaseTempText}</span>
+          <div className={styles.phasePresets} role="group" aria-label={tr.phaseBar.presetsLabel}>
+            {tr.phaseBar.presets.map((pr) => (
+              <button
+                key={pr.id}
+                type="button"
+                className={dock.segment}
+                aria-pressed={Math.abs(phaseBar.tempK - pr.tempK) < 1}
+                onClick={() => phaseBar.onTempChange(pr.tempK)}
+              >
+                {pr.label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.phaseCounts} aria-live="polite">
+            <span className={styles.phaseCount}>
+              <span className={colorStyles.swatch} data-faz="solid" aria-hidden="true" />
+              {trSentence(tr.layers.phaseSolid)}: {phaseBar.counts.solid}
+            </span>
+            <span className={styles.phaseCount}>
+              <span className={colorStyles.swatch} data-faz="liquid" aria-hidden="true" />
+              {trSentence(tr.layers.phaseLiquid)}: {phaseBar.counts.liquid}
+            </span>
+            <span className={styles.phaseCount}>
+              <span className={colorStyles.swatch} data-faz="gas" aria-hidden="true" />
+              {trSentence(tr.layers.phaseGas)}: {phaseBar.counts.gas}
+            </span>
+          </div>
+        </div>
+      ) : null}
+
       <div ref={rowRef} className={styles.row}>
         <div className={dock.group} role="group" aria-label={tr.lenses.groupLabel}>
           {LENSES.map((l) => (

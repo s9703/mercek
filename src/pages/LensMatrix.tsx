@@ -4,16 +4,18 @@ import { DEFAULT_AXES } from '../lib/urlState.ts'
 import { formatPercent } from '../lib/tr.ts'
 import styles from './MethodPage.module.css'
 
-type MatrixLens = keyof typeof tr.method.matrixLenses
+type MatrixLens = keyof typeof tr.method.matrixLenses | 'mendeleev'
 
-const SPECS: ReadonlyArray<{ id: MatrixLens; spec: NeighborSpec }> = [
-  { id: 'tower', spec: { kind: 'grid', layout: 'janet' } },
-  { id: 'classic', spec: { kind: 'grid', layout: 'classic18_iupac' } },
-  { id: 'lines', spec: { kind: 'lines' } },
-  { id: 'magpie', spec: { kind: 'similarity', vectors: 'magpie' } },
-  { id: 'mat2vec', spec: { kind: 'similarity', vectors: 'mat2vec' } },
+const SPECS: ReadonlyArray<{ id: MatrixLens; label: string; spec: NeighborSpec }> = [
+  { id: 'tower', label: tr.method.matrixLenses.tower, spec: { kind: 'grid', layout: 'janet' } },
+  { id: 'classic', label: tr.method.matrixLenses.classic, spec: { kind: 'grid', layout: 'classic18_iupac' } },
+  { id: 'lines', label: tr.method.matrixLenses.lines, spec: { kind: 'lines', order: 'category' } },
+  { id: 'mendeleev', label: tr.matrixExtra.mendeleev, spec: { kind: 'lines', order: 'mendeleev' } },
+  { id: 'magpie', label: tr.method.matrixLenses.magpie, spec: { kind: 'similarity', vectors: 'magpie' } },
+  { id: 'mat2vec', label: tr.method.matrixLenses.mat2vec, spec: { kind: 'similarity', vectors: 'mat2vec' } },
   {
     id: 'property',
+    label: tr.method.matrixLenses.property,
     spec: { kind: 'property', x: DEFAULT_AXES.x, y: DEFAULT_AXES.y, xLog: false, yLog: false, showEstimates: false },
   },
 ]
@@ -31,7 +33,7 @@ function computeMatrix(): number[][] {
 const MATRIX = computeMatrix()
 
 /**
- * Yöntem sayfasında beş merceğin (altı komşuluk tanımı) birbirine ne kadar benzediğini gösteren tablo.
+ * Yöntem sayfasında merceklerin ve sıralama tanımlarının birbirine ne kadar benzediğini gösteren tablo.
  * Renk kullanılmaz (okuma düzeni renksizdir); yalnızca sayılar ve tablo çizgileri vardır.
  */
 export function LensMatrix() {
@@ -46,7 +48,7 @@ export function LensMatrix() {
             </th>
             {SPECS.map((c) => (
               <th key={c.id} scope="col">
-                {tr.method.matrixLenses[c.id]}
+                {c.label}
               </th>
             ))}
           </tr>
@@ -54,7 +56,7 @@ export function LensMatrix() {
         <tbody>
           {SPECS.map((r, i) => (
             <tr key={r.id}>
-              <th scope="row">{tr.method.matrixLenses[r.id]}</th>
+              <th scope="row">{r.label}</th>
               {SPECS.map((c, j) => (
                 <td key={c.id} data-satir={r.id} data-sutun={c.id}>
                   {i === j ? tr.method.matrixDiagonal : formatPercent(MATRIX[i]![j]!)}

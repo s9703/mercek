@@ -5,12 +5,13 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
   type CSSProperties,
 } from 'react'
 import { flushSync } from 'react-dom'
-import { BottomBar } from './controls/BottomBar.tsx'
+import { BottomBar, type PhaseBarState } from './controls/BottomBar.tsx'
 import { ClassicOptions, LinesOptions, PropertyOptions, SimilarityOptions, TowerOptions } from './controls/LensOptions.tsx'
 import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
 import { MobileTopBar } from './controls/MobileTopBar.tsx'
@@ -18,21 +19,18 @@ import { SearchBar } from './controls/SearchBar.tsx'
 import searchStyles from './controls/SearchBar.module.css'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { ThemePicker } from './controls/ThemePicker.tsx'
-import { applyThemeWithTransition, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
-import { tr } from './i18n/tr.ts'
-import { trSentence } from './lib/tr.ts'
-import { getClassicScene } from './lenses/classic.ts'
-import {
-  TOWER_CAMERAS,
-  getTowerScene,
-  madelungAnomalies,
-  type BlockLetter,
-  type TowerView,
-} from './lenses/tower.ts'
-import { LensCaption } from './controls/LensCaption.tsx'
+import { TopUtilityMenus } from './controls/TopUtilityMenus.tsx'
+import { LensCaption, type ActiveJourneyState } from './controls/LensCaption.tsx'
 import { TransitionNote } from './controls/TransitionNote.tsx'
 import { useLensTransition } from './controls/useLensTransition.ts'
-import { DEFAULT_AXES, buildSearch, parseAxis, parseSelected } from './lib/urlState.ts'
+import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
+import { tr } from './i18n/tr.ts'
+import { trSentence } from './lib/tr.ts'
+import { applyThemeWithTransition, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
+import { appStateReducer, readInitialAppState, toShareState } from './lib/appState.ts'
+import { buildSearch, LENS_SLUG } from './lib/urlState.ts'
+import { findJourney } from './lib/journeys.ts'
+import { downloadPng, downloadSvg } from './lib/exportView.ts'
 import {
   DIAGONAL_BY_Z,
   ELEMENTS,
@@ -48,18 +46,18 @@ import {
 import { pageFromPath, pathFor, sourceHref, sourceIdFromHash, type AppPage } from './lib/route.ts'
 import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
-import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
-import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K, classifyPhase, type Phase } from './lib/phase.ts'
+import { classifyPhase, type Phase } from './lib/phase.ts'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
-import type { Camera } from './stage/projection.ts'
-import { MOBILE_BREAKPOINT } from './stage/responsive.ts'
-import { Stage, type StageHandle, type StageViewportInfo } from './stage/Stage.tsx'
-import stageStyles from './stage/Stage.module.css'
-import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
-import { HoverProbe } from './stage/HoverProbe.tsx'
+import { classicLayout, neighborSpecKey, type NeighborSpec } from './lib/neighbors.ts'
+import { pathSteps, shortestNeighborPath, type NeighborPathView } from './lib/neighborPath.ts'
+import { computeIsoBridges } from './lib/bridges.ts'
+import { computeFocusSet, computeSecondaryFocusSet } from './lib/focus.ts'
+import { compareElements } from './lib/compare.ts'
+import { getClassicScene } from './lenses/classic.ts'
+import { getTowerScene, madelungAnomalies, type BlockLetter, type TowerView } from './lenses/tower.ts'
 import { getPropertyScene, type Property3DPreset } from './lenses/property.ts'
-import { SCATTER_3D_CAMERA, SCATTER_3D_CAMERAS, type Scatter3DView } from './lenses/scatter.ts'
-import { LINES_3D_CAMERA, LINES_3D_CAMERAS, getLinesScene, type Lines3DView } from './lenses/lines.ts'
+import type { Scatter3DView } from './lenses/scatter.ts'
+import { getLinesScene, type Lines3DView } from './lenses/lines.ts'
 import {
   getSimilarityScene,
   isSimilarityLoaded,
@@ -67,11 +65,12 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import { classicLayout, neighborSpecKey, type NeighborSpec } from './lib/neighbors.ts'
-import { pathSteps, shortestNeighborPath, type NeighborPathView } from './lib/neighborPath.ts'
-import { computeIsoBridges } from './lib/bridges.ts'
-import { computeFocusSet } from './lib/focus.ts'
-import { compareElements } from './lib/compare.ts'
+import type { Camera } from './stage/projection.ts'
+import { MOBILE_BREAKPOINT } from './stage/responsive.ts'
+import { Stage, type StageHandle, type StageViewportInfo } from './stage/Stage.tsx'
+import stageStyles from './stage/Stage.module.css'
+import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
+import { HoverProbe } from './stage/HoverProbe.tsx'
 import { useNeighbors } from './inspector/useNeighbors.ts'
 
 const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
@@ -109,75 +108,13 @@ const LENS_BY_KEY: Readonly<Record<string, LensId>> = {
   '4': 'classic',
   '5': 'lines',
 }
-const LENS_PARAM: Readonly<Record<string, LensId>> = {
-  kule: 'tower',
-  ozellik: 'property',
-  benzerlik: 'similarity',
-  klasik: 'classic',
-  hatlar: 'lines',
-}
+
 const LENS_ANNOUNCE: Readonly<Record<LensId, string>> = {
   tower: tr.announce.lensTower,
   property: tr.announce.lensProperty,
   similarity: tr.announce.lensSimilarity,
   classic: tr.announce.lensClassic,
   lines: tr.announce.lensLines,
-}
-
-interface InitialParams {
-  selected: number | null
-  axisX: PropertyId
-  axisY: PropertyId
-  year: number | null
-  relativity: boolean
-  focus: boolean
-  color: ColorMode
-  phaseTempK: number
-  lens: LensId
-  view: TowerView
-  columns: ClassicColumns
-  group3: Group3Option
-}
-
-function readInitialParams(): InitialParams {
-  if (typeof window === 'undefined') {
-    return {
-      selected: null,
-      axisX: DEFAULT_AXES.x,
-      axisY: DEFAULT_AXES.y,
-      year: null,
-      relativity: false,
-      focus: true,
-      color: 'category',
-      phaseTempK: ROOM_TEMP_K,
-      lens: 'tower',
-      view: 'oblique',
-      columns: 18,
-      group3: 'iupac',
-    }
-  }
-  const params = new URLSearchParams(window.location.search)
-  const sutun = params.get('sutun')
-  const grup3 = params.get('grup3')
-  const bakis = params.get('bakis')
-  const renk = params.get('renk')
-  const zaman = Number(params.get('zaman'))
-  const sicaklikRaw = params.get('sicaklik')
-  const sicaklik = sicaklikRaw !== null && sicaklikRaw !== '' ? Number(sicaklikRaw) : NaN
-  return {
-    selected: parseSelected(params),
-    axisX: parseAxis(params, 'x'),
-    axisY: parseAxis(params, 'y'),
-    year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
-    relativity: params.get('gorelilik') === '1',
-    focus: params.get('odak') !== '0',
-    color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
-    phaseTempK: Number.isFinite(sicaklik) && sicaklik >= PHASE_MIN_K && sicaklik <= PHASE_MAX_K ? sicaklik : ROOM_TEMP_K,
-    lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
-    view: bakis === 'onden' ? 'front' : bakis === 'yandan' ? 'side' : bakis === 'ustten' ? 'top' : 'oblique',
-    columns: sutun === '32' ? 32 : 18,
-    group3: grup3 === 'la_ac' || grup3 === 'lu_lr' ? grup3 : 'iupac',
-  }
 }
 
 const DEFAULT_METRIC_PROPERTY: PropertyId = 'en_pauling'
@@ -188,88 +125,84 @@ const TOWER_LABELS = {
 }
 const ANOMALIES = madelungAnomalies()
 const TIME_RANGE = timeRange(ELEMENTS)
-/** Zaman katmanı açılınca başlangıç yılı: Mendeleev'in tablosu (1869) */
-const TIME_START = 1869
 const LETTER_RE = /^\p{L}$/u
 const logOk = (p: PropertyId) => PROPERTIES.find((m) => m.id === p)?.log_allowed ?? false
 
 export function App() {
-  const initial = useMemo(() => readInitialParams(), [])
+  const [state, dispatch] = useReducer(appStateReducer, undefined, () => readInitialAppState())
 
   const stageRef = useRef<StageHandle | null>(null)
   const hudRef = useRef<ViewportHudHandle | null>(null)
 
-  const [lens, setLens] = useState<LensId>(initial.lens)
-  const [towerView, setTowerView] = useState<TowerView | null>(initial.view)
-  const [towerCamera, setTowerCamera] = useState<Camera>(TOWER_CAMERAS[initial.view])
-  const [towerBlockFocus, setTowerBlockFocus] = useState<BlockLetter | null>(null)
-  const [colorMode, setColorMode] = useState<ColorMode>(initial.color)
-  const [colorProperty, setColorProperty] = useState<PropertyId>('ionization_energy_1')
-  const [colorLog, setColorLog] = useState<boolean>(false)
-  const [phaseTempK, setPhaseTempK] = useState<number>(initial.phaseTempK)
-  const [timeOn, setTimeOn] = useState<boolean>(initial.year !== null)
-  const [year, setYear] = useState<number>(initial.year ?? TIME_START)
-  const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
-  const [focusOn, setFocusOn] = useState<boolean>(initial.focus)
-  const [showEstimates, setShowEstimates] = useState<boolean>(false)
-  // Kutularda değer satırı görünüyor mu: "Gösterilen değer" satırı yalnızca o zaman yazılır (R3 Ö1).
   const [tileValuesVisible, setTileValuesVisible] = useState(true)
-  const [bridgesOn, setBridgesOn] = useState<boolean>(false)
-  const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
-  const [columns, setColumns] = useState<ClassicColumns>(initial.columns)
-  const [group3, setGroup3] = useState<Group3Option>(initial.group3)
-
-  // Etkileşimli lejant vurgusu (tıklanan sabitlenir, üzerine gelinen anlık öne çıkarır)
   const [pinnedLegend, setPinnedLegend] = useState<LegendHighlight>(null)
   const [hoveredLegend, setHoveredLegend] = useState<LegendHighlight>(null)
-
-  // Seçim, üzerine gelinen (canlı prob) ve iki element karşılaştırma durumu
-  const [selectedZ, setSelectedZ] = useState<number | null>(initial.selected)
-  const [hoveredZ, setHoveredZ] = useState<number | null>(null)
-  const [compareZ, setCompareZ] = useState<number | null>(null)
-  const [comparePicking, setComparePicking] = useState<boolean>(false)
-  const [focusedZ, setFocusedZ] = useState<number>(initial.selected ?? 1)
   const [viewportInfo, setViewportInfo] = useState<StageViewportInfo>({ zoomPct: 100, transformed: false })
 
-  const [searchOpen, setSearchOpen] = useState<boolean>(false)
-  const [searchQuery, setSearchQuery] = useState<string>('')
-  const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [mobileSheet, setMobileSheet] = useState<MobileSheet>(null)
-  const [touchLoupeActive, setTouchLoupeActive] = useState<boolean>(false)
+  const [touchLoupeActive, setTouchLoupeActive] = useState(false)
   const [route, setRoute] = useState(readRoute)
-  const [announcement, setAnnouncement] = useState<string>('')
+  const [announcement, setAnnouncement] = useState('')
   const [theme, setTheme] = useState<Theme>(readStoredTheme)
-
-  // Özellik uzayı (2): 2B ↔ 3B
-  const [property3d, setProperty3d] = useState<boolean>(false)
-  const [axisX, setAxisX] = useState<PropertyId>(initial.axisX)
-  const [axisY, setAxisY] = useState<PropertyId>(initial.axisY)
-  const [axisZ, setAxisZ] = useState<PropertyId>('en_pauling')
-  const [axisXLog, setAxisXLog] = useState<boolean>(false)
-  const [axisYLog, setAxisYLog] = useState<boolean>(false)
-  const [axisZLog, setAxisZLog] = useState<boolean>(false)
-  const [propertyView, setPropertyView] = useState<Scatter3DView | null>('iso')
-  const [propertyCamera, setPropertyCamera] = useState<Camera>(SCATTER_3D_CAMERA)
-
-  // Benzerlik haritası (3)
-  const [vectors, setVectors] = useState<VectorSet>('magpie')
   const [similarityReady, setSimilarityReady] = useState(isSimilarityLoaded)
+  const [linkCopied, setLinkCopied] = useState(false)
+  const copyTimerRef = useRef<number | null>(null)
 
-  // Kimyasal hatlar (5): 2B ↔ 3B kabartma + Odak/Bağlam aile filtresi
-  const [lines3d, setLines3d] = useState<boolean>(false)
-  const [elevationProp, setElevationProp] = useState<PropertyId>('melting_point')
-  const [elevationLog, setElevationLog] = useState<boolean>(false)
-  const [selectedFamilies, setSelectedFamilies] = useState<ReadonlySet<CategoryCode>>(() => new Set())
-  const [linesView, setLinesView] = useState<Lines3DView | null>('oblique')
-  const [linesCamera, setLinesCamera] = useState<Camera>(LINES_3D_CAMERA)
+  const {
+    lens,
+    towerView,
+    towerCamera,
+    towerBlockFocus,
+    columns,
+    group3,
+    property3d,
+    axisX,
+    axisY,
+    axisZ,
+    axisXLog,
+    axisYLog,
+    axisZLog,
+    exactPositions,
+    trendMode,
+    propertyView,
+    propertyCamera,
+    vectors,
+    lines3d,
+    linesOrder,
+    elevationProp,
+    elevationLog,
+    selectedFamilies,
+    linesView,
+    linesCamera,
+    colorMode,
+    colorProperty,
+    colorLog,
+    phaseTempK,
+    timeOn,
+    year,
+    relativityOn,
+    focusOn,
+    showEstimates,
+    bridgesOn,
+    selectedZ,
+    compareZ,
+    comparePicking,
+    inspectorOpen,
+    focusedZ,
+    activeJourneyId,
+    journeyStepIndex,
+  } = state
+
+  const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
 
   const handleThemeChange = useCallback((next: Theme) => {
-    // Kısa çapraz solma (DESIGN.md §7); React durumu aynı karede yazılır ki seçici de birlikte solsun.
     applyThemeWithTransition(next, () => flushSync(() => setTheme(next)))
     storeTheme(next)
   }, [])
 
-  // Tarayıcı geri/ileri tuşlarıyla / ↔ /hakkinda ↔ /yontem senkronizasyonu ve belge başlığı
   useEffect(() => {
     const onPopState = () => setRoute(readRoute())
     window.addEventListener('popstate', onPopState)
@@ -284,6 +217,13 @@ export function App() {
           ? `${tr.about.pageTitle} — ${tr.app.title}`
           : tr.app.pageTitle
   }, [route.page])
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    },
+    [],
+  )
 
   const openMethod = useCallback((sourceId?: string) => {
     window.history.pushState(null, '', sourceId ? sourceHref(sourceId) : pathFor('method'))
@@ -304,12 +244,55 @@ export function App() {
   }, [])
 
   const openLensFromAbout = useCallback((next: LensId) => {
-    setLens(next)
-    setTowerBlockFocus(null)
+    dispatch({ type: 'SET_LENS', lens: next })
     window.history.pushState(null, '', pathFor('stage'))
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
+
+  const handleStartJourney = useCallback((id: string) => {
+    dispatch({ type: 'START_JOURNEY', id })
+    setMobileSheet(null)
+    setSearchOpen(false)
+    if (route.page !== 'stage') {
+      window.history.pushState(null, '', pathFor('stage'))
+      setRoute({ page: 'stage', sourceId: null })
+    }
+    const journey = findJourney(id)
+    if (journey) setAnnouncement(journey.title)
+  }, [route.page])
+
+  const handleCopyLink = useCallback(() => {
+    const href = window.location.href
+    const finish = () => {
+      setLinkCopied(true)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => setLinkCopied(false), 1800)
+    }
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(href).then(finish, finish)
+    } else {
+      finish()
+    }
+  }, [])
+
+  const handleExport = useCallback(
+    (format: 'svg' | 'png') => {
+      const snap = stageRef.current?.getExportSnapshot()
+      if (!snap) return
+      const title = `${tr.captionUi.brand} — ${tr.lenses[lens]}`
+      const subtitle = tr.share.exportFooter
+      const filename = `mercek-${LENS_SLUG[lens]}.${format}`
+      if (format === 'svg') {
+        downloadSvg(snap, title, subtitle, filename)
+      } else {
+        void downloadPng(snap, title, subtitle, filename)
+      }
+    },
+    [lens],
+  )
+  const handleExportSvg = useCallback(() => handleExport('svg'), [handleExport])
+  const handleExportPng = useCallback(() => handleExport('png'), [handleExport])
 
   const [drawerWidth, setDrawerWidth] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(() => (typeof window === 'undefined' ? 1440 : window.innerWidth))
@@ -325,9 +308,9 @@ export function App() {
   }, [])
   const isMobile = viewportWidth <= MOBILE_BREAKPOINT
   const compactTower = viewportWidth <= 1100
-  // Masaüstünde çekmece sahneyi her genişlikte daraltır: sahne kalan alana yeniden sığdırılır,
-  // hiçbir kutu panelin altında kalmaz (kullanıcı kararı, 2026-12-13; DESIGN.md §6.3).
-  const rightInset = !isMobile && selectedZ !== null ? drawerWidth : 0
+  const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
+  const showInspector = selectedElement !== null && inspectorOpen && !(isMobile && comparePicking)
+  const rightInset = !isMobile && showInspector ? drawerWidth : 0
 
   useEffect(() => {
     if (lens !== 'similarity' || similarityReady) return
@@ -356,9 +339,11 @@ export function App() {
         yLog: axisYLog && logOk(axisY),
         zLog: axisZLog && logOk(axisZ),
         showEstimates,
+        exactPositions,
+        trendMode,
         camera: propertyCamera,
       }),
-    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, propertyCamera],
+    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, exactPositions, trendMode, propertyCamera],
   )
   const similarityScene = useMemo(
     () => (similarityReady ? getSimilarityScene(vectors) : null),
@@ -368,12 +353,13 @@ export function App() {
     () =>
       getLinesScene({
         is3d: lines3d,
+        order: linesOrder,
         elevationProp,
         elevationLog: elevationLog && logOk(elevationProp),
         showEstimates,
         camera: linesCamera,
       }),
-    [lines3d, elevationProp, elevationLog, showEstimates, linesCamera],
+    [lines3d, linesOrder, elevationProp, elevationLog, showEstimates, linesCamera],
   )
 
   const scene =
@@ -387,7 +373,6 @@ export function App() {
             ? linesScene.scene
             : classicScene
 
-  // Her merceğin komşuluk tanımı (karşılaştırmadaki komşuluk yolu tablosu hepsini kullanır)
   const lensNeighborSpecs: Record<LensId, NeighborSpec> = {
     tower: { kind: 'grid', layout: 'janet' },
     property: {
@@ -402,7 +387,7 @@ export function App() {
     },
     similarity: { kind: 'similarity', vectors },
     classic: { kind: 'grid', layout: classicLayout(columns, group3) },
-    lines: { kind: 'lines' },
+    lines: { kind: 'lines', order: linesOrder },
   }
   const neighborSpec: NeighborSpec = lensNeighborSpecs[lens]
   const lensSpecsKey = LENS_ORDER.map((id) => neighborSpecKey(lensNeighborSpecs[id])).join('|')
@@ -410,27 +395,15 @@ export function App() {
   const neighbors = useNeighbors(neighborSpec, selectedZ)
   const lensTransition = useLensTransition(lens, neighborSpec)
 
-  // Paylaşılabilir bağlantı: sahne durumu adres çubuğuna yazılır (geçmişe kayıt eklenmez).
+  // Paylaşılabilir bağlantı: sahnenin tam durumu adres çubuğuna yazılır (geçmişe kayıt eklenmez).
   useEffect(() => {
     if (route.page !== 'stage') return
-    const search = buildSearch({
-      lens,
-      view: towerView,
-      color: colorMode,
-      phaseTempK,
-      year: timeOn ? year : null,
-      relativity: relativityOn,
-      focus: focusOn,
-      columns,
-      group3,
-      selectedZ,
-      axisX,
-      axisY,
-    })
+    const search = buildSearch(toShareState(state))
     if (search !== window.location.search) {
       window.history.replaceState(window.history.state, '', `${window.location.pathname}${search}`)
     }
-  }, [route.page, lens, towerView, colorMode, phaseTempK, timeOn, year, relativityOn, focusOn, columns, group3, selectedZ, axisX, axisY])
+  }, [route.page, state])
+
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
     if (lens !== 'classic' || selectedZ === null) return base
@@ -440,10 +413,6 @@ export function App() {
     return [...(base ?? []), { z: diag.partnerZ, state: 'diagonal' as const }]
   }, [neighbors, lens, selectedZ])
 
-  const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
-  const hoveredElement = hoveredZ === null ? null : (ELEMENTS_BY_Z.get(hoveredZ) ?? null)
-
-  // Eş-değer köprüleri (Klasik ve Kimyasal hatlar merceklerinde)
   const bridgesAvailable = lens === 'classic' || lens === 'lines'
   const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
   const effectiveLog = colorLog && (colorPropMeta?.log_allowed ?? false)
@@ -463,14 +432,12 @@ export function App() {
     return isoBridges.matches.map((m) => m.z)
   }, [isoBridges])
 
-  // İki element karşılaştırması
   const comparison = useMemo(() => {
     if (selectedZ === null || compareZ === null || selectedZ === compareZ) return null
     const neighborSet = new Set<number>(neighbors ? [...neighbors.diff.kept, ...neighbors.diff.added] : [])
     return compareElements(selectedZ, compareZ, neighborSet, showEstimates)
   }, [selectedZ, compareZ, neighbors, showEstimates])
 
-  // Komşuluk yolu: karşılaştırılan iki element arasındaki en kısa komşu zinciri (DESIGN.md §6.10)
   const neighborPaths = useMemo<NeighborPathView<LensId> | null>(() => {
     if (selectedZ === null || compareZ === null || selectedZ === compareZ) return null
     let path: number[] | null = null
@@ -484,18 +451,32 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedZ, compareZ, lens, lensSpecsKey])
 
-  // Odak görünümü: seçime çizgiyle bağlı olmayan kutular solar (DESIGN.md §6.8)
+  const linkedZList = useMemo(() => stageNeighborLinks?.map((l) => l.z) ?? [], [stageNeighborLinks])
+
   const focusIds = useMemo(
     () =>
       computeFocusSet({
         enabled: focusOn,
         selectedZ,
-        linkedZ: stageNeighborLinks?.map((l) => l.z) ?? [],
+        linkedZ: linkedZList,
         compareZ,
         bridgeZ: stageBridgeLinks ?? [],
         pathZ: neighborPaths?.path ?? [],
       }),
-    [focusOn, selectedZ, stageNeighborLinks, compareZ, stageBridgeLinks, neighborPaths],
+    [focusOn, selectedZ, linkedZList, compareZ, stageBridgeLinks, neighborPaths],
+  )
+
+  const secondaryFocusIds = useMemo(
+    () =>
+      computeSecondaryFocusSet({
+        enabled: focusOn,
+        selectedZ,
+        linkedZ: linkedZList,
+        compareZ,
+        bridgeZ: stageBridgeLinks ?? [],
+        pathZ: neighborPaths?.path ?? [],
+      }),
+    [focusOn, selectedZ, linkedZList, compareZ, stageBridgeLinks, neighborPaths],
   )
 
   const comparePair = useMemo(
@@ -519,13 +500,12 @@ export function App() {
         ? linesScene.estimatedIds
         : null
 
-  // Alt çubuk sahneyi örtmesin: gerçek yüksekliği ölçülür (dar masaüstünde iki satıra kayabilir).
   const dockRef = useRef<HTMLElement | null>(null)
   const [bottomInset, setBottomInset] = useState(0)
-  // Mobilde yarı açık inceleme sayfasının yüksekliği: sahne sayfanın üstündeki alana sığdırılır.
   const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
   const [dockSheetHeight, setDockSheetHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
+
   useLayoutEffect(() => {
     const el = dockRef.current
     if (!el) {
@@ -556,21 +536,33 @@ export function App() {
     }
     return out
   }, [colorMode, colorProperty, colorDomain, showEstimates])
-  const phases = useMemo(() => {
-    if (colorMode !== 'phase') return null
+
+  const { phases, phaseCounts } = useMemo(() => {
+    if (colorMode !== 'phase') return { phases: null, phaseCounts: null }
     const out = new Map<number, Phase | null>()
+    const counts: Record<Phase, number> = { solid: 0, liquid: 0, gas: 0 }
     for (const e of ELEMENTS) {
-      out.set(e.z, classifyPhase(e, phaseTempK, showEstimates))
+      const ph = classifyPhase(e, phaseTempK, showEstimates)
+      out.set(e.z, ph)
+      if (ph) counts[ph] += 1
     }
-    return out
+    return { phases: out, phaseCounts: counts }
   }, [colorMode, phaseTempK, showEstimates])
 
-  // Kutuda gösterilen değer: 3B hatlarda irtifa metriği, özellik renginde o özellik, yoksa Pauling EN.
+  const phaseBar: PhaseBarState | null = useMemo(() => {
+    if (colorMode !== 'phase' || !phaseCounts) return null
+    return {
+      tempK: phaseTempK,
+      counts: phaseCounts,
+      onTempChange: (tempK: number) => dispatch({ type: 'SET_PHASE_TEMP', tempK }),
+    }
+  }, [colorMode, phaseCounts, phaseTempK])
+
   const metricProperty: PropertyId =
     lens === 'lines' && lines3d ? elevationProp : colorMode === 'property' ? colorProperty : DEFAULT_METRIC_PROPERTY
 
   const handleColorModeChange = useCallback((next: ColorMode) => {
-    setColorMode(next)
+    dispatch({ type: 'SET_COLOR_MODE', mode: next })
     setPinnedLegend(null)
     setHoveredLegend(null)
   }, [])
@@ -590,20 +582,17 @@ export function App() {
   }, [])
 
   const handleLensChange = useCallback((next: LensId) => {
-    setLens(next)
-    setTowerBlockFocus(null)
+    dispatch({ type: 'SET_LENS', lens: next })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
 
   const handleViewChange = useCallback((next: TowerView) => {
-    setLens('tower')
-    setTowerView(next)
-    setTowerCamera(TOWER_CAMERAS[next])
+    dispatch({ type: 'SET_TOWER_VIEW', view: next })
     setAnnouncement(`${tr.announce.viewPrefix} ${tr.tower[next]}`)
   }, [])
 
   const handleTowerBlockFocus = useCallback((block: BlockLetter | null) => {
-    setTowerBlockFocus(block)
+    dispatch({ type: 'SET_TOWER_BLOCK_FOCUS', block })
     if (block === null) {
       stageRef.current?.resetViewport()
     } else {
@@ -613,36 +602,22 @@ export function App() {
   }, [])
 
   const handlePropertyViewChange = useCallback((next: Scatter3DView) => {
-    setPropertyView(next)
-    setPropertyCamera(SCATTER_3D_CAMERAS[next])
+    dispatch({ type: 'SET_PROPERTY_VIEW', view: next })
   }, [])
 
   const handleLinesViewChange = useCallback((next: Lines3DView) => {
-    setLinesView(next)
-    setLinesCamera(LINES_3D_CAMERAS[next])
+    dispatch({ type: 'SET_LINES_VIEW', view: next })
   }, [])
 
   const handleApplyPropertyPreset = useCallback((preset: Property3DPreset) => {
-    setAxisX(preset.x)
-    setAxisY(preset.y)
-    setAxisZ(preset.z)
-    setAxisXLog(Boolean(preset.xLog))
-    setAxisYLog(Boolean(preset.yLog))
-    setAxisZLog(Boolean(preset.zLog))
+    dispatch({ type: 'APPLY_PROPERTY_PRESET', preset })
   }, [])
 
   const handleUserRotate = useCallback(
     (camera: Camera) => {
-      if (lens === 'tower') {
-        setTowerView(null)
-        setTowerCamera(camera)
-      } else if (lens === 'property') {
-        setPropertyView(null)
-        setPropertyCamera(camera)
-      } else if (lens === 'lines') {
-        setLinesView(null)
-        setLinesCamera(camera)
-      }
+      if (lens === 'tower') dispatch({ type: 'SET_TOWER_CAMERA', camera })
+      else if (lens === 'property') dispatch({ type: 'SET_PROPERTY_CAMERA', camera })
+      else if (lens === 'lines') dispatch({ type: 'SET_LINES_CAMERA', camera })
     },
     [lens],
   )
@@ -653,30 +628,15 @@ export function App() {
 
   const handleResetAll = useCallback(() => {
     stageRef.current?.resetViewport()
-    if (lens === 'tower') {
-      setTowerView('oblique')
-      setTowerCamera(TOWER_CAMERAS.oblique)
-      setTowerBlockFocus(null)
-    } else if (lens === 'property' && property3d) {
-      setPropertyView('iso')
-      setPropertyCamera(SCATTER_3D_CAMERA)
-    } else if (lens === 'lines' && lines3d) {
-      setLinesView('oblique')
-      setLinesCamera(LINES_3D_CAMERA)
-    }
-  }, [lens, property3d, lines3d])
+    dispatch({ type: 'RESET_CAMERA' })
+  }, [])
 
   const handleToggleFamily = useCallback((code: CategoryCode) => {
-    setSelectedFamilies((prev) => {
-      const next = new Set(prev)
-      if (next.has(code)) next.delete(code)
-      else next.add(code)
-      return next
-    })
+    dispatch({ type: 'TOGGLE_FAMILY', code })
   }, [])
 
   const handleClearFamilies = useCallback(() => {
-    setSelectedFamilies(new Set())
+    dispatch({ type: 'CLEAR_FAMILIES' })
   }, [])
 
   const searchResult = useMemo(
@@ -684,11 +644,10 @@ export function App() {
     [searchOpen, searchQuery],
   )
 
-  // Odak + Bağlam: arama, Kimyasal hatlar aile filtresi, Kuantum kulesi blok odağı ve etkileşimli lejant
   const effectiveMatchedIds = useMemo(() => {
     const sets: ReadonlySet<number>[] = []
     if (searchResult) sets.push(searchResult.matchedIds)
-    if (lens === 'lines' && selectedFamilies.size > 0) {
+    if (lens === 'lines' && linesOrder === 'category' && selectedFamilies.size > 0) {
       sets.push(new Set(ELEMENTS.filter((e) => selectedFamilies.has(e.category.code)).map((e) => e.z)))
     }
     if (lens === 'tower' && towerBlockFocus !== null) {
@@ -709,47 +668,33 @@ export function App() {
       if (sets.every((s) => s.has(z))) inter.add(z)
     }
     return inter
-  }, [searchResult, lens, selectedFamilies, towerBlockFocus, hoveredLegend, pinnedLegend])
+  }, [searchResult, lens, linesOrder, selectedFamilies, towerBlockFocus, hoveredLegend, pinnedLegend])
 
   const handleColumnsChange = useCallback((next: ClassicColumns) => {
-    setColumns(next)
+    dispatch({ type: 'SET_COLUMNS', columns: next })
     setAnnouncement(next === 18 ? tr.announce.classic18 : tr.announce.classic32)
   }, [])
 
   const handleGroup3Change = useCallback((next: Group3Option) => {
-    setGroup3(next)
+    dispatch({ type: 'SET_GROUP3', group3: next })
   }, [])
 
   const handleSelect = useCallback(
     (z: number, shiftKey = false) => {
-      setFocusedZ(z)
       setMobileSheet(null)
       if (selectedZ !== null && z !== selectedZ && (comparePicking || shiftKey)) {
-        setCompareZ(z)
-        setComparePicking(false)
         const elA = ELEMENTS_BY_Z.get(selectedZ)
         const elB = ELEMENTS_BY_Z.get(z)
-        if (elA && elB) {
-          setAnnouncement(`${tr.announce.comparePrefix} ${elA.name_tr} — ${elB.name_tr}`)
-        }
-        return
-      }
-      setComparePicking(false)
-      setSelectedZ((prev) => {
-        if (prev === z) {
-          setCompareZ(null)
-          setAnnouncement(tr.announce.selectionCleared)
-          return null
-        }
-        setCompareZ(null)
+        if (elA && elB) setAnnouncement(`${tr.announce.comparePrefix} ${elA.name_tr} — ${elB.name_tr}`)
+      } else if (selectedZ === z && inspectorOpen) {
+        setAnnouncement(tr.announce.selectionCleared)
+      } else {
         const el = ELEMENTS_BY_Z.get(z)
-        if (el) {
-          setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
-        }
-        return z
-      })
+        if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
+      }
+      dispatch({ type: 'SELECT_ELEMENT', z, shiftKey })
     },
-    [selectedZ, comparePicking],
+    [selectedZ, comparePicking, inspectorOpen],
   )
 
   const handleOpenSearch = useCallback(() => {
@@ -759,68 +704,44 @@ export function App() {
 
   const handleMobileSheetChange = useCallback((next: MobileSheet) => {
     setMobileSheet(next)
-    if (next !== null) {
-      setSearchOpen(false)
-    }
+    if (next !== null) setSearchOpen(false)
   }, [])
 
-  const handleCloseMobileSheet = useCallback(() => {
-    setMobileSheet(null)
-  }, [])
-
-  const handleStartCompare = useCallback(() => {
-    setComparePicking((prev) => !prev)
-  }, [])
-
-  const handleSwapCompare = useCallback(() => {
-    if (selectedZ === null || compareZ === null) return
-    setSelectedZ(compareZ)
-    setCompareZ(selectedZ)
-  }, [selectedZ, compareZ])
-
-  const handleExitCompare = useCallback(() => {
-    setCompareZ(null)
-    setComparePicking(false)
-  }, [])
+  const handleCloseMobileSheet = useCallback(() => setMobileSheet(null), [])
+  const handleStartCompare = useCallback(() => dispatch({ type: 'TOGGLE_COMPARE_PICKING' }), [])
+  const handleSwapCompare = useCallback(() => dispatch({ type: 'SWAP_COMPARE' }), [])
+  const handleExitCompare = useCallback(() => dispatch({ type: 'EXIT_COMPARE' }), [])
 
   const handleResetPropertyCamera = useCallback(() => {
-    setPropertyView('iso')
-    setPropertyCamera(SCATTER_3D_CAMERA)
+    dispatch({ type: 'SET_PROPERTY_VIEW', view: 'iso' })
     stageRef.current?.resetViewport()
   }, [])
 
   const handleResetLinesCamera = useCallback(() => {
-    setLinesView('oblique')
-    setLinesCamera(LINES_3D_CAMERA)
+    dispatch({ type: 'SET_LINES_VIEW', view: 'oblique' })
     stageRef.current?.resetViewport()
   }, [])
 
   const handleCloseInspector = useCallback(() => {
-    setSelectedZ(null)
-    setCompareZ(null)
-    setComparePicking(false)
+    dispatch({ type: 'CLOSE_INSPECTOR' })
     setAnnouncement(tr.announce.selectionCleared)
   }, [])
 
-  // Odak: panel açılınca başlığına, kapanınca elementin kutusuna (DESIGN.md §6.3).
   const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const prevSelectedRef = useRef<number | null>(selectedZ)
   useEffect(() => {
     const prev = prevSelectedRef.current
     prevSelectedRef.current = selectedZ
-    if (prev === null && selectedZ !== null) {
+    if (prev === null && selectedZ !== null && inspectorOpen) {
       inspectorHeadingRef.current?.focus({ preventScroll: true })
     } else if (prev !== null && selectedZ === null) {
       const tile = document.querySelector<HTMLButtonElement>(`button[data-z="${prev}"]`)
       if (tile && !tile.contains(document.activeElement)) tile.focus({ preventScroll: true })
     }
-  }, [selectedZ])
+  }, [selectedZ, inspectorOpen])
 
   const handleSelectFromPanel = useCallback((z: number) => {
-    setFocusedZ(z)
-    setSelectedZ(z)
-    setCompareZ(null)
-    setComparePicking(false)
+    dispatch({ type: 'SELECT_FROM_PANEL', z })
     const el = ELEMENTS_BY_Z.get(z)
     if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
   }, [])
@@ -834,23 +755,10 @@ export function App() {
     if (!searchResult || searchResult.orderedIds.length === 0) return
     const firstZ = searchResult.orderedIds[0]
     if (firstZ === undefined) return
-    setFocusedZ(firstZ)
-    if (comparePicking && selectedZ !== null && firstZ !== selectedZ) {
-      setCompareZ(firstZ)
-      setComparePicking(false)
-      const elA = ELEMENTS_BY_Z.get(selectedZ)
-      const elB = ELEMENTS_BY_Z.get(firstZ)
-      if (elA && elB) setAnnouncement(`${tr.announce.comparePrefix} ${elA.name_tr} — ${elB.name_tr}`)
-    } else {
-      setSelectedZ(firstZ)
-      setCompareZ(null)
-      setComparePicking(false)
-      const el = ELEMENTS_BY_Z.get(firstZ)
-      if (el) setAnnouncement(`${tr.announce.selectedPrefix} ${el.name_tr}`)
-    }
+    handleSelect(firstZ)
     const button = document.querySelector<HTMLButtonElement>(`button[data-z="${firstZ}"]`)
     button?.focus()
-  }, [searchResult, comparePicking, selectedZ])
+  }, [searchResult, handleSelect])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -871,13 +779,13 @@ export function App() {
           setMobileSheet(null)
         } else if (comparePicking) {
           event.preventDefault()
-          setComparePicking(false)
+          dispatch({ type: 'SET_COMPARE_PICKING', picking: false })
         } else if (compareZ !== null) {
           event.preventDefault()
-          setCompareZ(null)
+          dispatch({ type: 'EXIT_COMPARE' })
         } else if (selectedZ !== null) {
           event.preventDefault()
-          setSelectedZ(null)
+          dispatch({ type: 'CLOSE_INSPECTOR' })
           setAnnouncement(tr.announce.selectionCleared)
         } else if (towerBlockFocus !== null) {
           event.preventDefault()
@@ -899,7 +807,6 @@ export function App() {
 
       if (shortcutsOpen) return
 
-      // Görünüm kısayolları (arama kapalıyken; harf tuşlarıyla çakışmaz)
       if (!searchOpen) {
         if (event.key === '+' || event.key === '=') {
           event.preventDefault()
@@ -918,7 +825,6 @@ export function App() {
         }
       }
 
-      // Rakamlar (1–5) arama kapalıyken mercek değiştirir.
       const lensForKey = LENS_BY_KEY[event.key]
       if (lensForKey) {
         event.preventDefault()
@@ -995,13 +901,11 @@ export function App() {
     handleLinesViewChange,
   ])
 
-  // Mobilde sahne alt çubuğun (ve açıksa inceleme, Seçenek ya da Katman sayfasının) üstünde kalır;
-  // 58, sayfasız eski yerleşimi korur.
-  const mobileSheetOpen = isMobile && selectedElement !== null && !comparePicking && mobileSheetHeight > 0
+  const mobileSheetOpen = isMobile && showInspector && mobileSheetHeight > 0
   const dockSheetOpen = isMobile && mobileSheet !== null && dockSheetHeight > 0
   const coveringSheet = Math.max(mobileSheetOpen ? mobileSheetHeight : 0, dockSheetOpen ? dockSheetHeight : 0)
   const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58) : bottomInset
-  // Sayfa açılınca veya seçim değişince seçili kutu sayfanın üstünde görünür kalsın (yakınlaştırılmışsa kaydırılır).
+
   useEffect(() => {
     if (!mobileSheetOpen || selectedZ === null) return
     stageRef.current?.ensureVisible(selectedZ)
@@ -1011,6 +915,18 @@ export function App() {
     (lens === 'tower' && (towerView !== 'oblique' || towerBlockFocus !== null)) ||
     (lens === 'property' && property3d && propertyView !== 'iso') ||
     (lens === 'lines' && lines3d && linesView !== 'oblique')
+
+  const activeJourney: ActiveJourneyState | null = useMemo(() => {
+    const journey = findJourney(activeJourneyId)
+    if (!journey) return null
+    return {
+      journey,
+      stepIndex: journeyStepIndex,
+      onPrev: () => dispatch({ type: 'STEP_JOURNEY', delta: -1 }),
+      onNext: () => dispatch({ type: 'STEP_JOURNEY', delta: 1 }),
+      onClose: () => dispatch({ type: 'CLOSE_JOURNEY' }),
+    }
+  }, [activeJourneyId, journeyStepIndex])
 
   if (route.page === 'about') {
     return (
@@ -1025,6 +941,7 @@ export function App() {
             onBack={closeSubpage}
             onOpenLens={openLensFromAbout}
             onOpenMethod={() => openMethod()}
+            onStartJourney={handleStartJourney}
           />
         </Suspense>
       </main>
@@ -1071,9 +988,13 @@ export function App() {
             ? `${tr.similarity.caption} ${tr.similarity.captionTechnical}`
             : tr.similarity.loading
           : lens === 'lines'
-            ? lines3d
-              ? tr.lines.caption3d
-              : tr.lines.caption2d
+            ? linesOrder === 'mendeleev'
+              ? lines3d
+                ? tr.lines.captionMendeleev3d
+                : tr.lines.captionMendeleev2d
+              : lines3d
+                ? tr.lines.caption3d
+                : tr.lines.caption2d
             : `${tr.layers.metricValuePrefix} ${metricCaptionName(metricProperty)}`
 
   const layersActive =
@@ -1094,18 +1015,22 @@ export function App() {
         xLog={axisXLog && logOk(axisX)}
         yLog={axisYLog && logOk(axisY)}
         zLog={axisZLog && logOk(axisZ)}
-        onMode3d={setProperty3d}
-        onX={setAxisX}
-        onY={setAxisY}
-        onZ={setAxisZ}
-        onXLog={setAxisXLog}
-        onYLog={setAxisYLog}
-        onZLog={setAxisZLog}
+        exactPositions={exactPositions}
+        trendMode={trendMode}
+        onMode3d={(v) => dispatch({ type: 'SET_PROPERTY_3D', is3d: v })}
+        onX={(p) => dispatch({ type: 'SET_AXIS', axis: 'x', prop: p })}
+        onY={(p) => dispatch({ type: 'SET_AXIS', axis: 'y', prop: p })}
+        onZ={(p) => dispatch({ type: 'SET_AXIS', axis: 'z', prop: p })}
+        onXLog={(v) => dispatch({ type: 'SET_AXIS_LOG', axis: 'x', log: v })}
+        onYLog={(v) => dispatch({ type: 'SET_AXIS_LOG', axis: 'y', log: v })}
+        onZLog={(v) => dispatch({ type: 'SET_AXIS_LOG', axis: 'z', log: v })}
+        onExactPositions={(exact) => dispatch({ type: 'SET_EXACT_POSITIONS', exact })}
+        onTrendMode={(mode) => dispatch({ type: 'SET_TREND_MODE', mode })}
         onApplyPreset={handleApplyPropertyPreset}
         onResetCamera={handleResetPropertyCamera}
       />
     ) : lens === 'similarity' ? (
-      <SimilarityOptions value={vectors} onChange={setVectors} />
+      <SimilarityOptions value={vectors} onChange={(v: VectorSet) => dispatch({ type: 'SET_VECTORS', vectors: v })} />
     ) : lens === 'tower' ? (
       <TowerOptions
         view={towerView}
@@ -1123,12 +1048,14 @@ export function App() {
     ) : (
       <LinesOptions
         is3d={lines3d}
+        order={linesOrder}
         elevationProp={elevationProp}
         elevationLog={elevationLog && logOk(elevationProp)}
         selectedFamilies={selectedFamilies}
-        onMode3d={setLines3d}
-        onElevationProp={setElevationProp}
-        onElevationLog={setElevationLog}
+        onMode3d={(v) => dispatch({ type: 'SET_LINES_3D', is3d: v })}
+        onOrder={(order) => dispatch({ type: 'SET_LINES_ORDER', order })}
+        onElevationProp={(prop) => dispatch({ type: 'SET_ELEVATION_PROP', prop })}
+        onElevationLog={(log) => dispatch({ type: 'SET_ELEVATION_LOG', log })}
         onToggleFamily={handleToggleFamily}
         onClearFamilies={handleClearFamilies}
         onResetCamera={handleResetLinesCamera}
@@ -1148,7 +1075,8 @@ export function App() {
     }
     if (lens === 'property') return `${label}: ${property3d ? tr.propertySpace.mode3d : tr.propertySpace.mode2d}`
     if (lens === 'similarity') return `${label}: ${tr.similarity[vectors]}`
-    return `${label}: ${lines3d ? tr.lines.mode3d : tr.lines.mode2d}`
+    const orderLabel = linesOrder === 'mendeleev' ? `, ${tr.lines.orderMendeleev}` : ''
+    return `${label}: ${lines3d ? tr.lines.mode3d : tr.lines.mode2d}${orderLabel}`
   })()
 
   const pinnedLegendText =
@@ -1159,16 +1087,24 @@ export function App() {
         : ` (${pinnedLegend.block}${tr.tower.blockSuffix})`
   const colorSummary = `${tr.layers.colorLabel}: ${tr.layers[colorMode]}${pinnedLegendText}`
 
-  // Masaüstünde açık katmanların notları sol üstteki açıklamada durur (alt çubuk tek satır kalsın diye).
+  const propertyCollisionNote =
+    lens === 'property' && !property3d
+      ? exactPositions
+        ? tr.propertySpace.exactNote
+        : propertyScene.hadCollisions
+          ? tr.propertySpace.collisionNote
+          : null
+      : null
+
   const layerNotes = [
     ...(lens === 'classic' && classicScene.iupacFallbackToLuLr ? [tr.classic.iupac32Note] : []),
+    ...(propertyCollisionNote ? [propertyCollisionNote] : []),
     ...(timeOn ? [tr.layers.timeNote] : []),
     ...(relativityOn ? [tr.layers.relativityNote] : []),
     ...(showEstimates ? [tr.layers.estimatesNote] : []),
     ...(bridgesAvailable && bridgesOn ? [tr.bridges.note] : []),
   ]
 
-  // Alt çubuğun genişliğini değiştiren her şey; değişince yoğunluk kademesi yeniden ölçülür.
   const barFitKey = [
     viewportWidth,
     lens,
@@ -1177,7 +1113,10 @@ export function App() {
     columns,
     group3,
     property3d,
+    exactPositions,
+    trendMode,
     lines3d,
+    linesOrder,
     selectedFamilies.size,
     vectors,
     colorSummary,
@@ -1193,31 +1132,30 @@ export function App() {
       log={effectiveLog}
       domain={colorDomain}
       onModeChange={handleColorModeChange}
-      onPropertyChange={setColorProperty}
-      onLogChange={setColorLog}
+      onPropertyChange={(prop) => dispatch({ type: 'SET_COLOR_PROPERTY', prop })}
+      onLogChange={(log) => dispatch({ type: 'SET_COLOR_LOG', log })}
       timeOn={timeOn}
       year={year}
       range={TIME_RANGE}
-      onTimeOnChange={setTimeOn}
-      onYearChange={setYear}
+      onTimeOnChange={(on) => dispatch({ type: 'SET_TIME_ON', on })}
+      onYearChange={(y) => dispatch({ type: 'SET_YEAR', year: y })}
       relativityOn={relativityOn}
-      onRelativityOnChange={setRelativityOn}
+      onRelativityOnChange={(on) => dispatch({ type: 'SET_RELATIVITY_ON', on })}
       showEstimates={showEstimates}
-      onShowEstimatesChange={setShowEstimates}
+      onShowEstimatesChange={(on) => dispatch({ type: 'SET_SHOW_ESTIMATES', on })}
       bridgesAvailable={bridgesAvailable}
       bridgesOn={bridgesOn}
-      onBridgesOnChange={setBridgesOn}
+      onBridgesOnChange={(on) => dispatch({ type: 'SET_BRIDGES_ON', on })}
       focusOn={focusOn}
-      onFocusOnChange={setFocusOn}
+      onFocusOnChange={(on) => dispatch({ type: 'SET_FOCUS_ON', on })}
       phaseTempK={phaseTempK}
-      onPhaseTempChange={setPhaseTempK}
+      onPhaseTempChange={(tempK) => dispatch({ type: 'SET_PHASE_TEMP', tempK })}
       pinnedLegend={pinnedLegend}
       onToggleLegend={handleToggleLegend}
       onHoverLegend={setHoveredLegend}
     />
   )
 
-  const showInspector = selectedElement !== null && !(isMobile && comparePicking)
   const stageBackgroundClick =
     selectedZ !== null ? handleCloseInspector : mobileSheet !== null ? handleCloseMobileSheet : undefined
 
@@ -1239,7 +1177,7 @@ export function App() {
           <button
             type="button"
             className={stageStyles.pickBannerCancel}
-            onClick={() => setComparePicking(false)}
+            onClick={() => dispatch({ type: 'SET_COMPARE_PICKING', picking: false })}
           >
             {tr.compare.cancelPick}
           </button>
@@ -1261,18 +1199,31 @@ export function App() {
           onSubmitFirst={handleSubmitFirstMatch}
           onOpenAbout={openAbout}
           onOpenMethod={() => openMethod()}
+          onCopyLink={handleCopyLink}
+          linkCopied={linkCopied}
+          onStartJourney={handleStartJourney}
         />
       ) : (
         <SearchBar
           open={searchOpen}
           query={searchQuery}
           matchCount={searchResult ? searchResult.orderedIds.length : null}
+          orderedMatches={searchResult ? searchResult.orderedIds : null}
           onOpen={handleOpenSearch}
           onChange={setSearchQuery}
+          onSelectMatch={handleSelect}
           onSubmitFirst={handleSubmitFirstMatch}
           onClose={handleCloseSearch}
           leading={
             <>
+              <TopUtilityMenus
+                activeJourneyId={activeJourneyId}
+                linkCopied={linkCopied}
+                onStartJourney={handleStartJourney}
+                onCopyLink={handleCopyLink}
+                onExportSvg={handleExportSvg}
+                onExportPng={handleExportPng}
+              />
               <a
                 href={pathFor('about')}
                 className={searchStyles.utilBtn}
@@ -1341,13 +1292,14 @@ export function App() {
         comparePair={comparePair}
         comparePath={neighborPaths?.path ?? null}
         focusIds={focusIds}
+        secondaryFocusIds={secondaryFocusIds}
+        trendPaths={lens === 'property' && !property3d ? propertyScene.trendPaths : null}
         selectedZ={selectedZ}
         compareZ={compareZ}
         focusedZ={focusedZ}
         matchedIds={effectiveMatchedIds}
         onSelect={handleSelect}
-        onFocusZ={setFocusedZ}
-        onHoverZ={setHoveredZ}
+        onFocusZ={(z) => dispatch({ type: 'SET_FOCUSED_Z', z })}
       />
 
       {!isMobile ? (
@@ -1357,9 +1309,11 @@ export function App() {
           metricVisible={tileValuesVisible}
           property3d={property3d}
           lines3d={lines3d}
+          linesOrder={linesOrder}
           similarityLoading={lens === 'similarity' && !similarityReady}
           hint={dragHint}
           notes={layerNotes}
+          activeJourney={activeJourney}
           onBottomChange={setCaptionBottom}
         >
           {lensTransition ? (
@@ -1369,7 +1323,6 @@ export function App() {
       ) : null}
 
       <HoverProbe
-        element={hoveredElement}
         lens={lens}
         property3d={property3d}
         axisX={axisX}
@@ -1379,7 +1332,7 @@ export function App() {
         elevationProp={elevationProp}
         metricProperty={metricProperty}
         showEstimates={showEstimates}
-        anomaly={hoveredElement !== null && ANOMALIES.has(hoveredElement.z)}
+        anomalies={ANOMALIES}
         forceVisible={touchLoupeActive}
         topInset={isMobile ? 0 : captionBottom}
       />
@@ -1403,7 +1356,7 @@ export function App() {
         }}
       />
 
-      {showInspector ? (
+      {showInspector && selectedElement ? (
         <Suspense fallback={null}>
           <LazyInspector
             ref={inspectorHeadingRef}
@@ -1424,6 +1377,8 @@ export function App() {
             onClose={handleCloseInspector}
             onSelect={handleSelectFromPanel}
             onOpenSource={openMethod}
+            onCopyLink={handleCopyLink}
+            linkCopied={linkCopied}
             onSheetHeightChange={setMobileSheetHeight}
           />
         </Suspense>
@@ -1441,6 +1396,7 @@ export function App() {
           captionText={mobileCaptionText}
           layersActive={layersActive}
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
+          phaseBar={phaseBar}
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
           onSheetHeightChange={setDockSheetHeight}
@@ -1454,20 +1410,21 @@ export function App() {
           optionsSummary={optionsSummary}
           colorSummary={colorSummary}
           colorContent={colorPanelNode}
+          phaseBar={phaseBar}
           timeOn={timeOn}
           year={year}
           range={TIME_RANGE}
-          onTimeOnChange={setTimeOn}
-          onYearChange={setYear}
+          onTimeOnChange={(on) => dispatch({ type: 'SET_TIME_ON', on })}
+          onYearChange={(y) => dispatch({ type: 'SET_YEAR', year: y })}
           relativityOn={relativityOn}
-          onRelativityOnChange={setRelativityOn}
+          onRelativityOnChange={(on) => dispatch({ type: 'SET_RELATIVITY_ON', on })}
           showEstimates={showEstimates}
-          onShowEstimatesChange={setShowEstimates}
+          onShowEstimatesChange={(on) => dispatch({ type: 'SET_SHOW_ESTIMATES', on })}
           bridgesAvailable={bridgesAvailable}
           bridgesOn={bridgesOn}
-          onBridgesOnChange={setBridgesOn}
+          onBridgesOnChange={(on) => dispatch({ type: 'SET_BRIDGES_ON', on })}
           focusOn={focusOn}
-          onFocusOnChange={setFocusOn}
+          onFocusOnChange={(on) => dispatch({ type: 'SET_FOCUS_ON', on })}
           fitKey={barFitKey}
         />
       )}

@@ -17,6 +17,11 @@ const GROUP3_OPTIONS: ReadonlyArray<{ id: Group3Option; label: string }> = [
   { id: 'la_ac', label: tr.classic.group3LaAc },
   { id: 'lu_lr', label: tr.classic.group3LuLr },
 ]
+const TREND_OPTIONS = [
+  ['off', tr.propertySpace.trendOff],
+  ['period', tr.propertySpace.trendPeriod],
+  ['group', tr.propertySpace.trendGroup],
+] as const
 
 export interface TowerOptionsProps {
   /** Seçili hazır bakış; kullanıcı serbestçe döndürdüyse null */
@@ -161,6 +166,8 @@ export interface PropertyOptionsProps {
   xLog: boolean
   yLog: boolean
   zLog: boolean
+  exactPositions: boolean
+  trendMode: 'off' | 'period' | 'group'
   onMode3d: (is3d: boolean) => void
   onX: (p: PropertyId) => void
   onY: (p: PropertyId) => void
@@ -168,11 +175,13 @@ export interface PropertyOptionsProps {
   onXLog: (v: boolean) => void
   onYLog: (v: boolean) => void
   onZLog: (v: boolean) => void
+  onExactPositions: (exact: boolean) => void
+  onTrendMode: (mode: 'off' | 'period' | 'group') => void
   onApplyPreset?: (preset: Property3DPreset) => void
   onResetCamera: () => void
 }
 
-/** Özellik uzayı seçenekleri: 2B / 3B geçişi, X, Y ve (3B'de) Z eksenleri + hazır 3B uzaylar. */
+/** Özellik uzayı seçenekleri: 2B / 3B geçişi, X, Y ve (3B'de) Z eksenleri, gerçek konumlar, 2B eğilim çizgileri. */
 export function PropertyOptions(p: PropertyOptionsProps) {
   const activePreset =
     PROPERTY_3D_PRESETS.find((pr) => pr.x === p.x && pr.y === p.y && pr.z === p.z)?.id ?? ''
@@ -227,7 +236,34 @@ export function PropertyOptions(p: PropertyOptionsProps) {
             {tr.propertySpace.resetView}
           </button>
         </>
-      ) : null}
+      ) : (
+        <>
+          <span className={dock.divider} aria-hidden="true" />
+          <div className={dock.group} role="group" aria-label={tr.propertySpace.trendLabel}>
+            {TREND_OPTIONS.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className={dock.segment}
+                aria-pressed={p.trendMode === id}
+                onClick={() => p.onTrendMode(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <span className={dock.divider} aria-hidden="true" />
+      <button
+        type="button"
+        className={dock.segment}
+        aria-pressed={p.exactPositions}
+        aria-label={tr.propertySpace.exactPositionsAria}
+        onClick={() => p.onExactPositions(!p.exactPositions)}
+      >
+        {tr.propertySpace.exactPositions}
+      </button>
     </>
   )
 }
@@ -247,10 +283,12 @@ export function SimilarityOptions({ value, onChange }: { value: VectorSet; onCha
 
 export interface LinesOptionsProps {
   is3d: boolean
+  order: 'category' | 'mendeleev'
   elevationProp: PropertyId
   elevationLog: boolean
   selectedFamilies: ReadonlySet<CategoryCode>
   onMode3d: (is3d: boolean) => void
+  onOrder: (order: 'category' | 'mendeleev') => void
   onElevationProp: (p: PropertyId) => void
   onElevationLog: (v: boolean) => void
   onToggleFamily: (code: CategoryCode) => void
@@ -258,7 +296,7 @@ export interface LinesOptionsProps {
   onResetCamera: () => void
 }
 
-/** Kimyasal hatlar (5. mercek) seçenekleri: 2B / 3B kabartma, irtifa metriği ve hat filtresi. */
+/** Kimyasal hatlar (5. mercek) seçenekleri: 2B / 3B kabartma, hat sırası (Aile / Mendeleev), irtifa metriği ve hat filtresi. */
 export function LinesOptions(p: LinesOptionsProps) {
   const hasFilter = p.selectedFamilies.size > 0
   return (
@@ -281,6 +319,25 @@ export function LinesOptions(p: LinesOptionsProps) {
           {tr.lines.mode3d}
         </button>
       </div>
+      <span className={dock.divider} aria-hidden="true" />
+      <div className={dock.group} role="group" aria-label={tr.lines.orderLabel}>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={p.order === 'category'}
+          onClick={() => p.onOrder('category')}
+        >
+          {tr.lines.orderCategory}
+        </button>
+        <button
+          type="button"
+          className={dock.segment}
+          aria-pressed={p.order === 'mendeleev'}
+          onClick={() => p.onOrder('mendeleev')}
+        >
+          {tr.lines.orderMendeleev}
+        </button>
+      </div>
       {p.is3d ? (
         <>
           <span className={dock.divider} aria-hidden="true" />
@@ -296,33 +353,37 @@ export function LinesOptions(p: LinesOptionsProps) {
           </button>
         </>
       ) : null}
-      <span className={dock.divider} aria-hidden="true" />
-      <div className={dock.group} role="group" aria-label={tr.lines.filterLabel}>
-        <button
-          type="button"
-          className={dock.segment}
-          aria-pressed={!hasFilter}
-          onClick={p.onClearFamilies}
-        >
-          {tr.lines.allLines}
-        </button>
-        <select
-          className={panel.select}
-          aria-label={tr.lines.filterLabel}
-          value=""
-          onChange={(event) => {
-            const code = event.target.value as CategoryCode | ''
-            if (code) p.onToggleFamily(code)
-          }}
-        >
-          <option value="">{tr.lines.filterLabel}…</option>
-          {FAMILY_ORDER.map((code) => (
-            <option key={code} value={code}>
-              {p.selectedFamilies.has(code) ? `✓ ${trSentence(tr.categories[code])}` : trSentence(tr.categories[code])}
-            </option>
-          ))}
-        </select>
-      </div>
+      {p.order === 'category' ? (
+        <>
+          <span className={dock.divider} aria-hidden="true" />
+          <div className={dock.group} role="group" aria-label={tr.lines.filterLabel}>
+            <button
+              type="button"
+              className={dock.segment}
+              aria-pressed={!hasFilter}
+              onClick={p.onClearFamilies}
+            >
+              {tr.lines.allLines}
+            </button>
+            <select
+              className={panel.select}
+              aria-label={tr.lines.filterLabel}
+              value=""
+              onChange={(event) => {
+                const code = event.target.value as CategoryCode | ''
+                if (code) p.onToggleFamily(code)
+              }}
+            >
+              <option value="">{tr.lines.filterLabel}…</option>
+              {FAMILY_ORDER.map((code) => (
+                <option key={code} value={code}>
+                  {p.selectedFamilies.has(code) ? `✓ ${trSentence(tr.categories[code])}` : trSentence(tr.categories[code])}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
+      ) : null}
     </>
   )
 }

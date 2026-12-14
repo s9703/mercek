@@ -1,7 +1,9 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
+import { configParts } from '../inspector/format.ts'
 import {
+  ELEMENTS_BY_Z,
   absentReasonLabel,
   formatPropertyShort,
   type ElementRecord,
@@ -9,12 +11,36 @@ import {
 } from '../lib/data.ts'
 import { trSentence } from '../lib/tr.ts'
 import { BLOCK_L, getTowerPositions } from '../lenses/tower.ts'
+import { useHoveredZ } from './hoverStore.ts'
 import styles from './HoverProbe.module.css'
 
 const TOWER_MAP = getTowerPositions(false)
 
+function ConfigSuperscript({ text }: { text: string }) {
+  const parts = configParts(text)
+  return (
+    <span translate="no">
+      {parts.map((p, i) => (
+        <span key={i}>
+          {i > 0 ? ' ' : null}
+          {p.kind === 'core' ? (
+            p.text
+          ) : (
+            <>
+              {p.n}
+              {p.letter}
+              <sup>{p.electrons}</sup>
+            </>
+          )}
+        </span>
+      ))}
+    </span>
+  )
+}
+
 interface HoverProbeProps {
-  element: ElementRecord | null
+  /** Dokunmatik büyüteç gibi dışarıdan zorlanan element; boşsa hoverStore'dan okunur */
+  element?: ElementRecord | null
   lens: LensId
   property3d: boolean
   axisX: PropertyId
@@ -24,7 +50,7 @@ interface HoverProbeProps {
   elevationProp: PropertyId
   metricProperty: PropertyId
   showEstimates: boolean
-  anomaly: boolean
+  anomalies: ReadonlySet<number>
   /** Dokunmatik uzun basma büyüteci etkinse mobilde üst şeritte göster */
   forceVisible?: boolean
   /** Mercek açıklamasının alt kenarı (px); kart bunun altına yerleşir, açıklamanın arkasında kalmaz */
@@ -44,10 +70,10 @@ function formatMetric(el: ElementRecord, prop: PropertyId, showEstimates: boolea
 /**
  * Sol üstte canlı okuma probu: fare herhangi bir kutunun üzerindeyken
  * aktif merceğin kesin sayısal koordinatlarını veya kuantum bilgisini gösterir.
- * Özellikle sıkışık/mini 3B görünümlerde açıdan bağımsız tam detay sağlar.
+ * hoverStore'a doğrudan abone olduğundan App'i yeniden çizmez.
  */
 export function HoverProbe({
-  element,
+  element: elementOverride = null,
   lens,
   property3d,
   axisX,
@@ -57,13 +83,16 @@ export function HoverProbe({
   elevationProp,
   metricProperty,
   showEstimates,
-  anomaly,
+  anomalies,
   forceVisible = false,
   topInset = 0,
 }: HoverProbeProps) {
+  const hoveredZ = useHoveredZ()
+  const element = elementOverride ?? (hoveredZ !== null ? (ELEMENTS_BY_Z.get(hoveredZ) ?? null) : null)
   if (!element) return null
 
-  const items: Array<{ label: string; value: string }> = []
+  const anomaly = anomalies.has(element.z)
+  const items: Array<{ label: string; value: ReactNode }> = []
 
   if (lens === 'property') {
     items.push({ label: `X (${trSentence(tr.properties[axisX])})`, value: formatMetric(element, axisX, showEstimates) })
@@ -80,7 +109,10 @@ export function HoverProbe({
         value: `${tp.block}${tr.tower.blockSuffix} (${tr.tower.lPrefix}${BLOCK_L[tp.block]})`,
       })
     }
-    items.push({ label: tr.inspector.configuration, value: element.electron_configuration.shorthand })
+    items.push({
+      label: tr.inspector.configuration,
+      value: <ConfigSuperscript text={element.electron_configuration.shorthand} />,
+    })
     if (anomaly) {
       items.push({ label: tr.viewport.probeAnomalyLabel, value: tr.viewport.probeAnomalyValue })
     }

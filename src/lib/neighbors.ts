@@ -1,7 +1,10 @@
 import rawNeighbors from '../data/neighbors.json'
+import type { GeneratedNeighborEntry, GeneratedNeighborsDataset } from '../data/types.generated.ts'
+import { MENDELEEV_SEQUENCE } from '../lenses/lines.ts'
 import { usable } from '../lenses/property.ts'
 import type { VectorSet } from '../lenses/similarity.ts'
 import { ELEMENTS, type ClassicColumns, type Group3Option, type PropertyId } from './data.ts'
+import type { LinesOrderMode } from './urlState.ts'
 
 /**
  * Komşuluk modeli (docs/plan/ASAMA-5.md M1; AGENTS.md §4.4).
@@ -31,21 +34,14 @@ export type NeighborSpec =
       zLog?: boolean
       showEstimates: boolean
     }
-  | { kind: 'lines' }
+  | { kind: 'lines'; order?: LinesOrderMode }
 
 /** Özellik uzayında komşu sayısı; benzerlik verisindeki k ile aynı. */
 export const PROPERTY_K = 4
 
-interface NeighborEntry {
-  z: number
-  neighbors: number[]
-  status?: string
-}
+type NeighborEntry = GeneratedNeighborEntry
 
-const DATA = rawNeighbors as unknown as {
-  grid: Record<GridLayout, NeighborEntry[]>
-  similarity: Record<VectorSet, { k: number; neighbors: NeighborEntry[] }>
-}
+const DATA: GeneratedNeighborsDataset = rawNeighbors
 
 /** Klasik merceğin seçenekleri komşuluk ızgarasına çevrilir; 32 sütunda IUPAC gösterimi Lu–Lr'ye düşer. */
 export function classicLayout(columns: ClassicColumns, group3: Group3Option): GridLayout {
@@ -62,14 +58,14 @@ export function neighborSpecKey(spec: NeighborSpec): string {
     case 'property':
       return `property:${spec.x}|${spec.y}|${spec.z ?? ''}|${spec.xLog}|${spec.yLog}|${spec.zLog ?? false}|${spec.showEstimates}`
     case 'lines':
-      return 'lines'
+      return spec.order === 'mendeleev' ? 'lines:mendeleev' : 'lines'
   }
 }
 
 const tableCache = new Map<string, ReadonlyMap<number, readonly number[]>>()
 
 function fromEntries(entries: readonly NeighborEntry[]): ReadonlyMap<number, readonly number[]> {
-  return new Map(entries.map((e) => [e.z, e.status && e.status !== 'present' ? [] : e.neighbors]))
+  return new Map(entries.map((e) => [e.z, e.status && e.status !== 'present' ? [] : (e.neighbors ?? [])]))
 }
 
 function propertyTable(spec: Extract<NeighborSpec, { kind: 'property' }>): ReadonlyMap<number, readonly number[]> {
@@ -114,14 +110,24 @@ function propertyTable(spec: Extract<NeighborSpec, { kind: 'property' }>): Reado
   return out
 }
 
-function linesTable(): ReadonlyMap<number, readonly number[]> {
+function linesTable(order: LinesOrderMode = 'category'): ReadonlyMap<number, readonly number[]> {
+  const out = new Map<number, readonly number[]>()
+  if (order === 'mendeleev') {
+    const seq = MENDELEEV_SEQUENCE
+    seq.forEach((el, idx) => {
+      const nb: number[] = []
+      if (idx > 0) nb.push(seq[idx - 1]!.z)
+      if (idx < seq.length - 1) nb.push(seq[idx + 1]!.z)
+      out.set(el.z, nb)
+    })
+    return out
+  }
   const byCat = new Map<string, number[]>()
   for (const e of [...ELEMENTS].sort((a, b) => a.z - b.z)) {
     const list = byCat.get(e.category.code)
     if (list) list.push(e.z)
     else byCat.set(e.category.code, [e.z])
   }
-  const out = new Map<number, readonly number[]>()
   for (const list of byCat.values()) {
     list.forEach((z, idx) => {
       const nb: number[] = []
@@ -143,7 +149,7 @@ function table(spec: NeighborSpec): ReadonlyMap<number, readonly number[]> {
         : spec.kind === 'similarity'
           ? fromEntries(DATA.similarity[spec.vectors].neighbors)
           : spec.kind === 'lines'
-            ? linesTable()
+            ? linesTable(spec.order)
             : propertyTable(spec)
     tableCache.set(key, t)
   }

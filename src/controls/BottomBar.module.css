@@ -19,6 +19,54 @@
   min-width: 0;
 }
 
+.phaseStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+  padding-bottom: var(--bosluk-2);
+  margin-bottom: var(--bosluk-2);
+  border-bottom: 1px solid var(--cizgi);
+  font-size: var(--yazi-xs);
+}
+
+.phaseRange {
+  width: 11rem;
+  flex-shrink: 0;
+  accent-color: var(--metin-ikincil);
+}
+
+.phaseTemp {
+  min-width: 8.5rem;
+  color: var(--metin);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.phasePresets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.phaseCounts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  margin-left: auto;
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.phaseCount {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-1);
+}
+
 .bar[data-sar='true'] .row {
   flex-wrap: wrap;
   row-gap: var(--bosluk-1);

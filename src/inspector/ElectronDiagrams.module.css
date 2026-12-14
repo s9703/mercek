@@ -184,3 +184,64 @@
   );
   background-size: 5px 5px;
 }
+
+.orbitalSub {
+  font-size: 0.78em;
+  line-height: 0;
+}
+
+.orbitalTabs {
+  display: inline-flex;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-ic);
+  overflow: hidden;
+  margin-bottom: var(--bosluk-2);
+}
+
+.orbitalTab {
+  padding: var(--bosluk-1) var(--bosluk-3);
+  border: 0;
+  background: transparent;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  cursor: pointer;
+  transition: background-color var(--hareket-durum) var(--egri-yavaslayan),
+    color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.orbitalTab + .orbitalTab {
+  border-left: 1px solid var(--cizgi);
+}
+
+.orbitalTab:hover {
+  color: var(--metin);
+}
+
+.orbitalTab[aria-selected='true'] {
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.orbitalCloudWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bosluk-2);
+}
+
+.orbitalCanvas {
+  width: 180px;
+  height: 180px;
+  display: block;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-kutu);
+  background-color: var(--zemin);
+  cursor: grab;
+  touch-action: none;
+}
+
+.orbitalCanvas:active {
+  cursor: grabbing;
+}
+

@@ -1,0 +1,236 @@
+Ran command: Project file tree (`find . -maxdepth 4 -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/dist*' | sort`)
+Viewed DURUM.md:1-181
+Viewed PRODUCT.md:1-108
+Viewed DESIGN.md:1-522
+Viewed TERIMLER.md:1-158
+Ran command: Docs, shots, and recent commits (`ls -la docs/ docs/review/ docs/shots/ 2>/dev/null; echo "=== GIT LOG ==="; git log -n 20 --oneline`)
+Viewed package.json:1-44
+Viewed FIKIRLER.md:1-38
+Viewed index.html:1-46
+Viewed vite.config.ts:1-54
+Ran command: Code line counts and data sizes (`echo "=== SRC LINE COUNTS (top 25) ==="
+wc -l src/*.tsx src/*/*.ts src/*/*.tsx src/*/*.css | sort -nr | head -n 30
+echo "=== DATA SIZES ==="
+ls -lh src/data/
+echo "=== PIPELINE LINE COUNTS ==="
+wc -l pipeline/*.py pipeline/mercek_pipeline/*.py | sort -nr | head -n 20`)
+Viewed App.tsx:1-800
+Viewed Stage.tsx:1-800
+Viewed projection.ts:1-234
+Viewed App.tsx:801-1477
+Viewed Stage.tsx:801-1600
+Viewed Stage.tsx:1601-1998
+Viewed urlState.ts:1-100
+Viewed Inspector.tsx:1-750
+Viewed ComparePanel.tsx:1-358
+Viewed ElementTile.tsx:1-194
+Viewed BottomBar.tsx:1-290
+Viewed tower.ts:1-327
+Viewed scatter.ts:1-350
+Viewed neighbors.ts:1-225
+Viewed neighborPath.ts:1-87
+Viewed lines.ts:1-283
+Viewed data.ts:1-264
+Viewed theme.ts:1-74
+Viewed phase.ts:1-59
+Viewed ana-1440x900.png:1-800
+Viewed panel-kule-1280x720.png:1-800
+Viewed mobil-panel-kule-390x844.png:1-800
+Viewed mobil-panel-klasik-390x844.png:1-800
+Viewed tema-secici-1440x900.png:1-800
+Viewed mavi-klasik-1440x900.png:1-800
+Viewed yol-kule-1440x900.png:1-800
+Viewed ozellik-uzayi-1440x900.png:1-800
+Viewed HoverProbe.tsx:1-130
+Viewed ElectronDiagrams.tsx:1-191
+Viewed AboutPage.tsx:1-227
+Viewed MethodPage.tsx:1-234
+Viewed benzerlik-1440x900.png:1-800
+Viewed tahta-panel-kule-1440x900.png:1-800
+Ran command: Code scan, lint, and unit tests (`echo "=== UNUSED / SUSPECT PATTERNS ==="
+rg -n "computeSphericalFit|eslint-disable|as unknown as|TODO|FIXME|@ts-" src/
+echo "=== CHECK DERINLIK LEFTOVERS IN DOCS/CODE ==="
+rg -n "Öğrenci|Teknik mod|Derinlik" PRODUCT.md DESIGN.md src/
+echo "=== CHECK LINT & UNIT TESTS ==="
+npm run lint && npm run test`)
+Viewed build_10_elements.py:1-160
+Viewed orbitals.ts:1-135
+Viewed search.ts:1-68
+Viewed ThemePicker.tsx:1-143
+Viewed SearchBar.tsx:1-132
+Viewed RelativitySection.tsx:1-88
+Viewed compare.ts:1-173
+Viewed MobileBottomDock.tsx:1-154
+Viewed ShortcutsDialog.tsx:1-73
+Viewed themes.spec.ts:1-52
+Viewed relativity_cards.json:1-219
+Viewed ColorPanel.tsx:1-200
+Viewed LensCaption.tsx:1-81
+Viewed bridges.ts:1-94
+Viewed LensOptions.tsx:1-160
+Viewed LensMatrix.tsx:1-70
+
+# Mercek — Derinlemesine ve Yapıcı Proje Eleştirisi
+
+> Bu değerlendirme yalnızca belgelere değil; kaynak kodun (`src/`, `pipeline/`), veri dosyalarının (`src/data/`), testlerin (`tests/`) ve 54 güncel ekran görüntüsünün (`docs/shots/`) doğrudan incelenmesine dayanmaktadır. Amaç pohpohlamak ya da yıkıcı olmak değil; projenin gerçekten çok güçlü olduğu tarafları teslim ederken, kodda gizli kalan hataları, kendi ilkeleriyle çelişen noktaları ve ürünün potansiyelini sınırlayan tasarım/mimari zayıflıkları net biçimde ortaya koymaktır.
+
+---
+
+## 1. Genel Tablo ve Projenin Gerçek Güçlü Yönleri
+
+Mercek, internetteki "bilgi kartı doldurulmuş periyodik tablo" ya da "süs olsun diye 3B küreye sarılmış tablo" klonlarının neredeyse tamamından ayrılan, **ciddi bir mühendislik ve bilim iletişimi başarısı**. Aşağıdaki dört özellik projenin gerçek omurgasını oluşturuyor ve korunması gerekiyor:
+
+1. **Olağanüstü epistemolojik dürüstlük ve kanıtlanabilir veri hattı:**
+   Her bilimsel sayının `measured` / `calculated` / `estimated` / `absent` (+ nedeni) durumunu taşıması, tahminlerin varsayılan olarak gizlenmesi, süper ağır elementlerin deneysel değil çıkarımsal olduğunu çapraz taramayla belirtmesi ve [`pipeline/`](file:///home/antigravity/s9703/mercek/pipeline/build_10_elements.py) katmanında SHA-256 doğrulamalı ham veri + makale alıntı kontrolü yapılması ender görülen bir titizlik. [`classifyPhase`](file:///home/antigravity/s9703/mercek/src/lib/phase.ts#L27-L58) içinde 1 atm'de karbon ve arseniğin süblimleşmesinin, helyumun mutlak sıfıra kadar katılaşmamasının doğru işlenmesi bu ciddiyetin en iyi göstergesi.
+2. **Özgün kavramsal çekirdek (Komşuluk kalıcılığı + Geçiş özeti + Komşuluk yolu):**
+   *"Periyodik tablo, sistemin yalnızca bir izdüşümüdür"* tezini lafta bırakmayıp ölçülebilir kılması projenin en büyük farkı. Klasik → Kuantum kulesi geçişinde korunan komşuluk oranını (`%98`) ve tüm komşularını değiştiren elementi (`He`) göstermesi; [`shortestNeighborPath`](file:///home/antigravity/s9703/mercek/src/lib/neighborPath.ts#L40-L67) ile `Na–Cl` arasının kulede 3, Klasik'te 18 adım olduğunu kanıtlaması gerçekten parlak bir pedagojik fikir.
+3. **WebGL'siz, 118 kalıcı HTML kutusu + React dışı 60 fps çizim döngüsü:**
+   118 elementi kalıcı HTML düğmeleri olarak tutup kendi perspektif izdüşümünü ([`projectPoint`](file:///home/antigravity/s9703/mercek/src/stage/projection.ts#L117-L130)) `requestAnimationFrame` içinde doğrudan DOM'a yazmak hem ekran okuyucu/klavye erişilebilirliğini hem de keskin tipografiyi mümkün kılıyor. Beş temanın OKLCH ortak ton açılarıyla matematiksel üretilip kontrast testine bağlanması da estetik kadar mühendislik kalitesini gösteriyor.
+4. **Türkçe ve tipografi disiplini:**
+   `İ`/`ı`/`I` farkını gözeten arama ([`searchElements`](file:///home/antigravity/s9703/mercek/src/lib/search.ts#L16-L67)), sembole ek getirmeme, bölünmez boşluk (`NBSP`), U+2212 eksi işareti ve tek sözlük ([TERIMLER.md](file:///home/antigravity/s9703/mercek/TERIMLER.md)) yaklaşımı, Türkçe bilimsel web yazılımları için örnek düzeyde.
+
+---
+
+## 2. Acımasız Ama Yapıcı Eleştiri: Gerçek Zayıf Yönler
+
+Projenin zayıf yönleri "eksik özellik"ten çok **kendi koyduğu yüksek çıtayı bazı kritik yerlerde ihlal etmesinden**, **aşırı minimalist ilkelerin kullanıcı deneyimini soğutmasından** ve **büyüdükçe tek dosyaya yığılan mimari borçtan** kaynaklanıyor.
+
+### 2.1. "Anti-Slop" Disiplini Bazen Kullanıcıyı Dışarıda Bırakıyor
+- **İlk açılışta kimlik ve yön kaybı:** Masaüstü açılış ekran görüntüsüne ([ana-1440x900.png](file:///home/antigravity/s9703/mercek/docs/shots/ana-1440x900.png)) bakıldığında sayfada **"Mercek" adı bile görünmüyor** (mobilde sol üstte var, masaüstünde yok). Sol üstte doğrudan 3 satırlık akademik bir teknik tanım karşılıyor: *"Satır n + ℓ, derinlik ℓ (s önde, f arkada)..."*. Pazarlama "hero"su yapmamak doğru karar; fakat hedef kitlenin yarısı olan lise öğrencisi için bu açılış soğuk ve korkutucu. İlk 10 saniyede *"Bu ne, neden hidrojen sağda, ben buna ne yapayım?"* sorusunun cevabı yok.
+- **Kuantum kulesinde boşluk israfı ve okunabilirlik sorunu:** [ana-1440x900.png](file:///home/antigravity/s9703/mercek/docs/shots/ana-1440x900.png) ve özellikle [panel-kule-1280x720.png](file:///home/antigravity/s9703/mercek/docs/shots/panel-kule-1280x720.png) incelendiğinde ekranın yaklaşık **%55–65'i boş zemin**; kule ise ortada ince, uzun bir diyagonal şerit gibi kalmış. En arka düzlemdeki `f`-bloğu (`La–No`) perspektifle öylesine küçülüyor ki panel açıkken 1280×720'de neredeyse okunamıyor. Ayrıca `n + ℓ = 8` etiketi `s`-bloğunun altında boşlukta havada asılı duruyor; 8. satırın gerçek üyeleri (`Ac–No`, `Lr–Cn`) ekranın ta sol ucunda olduğu için göz bu etiketi hiçbir satırla eşleştiremiyor.
+- **Faz katmanında kritik UX körlüğü:** Alt çubukta (`BottomBar.tsx`) **Zaman** katmanı açılınca yıl kaydırıcısı çubukta görünür kalıyor. Ancak **Renk → Faz** seçilip açılır renk paneli kapandığında, ekranda ne sıcaklık kaydırıcısı ne de mevcut sıcaklık değeri (298 K mi, 2.500 K mi?) kalıyor ([BottomBar.tsx](file:///home/antigravity/s9703/mercek/src/controls/BottomBar.tsx#L227-L249), [LensCaption.tsx](file:///home/antigravity/s9703/mercek/src/controls/LensCaption.tsx#L53-L78)). Kullanıcı sahneye bakarken hangi sıcaklıktaki fazları gördüğünü bilemiyor.
+- **Özellik uzayında sessiz veri çarpıtması:** [ozellik-uzayi-1440x900.png](file:///home/antigravity/s9703/mercek/docs/shots/ozellik-uzayi-1440x900.png) görüntüsünde 200–270 pm bandındaki ~80 element, [`resolveCollisions`](file:///home/antigravity/s9703/mercek/src/lenses/scatter.ts#L274-L307) algoritması (`SCATTER_BOX = 0.04`, 300 tur) yüzünden büyük bir dikdörtgen bloğa itilmiş. Bilimsel dürüstlüğü bu kadar yüksek olan bir sitede, Benzerlik haritasında *"uzaklıklar yaklaşıktır"* uyarısı varken, Özellik uzayında kutuların eksen değerlerinden belirgin biçimde itildiğine dair **hiçbir uyarı veya gerçek konumu görme seçeneği yok**.
+- **Keşfedilmesi imkânsız değerli etkileşimler:** `Shift + tık` karşılaştırma, `Boşluk + sürükle` kaydırma, çift tık odaklanma, lejantı tıklayıp sabitleme ve mobilde uzun basma büyüteci çok iyi özellikler — ama kullanıcı bunların varlığını neredeyse yalnızca `?` penceresini açarsa ya da tesadüfen öğreniyor. Mobilde büyüteç için en ufak bir görsel ipucu bile yok.
+
+### 2.2. Kodda Yakalanan Somut Hatalar ve Kendi İlkeleriyle Çelişkiler
+1. **Tekerlek ve iki parmaklı yakınlaştırmada taşma bug'ı (Regresyon):**
+   [`Stage.tsx`](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L629-L639) yorumunda R3 K1 düzeltmesi olarak `syncDetailThresholds`'a yakınlaştırmasız CSS kutu boyutunun (`s.tilePx`) verilmesi gerektiği açıkça yazılmış. Ancak [`onWheel`](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L1349) ve iki parmaklı pinch-zoom ([`onPointerMove`](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L1625)) satırları hâlâ `syncDetailThresholds(s.tilePx * nextVp.zoom, nextVp.zoom)` çağırıyor! Sıkışık kutulu bir görünümde (kule, 32 sütun) tekerlekle yaklaşınca kutu tam düzene geçip yazı taşmasına yol açıyor.
+2. **Kendi "veri uydurmama" kuralıyla çelişen `|Δχ| = 1,7` çizgisi:**
+   [`compare.ts`](file:///home/antigravity/s9703/mercek/src/lib/compare.ts#L62-L66) yorumu *"|Δχ| ≥ 1,7 eşiği kaynaksız olduğu için kasıtlı hesaplanmaz"* diyor. Fakat hemen yanındaki [`BondTriangle`](file:///home/antigravity/s9703/mercek/src/inspector/ComparePanel.tsx#L117-L144) bileşeni SVG içine `const ionicY = toY(1.7)` ile **etiketsiz ve kaynaksız** kesikli yatay çizgi çizmeye devam ediyor ([yol-kule-1440x900.png](file:///home/antigravity/s9703/mercek/docs/shots/yol-kule-1440x900.png) sağ altta net biçimde görünüyor).
+3. **Tema seçicide `Esc` tuşu sızıntısı:**
+   [DESIGN.md](file:///home/antigravity/s9703/mercek/DESIGN.md#L432) *"Esc o sırada seçimi veya aramayı kapatmaz"* kuralını koyuyor. `BottomBar` ve `ShortcutsDialog` bunu native capture-phase `window.addEventListener('keydown', ..., true)` ile doğru uyguluyor. [`ThemePicker`](file:///home/antigravity/s9703/mercek/src/controls/ThemePicker.tsx#L59-L63) ise yalnızca React sentetik `onOptionKeyDown` içinde `event.stopPropagation()` çağırıyor; bu da `App.tsx`'in native `window` dinleyicisini durdurmuyor. Element seçiliyken Tema seçici açılıp `Esc`'e basılırsa seçim/panel de kapanıyor.
+4. **Tipografi tutarsızlıkları:**
+   - [`HoverProbe.tsx`](file:///home/antigravity/s9703/mercek/src/stage/HoverProbe.tsx#L83) Kuantum kulesinde elektron dizilimini üst simgesiz düz metin (`[Ne] 3s2 3p5`) olarak gösteriyor; oysa panelde `[Ne] 3s² 3p⁵` ([yol-kule-1440x900.png](file:///home/antigravity/s9703/mercek/docs/shots/yol-kule-1440x900.png) sol üst).
+   - [`ORBITAL_META`](file:///home/antigravity/s9703/mercek/src/lib/orbitals.ts#L24-L29) orbital adlarını programcı/LaTeX alt çizgisiyle (`p_z`, `d_xz`, `f_z³`) doğrudan kullanıcıya yazıyor ([ElectronDiagrams.tsx](file:///home/antigravity/s9703/mercek/src/inspector/ElectronDiagrams.tsx#L140)).
+   - [`index.html`](file:///home/antigravity/s9703/mercek/index.html#L7-L8) içindeki başlangıç `theme-color` meta etiketleri eski renk kodlarını (`#f5f3ee`, `#141416`) ve sistem tercihine bağlı medya sorgusunu taşıyor; oysa proje varsayılan olarak `#17191C` koyu açılıyor ve işletim sistemi tercihini izlemiyor.
+5. **Yarım kalmış paylaşılabilir bağlantı ([urlState.ts](file:///home/antigravity/s9703/mercek/src/lib/urlState.ts)):**
+   URL yalnızca durumun bir kısmını kodluyor. Karşılaştırma çifti (`compareZ`), 3B Özellik uzayı (`property3d`, `axisZ`, log ölçekler), 3B Kimyasal hatlar (`lines3d`, `elevationProp`, aile seçimi), `mat2vec` vektörü, Özellik renklendirme metriği (`colorProperty`, `colorLog`), `showEstimates` ve `bridgesOn` **URL'ye yazılmıyor**. Bir öğretmen 3B Özellik uzayında veya yoğunluk renklendirmesinde bir görünüm hazırlayıp öğrencisine link atsa, link açıldığında bambaşka bir ekran geliyor.
+6. **Masaüstü aramada sonuç listesi olmaması:**
+   Mobilde ([MobileTopBar.tsx](file:///home/antigravity/s9703/mercek/src/controls/MobileTopBar.tsx)) eşleşen elementler seçilebilir liste hâlinde sunulurken, masaüstünde ([SearchBar.tsx](file:///home/antigravity/s9703/mercek/src/controls/SearchBar.tsx)) sadece `"4 eşleşme"` yazıyor. Kullanıcı `1` ya da `ka` yazdığında eşleşenler arasında ok tuşlarıyla gezemiyor; 3B kulede veya sıkışık özellik uzayında parlayan küçük kutuları gözle aramak zorunda kalıyor.
+
+### 2.3. Mimari Borç, Performans ve Bakım Riskleri
+- **İki dev "Tanrı Bileşeni" (God Components):**
+  [`Stage.tsx`](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx) **1.998 satır**, [`App.tsx`](file:///home/antigravity/s9703/mercek/src/App.tsx) **1.477 satır** — tüm `src/` kodunun neredeyse beşte biri yalnızca iki dosyada.
+  - `Stage.tsx` aynı çatı altında 3B projeksiyon, yay fiziği, dinamik küp SVG havuzu, tekerlek/pinch/atalet girişleri, uzun basma büyüteci, kenar rayı yerleşimi, klavye ok gezintisi ve Bézier köprü çizimini tutuyor. Yeni bir 3B mercek (ör. Sarmal) eklemek bu dosyayı iyice kırılgan hâle getirecek.
+  - `App.tsx` kökünde **40'tan fazla `useState`** bulunuyor. En somut performans riski: `hoveredZ` state'i `App` kökünde tutulduğu için, fare 118 elementin üzerinde gezerken her geçişte `App`'in tamamı yeniden çalışıyor (`ElementTile` memo'lu olsa da `App` içindeki tüm türetilmiş nesneler, diziler ve çocuk prop'ları her hover karesinde yeniden oluşturuluyor).
+- **İmza animasyonda ekran uzayı sıçraması:**
+  [DURUM.md](file:///home/antigravity/s9703/mercek/docs/DURUM.md#L81)'de de kaydedildiği gibi Klasik → Kuantum kulesi geçişinde **41/118 kutu hedefini 77 px'e kadar geçip geri dönüyor**. [DESIGN.md](file:///home/antigravity/s9703/mercek/DESIGN.md#L14) *"Akılda kalacak tek an mercek geçişidir, sıçrama yoktur"* derken, en önemli geçişte 41 kutunun sıçraması ertelenmemesi gereken bir kalite kusuru.
+- **Şişkin ilk veri yükü ve tip güvensiz JSON bağlamaları:**
+  `elements.json` (472 KB) + `neighbors.json` (116 KB) + `layouts.json` (82 KB) = **670 KB ham JSON** ilk açılış paketine gömülü. İlk çizimde yalnızca sembol/ad/kategori/konum gerekirken 118 elementin tüm `subshells`, `full` dizilim ve 11 özellik metadatası tek seferde indiriliyor. Üstelik tüm JSON dosyaları kod genelinde 10 ayrı yerde `as unknown as ...` ile zorla tipleniyor — Python veri hattıyla TypeScript tipleri arasında otomatik sözleşme (JSON Schema / kod üretimi) yok.
+- **Ölü kod ve belge-kod kaymaları:**
+  - [`computeSphericalFit`](file:///home/antigravity/s9703/mercek/src/stage/projection.ts#L180-L233) hiçbir yerde kullanılmayan ölü kod.
+  - [`Stage.tsx`](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L133-L134) `PITCH_MIN = -1.25` kullanırken [DESIGN.md §6.4](file:///home/antigravity/s9703/mercek/DESIGN.md#L390) hâlâ *"eğim −0,3…1,3 rad"* diyor.
+  - Kaldırılan "Derinlik (Öğrenci ↔ Teknik)" ayarı [PRODUCT.md](file:///home/antigravity/s9703/mercek/PRODUCT.md#L45-L48) içinde hâlâ aktif bir v1 alt başlığı gibi duruyor; kod yorumlarında da (`data.ts`, `similarity.ts`) eski "Teknik mod" kalıntıları kalmış.
+  - [`Inspector.tsx`](file:///home/antigravity/s9703/mercek/src/inspector/Inspector.tsx#L137) katlanan bölümleri modül düzeyinde global mutable `Set` içinde tutuyor (`collapsedSections`), bu hem React ilkelerine hem de test izolasyonuna aykırı.
+- **Mobil deneyimin gerçek dünya engeli ve canlı yayın boşluğu:**
+  [mobil-panel-kule-390x844.png](file:///home/antigravity/s9703/mercek/docs/shots/mobil-panel-kule-390x844.png) ve [mobil-panel-klasik-390x844.png](file:///home/antigravity/s9703/mercek/docs/shots/mobil-panel-klasik-390x844.png) görüntülerinde kutular 11–18 px bandına sıkışmış, alt mercek şeridinde `Klasik` ve `Hatlar` kelimeleri ortasından kesilmiş (kaydırılabilir olduğuna dair hiçbir görsel işaret yok). Türkiye'de lise öğrencilerinin çoğunluğunun mobilden gireceği gerçeği düşünülürse bu sorun yalnızca "v1 hedefi değil" notuyla bırakılamaz. Ayrıca 10 aşama bitmesine karşın sitenin hâlâ canlıya çıkmamış ve CI'ın tek bir gerçek koşum yapmamış olması, ürünün gerçek kullanıcı geri bildiriminden kopuk ilerlemesine neden oluyor.
+
+---
+
+## 3. Acil Düzeltilecekler (Hatalar ve Çelişkiler — v1.0.1)
+
+Yeni özellik eklemeden önce kapatılması gereken, çoğu düşük eforlu ama etkisi yüksek maddeler:
+
+1. **Tekerlek ve pinch yakınlaştırmada `syncDetailThresholds` bug'ını düzeltin:**
+   [`Stage.tsx` satır 1349](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L1349) ve [satır 1625](file:///home/antigravity/s9703/mercek/src/stage/Stage.tsx#L1625) içinde `s.tilePx * nextVp.zoom` yerine `s.tilePx` geçin ve buna özel bir Playwright testi ekleyin (kule/32 sütunda tekerlek zoom sonrası kutu taşması olmamalı).
+2. **`ComparePanel`'deki kaynaksız `|Δχ| = 1,7` çizgisini kaldırın:**
+   [`ComparePanel.tsx` satır 117–144](file:///home/antigravity/s9703/mercek/src/inspector/ComparePanel.tsx#L117-L144) içindeki `ionicY` çizgisini ya tamamen kaldırın (`compare.ts` yorumuyla tutarlı olsun) ya da ileride kaynaklı bir Allen/Van Arkel–Ketelaar eşiği eklendiğinde etiket + kaynak notuyla geri getirin.
+3. **`ThemePicker` `Esc` yakalamasını native capture fazına taşıyın:**
+   [`ThemePicker.tsx`](file:///home/antigravity/s9703/mercek/src/controls/ThemePicker.tsx#L34-L44) içinde `BottomBar.tsx` ile aynı şekilde `window.addEventListener('keydown', ..., true)` kullanın; element seçiliyken Tema seçicide `Esc`'e basılınca seçimin korunmasını `themes.spec.ts`'ye test olarak ekleyin.
+4. **HoverProbe ve Orbital tipografisini panel standardına getirin:**
+   - [`HoverProbe.tsx`](file:///home/antigravity/s9703/mercek/src/stage/HoverProbe.tsx#L83)'te elektron dizilimini üst simgeli (`Configuration` benzeri veya Unicode üst simge dönüştürücüyle) gösterin.
+   - [`orbitals.ts`](file:///home/antigravity/s9703/mercek/src/lib/orbitals.ts#L24-L29) ve [`ElectronDiagrams.tsx`](file:///home/antigravity/s9703/mercek/src/inspector/ElectronDiagrams.tsx#L140)'te `p_z`, `d_xz`, `f_z³` yerine gerçek HTML `<sub>`/`<sup>` (`p<sub>z</sub>`, `d<sub>xz</sub>`, `f<sub>z³</sub>`) kullanın.
+5. **Küçük hijyen temizlikleri:**
+   - [`index.html`](file:///home/antigravity/s9703/mercek/index.html#L7-L8) içindeki `theme-color` meta etiketini tek `#17191C` (varsayılan koyu `--zemin`) ile eşitleyin.
+   - [`projection.ts`](file:///home/antigravity/s9703/mercek/src/stage/projection.ts#L180)'teki kullanılmayan `computeSphericalFit`'i kaldırın.
+   - [`Inspector.tsx`](file:///home/antigravity/s9703/mercek/src/inspector/Inspector.tsx#L137)'teki global `collapsedSections` Set'ini React state'ine veya güvenli bir oturum deposuna taşıyın.
+   - [PRODUCT.md](file:///home/antigravity/s9703/mercek/PRODUCT.md#L45-L48) ve [DESIGN.md](file:///home/antigravity/s9703/mercek/DESIGN.md#L390) içindeki "Derinlik" ve `PITCH_MIN` çelişkilerini kodla eşitleyin.
+   - [DURUM.md](file:///home/antigravity/s9703/mercek/docs/DURUM.md#L82-L84)'teki iki açık R2 bilim kaydını (Calvo 2013 `sources.json` kaydı ve soy gazların Cordero 2008 kovalent yarıçap nedeni) kapatın.
+
+---
+
+## 4. Değiştirilecekler ve Yeniden Tasarlanacaklar (UX & Mimari — v1.1)
+
+Mevcut özellikleri kaldırmadan çok daha anlaşılır, akıcı ve sürdürülebilir kılacak yapısal değişiklikler:
+
+1. **`Stage.tsx` (1.998 satır) ve `App.tsx` (1.477 satır) parçalanması:**
+   - `Stage.tsx`'i en az dört odaklı modüle bölün: `useStageEngine` (animasyon + projeksiyon döngüsü), `useStageGestures` (orbit, pan, pinch, wheel, atalet, dokunmatik büyüteç), `StageSvgLayer` (dinamik küp, kılavuzlar, komşuluk/köprü/yol çizgileri) ve `pinnedRail.ts` (Veri yok rayı).
+   - `hoveredZ` ve `HoverProbe` durumunu `App` kökünden ayırın (ör. `Stage` içinde küçük bir subscription/store veya izole bileşenle); böylece fare gezdirirken tüm `App` yeniden çizilmez.
+   - `App.tsx`'teki sahne durumunu (`lens`, `colorMode`, `property3d`, `lines3d`, vb.) tek bir `useReducer` + `urlState` adaptörü altında toplayın.
+2. **Ekran uzayında sıçramasız mercek geçişi:**
+   Mercek değişiminde dünya koordinatlarını, kamerayı ve `fit`'i bağımsız aradeğerleyip sonradan perspektife sokmak yerine; **mercek → mercek** geçişinde (aynı mercekte kamera döndürme hariç) başlangıç ve hedef ekran konumlarını + ölçeklerini doğrudan kritik sönümlü yayla aradeğerleyin (veya `fit` geçişini projeksiyon sonrası normalize edin). Böylece Klasik ↔ Kule geçişindeki 41 kutuluk 77 px sıçrama tamamen yok olur.
+3. **Faz sıcaklığını sahnede görünür ve kontrol edilebilir yapın:**
+   `colorMode === 'phase'` etkin olduğunda, tıpkı Zaman katmanında olduğu gibi alt çubukta (veya sağ/sol köşede ince bir satırda) mevcut sıcaklık (`298 K / 25 °C`) ve doğrudan erişilebilir kaydırıcı bulunsun; ayrıca mevcut sıcaklıktaki katı / sıvı / gaz element sayıları küçük bir özetle görünsün.
+4. **Paylaşılabilir bağlantıyı (`urlState.ts`) eksiksiz hâle getirin:**
+   `karsilastir=Cl`, `3b=1`, `z=...`, `log=x,y`, `vektor=mat2vec`, `renk_ozellik=density`, `tahmin=1`, `kopru=1`, `blok=d` gibi tüm anlamlı sahne parametrelerini URL'ye yazıp geri yükleyin. Ayrıca sağ üst veya panel içine tek tıkla **"Bağlantıyı kopyala"** düğmesi ekleyin (kullanıcı adres çubuğundan kopyalamayı akıl etmek zorunda kalmasın).
+5. **Masaüstü arama deneyimini tamamlayın:**
+   [`SearchBar.tsx`](file:///home/antigravity/s9703/mercek/src/controls/SearchBar.tsx) içine arama açıkken en fazla 6–8 eşleşmeyi gösteren (sembol + Türkçe ad + atom numarası) hafif, renksiz bir açılır liste ekleyin; `ArrowDown`/`ArrowUp` + `Enter` ile doğrudan seçim yapılabilsin.
+6. **Kuantum kulesi kadrajı, marka kimliği ve odak netliği:**
+   - Masaüstünde sol üstte çok sade, tek satırlık **"Mercek"** adı ve hemen altında 1 satıra indirilmiş net mercek açıklaması (uzun teknik tanımlar `?` ya da açılır bilgi satırına taşınabilir) ilk izlenimi ciddi şekilde iyileştirir.
+   - Kuantum kulesinin varsayılan eğik kamerasında `distance` ve `yaw`/`pitch` dengesini yeniden kalibre ederek `f`-bloğunu daha okunaklı yapın; `n + ℓ = 8` etiketini `s`-bloğunun altında havada bırakmak yerine satır hizasıyla (ör. ince kesikli bir kılavuzla veya 8. satırın başladığı düzlemle) bağlayın.
+   - Odak görünümünde (`mavi-klasik-1440x900.png`) `57–71` / `89–103` yer tutucularını da seçili küme dışındaysa hafifçe soldurun; karşılaştırma yolunda (`yol-kule-1440x900.png`) yalnızca yolun kendisini tam parlak tutup seçili elementin yol dışındaki komşularını ara bir opaklıkta (~0,5) bırakarak yol çizgisini netleştirin.
+7. **Özellik uzayında "Gerçek konum / Çakışmasız" ayrımı:**
+   Özellik uzayına küçük bir açıklama notu (*"Okunurluk için çakışan kutular hafifçe ayrılmıştır"*) ve isteğe bağlı **"Gerçek konumlar"** (nokta/küçük işaretçi görünümü) anahtarı ekleyin; kimyager gerçek dağılımı çarpıtmasız görebilsin.
+8. **Mobil alt çubuk ve tablo erişilebilirliği:**
+   - Mobil alt mercek şeridinin sağ/sol kenarına taşma olduğunu belli eden ince bir maske (fade) veya 5 kısa sekmenin 390 px'e kaydırmasız sığacağı sıkı bir yerleşim verin.
+   - Mobilde ilk açılışta (bir defalık veya Seçenek sayfasında) *"Hassas seçim için basılı tutup sürükleyin"* büyüteç ipucunu gösterin.
+   - Telefonda 18 sütunu 390 px'e ezip 11 px sembol üretmek yerine, Klasik ve Hatlar için taban kutu genişliğiyle yatay kaydırılabilir/pan yapılabilir başlangıç yakınlaştırmasını değerlendirin.
+
+---
+
+## 5. Eklenebilecek Yeni Fikirler ve Özellikler (v1.2 → v2.0)
+
+Mercek'in *"renk yalnızca veriyi kodlar, her sayı kaynaklıdır, düzenler veriden doğar"* felsefesine tam oturan, ürünü sıradan bir tablodan **benzersiz bir öğrenme ve keşif aracına** dönüştürecek öneriler:
+
+1. **Rehberli Keşif Dizileri ("Neden?" Mikro-Yolculukları):**
+   `docs/FIKIRLER.md`'de kısaca değinilen bu fikir, lise öğrencisi ile yüksek bilimsel standart arasındaki en büyük köprü olabilir. Ayrı bir pazarlama alanı değil, Hakkında sayfasında veya küçük bir "Keşifler" menüsünde 4–5 tane, 3–4 adımlık paylaşılabilir URL tabanlı hikâye:
+   - *"Helyum neden iki farklı yerde duruyor?"* (Kule → Önden Janet → Klasik geçişi + komşuluk kaybı)
+   - *"Cıva neden oda sıcaklığında sıvı, altın neden sarı?"* (Faz 298 K + Görelilik katmanı + Au/Hg kartları)
+   - *"Çapraz benzerlik: Lityum neden sodyumdan çok magnezyuma benzer?"* (Klasik çapraz çizgi + Li–Mg karşılaştırması)
+   - *"Aynı sayısal değer, bambaşka aileler"* (Köprüler katmanı + Özellik uzayı)
+2. **Özellik Uzayında Periyot / Grup Eğilim Bağlantıları:**
+   Özellik uzayında (2B) kullanıcı bir elementi seçtiğinde ya da bir anahtarı açtığında, **aynı periyottaki** veya **aynı gruptaki** elementleri atom numarası sırasıyla ince bir poligon çizgisiyle bağlamak; iyonlaşma enerjisindeki `Be→B` ve `N→O` kırılmalarını ya da lantanit büzülmesini ders kitabındaki 10 sayfadan daha etkili anlatır. Yeni veri gerektirmez.
+3. **Faz Katmanı İçin Fiziksel Referans Noktaları:**
+   0–6.000 K kaydırıcısında 5–6 tek tık referans düğmesi: `0 K`, `Sıvı N₂ (77 K)`, `Oda (298 K)`, `Su kaynama (373 K)`, `Demir erime (1.811 K)`, `Güneş yüzeyi (5.778 K)`. Hem öğrenciye sıcaklık ölçeği hissi kazandırır hem de kaydırıcıyla hassas ayar yapma zahmetini azaltır.
+4. **Kimyasal Hatlarda "Pettifor / Mendeleev Numarası" Dizilimi:**
+   `mendeleev_number` verisi zaten `elements.json`'da mevcut. Kimyasal hatlar merceğine *"Ailelere göre"* yanında *"Mendeleev sırasına göre (tek kesintisiz kimyasal hat)"* seçeneği eklemek ve bunu Yöntem sayfasındaki komşuluk uyumu matrisine dahil etmek, mevcut veriden çok yüksek bilimsel değer çıkarır.
+5. **Öğretmenler ve Sunumlar İçin "Görünümü Dışa Aktar (SVG / PNG)":**
+   Projeksiyon teması zaten sınıf ve ders anlatımı için geliştirilmiş. Mevcut sahne görünümünü (seçili tema, eksenler, komşuluk çizgileri, başlık ve kaynak alt bilgisiyle) tek tıkla temiz bir yüksek çözünürlüklü PNG veya vektörel SVG olarak indirme özelliği, kimya öğretmenleri arasında Mercek'in organik olarak yayılmasını sağlayacak en güçlü kaldıraç olur.
+6. **Tembel Yüklemeli 3B Orbital Bulutu & NIST Emisyon Spektrumu (v2):**
+   [AGENTS.md §3.1](file:///home/antigravity/s9703/mercek/AGENTS.md#L40) küçük ayrı görsellerde Canvas/WebGL'e zaten izin veriyor. İnceleme panelindeki 2B orbital kesitine *"3B kesit / bulut"* sekmesi (sadece tıklanınca yüklenen) ve NIST ASD anlık görüntüsünden üretilen gerçek dalga boylu atomik emisyon spektrumu şeridi ("Spektrometre odası" temasıyla doğrudan örtüşüyor!) v2'nin imza özellikleri olur.
+7. **Standart Atom Kütlesi Olmayan Elementlerde IUPAC `[295]` Gösterimi:**
+   İnceleme panelinde radyoaktif elementlerin atom kütlesi şu an sadece `—` gösterilip başvuru izotopu küçük notta yazılıyor ([Inspector.tsx](file:///home/antigravity/s9703/mercek/src/inspector/Inspector.tsx#L686-L701)). IUPAC geleneğine uygun olarak `[295]` (ve altında *"Standart atom kütlesi yok; en uzun ömürlü başvuru izotopu"*) göstermek kimyacı kullanıcılar için çok daha tanıdık ve bilgilendirici olur.
+
+---
+
+## 6. Altyapı, Veri Hattı ve Yayın Süreci İyileştirmeleri
+
+1. **Veri paketini bölme (Initial Bundle Optimizasyonu):**
+   İlk açılışta sadece sahnenin ihtiyaç duyduğu hafif bir `elements_core.json` (kimlik, kategori, blok, temel 11 sayısal değer) yüklenip; `subshells`, `full` dizilim, `discovery.note_tr`, `precision`, `reference_isotope` ve kaynak detayları `Inspector` ile birlikte tembel yüklenen `elements_detail.json`'a ayrılabilir. Ana paketteki ~472 KB `elements.json` yükü kolayca %60+ küçülür.
+2. **Python → TypeScript Otomatik Tip Sözleşmesi:**
+   `pipeline/` çıktılarından JSON Schema (veya doğrudan `src/data/types.generated.ts`) üretip `src/` içindeki 10 adet `as unknown as ...` zorlamasını kaldırın. Veri hattında bir alan değiştiğinde `tsc -b` anında yakalar.
+3. **UMAP Yeniden Üretilebilirliği:**
+   Bulut ve yerel makineler arasında `similarity.json` koordinatlarının kaymasını önlemek için `umap-learn` / `numba` / `scikit-learn` sürümlerini `uv.lock` üzerinden kilitlemeye ek olarak, UMAP'ın deterministik olmayan paralel optimizasyonunu tek iş parçacığına (`n_jobs=1`) sabitleyip alternatif olarak spektral/PCA başlangıç koşulunu (`init="spectral"` + sabit `random_state`) ve gerekirse çok platformlu tolerans testini (Procrustes hizalamalı yapısal kararlılık testi) veri testlerine ekleyin.
+4. **Canlı Yayın ve Gerçek Kullanıcı Testi (En Yüksek Öncelik):**
+   Proje 10 aşamadır kendi içinde müthiş bir disiplinle olgunlaşmış, ancak **henüz tek bir gerçek lise öğrencisinin veya kimya öğretmeninin eline geçmemiş**. Öncelikli olarak GitHub Pages kilidini açıp siteyi canlıya almak, CI iş akışını (`ci.yml`) çalıştırmak ve ardından 3–5 gerçek öğrenci/öğretmene sessizce kullandırıp *"İlk 60 saniyede nerede takıldılar?"* gözlemi yapmak, bundan sonraki 5 aşamanın en doğru pusulası olacaktır.
+
+---
+
+## Özet Öncelik Matrisi
+
+| Öncelik | Kategori | En Yüksek Etkili Adımlar |
+|---|---|---|
+| **Hemen (v1.0.1)** | Düzeltme & Yayın | `Stage.tsx` tekerlek/pinch bug'ı, `ComparePanel` `1,7` çizgisi, `ThemePicker` `Esc` sızıntısı, `HoverProbe` üst simge & orbital alt simgeleri, GitHub Pages + CI canlıya alma |
+| **Kısa vade (v1.1)** | UX & Mimari | Faz sıcaklığı görünürlüğü, eksiksiz `urlState` + "Bağlantıyı kopyala", masaüstü arama sonuç listesi, `Stage.tsx`/`App.tsx` parçalaması (`hoveredZ` izolasyonu), ekran uzayında sıçramasız geçiş |
+| **Orta vade (v1.2)** | Pedagoji & Kullanım | Rehberli keşif dizileri ("Helyum neden iki yerde?"), Özellik uzayı periyot/grup eğilim çizgileri + "Gerçek konum" anahtarı, SVG/PNG dışa aktarım, mobil tablo iyileştirmesi |
+| **Uzun vade (v2.0)** | Bilimsel Genişleme | Veri paketi bölme + otomatik TS şeması, Pettifor sırası, tembel 3B orbital bulutu, NIST emisyon spektrumu şeridi |

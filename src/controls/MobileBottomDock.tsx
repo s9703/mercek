@@ -1,11 +1,23 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
+import { PHASE_MAX_K, PHASE_MIN_K } from '../lib/phase.ts'
+import { formatQuantity } from '../lib/tr.ts'
+import type { PhaseBarState } from './BottomBar.tsx'
 import styles from './MobileBottomDock.module.css'
 
 export type MobileSheet = 'options' | 'layers' | null
 
 const LENSES: readonly LensId[] = ['tower', 'property', 'similarity', 'classic', 'lines']
+const LOUPE_TIP_KEY = 'mercek-buyutec-ipucu'
+
+function readLoupeTipDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(LOUPE_TIP_KEY) === '1'
+  } catch {
+    return true
+  }
+}
 
 interface MobileBottomDockProps {
   /** Alt çubuğun yüksekliği ölçülür; inceleme sayfası ve sahne bunun üstünde kalır. */
@@ -17,6 +29,8 @@ interface MobileBottomDockProps {
   captionText: string
   layersActive: boolean
   iupacFallbackToLuLr: boolean
+  /** Faz renk kipi açıkken canlı sıcaklık kaydırıcısı */
+  phaseBar?: PhaseBarState | null
   /** Açık Seçenek/Katman sayfasının yüksekliği (kapalıyken 0); sahne bunun üstüne sığdırılır. */
   onSheetHeightChange?: (height: number) => void
   /** Merceğe özgü seçenekler (bakış, sütun, eksenler, vektör, hatlar; LensOptions.tsx) */
@@ -38,12 +52,23 @@ export function MobileBottomDock({
   captionText,
   layersActive,
   iupacFallbackToLuLr,
+  phaseBar = null,
   lensOptions,
   layersContent,
   onSheetHeightChange,
 }: MobileBottomDockProps) {
   const railRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLElement>(null)
+  const [loupeTipOpen, setLoupeTipOpen] = useState(() => !readLoupeTipDismissed())
+
+  const dismissLoupeTip = () => {
+    setLoupeTipOpen(false)
+    try {
+      window.localStorage.setItem(LOUPE_TIP_KEY, '1')
+    } catch {
+      // Yerel depolama engelliyse sessizce geç
+    }
+  }
 
   // Sayfa açıkken yüksekliği bildirilir; inceleme sayfasında olduğu gibi sahne kalan alana sığar.
   useLayoutEffect(() => {
@@ -61,7 +86,7 @@ export function MobileBottomDock({
   }, [sheet, onSheetHeightChange])
   useEffect(() => () => onSheetHeightChange?.(0), [onSheetHeightChange])
 
-  // Etkin mercek düğmesi şeridin görünen kısmında tutulur (dar ekranda "Hatlar" sağda kalabilir).
+  // Etkin mercek düğmesi şeridin görünen kısmında tutulur.
   useEffect(() => {
     const rail = railRef.current
     const btn = rail?.querySelector<HTMLElement>('[aria-pressed="true"]')
@@ -75,6 +100,14 @@ export function MobileBottomDock({
   const toggleSheet = (target: Exclude<MobileSheet, null>) => {
     onSheetChange(sheet === target ? null : target)
   }
+
+  const phaseTempText = phaseBar
+    ? `${formatQuantity(Math.round(phaseBar.tempK), 'K', { maximumFractionDigits: 0 })} (${formatQuantity(
+        Math.round(phaseBar.tempK - 273.15),
+        '°C',
+        { maximumFractionDigits: 0 },
+      )})`
+    : ''
 
   return (
     <div className={styles.dockWrap}>
@@ -111,43 +144,71 @@ export function MobileBottomDock({
         </section>
       )}
 
-      <nav ref={ref} className={styles.bar} aria-label={tr.controls.regionLabel}>
-        <div ref={railRef} className={styles.lensRail} role="group" aria-label={tr.lenses.groupLabel}>
-          {LENSES.map((id) => (
+      {sheet === null && loupeTipOpen ? (
+        <div className={styles.loupeTip} role="status">
+          <span>{tr.mobile.loupeTip}</span>
+          <button type="button" className={styles.loupeTipBtn} onClick={dismissLoupeTip}>
+            {tr.mobile.loupeTipDismiss}
+          </button>
+        </div>
+      ) : null}
+
+      <div ref={ref as Ref<HTMLDivElement>} className={styles.barStack}>
+        {phaseBar && sheet === null ? (
+          <div className={styles.mobilePhaseStrip} role="group" aria-label={tr.phaseBar.regionLabel}>
+            <input
+              type="range"
+              className={styles.mobilePhaseRange}
+              aria-label={tr.layers.phaseTempLabel}
+              aria-valuetext={phaseTempText}
+              min={PHASE_MIN_K}
+              max={PHASE_MAX_K}
+              step={1}
+              value={Math.round(phaseBar.tempK)}
+              onChange={(event) => phaseBar.onTempChange(Number(event.target.value))}
+            />
+            <span className={styles.mobilePhaseTemp}>{phaseTempText}</span>
+          </div>
+        ) : null}
+
+        <nav className={styles.bar} aria-label={tr.controls.regionLabel}>
+          <div ref={railRef} className={styles.lensRail} role="group" aria-label={tr.lenses.groupLabel}>
+            {LENSES.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={styles.lensBtn}
+                aria-pressed={lens === id}
+                onClick={() => onLensChange(id)}
+              >
+                {tr.mobile.lensShort[id]}
+              </button>
+            ))}
+          </div>
+
+          <span className={styles.barDivider} aria-hidden="true" />
+
+          <div className={styles.sheetTriggers}>
             <button
-              key={id}
               type="button"
-              className={styles.lensBtn}
-              aria-pressed={lens === id}
-              onClick={() => onLensChange(id)}
+              className={styles.triggerBtn}
+              aria-expanded={sheet === 'options'}
+              onClick={() => toggleSheet('options')}
             >
-              {tr.mobile.lensShort[id]}
+              {tr.mobile.optionsBtn}
             </button>
-          ))}
-        </div>
-
-        <span className={styles.barDivider} aria-hidden="true" />
-
-        <div className={styles.sheetTriggers}>
-          <button
-            type="button"
-            className={styles.triggerBtn}
-            aria-expanded={sheet === 'options'}
-            onClick={() => toggleSheet('options')}
-          >
-            {tr.mobile.optionsBtn}
-          </button>
-          <button
-            type="button"
-            className={styles.triggerBtn}
-            aria-expanded={sheet === 'layers'}
-            onClick={() => toggleSheet('layers')}
-          >
-            <span>{tr.mobile.layersBtn}</span>
-            {layersActive && <span className={styles.activeDot} aria-hidden="true" />}
-          </button>
-        </div>
-      </nav>
+            <button
+              type="button"
+              className={styles.triggerBtn}
+              aria-expanded={sheet === 'layers'}
+              onClick={() => toggleSheet('layers')}
+            >
+              <span>{tr.mobile.layersBtn}</span>
+              {layersActive && <span className={styles.activeDot} aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+      </div>
     </div>
   )
 }

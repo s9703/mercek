@@ -31,14 +31,26 @@ export function ThemePicker({ theme, onChange, align = 'end' }: ThemePickerProps
   const optionRefs = useRef(new Map<Theme, HTMLButtonElement | null>())
 
   // Açılınca odak seçili temaya; dışarı tıklama ve Esc kapatır.
+  // Esc, App'in pencere dinleyicisinden önce (capture) yakalanır ki paneli veya aramayı kapatmasın.
   useEffect(() => {
     if (!open) return
     optionRefs.current.get(theme)?.focus()
     const onPointer = (event: PointerEvent) => {
       if (!wrapRef.current?.contains(event.target as Node)) setOpen(false)
     }
+    const onWindowKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      setOpen(false)
+      triggerRef.current?.focus()
+    }
     document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
+    window.addEventListener('keydown', onWindowKeyDown, true)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('keydown', onWindowKeyDown, true)
+    }
     // Odak yalnızca açılışta taşınır; tema değişince yeniden taşınmaz (ok tuşu kendi taşır).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
@@ -56,12 +68,7 @@ export function ThemePicker({ theme, onChange, align = 'end' }: ThemePickerProps
       next = THEMES[(idx - 1 + THEMES.length) % THEMES.length]!
     else if (event.key === 'Home') next = THEMES[0]
     else if (event.key === 'End') next = THEMES[THEMES.length - 1]!
-    else if (event.key === 'Escape') {
-      event.preventDefault()
-      event.stopPropagation()
-      close(true)
-      return
-    } else if (event.key === 'Enter') {
+    else if (event.key === 'Enter') {
       event.preventDefault()
       close(true)
       return

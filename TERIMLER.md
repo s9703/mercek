@@ -155,3 +155,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-14 | Yeni terim: Odak (odak görünümü), solgun. | Kullanıcı (odaklanma efekti isteği, 2026-12-14); terim inşa rolü önerisi |
 | 2026-12-14 | Yeni terim: Komşuluk yolu, adım, "Yol yok". | İnşa rolü önerisi (Aşama 10, G6) |
 | 2026-12-14 | "Zemin rengi" yerine "Tema"; tema adları Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon; siyanotip. | Kullanıcı ("farklı temalar" isteği, 2026-12-14); adlar inşa rolü önerisi |
+| 2026-12-14 | Yeni terimler: gerçek konumlar, eğilim çizgisi, rehberli keşifler (Keşifler), dışa aktar, Mendeleev sırası (Pettifor), 3B bulut, atomik yayma tayfı, fiziksel sıcaklık referansları. | Kullanıcı (v1.1–v2.0 iyileştirme isteği, 2026-12-14) |

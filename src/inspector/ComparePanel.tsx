@@ -114,12 +114,6 @@ function BondTriangle({ comparison }: { comparison: ElementComparison }) {
   const rightV = { x: toX(triangle.maxEn), y: toY(0) }
   const topV = { x: toX((triangle.minEn + triangle.maxEn) / 2), y: toY(span) }
 
-  // Yaklaşık iyonik sınır çizgisi (|Δχ| = 1,7)
-  const ionicY = toY(1.7)
-  const ionicT = 1.7 / span
-  const ionicX1 = leftV.x + (topV.x - leftV.x) * ionicT
-  const ionicX2 = rightV.x + (topV.x - rightV.x) * ionicT
-
   const pairX = triangle.available && triangle.mean !== null ? toX(triangle.mean) : null
   const pairY = triangle.available && triangle.diff !== null ? toY(triangle.diff) : null
 
@@ -134,13 +128,6 @@ function BondTriangle({ comparison }: { comparison: ElementComparison }) {
         <polygon
           className={styles.triangleBody}
           points={`${leftV.x.toFixed(1)},${leftV.y.toFixed(1)} ${rightV.x.toFixed(1)},${rightV.y.toFixed(1)} ${topV.x.toFixed(1)},${topV.y.toFixed(1)}`}
-        />
-        <line
-          className={styles.triangleGuide}
-          x1={ionicX1.toFixed(1)}
-          y1={ionicY.toFixed(1)}
-          x2={ionicX2.toFixed(1)}
-          y2={ionicY.toFixed(1)}
         />
         <line
           className={styles.triangleAxis}

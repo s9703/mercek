@@ -208,6 +208,27 @@
   stroke-dasharray: 6 4;
 }
 
+/* 2B Özellik uzayı periyot/grup eğilim çizgileri */
+.trendLine {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.trendLineMuted {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
 .pickBanner {
   position: fixed;
   top: var(--bosluk-4);

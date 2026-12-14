@@ -3,15 +3,116 @@
   top: var(--bosluk-3);
   left: var(--bosluk-4);
   z-index: 40000;
-  /* Sağ üstteki yöntem, kısayol, tema ve arama grubu ve açıksa inceleme çekmecesi için yer bırakılır. */
-  max-width: min(44rem, calc(100vw - 31rem - var(--cekmece-payi, 0px)));
+  /* Sağ üstteki araç çubuğu ve açıksa inceleme çekmecesi için yer bırakılır. */
+  max-width: min(36rem, calc(100vw - 44rem - var(--cekmece-payi, 0px)));
   /* Sahne zemini: yakınlaştırılan kutular yazının altından geçerken iki yazı karışmaz (çerçeve ya da kart değil). */
   padding-bottom: var(--bosluk-1);
   background-color: var(--zemin);
   pointer-events: none;
 }
 
+.brandRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bosluk-2);
+  margin-bottom: 2px;
+}
+
+.brand {
+  font-family: var(--yazi-baslik);
+  font-size: var(--yazi-sm);
+  font-weight: 600;
+  color: var(--metin);
+  letter-spacing: -0.01em;
+}
+
+.lensTag {
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+  color: var(--metin-ikincil);
+}
+
+.detailToggle {
+  pointer-events: auto;
+  padding: 0 var(--bosluk-1);
+  border: 1px solid transparent;
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin-ikincil);
+  font: inherit;
+  font-size: var(--yazi-2xs);
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color var(--hareket-durum) var(--egri-yavaslayan),
+    color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.detailToggle:hover {
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
+}
+
 .line {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  line-height: 1.45;
+}
+
+/* Etkin rehberli keşif çubuğu */
+.journeyBox {
+  pointer-events: auto;
+  margin-top: var(--bosluk-2);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
+}
+
+.journeyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-2);
+  margin-bottom: var(--bosluk-1);
+}
+
+.journeyTitle {
+  font-size: var(--yazi-xs);
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.journeyNav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-1);
+}
+
+.journeyBtn {
+  padding: 2px var(--bosluk-2);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin);
+  font: inherit;
+  font-size: var(--yazi-2xs);
+  cursor: pointer;
+  transition: background-color var(--hareket-durum) var(--egri-yavaslayan);
+}
+
+.journeyBtn:hover:not(:disabled) {
+  background-color: var(--yuzey-etkin);
+}
+
+.journeyBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.journeyBody {
   margin: 0;
   color: var(--metin-ikincil);
   font-size: var(--yazi-xs);

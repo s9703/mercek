@@ -100,3 +100,25 @@ def test_resolver_separates_identical_points_deterministically() -> None:
     out2, _ = b.resolve(pts, (1, 2, 3))
     assert np.array_equal(out1, out2)
     b.verify(np.round(out1, 4))
+
+
+def _procrustes_disparity(a: np.ndarray, b_pts: np.ndarray) -> float:
+    """İki 2B nokta kümesi arasında döndürme/yansıtma/ölçek sonrası normalleştirilmiş Procrustes farkı."""
+    ac = a - a.mean(axis=0)
+    bc = b_pts - b_pts.mean(axis=0)
+    an = ac / np.linalg.norm(ac)
+    bn = bc / np.linalg.norm(bc)
+    u, _, vt = np.linalg.svd(an.T @ bn)
+    rot = u @ vt
+    return float(np.sum((an @ rot - bn) ** 2))
+
+
+@pytest.mark.parametrize("name", ["magpie", "mat2vec"])
+def test_procrustes_structural_stability(name: str) -> None:
+    """Platformlar arası kayan nokta farkları olsa bile UMAP küresel geometrisi korunmalı (Procrustes farkı < 0,15)."""
+    rebuilt = b.build_map(name)
+    ref = np.array([[p["x"], p["y"]] for p in SIM[name]["points"] if p["status"] == "present"])
+    cur = np.array([[p["x"], p["y"]] for p in rebuilt["points"] if p["status"] == "present"])
+    assert ref.shape == cur.shape
+    assert _procrustes_disparity(ref, cur) < 0.15
+

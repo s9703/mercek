@@ -1,5 +1,7 @@
 import {
   forwardRef,
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -22,6 +24,9 @@ import { IsotopeStrip } from './IsotopeStrip.tsx'
 import { RelativitySection } from './RelativitySection.tsx'
 import styles from './Inspector.module.css'
 import { sourceHref } from '../lib/route.ts'
+
+const SpectrumStrip = lazy(() => import('./SpectrumStrip.tsx'))
+const SPECTRUM_SECTION_ID = 'tayf' as const
 
 /** Sembol ile ad ekran okuyucuda tek sözcük ("MnMangan") okunmasın diye düğmeye ayrı ad verilir. */
 function elementButtonLabel(name: string, symbol: string): string {
@@ -51,6 +56,8 @@ interface InspectorProps {
   onClose: () => void
   onSelect: (z: number) => void
   onOpenSource?: (sourceId: string) => void
+  onCopyLink?: () => void
+  linkCopied?: boolean
   /** Mobilde yarı açık alt sayfanın yüksekliği (px); sahne bunun üstüne sığdırılır. Kapanınca 0. */
   onSheetHeightChange?: (height: number) => void
 }
@@ -131,10 +138,30 @@ function formatBridgeDelta(delta: number, unit: string | null): string {
   return unit ? `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}${NBSP}${unit}` : `${tr.bridges.deltaPrefix}${NBSP}${sign}${text}`
 }
 
-type SectionId = 'dizilim' | 'kutu' | 'komsu' | 'ozellik'
+type SectionId = 'dizilim' | 'kutu' | 'komsu' | 'ozellik' | 'tayf'
 
-/** Katlanan bölümler sayfa açık kaldıkça hatırlanır (panel kapanıp açılınca ve element değişince korunur). */
-const collapsedSections = new Set<SectionId>()
+const COLLAPSED_STORAGE_KEY = 'mercek-panel-kapali'
+const VALID_SECTIONS: ReadonlySet<string> = new Set<SectionId>(['dizilim', 'kutu', 'komsu', 'ozellik', 'tayf'])
+
+function readCollapsedSections(): Set<SectionId> {
+  try {
+    const raw = window.sessionStorage.getItem(COLLAPSED_STORAGE_KEY)
+    if (!raw) return new Set()
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return new Set()
+    return new Set(parsed.filter((item): item is SectionId => typeof item === 'string' && VALID_SECTIONS.has(item)))
+  } catch {
+    return new Set()
+  }
+}
+
+function writeCollapsedSections(next: ReadonlySet<SectionId>): void {
+  try {
+    window.sessionStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify([...next]))
+  } catch {
+    // Oturum deposu kapalıysa sessizce devam et.
+  }
+}
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -227,6 +254,8 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     onClose,
     onSelect,
     onOpenSource,
+    onCopyLink,
+    linkCopied = false,
     onSheetHeightChange,
   },
   headingRef,
@@ -243,14 +272,13 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
       ]
     : (diff?.kept ?? []).map((z) => ({ z, state: null }))
 
-  const [closedSections, setClosedSections] = useState<ReadonlySet<SectionId>>(() => new Set(collapsedSections))
+  const [closedSections, setClosedSections] = useState<ReadonlySet<SectionId>>(() => readCollapsedSections())
   const toggleSection = (id: SectionId) => {
     setClosedSections((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)
-      collapsedSections.clear()
-      for (const x of next) collapsedSections.add(x)
+      writeCollapsedSections(next)
       return next
     })
   }
@@ -478,9 +506,12 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     )
   }
 
+  const isIupacBracket = mass.value === null && iso !== null
   const massValue =
     mass.value === null
-      ? tr.element.noDataDash
+      ? iso
+        ? `[${iso.mass_number}]`
+        : tr.element.noDataDash
       : element.precision?.atomic_mass !== undefined
         ? formatNumber(mass.value, {
             minimumFractionDigits: element.precision.atomic_mass,
@@ -523,11 +554,18 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             <dd>{element.period}</dd>
           </div>
         </dl>
-        {onStartCompare ? (
-          <button type="button" className={styles.close} aria-pressed={comparePicking} onClick={onStartCompare}>
-            {comparePicking ? tr.compare.buttonActive : tr.compare.button}
-          </button>
-        ) : null}
+        <div className={styles.headerActions}>
+          {onCopyLink ? (
+            <button type="button" className={styles.close} onClick={onCopyLink} aria-label={tr.share.copyLinkAria}>
+              {linkCopied ? tr.share.copied : tr.share.copyLink}
+            </button>
+          ) : null}
+          {onStartCompare ? (
+            <button type="button" className={styles.close} aria-pressed={comparePicking} onClick={onStartCompare}>
+              {comparePicking ? tr.compare.buttonActive : tr.compare.button}
+            </button>
+          ) : null}
+        </div>
       </div>
     </header>
   )
@@ -686,8 +724,8 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
           <Row
             label={tr.inspector.atomicMass}
             note={
-              mass.value === null && iso
-                ? trSentence(`${tr.inspector.noStandardWeight}; ${tr.inspector.referenceIsotope} ${sup(iso.mass_number)}${element.symbol}`)
+              isIupacBracket && iso
+                ? `${tr.inspector.iupacBracketNote} (${sup(iso.mass_number)}${element.symbol})`
                 : mass.value === null
                   ? trSentence(tr.inspector.noStandardWeight)
                   : (
@@ -697,7 +735,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                     )
             }
           >
-            {massValue}
+            <span data-atom-kutlesi="">{massValue}</span>
           </Row>
           <Row label={tr.inspector.group}>{element.group ?? tr.element.noDataDash}</Row>
           <Row
@@ -722,6 +760,14 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
         <h3 id="inceleme-orbital">{tr.inspector.orbitalShape}</h3>
         <OrbitalShape element={element} />
       </section>
+
+      <Section id={SPECTRUM_SECTION_ID} title={tr.inspector.spectrumTitle} closed={closedSections} onToggle={toggleSection}>
+        {!closedSections.has(SPECTRUM_SECTION_ID) ? (
+          <Suspense fallback={<p className={styles.remark}>{tr.inspector.spectrumLoading}</p>}>
+            <SpectrumStrip z={element.z} onOpenSource={onOpenSource} />
+          </Suspense>
+        ) : null}
+      </Section>
 
       <section className={styles.section} aria-labelledby="inceleme-izotop">
         <h3 id="inceleme-izotop">{tr.inspector.isotopes}</h3>

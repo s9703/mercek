@@ -32,6 +32,8 @@ interface ElementTileProps {
   dimmed: boolean
   /** Odak görünümünde seçime bağlı değil: solar, DOM'da ve klavyede kalır (DESIGN.md §6.8) */
   outOfFocus?: boolean
+  /** Karşılaştırma yolu etkinken yol dışındaki sıradan komşular (orta opaklık) */
+  secondaryFocus?: boolean
   /** Sembolün altı noktalı (ör. ideal dolum sırasından sapan element) */
   marked: boolean
   /** Renk katmanı; 'property' kipinde `fill` sıralı palet rengidir, null = veri yok */
@@ -70,6 +72,7 @@ export const ElementTile = memo(
       compareSelected = false,
       dimmed,
       outOfFocus = false,
+      secondaryFocus = false,
       marked,
       colorMode,
       fill,
@@ -154,6 +157,7 @@ export const ElementTile = memo(
         data-karsilastir={compareSelected ? 'true' : undefined}
         data-sonuk={dimmed ? 'true' : undefined}
         data-odak-disi={outOfFocus && !dimmed ? 'true' : undefined}
+        data-odak-ara={secondaryFocus && !dimmed && !outOfFocus ? 'true' : undefined}
         data-kesfedilmemis={undiscovered ? 'true' : undefined}
         data-tahmini={(isEstimated && showEstimates) || estimated ? 'true' : undefined}
         data-veri-yok={isAbsent ? 'true' : undefined}

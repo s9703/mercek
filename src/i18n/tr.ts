@@ -141,6 +141,14 @@ export const tr = {
     caption3d:
       'Her element seçilen üç özelliğin değerine göre 3B küpte yerleşir; eksen etiketleri bakış açısına göre dış kenarlara geçer, verisi olmayanlar sağdaki "Veri yok" şeridindedir.',
     dragHint: 'Sürükleme döndürür, tekerlek yakınlaştırır; elemente çift tıklamak o elemente odaklar.',
+    exactPositions: 'Gerçek konumlar',
+    exactPositionsAria: 'Çakışma gidermeyi kapatıp gerçek sayısal konumları göster',
+    collisionNote: 'Okunabilirlik için üst üste binen kutular hafifçe ayrıldı.',
+    exactNote: 'Gerçek sayısal konumlar gösterilir; yakın değerler üst üste binebilir.',
+    trendLabel: 'Eğilim çizgisi',
+    trendOff: 'Kapalı',
+    trendPeriod: 'Periyot',
+    trendGroup: 'Grup',
   },
   /** Kimyasal hatlar (5. mercek; 2B aile hatları ve 3B özellik kabartması) */
   lines: {
@@ -160,6 +168,14 @@ export const tr = {
     caption2d: 'On kimyasal aile paralel yatay hatlardır; her hatta elementler atom numarası sırasıyla dizilir.',
     caption3d:
       'Her element kendi aile hattı üzerinde seçili ölçütün değerine göre yükselir; verisi eksik elementler taban düzleminde ayrı tutulur.',
+    orderLabel: 'Hat sırası',
+    orderCategory: 'Ailelere göre',
+    orderMendeleev: 'Mendeleev sırası',
+    captionMendeleev2d:
+      'Elementler Villars–Pettifor Mendeleev numarasına göre tek sürekli kimyasal dizide (1–118) sıralanır; kimyasal olarak benzer elementler yan yana gelir.',
+    captionMendeleev3d:
+      'Elementler Mendeleev sırası boyunca seçili ölçütün değerine göre yükselir; verisi eksik elementler taban düzleminde ayrı tutulur.',
+    mendeleevBandPrefix: 'Mendeleev',
     noDataBaseline: 'veri yok (taban düzlemi)',
     dragHint: 'Sürükleme döndürür, tekerlek yakınlaştırır; Boşluk + sürükleme veya sağ tuş sahneyi kaydırır.',
   },
@@ -333,6 +349,8 @@ export const tr = {
     nextElement: 'Sonraki element',
     cycleViewAria: '3B bakış düzlemini değiştir',
     closeSheet: 'Kapat',
+    loupeTip: 'Bir elemente basılı tutulduğunda büyüteç açılır.',
+    loupeTipDismiss: 'Kapat',
   },
   /** Temalar (DESIGN.md §2; TERIMLER.md "Tema") */
   theme: {
@@ -361,6 +379,7 @@ export const tr = {
     closeLabel: 'Aramayı kapat',
     noMatch: 'Eşleşen element yok.',
     matchCountSuffix: 'element eşleşti',
+    resultsLabel: 'Arama sonuçları',
   },
   /** Panelde kaynakların kısa adları (tam adı ve bağlantısı src/data/sources.json'da) */
   sourceShort: {
@@ -377,6 +396,8 @@ export const tr = {
     'iupac-twg-1993': 'IUPAC/IUPAP 1993',
     'iupac-jwp-2016': 'IUPAC/IUPAP 2016',
     'openstax-chem2e': 'OpenStax Chemistry 2e',
+    'calvo2013-hg': 'Calvo ve ark. 2013',
+    'nist-handbook': 'NIST Tayf El Kitabı',
   },
   /** İnceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4) */
   inspector: {
@@ -388,6 +409,7 @@ export const tr = {
     atomicMass: 'Atom kütlesi',
     noStandardWeight: 'standart atom kütlesi yok',
     referenceIsotope: 'başvuru izotopu',
+    iupacBracketNote: 'Standart atom kütlesi yok; en uzun ömürlü başvuru izotopunun kütle numarası (IUPAC gösterimi).',
     category: 'Kategori',
     block: 'Blok',
     blockSuffix: '-bloğu',
@@ -402,13 +424,26 @@ export const tr = {
     anomaly: 'Gerçek dizilim ideal (Madelung) dolum sırasından sapar.',
     shellsCounts: 'Kabuklardaki elektron sayısı, içten dışa:',
     boxes: 'Orbital kutuları',
-    boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar gösterilir.',
+    boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar\u00A0gösterilir.',
     boxesElectrons: 'elektron',
     boxesOrbitals: 'orbital',
     orbitalShape: 'Orbital tipinin şekli (açısal kısım; elemente özgü değildir)',
+    orbitalTab2d: '2B kesit',
+    orbitalTab3d: '3B bulut',
+    orbitalCloudHintPrefix: 'Bulutu döndürmek için sürüklenir; yoğunluk |Y',
+    orbitalCloudHintSub: 'ℓm',
+    orbitalCloudHintSuffix: '(θ, φ)|² açısal dağılımından örneklenir.',
+    orbitalCloudAria: 'Etkileşimli 3B orbital açısal olasılık bulutu',
     orbitalShapeNote: 'Dalga fonksiyonunun açısal olasılık yoğunluğunun 2B kesitidir; dolu ve taramalı loplar zıt işaretlidir.',
     orbitalShapePositive: 'artı işaret (+)',
     orbitalShapeNegative: 'eksi işaret (−)',
+    spectrumTitle: 'Atomik yayma tayfı (380–750\u00A0nm)',
+    spectrumNote: 'Nötr ve tek yüklü atomların görünür bölgedeki güçlü yayma çizgileri (NIST). Çizgi parlaklığı göreli şiddeti yansıtır.',
+    spectrumAbsent: 'Görünür bölgede (380–750\u00A0nm) kaynakta kayıtlı güçlü yayma çizgisi yok.',
+    spectrumLoading: 'Tayf verisi yükleniyor…',
+    spectrumWavelengthUnit: 'nm',
+    spectrumLinesCount: 'güçlü çizgi',
+    spectrumStrongest: 'En güçlü çizgiler:',
     orbitalShapeAriaPrefix: 'orbitalinin iki boyutlu açısal olasılık kesiti',
     orbitalQuantumPrefix: 'ℓ =',
     orbitalMagneticPrefix: 'm =',
@@ -813,6 +848,119 @@ export const tr = {
       stripLabel: 'Veri yok',
     },
     footerPrompt: 'Her hesaplama adımı, lisans ve bilinen bilimsel sınırlama ayrıntılı olarak Yöntem ve kaynaklar sayfasında belgelenmiştir.',
+  },
+  /** Paylaşım, dışa aktarma, faz şeridi, açıklama aç/kapa ve rehberli keşifler (v1.1–v2.0) */
+  captionUi: {
+    brand: 'Mercek',
+    showDetails: 'Ayrıntı',
+    hideDetails: 'Gizle',
+  },
+  share: {
+    copyLink: 'Bağlantı',
+    copyLinkAria: 'Geçerli görünümün paylaşım bağlantısını kopyala',
+    copied: 'Kopyalandı',
+    exportBtn: 'Dışa aktar',
+    exportAria: 'Geçerli görünümü SVG veya PNG olarak indir',
+    exportSvg: 'SVG indir',
+    exportPng: 'PNG indir',
+    exportFooter: 'Mercek — Kaynaklı canlı periyodik sistem',
+  },
+  phaseBar: {
+    regionLabel: '1\u00A0atm faz sıcaklığı ve sayım özeti',
+    presetsLabel: 'Fiziksel sıcaklık referansları',
+    presets: [
+      { id: 'zero', tempK: 0, label: '0\u00A0K' },
+      { id: 'ln2', tempK: 77, label: 'Sıvı N₂ (77\u00A0K)' },
+      { id: 'room', tempK: 298.15, label: 'Oda (298\u00A0K)' },
+      { id: 'water', tempK: 373.15, label: 'Su kaynama (373\u00A0K)' },
+      { id: 'iron', tempK: 1811, label: 'Demir erime (1.811\u00A0K)' },
+      { id: 'sun', tempK: 5778, label: 'Güneş yüzeyi (5.778\u00A0K)' },
+    ],
+  },
+  journeys: {
+    button: 'Keşifler',
+    menuLabel: 'Rehberli bilimsel keşifler',
+    stepPrefix: 'Adım',
+    prev: 'Önceki',
+    next: 'Sonraki',
+    close: 'Kapat',
+    items: [
+      {
+        id: 'helium-two-places',
+        title: 'Helyum neden iki yerde',
+        summary: 'Elektron dizilimi 1s² olan helyumun Klasik tabloda soy gazlarla, Kuantum kulesinde ise berilyumla komşu olmasının nedeni.',
+        steps: [
+          {
+            title: 'Klasik tabloda 18. grup',
+            body: 'Klasik düzende helyum kapalı kabuğu ve tepkisizliği nedeniyle neonun üstünde, soy gazlar sütununda yer alır.',
+          },
+          {
+            title: 'Kuantum kulesinde s-bloğu',
+            body: 'Kuantum kulesine geçildiğinde helyum bütün komşularını değiştirir ve 1s² dizilimi gereği berilyumun üstüne, s-bloğuna yerleşir.',
+          },
+          {
+            title: 'Benzerlik haritasında soy gaz kümesi',
+            body: 'Çok boyutlu özellik uzayında (Magpie) helyum yeniden soy gazlarla aynı kümede toplanır; iki konum farklı bir soruya yanıt verir.',
+          },
+        ],
+      },
+      {
+        id: 'mercury-gold-relativity',
+        title: 'Cıva neden sıvı, altın neden sarı',
+        summary: 'Ağır çekirdeklerde 6s orbitalinin görelilikli büzülmesinin iki belirgin makroskopik sonucu.',
+        steps: [
+          {
+            title: 'Oda sıcaklığında sıvı tek metal: cıva',
+            body: 'Faz katmanında 298\u00A0K sıcaklığında cıva sıvı görünür; göreliliksiz hesapta 648\u00A0K olan erime noktası görelilikle 234\u00A0K düzeyine iner.',
+          },
+          {
+            title: 'Altının sarı rengi',
+            body: 'Altında 5d–6s bant aralığı görelilikle 3,5\u00A0eV düzeyinden 2,4\u00A0eV soğurma başlangıcına daralır; mavi ışık soğurulur ve yüzey sarı yansır.',
+          },
+          {
+            title: '12. grubun ucunda kopernikyum',
+            body: 'Kopernikyumda aynı görelilikli 7s büzülmesi çok daha güçlüdür; kuramsal hesaplar oda sıcaklığına yakın kaynayan uçucu bir sıvı öngörür.',
+          },
+        ],
+      },
+      {
+        id: 'diagonal-li-mg',
+        title: 'Çapraz benzerlik: lityum ve magnezyum',
+        summary: 'Farklı gruplarda olmalarına karşın benzer yük/yarıçap oranına sahip çapraz çiftlerin kimyasal yakınlığı.',
+        steps: [
+          {
+            title: 'Klasik tabloda çapraz komşuluk',
+            body: 'Lityum (1. grup) ve magnezyum (2. grup) tabloda sağ-alt çaprazdadır; inceleme panelinde iyonik yarıçap ve yük/yarıçap oranları yan yana görülür.',
+          },
+          {
+            title: 'Özellik uzayında yakın konum',
+            body: 'Elektronegatiflik ve kovalent yarıçap eksenlerinde lityum ile magnezyum kendi gruplarındaki ağır komşularından çok birbirine yaklaşır.',
+          },
+          {
+            title: 'Karşılaştırma ve bağ üçgeni',
+            body: 'İki element doğrudan karşılaştırıldığında Pauling elektronegatifliği ve kovalent yarıçap farklarının küçüklüğü sayısal olarak izlenir.',
+          },
+        ],
+      },
+      {
+        id: 'iso-bridges-families',
+        title: 'Aynı sayısal değer, bambaşka aileler',
+        summary: 'Farklı kimyasal ailelerden elementlerin aynı fiziksel özellik bandında buluşması.',
+        steps: [
+          {
+            title: 'Kimyasal hatlarda eş değer köprüleri',
+            body: 'Eş değer köprüleri açıldığında, seçili demirle aynı elektronegatiflik veya yarıçap bandına (±%3) giren başka ailelerden elementler yay çizgisiyle bağlanır.',
+          },
+          {
+            title: 'Mendeleev sırasına göre sürekli dizi',
+            body: 'Hat sırası Mendeleev numarasına çevrildiğinde elementler aile duvarlarını aşarak tek bir kimyasal benzerlik ekseninde sıralanır.',
+          },
+        ],
+      },
+    ],
+  },
+  matrixExtra: {
+    mendeleev: 'Mendeleev sırası',
   },
 } as const
 

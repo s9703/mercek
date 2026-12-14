@@ -96,15 +96,67 @@
   font-size: var(--yazi-2xs);
 }
 
-/* Başparmak bölgesindeki sabit alt çubuk */
-.bar {
+/* Tek seferlik dokunmatik büyüteç ipucu */
+.loupeTip {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: var(--bosluk-1);
-  padding: var(--bosluk-2) var(--bosluk-2) calc(var(--bosluk-2) + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--cizgi-guclu);
+  justify-content: space-between;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-1) var(--bosluk-3);
+  border-top: 1px solid var(--cizgi);
+  background-color: var(--zemin);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+}
+
+.loupeTipBtn {
+  flex-shrink: 0;
+  padding: 2px var(--bosluk-2);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--yaricap-ic);
+  background: transparent;
+  color: var(--metin);
+  font-size: var(--yazi-2xs);
+  cursor: pointer;
+}
+
+.barStack {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
   background-color: var(--yuzey);
+  border-top: 1px solid var(--cizgi-guclu);
+}
+
+.mobilePhaseStrip {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-1) var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.mobilePhaseRange {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--metin-ikincil);
+}
+
+.mobilePhaseTemp {
+  flex-shrink: 0;
+  font-size: var(--yazi-2xs);
+  font-weight: 600;
+  color: var(--metin);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Başparmak bölgesindeki sabit alt çubuk: 5 kısa mercek + 2 sayfa 390 px'e kırpılmadan sığar */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--bosluk-1) var(--bosluk-1) calc(var(--bosluk-2) + env(safe-area-inset-bottom, 0px));
 }
 
 .lensRail {
@@ -112,7 +164,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -128,13 +180,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
-  padding: 0 var(--bosluk-3);
+  min-height: 36px;
+  padding: 0 4px;
   border: 1px solid transparent;
   border-radius: var(--yaricap-ic);
   background: transparent;
   color: var(--metin-ikincil);
-  font-size: var(--yazi-xs);
+  font-size: var(--yazi-2xs);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -150,16 +202,16 @@
 
 .barDivider {
   width: 1px;
-  height: 24px;
+  height: 22px;
   background-color: var(--cizgi);
   flex-shrink: 0;
-  margin: 0 2px;
+  margin: 0 1px;
 }
 
 .sheetTriggers {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   flex-shrink: 0;
 }
 
@@ -168,14 +220,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 38px;
-  padding: 0 var(--bosluk-2);
+  gap: 3px;
+  min-height: 36px;
+  padding: 0 5px;
   border: 1px solid var(--cizgi);
   border-radius: var(--yaricap-ic);
   background: transparent;
   color: var(--metin-ikincil);
-  font-size: var(--yazi-xs);
+  font-size: var(--yazi-2xs);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;

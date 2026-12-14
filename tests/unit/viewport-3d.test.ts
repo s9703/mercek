@@ -4,7 +4,6 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
   cameraEyeDirection,
-  computeSphericalFit,
   interpolateCamera,
   normalizeAngle,
   shortestAngleDelta,
@@ -60,22 +59,6 @@ describe('3B kamera matematiği ve en kısa açı enterpolasyonu', () => {
     // Sınırlar [ZOOM_MIN, ZOOM_MAX]
     expect(zoomAroundPoint(DEFAULT_VIEWPORT, 0.1, cursorRelX, cursorRelY).zoom).toBe(ZOOM_MIN)
     expect(zoomAroundPoint(DEFAULT_VIEWPORT, 10, cursorRelX, cursorRelY).zoom).toBe(ZOOM_MAX)
-  })
-
-  it('computeSphericalFit dönmeye duyarsız, sabit ve sonlu ölçek üretir', () => {
-    const pts = [
-      { x: -5, y: -4, depth: -3 },
-      { x: 5, y: 4, depth: 3 },
-      { x: 0, y: 0, depth: 0 },
-    ]
-    const camA: Camera = { yaw: 0.4, pitch: 0.3, distance: 34 }
-    const camB: Camera = { yaw: -2.1, pitch: -0.5, distance: 34 }
-    const fitA = computeSphericalFit(pts, camA, 1280, 760, 0.5, 0.5)
-    const fitB = computeSphericalFit(pts, camB, 1280, 760, 0.5, 0.5)
-    expect(fitA.unit).toBeGreaterThan(0)
-    expect(Number.isFinite(fitA.unit)).toBe(true)
-    // Aynı mesafede farklı yaw/pitch açılarında ölçek birebir sabit kalır (dönme sonrası zıplama yok)
-    expect(fitA.unit).toBeCloseTo(fitB.unit, 6)
   })
 })
 

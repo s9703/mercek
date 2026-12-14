@@ -383,18 +383,18 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 - **Kutular her zaman izleyiciye dönüktür** (billboard). Döndürme kutuyu eğmez; yalnızca konumu, perspektif ölçeği ve derinlik sırası değişir. Metin hiçbir açıda yamulmaz ve kule arkadan görülse de aynalanmaz ("d" hiçbir zaman "b" olmaz). Kutu boyutu bakış açısının kosinüsünün mutlak değeriyle küçülür, en az %50'ye kadar.
 - **Derinlik ipucu perspektif ölçeği ve blok tepsileridir.** Uzaklık için opaklık, bulanıklık, sis veya uzaklığa bağlı gölge kullanılmaz (opaklık "sönük" durumuna ayrılmıştır; kutu gölgesi her uzaklıkta aynıdır, §5).
-- **Blok tepsileri:** Her blok kalınlığı olan bir tepsi olarak çizilir: üst yüz `--duzlem-ust` (`--opaklik-duzlem`) ve `--duzlem-cizgi` kenarı; altında 0,35 hücre kalınlığında, `--duzlem-kenar` dolgulu bir gövde (üst ve alt yüzün sekiz köşesinin izdüşümündeki dışbükey zarf). Bloklar arasında 1,2 hücrelik derinlik boşluğu vardır (`TOWER_BLOCK_SPACING`); böylece hiçbir hazır bakışta bir blok ötekinin son sütununu örtmez. Etiket tepsinin sol üst köşesinin üstündedir ("s-bloğu"; Teknik modda "s-bloğu (ℓ = 0)").
-- **Satır etiketleri** s-bloğunun sağ kenarında tek sütun hâlinde durur ("n + ℓ = 4"); s-bloğunda elementi olmayan 8. satır da aynı sütundadır. Dar düzende (≤ 1.100 px) ayrı satırlara inen f-bloğunun satır adları bloğun solunda, blok adı altında yazılır; böylece etiketler başka bir bloğun kutularının altında kalmaz.
-- **Varsayılan bakış eğiktir:** sapma −0,35 rad, eğim 0,5 rad, uzaklık 36 (2026-12-13). Kule s-bloğu tarafından görülür; s- ve p-blokları (H, He ve ana grup elementleri) öne ve büyük gelir, kule ekranı doldurur. Önden bakış Janet tablosunu, yandan bakış (sapma 0,72) blok basamaklarını gösterir.
+- **Blok tepsileri:** Her blok kalınlığı olan bir tepsi olarak çizilir: üst yüz `--duzlem-ust` (`--opaklik-duzlem`) ve `--duzlem-cizgi` kenarı; altında 0,35 hücre kalınlığında, `--duzlem-kenar` dolgulu bir gövde (üst ve alt yüzün sekiz köşesinin izdüşümündeki dışbükey zarf). Bloklar arasında 1,2 hücrelik derinlik boşluğu vardır (`TOWER_BLOCK_SPACING`); böylece hiçbir hazır bakışta bir blok ötekinin son sütununu örtmez. Etiket tepsinin sol üst köşesinin üstündedir ("s-bloğu (ℓ = 0)").
+- **Satır etiketleri** s-bloğunun sağ kenarında tek sütun hâlinde durur ("n + ℓ = 4"); s-bloğunda elementi olmayan 8. satır da aynı sütundadır ve ince bir kılavuz çizgiyle 8. satırın başına bağlanır. Dar düzende (≤ 1.100 px) ayrı satırlara inen f-bloğunun satır adları bloğun solunda, blok adı altında yazılır; böylece etiketler başka bir bloğun kutularının altında kalmaz.
+- **Varsayılan bakış eğiktir:** sapma −0,32 rad, eğim 0,44 rad, uzaklık 34. Kule s-bloğu tarafından görülür; s- ve p-blokları öne gelir, f-bloğu arkada okunaklı kalır ve kule ekranı doldurur. Önden bakış Janet tablosunu, yandan bakış (sapma 0,72) blok basamaklarını gösterir.
 - **Dar ekran yerleşimi (≤ 1100 px):** f-bloğu, d, p ve s bloklarının altına taşınır; toplam genişlik 32 sütundan 18 sütuna iner ve element kutuları okunaklı boyutta kalır. `n + ℓ` satır etiketleri iki bölümde de korunur.
-- **Sürükleyerek döndürme "tutup çevirme"dir:** sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne döner (piksel başına 0,006 rad yatay, 0,004 rad dikey; eğim −0,3…1,3 rad arasında sınırlı). Bırakınca sahne kısa bir süre süzülür (§7). Döndürme bitince sahne yalnızca kule ekrandan belirgin taşıyorsa ya da gereksiz küçük kalıyorsa yumuşakça yeniden sığdırılır; aksi hâlde olduğu yerde kalır ve zıplamaz.
+- **Sürükleyerek döndürme "tutup çevirme"dir:** sağa sürüklenince ön yüz sağa, aşağı sürüklenince üst yüz öne döner (piksel başına 0,006 rad yatay, 0,004 rad dikey; eğim −1,25…1,25 rad arasında sınırlı). Bırakınca sahne kısa bir süre süzülür (§7). Döndürme bitince sahne yalnızca kule ekrandan belirgin taşıyorsa ya da gereksiz küçük kalıyorsa yumuşakça yeniden sığdırılır; aksi hâlde olduğu yerde kalır ve zıplamaz.
 - **Hiçbir varsayılan bakışta bir kutu başka bir kutunun sembolünü kapatmaz.** Kapanma yalnızca kullanıcı serbestçe döndürünce olabilir.
 - **İdeal dolum sırasından sapan 20 element** sembolün altında noktalı çizgiyle işaretlenir; açıklaması seçim panelindedir. Bu işaret renk kullanmaz.
 
 ### 6.5 Eksenler ve "Veri yok" şeridi
 
 - Eksen etiketleri birimleriyle birlikte yazılır.
-- "Veri yok" şeridi kesikli bir çizgiyle ayrılır. Teknik modda, üzerine gelince nedeni gösterir (ölçülmemiş / tanımsız / bilinmiyor).
+- "Veri yok" şeridi kesikli bir çizgiyle ayrılır; üzerine gelince verinin neden yok olduğu gösterilir (ölçülmemiş / tanımsız / bilinmiyor).
 
 ### 6.6 Komşuluk çizgileri
 

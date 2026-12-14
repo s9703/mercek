@@ -12,12 +12,16 @@ import {
   type PointerEvent,
 } from 'react'
 import type { ElementRecord, PropertyId } from '../lib/data.ts'
+import type { PropertyTrendPath } from '../lenses/property.ts'
+import type { ExportTileRect, StageExportSnapshot } from '../lib/exportView.ts'
 import { tr } from '../i18n/tr.ts'
 import type { ColorMode } from '../lib/palette.ts'
 import type { Phase } from '../lib/phase.ts'
 import { SPRING_DONE, criticalSpringProgress, lerp } from '../lib/spring.ts'
-import { computeDropLines, computeDynamicCube, type CubeDropLines, type DynamicCubeFrame } from './cube3d.ts'
+import { computeDropLines, computeDynamicCube, type CubeDropLines } from './cube3d.ts'
+import { updateDynamicCubeSvg, type DynamicCubeClasses } from './dynamicCubeSvg.ts'
 import { ElementTile } from './ElementTile.tsx'
+import { setHoveredZ } from './hoverStore.ts'
 import {
   DEFAULT_VIEWPORT,
   clampZoom,
@@ -32,6 +36,7 @@ import {
   type WorldPoint,
 } from './projection.ts'
 import { isArrowKey, screenNeighbor, type Guide, type NeighborLink, type SceneSpec } from './scene.ts'
+import { clampUnit, lerpScreenTile, type ScreenTileState } from './screenTransition.ts'
 import { computePinnedRailMetrics, findNearestElement, getStagePad } from './responsive.ts'
 import styles from './Stage.module.css'
 
@@ -48,6 +53,8 @@ export interface StageHandle {
   focusElements: (zs: readonly number[]) => void
   /** Elementin kutusu sahnenin görünür alanında değilse (ör. mobilde alt sayfanın altında) yakınlığı bozmadan kaydırır. */
   ensureVisible: (z: number) => void
+  /** Geçerli sahnenin SVG/PNG dışa aktarım anlık görüntüsünü üretir. */
+  getExportSnapshot: () => StageExportSnapshot | null
 }
 
 interface StageProps {
@@ -90,9 +97,13 @@ interface StageProps {
   comparePath?: readonly number[] | null
   /** Odak görünümü: tam görünür kalacak elementler; null = hiçbir kutu solmaz (DESIGN.md §6.8) */
   focusIds?: ReadonlySet<number> | null
+  /** Karşılaştırma yolu etkinken yol dışındaki sıradan komşular (orta opaklık) */
+  secondaryFocusIds?: ReadonlySet<number> | null
+  /** 2B Özellik uzayı periyot/grup eğilim çizgileri */
+  trendPaths?: readonly PropertyTrendPath[] | null
   onSelect: (z: number, shiftKey?: boolean) => void
   onFocusZ: (z: number) => void
-  /** Fare bir elementin üzerine gelince veya ayrılınca (canlı okuma probu için) */
+  /** Fare bir elementin üzerine gelince veya ayrılınca (isteğe bağlı; HoverProbe doğrudan hoverStore dinler) */
   onHoverZ?: (z: number | null) => void
   /** Kullanıcı sürükleyerek döndürdü (bakış seçicisi "özel" duruma geçer) */
   onUserRotate?: (camera: Camera) => void
@@ -156,8 +167,6 @@ const LOUPE_CANCEL_PX = 7
 const LOUPE_SNAP_RADIUS = 72
 const TOUCH_TAP_SNAP_RADIUS = 22
 
-const SVG_NS = 'http://www.w3.org/2000/svg'
-
 interface Fit {
   unit: number
   offsetX: number
@@ -169,6 +178,14 @@ interface AnimState {
   from: Map<number, WorldPoint>
   to: Map<number, WorldPoint>
   delay: Map<number, number>
+  /** Mercek geçişinde sıçramasız ekran uzayı ara değerleme durumu (yalnızca guidesChanged geçişlerinde) */
+  screenBlend: {
+    from: Map<number, ScreenTileState>
+    to: Map<number, ScreenTileState>
+    progress: Map<number, number>
+  } | null
+  /** Her elementin son çizilen ekran konumu ve ölçeği (sıçramasız geçiş başlangıcı için) */
+  lastScreenTile: Map<number, ScreenTileState>
   /** Ekran sabitli "Veri yok" rayına yumuşak geçiş için önceki ekran konumları */
   pinnedFromScreen: Map<number, { x: number; y: number }>
   pinnedProgress: number
@@ -306,155 +323,31 @@ function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-/** SVG öğesini anahtarlı havuzdan alır veya bir kez oluşturur (60 fps sırasında DOM tahsisi sıfır). */
-function acquireSvg<K extends keyof SVGElementTagNameMap>(
-  pool: Map<string, SVGElement>,
-  parent: SVGGElement,
-  key: string,
-  tag: K,
-  className: string | undefined,
-): SVGElementTagNameMap[K] {
-  let node = pool.get(key)
-  if (!node || node.localName !== tag) {
-    if (node) node.remove()
-    node = document.createElementNS(SVG_NS, tag)
-    if (className) node.setAttribute('class', className)
-    parent.appendChild(node)
-    pool.set(key, node)
-  }
-  return node as SVGElementTagNameMap[K]
+const CUBE_CLASSES: DynamicCubeClasses = {
+  cubeWall: styles.cubeWall ?? '',
+  cubeWallFloor: styles.cubeWallFloor ?? '',
+  cubeGridLine: styles.cubeGridLine ?? '',
+  cubeEdge: styles.cubeEdge ?? '',
+  cubeAxisLine: styles.cubeAxisLine ?? '',
+  cubeTickMark: styles.cubeTickMark ?? '',
+  axisLabel: styles.axisLabel ?? '',
+  seriesLabel: styles.seriesLabel ?? '',
+  dropLine: styles.dropLine ?? '',
+  dropFoot: styles.dropFoot ?? '',
 }
 
-function updateDynamicCubeSvg(
-  group: SVGGElement,
-  pool: Map<string, SVGElement>,
-  frame: DynamicCubeFrame,
-  toScreen: (p: WorldPoint) => { x: number; y: number },
-  drop: CubeDropLines | null,
-) {
-  const used = new Set<string>()
+/** Klasik tablo yer tutucu anahtarından ("ph-57–71", "pht-89–103") atom numarası aralığını çıkarır. */
+function placeholderRange(key: string): [number, number] | null {
+  const m = key.match(/(\d+)[–-](\d+)$/)
+  if (!m) return null
+  return [Number(m[1]), Number(m[2])]
+}
 
-  // 1) Üç arka duvar
-  for (const wall of frame.walls) {
-    const key = `w-${wall.id}`
-    used.add(key)
-    const poly = acquireSvg(pool, group, key, 'polygon', wall.id === 'y' ? styles.cubeWallFloor : styles.cubeWall)
-    const pts = wall.corners.map(toScreen)
-    poly.setAttribute('points', pts.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '))
+function rangeHasFocus(range: [number, number], focusSet: ReadonlySet<number>): boolean {
+  for (let z = range[0]; z <= range[1]; z += 1) {
+    if (focusSet.has(z)) return true
   }
-
-  // 2) Arka duvar kılavuz ızgaraları
-  for (const wall of frame.walls) {
-    wall.gridLines.forEach(([a, b], i) => {
-      const key = `g-${wall.id}-${i}`
-      used.add(key)
-      const line = acquireSvg(pool, group, key, 'line', styles.cubeGridLine)
-      const sa = toScreen(a)
-      const sb = toScreen(b)
-      line.setAttribute('x1', sa.x.toFixed(1))
-      line.setAttribute('y1', sa.y.toFixed(1))
-      line.setAttribute('x2', sb.x.toFixed(1))
-      line.setAttribute('y2', sb.y.toFixed(1))
-    })
-  }
-
-  // 3) Dış tel kafes kenarları
-  frame.frameEdges.forEach(([a, b], i) => {
-    const key = `e-${i}`
-    used.add(key)
-    const line = acquireSvg(pool, group, key, 'line', styles.cubeEdge)
-    const sa = toScreen(a)
-    const sb = toScreen(b)
-    line.setAttribute('x1', sa.x.toFixed(1))
-    line.setAttribute('y1', sa.y.toFixed(1))
-    line.setAttribute('x2', sb.x.toFixed(1))
-    line.setAttribute('y2', sb.y.toFixed(1))
-  })
-
-  // 4) Dinamik X, Y, Z eksenleri, tikleri ve başlıkları
-  for (const axis of frame.axes) {
-    const lKey = `al-${axis.id}`
-    used.add(lKey)
-    const axisLine = acquireSvg(pool, group, lKey, 'line', styles.cubeAxisLine)
-    const s0 = toScreen(axis.line[0])
-    const s1 = toScreen(axis.line[1])
-    axisLine.setAttribute('x1', s0.x.toFixed(1))
-    axisLine.setAttribute('y1', s0.y.toFixed(1))
-    axisLine.setAttribute('x2', s1.x.toFixed(1))
-    axisLine.setAttribute('y2', s1.y.toFixed(1))
-
-    axis.ticks.forEach((tk, i) => {
-      const mKey = `am-${axis.id}-${i}`
-      used.add(mKey)
-      const mark = acquireSvg(pool, group, mKey, 'line', styles.cubeTickMark)
-      const m0 = toScreen(tk.mark[0])
-      const m1 = toScreen(tk.mark[1])
-      mark.setAttribute('x1', m0.x.toFixed(1))
-      mark.setAttribute('y1', m0.y.toFixed(1))
-      mark.setAttribute('x2', m1.x.toFixed(1))
-      mark.setAttribute('y2', m1.y.toFixed(1))
-
-      const tKey = `at-${axis.id}-${i}`
-      used.add(tKey)
-      const txt = acquireSvg(pool, group, tKey, 'text', styles.axisLabel)
-      const sp = toScreen(tk.labelAt)
-      txt.setAttribute('x', sp.x.toFixed(1))
-      txt.setAttribute('y', sp.y.toFixed(1))
-      txt.setAttribute('text-anchor', tk.anchor)
-      txt.setAttribute('dominant-baseline', 'central')
-      if (txt.textContent !== tk.label) txt.textContent = tk.label
-    })
-
-    const titleKey = `ah-${axis.id}`
-    used.add(titleKey)
-    const title = acquireSvg(pool, group, titleKey, 'text', styles.seriesLabel)
-    const st = toScreen(axis.titleAt)
-    title.setAttribute('x', st.x.toFixed(1))
-    title.setAttribute('y', st.y.toFixed(1))
-    title.setAttribute('text-anchor', axis.titleAnchor)
-    title.setAttribute('dominant-baseline', 'central')
-    if (title.textContent !== axis.title) title.textContent = axis.title
-  }
-
-  // 5) Canlı 3-duvar koordinat izi (üzerine gelinen veya seçili element)
-  if (drop) {
-    const segments: ReadonlyArray<[string, readonly [WorldPoint, WorldPoint]]> = [
-      ['df', drop.toFloor],
-      ['dx', drop.toWallX],
-      ['dz', drop.toWallZ],
-    ]
-    for (const [key, [a, b]] of segments) {
-      used.add(key)
-      const line = acquireSvg(pool, group, key, 'line', styles.dropLine)
-      const sa = toScreen(a)
-      const sb = toScreen(b)
-      line.setAttribute('x1', sa.x.toFixed(1))
-      line.setAttribute('y1', sa.y.toFixed(1))
-      line.setAttribute('x2', sb.x.toFixed(1))
-      line.setAttribute('y2', sb.y.toFixed(1))
-    }
-    const feet: ReadonlyArray<[string, WorldPoint]> = [
-      ['ff', drop.footFloor],
-      ['fx', drop.footWallX],
-      ['fz', drop.footWallZ],
-    ]
-    for (const [key, pt] of feet) {
-      used.add(key)
-      const dot = acquireSvg(pool, group, key, 'circle', styles.dropFoot)
-      const sp = toScreen(pt)
-      dot.setAttribute('cx', sp.x.toFixed(1))
-      dot.setAttribute('cy', sp.y.toFixed(1))
-      dot.setAttribute('r', '2.6')
-    }
-  }
-
-  // Artık kullanılmayan havuz öğelerini temizle
-  for (const [key, node] of pool) {
-    if (!used.has(key)) {
-      node.remove()
-      pool.delete(key)
-    }
-  }
+  return false
 }
 
 /**
@@ -489,6 +382,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     comparePair = null,
     comparePath = null,
     focusIds = null,
+    secondaryFocusIds = null,
+    trendPaths = null,
     onSelect,
     onFocusZ,
     onHoverZ,
@@ -502,9 +397,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const svgRef = useRef<SVGSVGElement | null>(null)
   const layerRef = useRef<HTMLDivElement | null>(null)
   const tileRefs = useRef(new Map<number, HTMLButtonElement | null>())
   const guideRefs = useRef(new Map<string, SVGElement | null>())
+  const trendRefs = useRef(new Map<string, SVGPolylineElement | null>())
   const depthGroupRefs = useRef(new Map<string, SVGGElement | null>())
   const depthContainerRef = useRef<SVGGElement | null>(null)
   const guideGroupRef = useRef<SVGGElement | null>(null)
@@ -521,12 +418,14 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const loupeVRef = useRef<SVGLineElement | null>(null)
 
   const sceneRef = useRef<SceneSpec>(scene)
+  const elementsRef = useRef(elements)
   const selectedRef = useRef<number | null>(selectedZ)
   const compareZRef = useRef<number | null>(compareZ)
   const hoveredRef = useRef<number | null>(null)
   const matchedIdsRef = useRef<ReadonlySet<number> | null>(matchedIds)
   const undiscoveredRef = useRef<ReadonlySet<number> | null>(undiscoveredIds)
   const focusIdsRef = useRef<ReadonlySet<number> | null>(focusIds)
+  const trendPathsRef = useRef<readonly PropertyTrendPath[] | null>(trendPaths)
   const linkRefs = useRef(new Map<number, SVGLineElement | null>())
   const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
   const bridgeRefs = useRef(new Map<number, SVGPathElement | null>())
@@ -604,6 +503,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       from: new Map(scene.positions),
       to: new Map(scene.positions),
       delay: new Map(),
+      screenBlend: null,
+      lastScreenTile: new Map(),
       pinnedFromScreen: new Map(),
       pinnedProgress: 1,
       cam: scene.camera,
@@ -761,24 +662,40 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     let minDepth = Infinity
     let maxDepth = -Infinity
 
-    for (const [z, p] of s.cur) {
-      if (pinnedIds?.has(z)) {
-        const target = pinnedScreen.get(z)
-        if (!target) continue
-        const from = s.pinnedFromScreen.get(z) ?? target
-        const t = s.pinnedProgress
+    const blend = s.screenBlend
+    if (blend) {
+      for (const [z, toState] of blend.to) {
+        const fromState = blend.from.get(z) ?? toState
+        const p = blend.progress.get(z) ?? 1
+        const st = lerpScreenTile(fromState, toState, p)
         projectedMap.set(z, {
-          x: lerp(from.x, target.x, t),
-          y: lerp(from.y, target.y, t),
-          scale: rail.tileW / s.tilePx,
-          depth: 0,
-          pinned: true,
+          x: st.x,
+          y: st.y,
+          scale: st.scale,
+          depth: (10000 - st.zIndex) / 20,
+          pinned: pinnedIds?.has(z) ?? false,
         })
-      } else {
-        const q = toScreen(p)
-        projectedMap.set(z, { x: q.x, y: q.y, scale: q.scale * fitScale, depth: q.depth, pinned: false })
-        if (q.depth < minDepth) minDepth = q.depth
-        if (q.depth > maxDepth) maxDepth = q.depth
+      }
+    } else {
+      for (const [z, p] of s.cur) {
+        if (pinnedIds?.has(z)) {
+          const target = pinnedScreen.get(z)
+          if (!target) continue
+          const from = s.pinnedFromScreen.get(z) ?? target
+          const t = s.pinnedProgress
+          projectedMap.set(z, {
+            x: lerp(from.x, target.x, t),
+            y: lerp(from.y, target.y, t),
+            scale: rail.tileW / s.tilePx,
+            depth: 0,
+            pinned: true,
+          })
+        } else {
+          const q = toScreen(p)
+          projectedMap.set(z, { x: q.x, y: q.y, scale: q.scale * fitScale, depth: q.depth, pinned: false })
+          if (q.depth < minDepth) minDepth = q.depth
+          if (q.depth > maxDepth) maxDepth = q.depth
+        }
       }
     }
 
@@ -801,14 +718,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       const isFocused = el === document.activeElement
       const front =
         isFocused || z === hoveredRef.current || z === selectedRef.current || z === compareZRef.current ? 20000 : 0
-      const order = q.pinned ? String(15000 + front) : String(10000 - Math.round(q.depth * 20) + front)
+      const baseOrder = q.pinned ? 15000 : 10000 - Math.round(q.depth * 20)
+      const order = String(baseOrder + front)
       if (el.style.zIndex !== order) el.style.zIndex = order
 
       // Hacimsel 3B sahnelerde hafif derinlik ipucu (sönük/keşfedilmemiş CSS durumunu ezmez)
       // Odak dışında kalan kutunun solgunluğu CSS'tedir (data-odak-disi); derinlik ipucu onu ezmez.
       const isDimmed =
         (matched !== null && !matched.has(z)) || (undiscovered?.has(z) ?? false) || (focusSet !== null && !focusSet.has(z))
-      if (useDepthCue && !q.pinned && !isDimmed && !highlightSet.has(z) && !isFocused) {
+      if (useDepthCue && !blend && !q.pinned && !isDimmed && !highlightSet.has(z) && !isFocused) {
         const depthT = (q.depth - minDepth) / depthSpan
         const op = (1 - 0.36 * depthT).toFixed(2)
         if (el.style.opacity !== op) el.style.opacity = op
@@ -817,6 +735,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       }
 
       s.screen.set(z, { x: q.x, y: q.y })
+      s.lastScreenTile.set(z, { x: q.x, y: q.y, scale: q.scale, zIndex: baseOrder })
     }
 
     // 3) Komşuluk çizgileri
@@ -893,7 +812,18 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         const pt = s.cur.get(probeZ)
         if (pt) drop = computeDropLines(pt, cubeFrame)
       }
-      updateDynamicCubeSvg(cubeGroupRef.current, cubePoolRef.current, cubeFrame, toScreen, drop)
+      updateDynamicCubeSvg(cubeGroupRef.current, cubePoolRef.current, cubeFrame, toScreen, drop, CUBE_CLASSES)
+    }
+
+    // 7b) 2B Özellik uzayı periyot/grup eğilim çizgileri
+    for (const tp of trendPathsRef.current ?? []) {
+      const node = trendRefs.current.get(tp.key)
+      if (!node) continue
+      const pts = tp.points.map((pt) => {
+        const q = toScreen(pt)
+        return `${q.x.toFixed(1)},${q.y.toFixed(1)}`
+      })
+      node.setAttribute('points', pts.join(' '))
     }
 
     // 8) Taban düzlemli 3B sahnelerde (3B Kimyasal hatlar) canlı düşey iz
@@ -940,10 +870,18 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       }
     }
 
-    // 10) Standart kılavuzlar
+    // 10) Standart kılavuzlar (odak kipinde ilgisiz 57–71 / 89–103 yer tutucuları da solgunlaşır)
     for (const g of activeScene.guides) {
       const node = guideRefs.current.get(g.key)
       if (!node) continue
+      if (g.tone === 'placeholder' || g.tone === 'placeholderText') {
+        const range = placeholderRange(g.key)
+        if (range && focusSet) {
+          node.style.opacity = rangeHasFocus(range, focusSet) ? '' : '0.16'
+        } else if (node.style.opacity !== '') {
+          node.style.opacity = ''
+        }
+      }
       if (g.kind === 'text') {
         const q = toScreen(g.at)
         node.setAttribute('x', q.x.toFixed(1))
@@ -976,23 +914,40 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       const t = (now - s.start) / 1000
       const e = criticalSpringProgress(t)
       let done = e >= SPRING_DONE
-      for (const [z, to] of s.to) {
-        const from = s.from.get(z) ?? to
-        const ez = criticalSpringProgress(t - (s.delay.get(z) ?? 0) / 1000)
-        if (ez < SPRING_DONE) done = false
-        s.cur.set(z, { x: lerp(from.x, to.x, ez), y: lerp(from.y, to.y, ez), depth: lerp(from.depth, to.depth, ez) })
+      if (s.screenBlend) {
+        for (const z of s.screenBlend.to.keys()) {
+          const ez = clampUnit(criticalSpringProgress(t - (s.delay.get(z) ?? 0) / 1000))
+          if (ez < SPRING_DONE) done = false
+          s.screenBlend.progress.set(z, ez)
+        }
+        s.cur = new Map(s.to)
+        s.cam = s.camTo
+        s.fit = s.fitTo
+        s.vp = { ...s.vpTo }
+        s.pinnedProgress = 1
+      } else {
+        for (const [z, to] of s.to) {
+          const from = s.from.get(z) ?? to
+          const ez = criticalSpringProgress(t - (s.delay.get(z) ?? 0) / 1000)
+          if (ez < SPRING_DONE) done = false
+          s.cur.set(z, { x: lerp(from.x, to.x, ez), y: lerp(from.y, to.y, ez), depth: lerp(from.depth, to.depth, ez) })
+        }
+        s.pinnedProgress = e
+        s.cam = interpolateCamera(s.camFrom, s.camTo, e)
+        s.fit = lerpFit(s.fitFrom, s.fitTo, e)
+        s.vp = lerpVp(s.vpFrom, s.vpTo, e)
       }
-      s.pinnedProgress = e
-      s.cam = interpolateCamera(s.camFrom, s.camTo, e)
-      s.fit = lerpFit(s.fitFrom, s.fitTo, e)
-      s.vp = lerpVp(s.vpFrom, s.vpTo, e)
       s.guideAlpha = Math.max(0, Math.min(1, (e - 0.5) * 2))
       renderFrame()
       emitViewportInfo(s.vp)
       if (done) {
+        s.screenBlend = null
+        s.cur = new Map(s.to)
         s.cam = { ...s.camTo, yaw: normalizeAngle(s.camTo.yaw) }
+        s.fit = s.fitTo
         s.vp = { ...s.vpTo }
         s.pinnedProgress = 1
+        s.guideAlpha = 1
         s.raf = null
         syncDetailThresholds(s.tilePx, s.vp.zoom)
         renderFrame()
@@ -1012,19 +967,12 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     (next: SceneSpec, camera: Camera, guidesChanged: boolean, nextVp?: ViewportTransform) => {
       const s = anim.current
       if (!s) return
+      const prevTilePx = s.tilePx
+      const prevScreenTiles = new Map(s.lastScreenTile)
       s.from = new Map(s.cur)
       s.to = new Map(next.positions)
       s.pinnedFromScreen = new Map(s.screen)
       s.pinnedProgress = guidesChanged ? 0 : 1
-      let maxDist = 0
-      const dists = new Map<number, number>()
-      for (const [z, to] of next.positions) {
-        const from = s.cur.get(z) ?? to
-        const d = Math.hypot(to.x - from.x, to.y - from.y, to.depth - from.depth)
-        dists.set(z, d)
-        maxDist = Math.max(maxDist, d)
-      }
-      s.delay = new Map([...dists].map(([z, d]) => [z, maxDist > 0 ? (d / maxDist) * MAX_STAGGER_MS : 0]))
       s.camFrom = s.cam
       s.camTo = { ...camera, yaw: normalizeAngle(camera.yaw) }
       s.fitFrom = s.fit
@@ -1036,7 +984,95 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       s.start = performance.now()
       applyTileSize()
 
+      // Mercek veya düzen değişince ekran uzayında sıçramasız ara değerleme (R3 Ö8)
+      if (guidesChanged && !prefersReducedMotion() && prevScreenTiles.size > 0 && s.tilePx > 0) {
+        const avail = availableSize(s.size, next)
+        const cx = avail.pad.left + avail.w / 2
+        const cy = avail.pad.top + avail.h / 2
+        const unitZoom = s.fitTo.unit * s.vpTo.zoom
+        const targetFitScale = (s.fitTo.unit * tileFraction(s.camTo, next.foreshortenMode) * s.vpTo.zoom) / s.tilePx
+        const scaleRatio = prevTilePx > 0 ? prevTilePx / s.tilePx : 1
+
+        // Hedef "Veri yok" kenar rayı konumları
+        const pinnedTarget = new Map<number, { x: number; y: number }>()
+        const pinnedIds = next.pinnedIds
+        const rail = avail.rail
+        if (pinnedIds && pinnedIds.size > 0) {
+          const sortedPinned = [...pinnedIds].sort((a, b) => a - b)
+          if (rail.orientation === 'bottom') {
+            const railTop = avail.pad.top + avail.h + 18
+            const railLeft = avail.pad.left + 4
+            const usableW = Math.max(120, avail.totalW - 8)
+            const perRow = Math.max(4, Math.floor((usableW + rail.gap) / (rail.tileW + rail.gap)))
+            sortedPinned.forEach((z, idx) => {
+              pinnedTarget.set(z, {
+                x: railLeft + (idx % perRow) * (rail.tileW + rail.gap) + rail.tileW / 2,
+                y: railTop + Math.floor(idx / perRow) * (rail.tileH + rail.gap) + rail.tileH / 2,
+              })
+            })
+          } else {
+            const railLeft = avail.pad.left + avail.w + 16
+            const usableH = Math.max(120, avail.h - 28)
+            const perCol = Math.max(4, Math.floor(usableH / (rail.tileH + rail.gap)))
+            const railTop = avail.pad.top + 22
+            sortedPinned.forEach((z, idx) => {
+              pinnedTarget.set(z, {
+                x: railLeft + Math.floor(idx / perCol) * (rail.tileW + rail.gap) + rail.tileW / 2,
+                y: railTop + (idx % perCol) * (rail.tileH + rail.gap) + rail.tileH / 2,
+              })
+            })
+          }
+        }
+
+        const fromMap = new Map<number, ScreenTileState>()
+        const toMap = new Map<number, ScreenTileState>()
+        const progressMap = new Map<number, number>()
+        const dists = new Map<number, number>()
+        let maxDist = 0
+
+        for (const [z, worldPt] of next.positions) {
+          let target: ScreenTileState
+          if (pinnedIds?.has(z) && pinnedTarget.has(z)) {
+            const p = pinnedTarget.get(z)!
+            target = { x: p.x, y: p.y, scale: rail.tileW / s.tilePx, zIndex: 15000 }
+          } else {
+            const q = projectPoint(worldPt, s.camTo)
+            target = {
+              x: cx + (q.x + s.fitTo.offsetX) * unitZoom + s.vpTo.panX,
+              y: cy + (q.y + s.fitTo.offsetY) * unitZoom + s.vpTo.panY,
+              scale: q.scale * targetFitScale,
+              zIndex: 10000 - Math.round(q.viewDepth * 20),
+            }
+          }
+          const prev = prevScreenTiles.get(z)
+          const startState: ScreenTileState = prev
+            ? { x: prev.x, y: prev.y, scale: prev.scale * scaleRatio, zIndex: prev.zIndex }
+            : target
+          fromMap.set(z, startState)
+          toMap.set(z, target)
+          progressMap.set(z, 0)
+          const d = Math.hypot(target.x - startState.x, target.y - startState.y)
+          dists.set(z, d)
+          if (d > maxDist) maxDist = d
+        }
+
+        s.delay = new Map([...dists].map(([z, d]) => [z, maxDist > 0 ? (d / maxDist) * MAX_STAGGER_MS : 0]))
+        s.screenBlend = { from: fromMap, to: toMap, progress: progressMap }
+      } else {
+        s.screenBlend = null
+        let maxDist = 0
+        const dists = new Map<number, number>()
+        for (const [z, to] of next.positions) {
+          const from = s.cur.get(z) ?? to
+          const d = Math.hypot(to.x - from.x, to.y - from.y, to.depth - from.depth)
+          dists.set(z, d)
+          maxDist = Math.max(maxDist, d)
+        }
+        s.delay = new Map([...dists].map(([z, d]) => [z, maxDist > 0 ? (d / maxDist) * MAX_STAGGER_MS : 0]))
+      }
+
       if (prefersReducedMotion()) {
+        s.screenBlend = null
         s.cur = new Map(next.positions)
         s.cam = s.camTo
         s.fit = s.fitTo
@@ -1143,6 +1179,42 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         const dy = y > halfH ? halfH - y : y < -halfH ? -halfH - y : 0
         if (dx === 0 && dy === 0) return
         animateViewportTo({ zoom: vp.zoom, panX: vp.panX + dx, panY: vp.panY + dy })
+      },
+      getExportSnapshot: (): StageExportSnapshot | null => {
+        const container = containerRef.current
+        const svgEl = svgRef.current
+        if (!container || !svgEl) return null
+        const cRect = container.getBoundingClientRect()
+        const rootStyle = window.getComputedStyle(document.documentElement)
+        const mutedFallback = rootStyle.getPropertyValue('--metin-ikincil').trim() || '#A3A7AE'
+        const isMini = sceneRef.current.tileContent === 'symbol'
+        const isCompact = compactRef.current
+        const tiles: ExportTileRect[] = []
+        for (const elRec of elementsRef.current) {
+          const node = tileRefs.current.get(elRec.z)
+          if (!node) continue
+          const r = node.getBoundingClientRect()
+          const cs = window.getComputedStyle(node)
+          tiles.push({
+            z: elRec.z,
+            symbol: elRec.symbol,
+            name: elRec.name_tr,
+            x: r.left - cRect.left,
+            y: r.top - cRect.top,
+            w: r.width,
+            h: r.height,
+            zIndex: Number(cs.zIndex) || 0,
+            opacity: Number(cs.opacity) || 1,
+            fill: cs.backgroundColor || 'transparent',
+            stroke: cs.borderTopColor || mutedFallback,
+            textColor: cs.color || '#EBE8E0',
+            mutedColor: mutedFallback,
+            dashed: cs.borderTopStyle === 'dashed',
+            mini: isMini,
+            compact: isCompact,
+          })
+        }
+        return { width: cRect.width, height: cRect.height, svgElement: svgEl, tiles }
       },
     }),
     [animateViewportTo, focusElementsImpl],
@@ -1261,17 +1333,20 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
 
   // Sıkışık düzen, odak, seçim, köprü, filtre veya karşılaştırma değişince hemen yeniden çiz.
   useLayoutEffect(() => {
+    elementsRef.current = elements
     selectedRef.current = selectedZ
     compareZRef.current = compareZ
     matchedIdsRef.current = matchedIds
     undiscoveredRef.current = undiscoveredIds
     focusIdsRef.current = focusIds
+    trendPathsRef.current = trendPaths
     linksRef.current = neighborLinks
     bridgesRef.current = bridgeLinks
     comparePairRef.current = comparePair
     comparePathRef.current = comparePath
     renderFrame()
   }, [
+    elements,
     compact,
     expandedMini,
     focusedZ,
@@ -1280,6 +1355,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     matchedIds,
     undiscoveredIds,
     focusIds,
+    trendPaths,
     neighborLinks,
     bridgeLinks,
     comparePair,
@@ -1346,7 +1422,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       s.vp = nextVp
       s.vpFrom = nextVp
       s.vpTo = nextVp
-      syncDetailThresholds(s.tilePx * nextVp.zoom, nextVp.zoom)
+      syncDetailThresholds(s.tilePx, nextVp.zoom)
       renderFrame()
       emitViewportInfo(nextVp)
     }
@@ -1372,6 +1448,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const handleHoverElement = useCallback(
     (z: number | null) => {
       hoveredRef.current = z
+      setHoveredZ(z)
       onHoverZ?.(z)
       renderFrame()
     },
@@ -1622,7 +1699,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         s.vp = nextVp
         s.vpFrom = nextVp
         s.vpTo = nextVp
-        syncDetailThresholds(s.tilePx * nextVp.zoom, nextVp.zoom)
+        syncDetailThresholds(s.tilePx, nextVp.zoom)
         renderFrame()
         emitViewportInfo(nextVp)
         return
@@ -1824,7 +1901,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       onClick={onClick}
       onDoubleClick={onDoubleClick}
     >
-      <svg className={styles.svgLayer} aria-hidden="true">
+      <svg ref={svgRef} className={styles.svgLayer} aria-hidden="true">
         {/* Dinamik 3B eksen küpü (3B Özellik uzayı) */}
         <g ref={cubeGroupRef} />
 
@@ -1863,6 +1940,22 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             />
           ))}
         </g>
+
+        {/* 2B Özellik uzayı periyot/grup eğilim çizgileri */}
+        {trendPaths && trendPaths.length > 0 && (
+          <g data-egilim-cizgileri="">
+            {trendPaths.map((tp) => (
+              <polyline
+                key={tp.key}
+                ref={(node) => {
+                  trendRefs.current.set(tp.key, node)
+                }}
+                className={tp.emphasized ? styles.trendLine : styles.trendLineMuted}
+                data-egilim-anahtar={tp.key}
+              />
+            ))}
+          </g>
+        )}
 
         {/* Taban düzlemli 3B sahnelerde (3B Hatlar) canlı düşey iz */}
         <line ref={floorDropLineRef} className={styles.dropLine} style={{ display: 'none' }} />
@@ -1940,6 +2033,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             compareSelected={compareZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
             outOfFocus={focusIds !== null && !focusIds.has(element.z)}
+            secondaryFocus={secondaryFocusIds?.has(element.z) ?? false}
             marked={markedIds?.has(element.z) ?? false}
             colorMode={colorMode}
             fill={fills?.get(element.z) ?? null}

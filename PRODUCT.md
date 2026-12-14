@@ -42,10 +42,9 @@ Mercek 3B kullanır, ama tabloyu süs olsun diye bir şekle sarmaz. Üçüncü b
 - **Görelilik:** Vaka kartları (hedef: Au, Hg, Og, Cn; şu an kaynağı doğrulanmış olanlar Og, Cn ve Hg, bkz. `docs/DURUM.md`). Bu elementler küçük bir işaretle vurgulanır; kart inceleme panelinde açılır. Her kartta "ölçüm" ya da "hesap" etiketi ve kaynak bulunur. Kaynağında hem görelilikli hem göreliliksiz değer olan büyüklükler **yan yana karşılaştırılır** (ör. cıvanın erime noktası: ölçüm 234 K, göreliliksiz hesap 648 K). Karşılaştırma yalnızca kaynaktaki sayılarla yapılır; genel bir formülle tahmin üretilmez (2026-12-13, Atom Atlası'ndaki fikrin doğrulanmış verili hâli).
 - **Faz:** Sıcaklık kaydırıcısı (1 atm): seçilen sıcaklıkta her elementin katı, sıvı ya da gaz olduğu, ölçülmüş erime ve kaynama noktalarından hesaplanır. Bu değerlerden biri olmayan element "veri yok" görünümünü alır; tahmini değerler yalnızca "Tahminleri göster" açıkken kullanılır (2026-12-13).
 
-### Derinlik (Öğrenci ↔ Teknik)
+### Tek teknik standart
 
-- **Öğrenci:** Sembol, ad, atom numarası; sade açıklamalar; sıcaklıklar °C.
-- **Teknik:** Birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, kaynaklar, sıcaklıklar K (yanında °C), tahminleri göster anahtarı.
+Ayrı "Öğrenci" ve "Teknik" kipleri yoktur (kullanıcı kararı, 2026-12-13). Site her zaman birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, kaynak bağlantıları ve K (yanında °C) sıcaklıklarıyla çalışır; öğrenciye yön veren sade açıklamalar, Hakkında sayfası, rehberli keşifler ve geçiş özetidir.
 
 ### İmza özellik: Komşuluk kalıcılığı
 
