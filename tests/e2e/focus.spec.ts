@@ -34,6 +34,7 @@ test.describe('odak görünümü', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik&el=Fe')
     await expect(page.locator('[data-odak-disi="true"]').first()).toBeAttached()
+    await page.locator('[data-acilir="layers"]').click()
     const toggle = page.getByRole('button', { name: /^Odak:/ })
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
     await toggle.click()

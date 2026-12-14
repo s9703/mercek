@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test'
 test('zaman katmanı: 1869, antik çağ ve klavyeyle kaydırma', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  // Zaman alt çubukta, kaydırıcı açılınca düğmenin yanında belirir.
+  // Zaman alt çubuğun Katmanlar panelindedir; kaydırıcı açılınca düğmenin yanında belirir.
+  await page.locator('[data-acilir="layers"]').click()
   const panel = page.getByRole('group', { name: 'Katmanlar' })
   await panel.getByRole('button', { name: 'Zaman' }).click()
   const slider = panel.getByRole('slider', { name: 'Keşif yılı' })

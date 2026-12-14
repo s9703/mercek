@@ -6,19 +6,102 @@
   bottom: 0;
   /* Açılır paneller çekmecenin üstüne taşabilsin diye çekmeceden (40001) bir üstte. */
   z-index: 40002;
-  padding: var(--bosluk-2) var(--bosluk-4);
-  border-top: 1px solid var(--cizgi);
-  /* Ayıraç etiketi temasında çubuk etiketin alt kenarı gibi mürekkep çizgiyle ayrılır. */
-  border-top-color: var(--kutu-kenar, var(--cizgi));
-  background-color: var(--yuzey);
+  /* Tam ekran sahne düzeni: çubuk zemin şeridi değildir; mercek şeridi solda, üç açılır grup sağda,
+     ikisi de sahnenin üstünde kendi çerçevesiyle durur. Aradaki boşluk tıklamayı sahneye bırakır. */
+  padding: var(--bosluk-3) var(--bosluk-5);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
 }
 
 .row {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: var(--bosluk-2);
+  justify-content: space-between;
+  gap: var(--bosluk-3);
   min-width: 0;
+  pointer-events: none;
+}
+
+.row > * {
+  pointer-events: auto;
+}
+
+/* Mercek şeridi: mürekkep zeminli tek parça; etkin mercek açık zeminle ayrılır (DESIGN.md §6.2). */
+.lenses {
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--metin);
+  border-radius: var(--yaricap-panel);
+  background-color: var(--metin);
+}
+
+.lenses > button {
+  height: 38px;
+  padding-inline: var(--bosluk-3);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--zemin);
+  font-size: var(--yazi-xs);
+}
+
+.lenses > button:hover {
+  background-color: color-mix(in srgb, var(--zemin) 14%, transparent);
+  color: var(--zemin);
+}
+
+.lenses > button[aria-pressed='true'] {
+  border-color: var(--yuzey);
+  background-color: var(--yuzey);
+  color: var(--metin);
+}
+
+.lenses > button > span:first-child {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.groups {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.groups .popButton {
+  height: 40px;
+  padding-inline: var(--bosluk-3);
+  border-color: var(--kutu-kenar, var(--cizgi-guclu));
+  background-color: var(--yuzey);
+  color: var(--metin);
+}
+
+.badge {
+  min-width: 1.3em;
+  padding: 0 4px;
+  border-radius: var(--yaricap-ic);
+  background-color: var(--metin);
+  color: var(--yuzey);
+  font-size: var(--yazi-2xs);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.layersPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.layerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
 }
 
 .phaseStrip {
@@ -26,9 +109,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--bosluk-2);
-  padding-bottom: var(--bosluk-2);
   margin-bottom: var(--bosluk-2);
-  border-bottom: 1px solid var(--cizgi);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 1px solid var(--kutu-kenar, var(--cizgi-guclu));
+  border-radius: var(--yaricap-panel);
+  background-color: var(--yuzey);
   font-size: var(--yazi-xs);
 }
 
@@ -81,25 +166,17 @@
   gap: var(--bosluk-2);
 }
 
-/* Yoğunluk kademeleri (BottomBar.tsx): 0 tam ad + satır içi seçenek, 1 kısa ad, 2 seçenekler açılır panelde. */
-.shortName,
-.optionsPop {
+/* Yoğunluk kademeleri (BottomBar.tsx): 0 tam ad, 1 kısa ad. */
+.shortName {
   display: none;
 }
 
-.bar[data-yogunluk='1'] .fullName,
-.bar[data-yogunluk='2'] .fullName,
-.bar[data-yogunluk='2'] .inline {
+.bar[data-yogunluk='1'] .fullName {
   display: none;
 }
 
-.bar[data-yogunluk='1'] .shortName,
-.bar[data-yogunluk='2'] .shortName {
+.bar[data-yogunluk='1'] .shortName {
   display: inline;
-}
-
-.bar[data-yogunluk='2'] .optionsPop {
-  display: block;
 }
 
 .popWrap {
@@ -125,7 +202,7 @@
 /* Açılır panel: düğmenin üstünde, çubuğa yaslı; gölgesiz (DESIGN.md §5), yalnızca çerçeve. */
 .popover {
   position: absolute;
-  left: 0;
+  right: 0;
   bottom: calc(100% + var(--bosluk-3));
   width: max-content;
   max-width: min(32rem, calc(100vw - 2 * var(--bosluk-4)));
@@ -161,9 +238,4 @@
   white-space: nowrap;
 }
 
-/* Çubuktaki bölmeli düğmeler biraz daha sıkıdır: 1280 px'te bakış seçenekleri satır içinde kalsın. */
-.row > * > button,
-.inline > * > button,
-.row > button {
-  padding-inline: var(--bosluk-2);
-}
+

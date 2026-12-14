@@ -26,6 +26,8 @@ test.describe('Klasik mercek (4), arama ve klavye', () => {
     await page.goto('/?mercek=klasik')
 
     await expect(page.getByText('57–71')).toBeVisible()
+    // Mercek seçenekleri alt çubuğun Bakış/Düzen panelindedir.
+    await page.locator('[data-acilir="options"]').click()
     await page.getByRole('button', { name: 'La–Ac' }).click()
     await expect(page.getByText('57–71')).toHaveCount(0)
 

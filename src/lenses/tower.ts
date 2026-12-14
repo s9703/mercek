@@ -72,8 +72,8 @@ const X_CENTER = (31 + 3 * TOWER_BLOCK_SPACING) / 2
 const COMPACT_UPPER_WIDTH = 17 + 2 * TOWER_BLOCK_SPACING
 const COMPACT_X_CENTER = COMPACT_UPPER_WIDTH / 2
 const COMPACT_ROW_CENTER = 5.75
-/** f-bloğu en arka düzlemdedir (ℓ = 3); eğik bakışta yukarı kayar, bu yüzden aralık geniş tutulur. */
-const COMPACT_F_ROW_OFFSET = 8
+/** f-bloğu en arka düzlemdedir (ℓ = 3); eğik bakışta (alttan) aşağı kayar, bu yüzden aralık kısa tutulur. */
+const COMPACT_F_ROW_OFFSET = 4
 
 function blockXOffset(block: BlockLetter): number {
   // f: 0, d: 1, p: 2, s: 3 aralık
@@ -200,7 +200,7 @@ export type TowerView = 'front' | 'oblique' | 'side' | 'top'
 /** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
 export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   front: { yaw: 0, pitch: 0, distance: 48 },
-  oblique: { yaw: -0.32, pitch: 0.44, distance: 34 },
+  oblique: { yaw: -0.32, pitch: -0.5, distance: 46 },
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
   side: { yaw: 0.72, pitch: 0.2, distance: 78 },
   // Üstten eğik kat planı: dört ℓ bloğu (s, p, d, f) paralel basamaklar hâlinde ayrılır.

@@ -13,6 +13,8 @@ test.describe('alt yolda yayın (/mercek/)', () => {
     await expect(page.locator('button[data-z]')).toHaveCount(118)
     await expect.poll(() => page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next"'))).toBe(true)
 
+    // Yöntem bağlantısı sağ üstteki Menü'dedir.
+    await page.getByRole('button', { name: 'Menüyü aç veya kapat' }).click()
     await page.getByRole('link', { name: 'Yöntem' }).click()
     await expect(page).toHaveURL(/\/mercek\/yontem$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Yöntem ve kaynaklar' })).toBeVisible()

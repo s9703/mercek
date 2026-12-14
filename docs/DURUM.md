@@ -4,6 +4,15 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Tam ekran sahne düzeni** (2026-12-14 gece, Claude Code; kullanıcı Ayıraç etiketi sonucunu beğenmedi, en çok yerleşim ve boşluktan rahatsızdı, üç önizlemeden "Tam ekran sahne"yi seçti). Ayrıntı `DESIGN.md` §6.0; önizlemeler proje dosyalarında `mercek/tasarim-arastirma/yerlesim/`.
+
+- **Kule:** eğik bakış alttan bakar (`TOWER_CAMERAS.oblique` = yaw −0,32, pitch −0,5, distance 46). Bloklar sol alttan sağ üste basamaklanır; 1440×900'de kule yüksekliğin ≈%45'i yerine ≈%65'ini kaplar. Başlık bu bakışta sahneyi aşağı itmez. Telefonda f-bloğu yukarı alındı.
+- **Sol üst:** büyük marka, mercek adı başlık olarak, kulede kategori lejandı.
+- **Sağ üst:** arama + tek Menü (yedi bağlantının yerine; `src/controls/MainMenu.tsx`, eski `TopUtilityMenus.tsx` silindi).
+- **Alt:** mürekkep zeminli mercek şeridi solda; Bakış, Renk, Katmanlar açılır grupları sağda.
+- **Testler:** 175 Vitest, 114 Playwright (e2e + ekran görüntüleri), `npm run lint`. E2e testleri düğmelerin yeni yerine göre güncellendi (Menü, Bakış ve Katmanlar panelleri önce açılır). `focus.spec` solma opaklığı paralel koşuda bir kez 0,41 okudu (geçiş sürerken), tek başına geçiyor.
+- **Açık kalan:** telefonda kule hâlâ dar (genişlik sınırlı, 390 px'te kutular küçük); inceleme paneli henüz büyük etiket kartı biçimine geçmedi.
+
 **Yeniden tasarım: "Ayıraç etiketi" ve metinler** (2026-12-14 akşam, Claude Code; kullanıcı isteği: tasarım ve Hakkında/Yöntem metinleri "AI slop" gibi duruyordu). Araştırma ve yön önizlemeleri proje dosyalarında `mercek/tasarim-arastirma/`.
 
 - **Skill'ler:** `pbakaus/impeccable` depoya eklendi (`.claude/skills/impeccable/`, Apache 2.0; telemetri `.impeccable/config.json` ile kapalı, kancalar kurulmadı). Türkçe metinler için kullanıcı hesabına `turkce-sade-yazim` skill'i kaydedildi. `theclaymethod/unslop` (yalnız İngilizce) ve `taste-skill` (şirket sitesi kuralları Mercek'le çelişiyor) elendi.

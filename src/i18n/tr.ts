@@ -272,6 +272,7 @@ export const tr = {
     propertySelect: 'Renklendirilen özellik',
     log: 'Logaritmik',
     legendLabel: 'Katmanlar',
+    colorLegendLabel: 'Renklerin anlamı',
     timeLabel: 'Zaman',
     timeSlider: 'Keşif yılı',
     ancient: 'Antik Çağ',
@@ -337,6 +338,11 @@ export const tr = {
     layersTitle: 'Renk ve katmanlar',
     menuLabel: 'Menü',
     menuAria: 'Menüyü aç veya kapat',
+    menuButton: 'Menü',
+    menuJourneys: 'Keşifler',
+    menuShare: 'Paylaş',
+    menuPages: 'Sayfalar',
+    shortcutsItem: 'Klavye kısayolları',
     themeLabel: 'Tema',
     touchHintTitle: 'Dokunmatik kullanım',
     touchHintBody:
@@ -584,7 +590,7 @@ export const tr = {
     close: 'Kapat',
     intro:
       'Mercek, aynı 118 elementi farklı düzenlerde gösterir. Ekranın altındaki çubukta mercek, merceğe özgü seçenekler ve renk ile katmanlar seçilir; bir elemente tıklanınca inceleme paneli açılır (masaüstünde sağda, telefonda alttan). Aşağıda her düğmenin ne işe yaradığı sırasıyla anlatılır.',
-    shortcutsNote: 'Klavye kısayolları sağ üstteki ? düğmesiyle (veya ? tuşuyla) açılan pencerede listelenir.',
+    shortcutsNote: 'Klavye kısayolları sağ üstteki Menü’den veya ? tuşuyla açılan pencerede listelenir.',
     sections: [
       {
         id: 'temel',
@@ -758,7 +764,7 @@ export const tr = {
       },
       {
         id: 'araclar',
-        title: 'Üst çubuktaki araçlar',
+        title: 'Menüdeki araçlar',
         items: [
           {
             term: 'Keşifler',

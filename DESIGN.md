@@ -382,7 +382,20 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 **Küçük kutu (3B bakış, 32 sütun, panel açıkken):** Kutu 52 px'ten darsa (tam düzenin sığdığı en küçük yükseklik: iç pay, numara, sembol ve ad satırı) ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Düzen kararı kutunun yakınlaştırmasız CSS boyutuna göre verilir; yakınlaştırma kutuyu yalnızca büyütür, içeriğini değiştirmez. Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: 40 px'ten alçak kutuda önce atom numarası, 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
+### 6.0 Ana ekran: tam ekran sahne (2026-12-14, kullanıcı kararı)
+
+Kullanıcı üç yerleşim önizlemesinden "Tam ekran sahne"yi seçti (gerekçe: kule küçük, ekran boş, denetimler kalabalıktı). Sahne bütün ekranı kullanır; denetimler köşelerde, kendi çerçeveleriyle sahnenin üstünde durur.
+
+- **Sol üst:** büyük "Mercek" yazısı, altında etkin merceğin adı ikinci büyüklükte başlık olarak, sonra tek satırlık açıklama, mercek geçişinin özeti ve katman notları. Kulenin eğik bakışında altında kategori (veya blok) lejandı sabit sütun hâlinde durur (`data-lejant`); öteki merceklerde ve bakışlarda lejant Renk panelinde kalır, çünkü orada başlığın altı sahneye aittir.
+- **Sağ üst:** yalnızca arama ve **Menü**. Keşifler, Bağlantı, SVG/PNG indirme, Nasıl kullanılır?, Klavye kısayolları, Hakkında, Yöntem ve Tema menünün panelindedir (`MainMenu`). Panelden açılan pencere kapanınca odak Menü düğmesine döner.
+- **Sol alt:** mercek şeridi, mürekkep (`--metin`) zeminli tek parça; etkin mercek `--yuzey` zeminle ayrılır.
+- **Sağ alt:** üç açılır grup: Bakış (merceğe göre "Tablo", "Boyut" vb.), Renk, Katmanlar. Katmanlar düğmesi açık katman sayısını küçük bir sayıyla gösterir.
+- **Kulenin eğik bakışı alttan bakar** (`pitch` −0,5, `distance` 46): arka bloklar (f) sol alta, ön blok (s) sağ üste basamaklanır; sol üst köşe başlığa kalır ve sahne başlığın altına itilmez. Derinlik anlamı değişmez (ℓ büyüdükçe uzak). Telefonda f-bloğu d, p, s'nin hemen altına iner (`COMPACT_F_ROW_OFFSET` 4).
+
 ### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
+
+> **2026-12-14:** Tam ekran sahne düzeninde (§6.0) çubuk zemin şeridi değildir; mercek seçenekleri her zaman "Bakış: Eğik" biçimli açılır düğmededir, Zaman, Görelilik, Tahminler, Köprüler ve Odak "Katmanlar" panelindedir. Sığma kademeleri yalnızca mercek adlarını kısaltır. Aşağıdaki metin tarihî kayıttır.
+
 
 Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam genişlikte **tek ince bir satırdadır** (kullanıcı kararı, 2026-12-13): `--yuzey` zemin, üstte `--cizgi` ince çizgi, köşe yarıçapı ve gölge yok. Gruplar boşlukla ve ince dikey ayraçla ayrılır; kart veya kutu içine alınmaz. Yüksekliği ölçülür ve sahne bunun üstüne sığdırılır; inceleme çekmecesi çubuğun üstünde biter.
 
