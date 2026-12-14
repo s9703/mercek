@@ -4,6 +4,17 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
+
+- **Üzerine gelme kartı yanlış elementi gösteriyordu:** Bir kutuya tıklayınca panel açılıyor, sahne yeniden sığıyor ve imlecin altına başka bir kutu geliyordu; tarayıcı bunun için "pointerenter" verdiğinden kart Hg seçiliyken "Ar Argon" gösteriyordu (v2.0 eleştirisi §2.6). Sahne yeniden sığınca (mercek, panel, boyut) kart susturulur, imleç gerçekten kımıldayınca yeniden çalışır (`Stage.tsx`, `hoverArmedRef`).
+- **Başlıklarda kutu çerçevesi:** Bağlantıyla açılan inceleme panelinde ve Hakkında / Yöntem sayfalarında başlık, ekran okuyucu için odaklandığında görünür bir odak çerçevesi çiziyordu. Başlıklar etkileşimli olmadığından çerçeve kaldırıldı; odak taşınmaya devam eder.
+- **Panelde "Geçiş / metali":** 320 px panelde Bağlantı ve Karşılaştır düğmeleri kategori adını ikiye bölüyordu. Ad tek satırda kalır, yer yoksa düğmeler alta geçer.
+- **Telefonda Kimyasal hatlar okunmuyordu:** 34 elementlik geçiş metali hattı 390 px'e sığdırılınca kutular ≈5 px'e iniyor, aile adları üst üste biniyordu. Dar ekranda (≤ 860 px) hatlar en çok 15 elementlik satırlara bölünür, aile adı hattın üstüne yazılır; kutular ≈20 px.
+- **Telefonda eksen yazıları:** Özellik uzayında "Atom yarıçapı (pm)" başlığı tik yazısına biniyordu. Eksen yazılarının dünya birimindeki aralığına ekranda en az piksel uzaklığı eklendi (`GuideText.anchorFrom` / `minPx`).
+- **Büyüteç ipucu:** Telefondaki "Bir elemente basılı tutulduğunda büyüteç açılır." şeridi sahnenin alt satırını örtüyordu (Hatlar'da soy gazlar), inceleme sayfası açıkken de sayfanın üstünde kalıyordu. Sahne artık ipucunun üstüne sığar; inceleme sayfası açıkken ipucu gizlenir.
+- **Testler:** `tests/e2e/regressions.spec.ts` (4 test, eski kodda dördü de kırmızı) ve Hatlar dar ekran birim testi. 167 Vitest, 57 Playwright e2e + 1 akıcılık, 190 pytest (+1 atlanan), `npm run lint`, `npm run build`.
+- **Açık kalan (tasarım kararı):** Kule açılışta 1440×900'de ekranın ortasında ince bir şerit; telefonda inceleme sayfası yarı açıkken sahne yine küçük kalıyor. Bunlar "Açık denetim maddeleri"ndeki telefon yerleşimi kararına bağlı.
+
 **v2.0 onarımı** (2026-12-14, Claude Code; eleştiri: proje dosyalarında `mercek/ELESTIRI-v2.md`). Aşağıdaki v2.0 kaydı "doğrulandı" diyordu, ama pytest (4 hata) ve Playwright (7 hata) hiç çalıştırılmamıştı; bazı maddeler yarım kalmıştı. Bu onarımda:
 
 - **Testler yeşil:** 166 Vitest, 53 Playwright e2e, 190 pytest (+1 platforma bağlı atlanan), `npm run lint`, `npm run build`.
