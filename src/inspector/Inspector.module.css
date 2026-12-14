@@ -40,6 +40,9 @@
 
 .headerFacts {
   align-items: flex-end;
+  /* 320 px sütunda düğmeler kategori adını ("Geçiş / metali") ikiye bölmesin: yer yoksa alta geçerler. */
+  flex-wrap: wrap;
+  row-gap: var(--bosluk-2);
 }
 
 /* Kategori, blok, periyot: ayrı etiketli satırlar (DESIGN.md §6.3) */
@@ -63,6 +66,7 @@
 .facts dd {
   margin: 0;
   color: var(--metin);
+  white-space: nowrap;
 }
 
 .title {
@@ -90,13 +94,10 @@
   line-height: 1.2;
 }
 
-.name:focus {
-  outline: none;
-}
-
+/* Başlık etkileşimli değil: panel ya da sayfa açılınca ekran okuyucu için odaklanır, görünür halka çizilmez. */
+.name:focus,
 .name:focus-visible {
-  outline: 2px solid var(--odak);
-  outline-offset: 1px;
+  outline: none;
 }
 
 .ordinal {

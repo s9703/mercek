@@ -422,6 +422,24 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const selectedRef = useRef<number | null>(selectedZ)
   const compareZRef = useRef<number | null>(compareZ)
   const hoveredRef = useRef<number | null>(null)
+  /**
+   * Sahne yeniden sığınca (seçim, panel, mercek, boyut) kutular imlecin altından kayar; tarayıcı bu sırada
+   * imlecin altına gelen kutu için "pointerenter" verir ve üzerine gelme kartı kullanıcının işaret etmediği
+   * elementi gösterir. Kart, imleç gerçekten kımıldayana kadar susturulur.
+   */
+  const hoverArmedRef = useRef(true)
+  const lastMouseMoveRef = useRef<{ x: number; y: number } | null>(null)
+  const onHoverZRef = useRef(onHoverZ)
+  useLayoutEffect(() => {
+    onHoverZRef.current = onHoverZ
+  }, [onHoverZ])
+  const disarmHover = useCallback(() => {
+    hoverArmedRef.current = false
+    if (hoveredRef.current === null) return
+    hoveredRef.current = null
+    setHoveredZ(null)
+    onHoverZRef.current?.(null)
+  }, [])
   const matchedIdsRef = useRef<ReadonlySet<number> | null>(matchedIds)
   const undiscoveredRef = useRef<ReadonlySet<number> | null>(undiscoveredIds)
   const focusIdsRef = useRef<ReadonlySet<number> | null>(focusIds)
@@ -883,7 +901,14 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         }
       }
       if (g.kind === 'text') {
-        const q = toScreen(g.at)
+        let q = toScreen(g.at)
+        if (g.anchorFrom && g.minPx) {
+          const b = toScreen(g.anchorFrom)
+          const dx = q.x - b.x
+          const dy = q.y - b.y
+          const d = Math.hypot(dx, dy)
+          if (d > 0 && d < g.minPx) q = { ...q, x: b.x + (dx / d) * g.minPx, y: b.y + (dy / d) * g.minPx }
+        }
         node.setAttribute('x', q.x.toFixed(1))
         node.setAttribute('y', q.y.toFixed(1))
         if (g.tone === 'placeholderText') {
@@ -982,6 +1007,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       s.vpTo = nextVp ? { ...nextVp } : { ...s.vp }
       if (guidesChanged) s.guideAlpha = 0
       s.start = performance.now()
+      disarmHover()
       applyTileSize()
 
       // Mercek veya düzen değişince ekran uzayında sıçramasız ara değerleme (R3 Ö8)
@@ -1087,7 +1113,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       setMoving(true)
       if (s.raf === null) s.raf = requestAnimationFrame((n) => tickRef.current(n))
     },
-    [applyTileSize, renderFrame, emitViewportInfo, syncDetailThresholds, setMoving],
+    [applyTileSize, renderFrame, emitViewportInfo, syncDetailThresholds, setMoving, disarmHover],
   )
 
   const animateViewportTo = useCallback(
@@ -1272,6 +1298,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       s.fit = fit
       s.fitFrom = fit
       s.fitTo = fit
+      disarmHover()
       applyTileSize()
       renderFrame()
     }
@@ -1283,7 +1310,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       if (s.raf !== null) cancelAnimationFrame(s.raf)
       s.raf = null
     }
-  }, [applyTileSize, renderFrame])
+  }, [applyTileSize, renderFrame, disarmHover])
 
   // Sol üstteki açıklama (geçiş özeti dahil) uzayıp kısalınca sahne yumuşakça yeniden sığdırılır.
   useLayoutEffect(() => {
@@ -1455,6 +1482,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     [onHoverZ, renderFrame],
   )
 
+  /** Kutunun pointerenter/leave olayı: sahne kayarken imleç kımıldamadıysa yok sayılır (bkz. hoverArmedRef). */
+  const handleTileHover = useCallback(
+    (z: number | null) => {
+      if (z !== null && !hoverArmedRef.current) return
+      handleHoverElement(z)
+    },
+    [handleHoverElement],
+  )
+
   const handleDoubleClickElement = useCallback(
     (z: number) => {
       focusElementsImpl([z])
@@ -1577,6 +1613,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       const s = anim.current
       if (!s) return
       pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+      hoverArmedRef.current = true
 
       // İki parmakla sıkıştırma (pinch-to-zoom) ve kaydırma
       if (pointersRef.current.size === 2) {
@@ -1662,6 +1699,15 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       if (pointersRef.current.has(event.pointerId)) {
         pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
       }
+      const lastMove = lastMouseMoveRef.current
+      const moved = !lastMove || lastMove.x !== event.clientX || lastMove.y !== event.clientY
+      if (event.pointerType === 'mouse') lastMouseMoveRef.current = { x: event.clientX, y: event.clientY }
+      if (!hoverArmedRef.current && event.pointerType === 'mouse' && moved) {
+        hoverArmedRef.current = true
+        const tile = (event.target as Element | null)?.closest?.('[data-z]')
+        const z = tile ? Number(tile.getAttribute('data-z')) : NaN
+        if (Number.isFinite(z)) handleHoverElement(z)
+      }
 
       // Etkin dokunmatik büyüteç: parmağı sürüklerken en yakın elemente kilitlen
       const loupe = loupeStateRef.current
@@ -1744,7 +1790,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         distance: s.cam.distance,
       })
     },
-    [setCamera, setMoving, renderFrame, emitViewportInfo, syncDetailThresholds, updateLoupeAt, clearLoupeTimer],
+    [setCamera, setMoving, renderFrame, emitViewportInfo, syncDetailThresholds, updateLoupeAt, clearLoupeTimer, handleHoverElement],
   )
 
   const onPointerUp = useCallback(
@@ -2046,7 +2092,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             tabIndex={focusedZ === element.z ? 0 : -1}
             onSelect={onSelect}
             onFocusElement={onFocusZ}
-            onHoverElement={handleHoverElement}
+            onHoverElement={handleTileHover}
             onDoubleClickElement={handleDoubleClickElement}
             onKeyDown={handleTileKeyDown}
           />
