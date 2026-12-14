@@ -58,7 +58,18 @@ export interface LinesLensOptions {
   elevationLog: boolean
   showEstimates: boolean
   camera?: Camera
+  /**
+   * Dar ekran (telefon): 2B kipte uzun hatlar (geçiş metalleri 34 element) satırlara bölünür ve aile adı
+   * hattın üstüne yazılır. Tek satırda 390 px'e sığdırılan hatlarda kutular 4–5 px'e iniyor, aile adları
+   * üst üste biniyordu.
+   */
+  compact?: boolean
 }
+
+const COMPACT_PER_ROW = 15
+const COMPACT_LABEL_H = 0.95
+const COMPACT_ROW_STEP = 1.15
+const COMPACT_TRACK_GAP = 0.5
 
 export interface LinesScene {
   scene: SceneSpec
@@ -115,6 +126,61 @@ export function getLinesScene(o: LinesLensOptions): LinesScene {
   const estimatedIds = new Set<number>()
   const missingIds = new Set<number>()
   const notes = new Map<number, string>()
+
+  if (!o.is3d && o.compact) {
+    const x0 = -((COMPACT_PER_ROW - 1) * STEP_X) / 2
+    // Önce düzen (aile adı satırı + hattın alt satırları), sonra dikeyde ortala.
+    const rows: { y: number; label?: string; trackId: string; members: readonly ElementRecord[] }[] = []
+    let y = 0
+    for (const track of tracks) {
+      rows.push({ y, label: track.label, trackId: track.id, members: [] })
+      y += COMPACT_LABEL_H
+      for (let c = 0; c * COMPACT_PER_ROW < track.members.length; c += 1) {
+        rows.push({ y, trackId: `${track.id}-${c}`, members: track.members.slice(c * COMPACT_PER_ROW, (c + 1) * COMPACT_PER_ROW) })
+        y += COMPACT_ROW_STEP
+      }
+      y += COMPACT_TRACK_GAP
+    }
+    const shift = (y - COMPACT_TRACK_GAP - COMPACT_ROW_STEP) / 2
+    for (const row of rows) {
+      const ry = row.y - shift
+      if (row.label !== undefined) {
+        guides.push({
+          kind: 'text',
+          key: `line-label-${row.trackId}`,
+          at: { x: x0 - 0.5, y: ry + 0.1, depth: 0 },
+          text: row.label,
+          anchor: 'start',
+          tone: 'series',
+        })
+        continue
+      }
+      guides.push({
+        kind: 'shape',
+        key: `line-track-${row.trackId}`,
+        points: [
+          { x: x0 - 0.55, y: ry, depth: 0 },
+          { x: x0 + Math.max(0, row.members.length - 1) * STEP_X + 0.55, y: ry, depth: 0 },
+        ],
+        tone: 'line',
+      })
+      row.members.forEach((el, i) => positions.set(el.z, { x: x0 + i * STEP_X, y: ry, depth: 0 }))
+    }
+    return {
+      scene: {
+        id: `lines-2d-${order}-compact`,
+        positions,
+        camera: CLASSIC_CAMERA,
+        cellAspect: 1,
+        rotatable: false,
+        guides,
+        tileContent: 'symbol',
+      },
+      estimatedIds,
+      missingIds,
+      notes,
+    }
+  }
 
   if (!o.is3d) {
     const midRow = (tracks.length - 1) / 2
