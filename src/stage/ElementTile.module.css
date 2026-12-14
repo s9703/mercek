@@ -24,7 +24,7 @@
   transition:
     background-color var(--hareket-durum) var(--egri-yavaslayan),
     border-color var(--hareket-durum) var(--egri-yavaslayan),
-    opacity var(--hareket-durum) var(--egri-yavaslayan);
+    opacity var(--hareket-odak) var(--egri-yavaslayan);
 }
 
 .tile:hover {
@@ -101,6 +101,18 @@
 .tile[data-sonuk='true']:hover {
   background-color: var(--yuzey);
   opacity: 0.72;
+}
+
+/* Odak görünümü (DESIGN.md §6.8): seçime çizgiyle bağlı olmayan kutu solar. Rengi, yazısı ve
+   yeri aynı kalır; üzerine gelince ya da klavye odağında okunacak kadar belirir. */
+.tile[data-odak-disi='true'] {
+  opacity: var(--opaklik-odak);
+  box-shadow: none;
+}
+
+.tile[data-odak-disi='true']:hover,
+.tile[data-odak-disi='true']:focus-visible {
+  opacity: var(--opaklik-odak-uzerinde);
 }
 
 /* 10 mat mineral pigment kategorisi (DESIGN.md §3.2) */

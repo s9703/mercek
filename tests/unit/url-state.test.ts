@@ -33,6 +33,11 @@ describe('paylaşılabilir bağlantı', () => {
     )
   })
 
+  it('odak görünümü varsayılan açıktır; yalnızca kapalıyken yazılır', () => {
+    expect(buildSearch({ ...BASE, focus: true })).toBe('')
+    expect(buildSearch({ ...BASE, focus: false, selectedZ: 26 })).toBe('?odak=0&el=Fe')
+  })
+
   it('sembol büyük/küçük harf duyarsız okunur; iyot Türkçe küçültmeye takılmaz', () => {
     expect(parseSelected(new URLSearchParams('el=au'))).toBe(79)
     expect(parseSelected(new URLSearchParams('el=I'))).toBe(53)

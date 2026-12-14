@@ -241,6 +241,22 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 - Kopan komşunun çizgisi onun yeni yerine kadar çizilir: ne kadar uzaklaştığı görünür. Komşu bitişikse çizgi kutuların altında kalır ve görünmeyebilir; durumu panelde yazıyla da verilir.
 
+### 6.8 Odak görünümü (2026-12-14, kullanıcı isteği)
+
+Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görünür kalır, ötekiler solar: komşular (kalıcı, yeni, kopan), çapraz ilişki, eş-değer köprüleri, karşılaştırılan element ve aradaki komşuluk yolu. Amaç komşuluk çizgilerinin kalabalıkta kaybolmamasıdır; imza özellik (§6.6) böylece okunur.
+
+| Öğe | Görünüm | Token |
+|---|---|---|
+| Solgun kutu | Rengi, yazısı ve yeri aynı; opaklık düşük, gölgesiz | `--opaklik-odak` (koyu 0,22) |
+| Üzerine gelince veya klavye odağında | Okunacak kadar belirir | `--opaklik-odak-uzerinde` (0,72) |
+| Geçiş | Yalnızca opaklık, yavaşlayan eğri; azaltılmış harekette anında | `--hareket-odak` (200 ms) |
+
+- **Hiçbir kutu DOM'dan çıkmaz ve klavye sırasından düşmez** (AGENTS.md §2 kural 3). Solgunluk yalnızca görünümdür; erişilebilir ad değişmez.
+- **Öncelik:** Arama ve zaman filtresinin sönük durumu (§6.1) önceliklidir; bir kutu hem sönük hem solgunsa sönük görünür.
+- **3B derinlik ipucu** solgun kutuya opaklık yazmaz; solgunluk tek kaynaktan (CSS) gelir.
+- **Anahtar:** Alt çubukta, Köprüler'in sağında "Odak" (`aria-pressed`, varsayılan açık); mobilde Katman sayfasında. Kapalıyken adres `odak=0` taşır.
+- Klasik'teki "57–71" gibi yer tutucular, eksen ve blok etiketleri solmaz: bunlar element değil, sahnenin kılavuzlarıdır.
+
 ### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
 
 - **`/yontem`:** Tek sütunlu, satırları en fazla ~70 karakter olan (her metin bloğu kendi puntosuna göre `max-width: 34em`; `70ch` Türkçe metinde 100 karakteri aşıyordu), tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.

@@ -51,6 +51,9 @@ interface ColorPanelProps {
   bridgesAvailable?: boolean
   bridgesOn: boolean
   onBridgesOnChange: (on: boolean) => void
+  /** Odak görünümü (DESIGN.md §6.8) */
+  focusOn?: boolean
+  onFocusOnChange?: (on: boolean) => void
   phaseTempK: number
   onPhaseTempChange: (tempK: number) => void
   /**
@@ -90,6 +93,8 @@ export function ColorPanel({
   bridgesAvailable = true,
   bridgesOn,
   onBridgesOnChange,
+  focusOn = true,
+  onFocusOnChange = () => {},
   phaseTempK,
   onPhaseTempChange,
   pinnedLegend = null,
@@ -294,11 +299,21 @@ export function ColorPanel({
                 {tr.bridges.toggleLabel}
               </button>
             )}
+            <button
+              type="button"
+              className={dock.segment}
+              aria-label={tr.focus.toggleAria}
+              aria-pressed={focusOn}
+              onClick={() => onFocusOnChange(!focusOn)}
+            >
+              {tr.focus.toggleLabel}
+            </button>
           </div>
           {timeOn && <p className={styles.note}>{tr.layers.timeNote}</p>}
           {relativityOn && <p className={styles.note}>{tr.layers.relativityNote}</p>}
           {showEstimates && <p className={styles.note}>{tr.layers.estimatesNote}</p>}
           {bridgesAvailable && bridgesOn && <p className={styles.note}>{tr.bridges.note}</p>}
+          {focusOn && <p className={styles.note}>{tr.focus.note}</p>}
         </>
       ) : null}
     </section>

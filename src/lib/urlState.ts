@@ -46,6 +46,8 @@ export interface ShareState {
   selectedZ: number | null
   axisX: PropertyId
   axisY: PropertyId
+  /** Odak görünümü; varsayılan açık, kapalıysa `odak=0` yazılır */
+  focus?: boolean
 }
 
 export const DEFAULT_AXES: Readonly<{ x: PropertyId; y: PropertyId }> = {
@@ -73,6 +75,7 @@ export function buildSearch(s: ShareState): string {
   }
   if (s.year !== null) p.set('zaman', String(s.year))
   if (s.relativity) p.set('gorelilik', '1')
+  if (s.focus === false) p.set('odak', '0')
   const symbol = s.selectedZ !== null ? Z_TO_SYMBOL.get(s.selectedZ) : undefined
   if (symbol) p.set('el', symbol)
   const out = p.toString()

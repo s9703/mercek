@@ -68,6 +68,7 @@ import {
 } from './lenses/similarity.ts'
 import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
+import { computeFocusSet } from './lib/focus.ts'
 import { compareElements } from './lib/compare.ts'
 import { useNeighbors } from './inspector/useNeighbors.ts'
 
@@ -124,6 +125,7 @@ interface InitialParams {
   axisY: PropertyId
   year: number | null
   relativity: boolean
+  focus: boolean
   color: ColorMode
   phaseTempK: number
   lens: LensId
@@ -140,6 +142,7 @@ function readInitialParams(): InitialParams {
       axisY: DEFAULT_AXES.y,
       year: null,
       relativity: false,
+      focus: true,
       color: 'category',
       phaseTempK: ROOM_TEMP_K,
       lens: 'tower',
@@ -162,6 +165,7 @@ function readInitialParams(): InitialParams {
     axisY: parseAxis(params, 'y'),
     year: Number.isInteger(zaman) && zaman > 0 ? zaman : null,
     relativity: params.get('gorelilik') === '1',
+    focus: params.get('odak') !== '0',
     color: renk === 'blok' ? 'block' : renk === 'ozellik' ? 'property' : renk === 'faz' ? 'phase' : 'category',
     phaseTempK: Number.isFinite(sicaklik) && sicaklik >= PHASE_MIN_K && sicaklik <= PHASE_MAX_K ? sicaklik : ROOM_TEMP_K,
     lens: LENS_PARAM[params.get('mercek') ?? ''] ?? 'tower',
@@ -201,6 +205,7 @@ export function App() {
   const [timeOn, setTimeOn] = useState<boolean>(initial.year !== null)
   const [year, setYear] = useState<number>(initial.year ?? TIME_START)
   const [relativityOn, setRelativityOn] = useState<boolean>(initial.relativity)
+  const [focusOn, setFocusOn] = useState<boolean>(initial.focus)
   const [showEstimates, setShowEstimates] = useState<boolean>(false)
   // Kutularda değer satırı görünüyor mu: "Gösterilen değer" satırı yalnızca o zaman yazılır (R3 Ö1).
   const [tileValuesVisible, setTileValuesVisible] = useState(true)
@@ -410,6 +415,7 @@ export function App() {
       phaseTempK,
       year: timeOn ? year : null,
       relativity: relativityOn,
+      focus: focusOn,
       columns,
       group3,
       selectedZ,
@@ -419,7 +425,7 @@ export function App() {
     if (search !== window.location.search) {
       window.history.replaceState(window.history.state, '', `${window.location.pathname}${search}`)
     }
-  }, [route.page, lens, towerView, colorMode, phaseTempK, timeOn, year, relativityOn, columns, group3, selectedZ, axisX, axisY])
+  }, [route.page, lens, towerView, colorMode, phaseTempK, timeOn, year, relativityOn, focusOn, columns, group3, selectedZ, axisX, axisY])
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
     if (lens !== 'classic' || selectedZ === null) return base
@@ -458,6 +464,20 @@ export function App() {
     const neighborSet = new Set<number>(neighbors ? [...neighbors.diff.kept, ...neighbors.diff.added] : [])
     return compareElements(selectedZ, compareZ, neighborSet, showEstimates)
   }, [selectedZ, compareZ, neighbors, showEstimates])
+
+  // Odak görünümü: seçime çizgiyle bağlı olmayan kutular solar (DESIGN.md §6.8)
+  const focusIds = useMemo(
+    () =>
+      computeFocusSet({
+        enabled: focusOn,
+        selectedZ,
+        linkedZ: stageNeighborLinks?.map((l) => l.z) ?? [],
+        compareZ,
+        bridgeZ: stageBridgeLinks ?? [],
+        pathZ: [],
+      }),
+    [focusOn, selectedZ, stageNeighborLinks, compareZ, stageBridgeLinks],
+  )
 
   const comparePair = useMemo(
     () => (selectedZ !== null && compareZ !== null && selectedZ !== compareZ ? ([selectedZ, compareZ] as const) : null),
@@ -1168,6 +1188,8 @@ export function App() {
       bridgesAvailable={bridgesAvailable}
       bridgesOn={bridgesOn}
       onBridgesOnChange={setBridgesOn}
+      focusOn={focusOn}
+      onFocusOnChange={setFocusOn}
       phaseTempK={phaseTempK}
       onPhaseTempChange={setPhaseTempK}
       pinnedLegend={pinnedLegend}
@@ -1298,6 +1320,7 @@ export function App() {
         neighborLinks={stageNeighborLinks}
         bridgeLinks={stageBridgeLinks}
         comparePair={comparePair}
+        focusIds={focusIds}
         selectedZ={selectedZ}
         compareZ={compareZ}
         focusedZ={focusedZ}
@@ -1421,6 +1444,8 @@ export function App() {
           bridgesAvailable={bridgesAvailable}
           bridgesOn={bridgesOn}
           onBridgesOnChange={setBridgesOn}
+          focusOn={focusOn}
+          onFocusOnChange={setFocusOn}
           fitKey={barFitKey}
         />
       )}

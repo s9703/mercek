@@ -222,6 +222,12 @@ export const tr = {
     loading: 'Benzerlik haritası yükleniyor…',
   },
   /** Renk ve zaman katmanları (TERIMLER.md §4: "Katman") */
+  /** Odak görünümü (DESIGN.md §6.8; TERIMLER.md) */
+  focus: {
+    toggleLabel: 'Odak',
+    toggleAria: 'Odak: seçili elemente çizgiyle bağlı olmayan elementleri soldur',
+    note: 'Bir element seçilince ona çizgiyle bağlı olmayan elementler solar.',
+  },
   layers: {
     colorLabel: 'Renk',
     category: 'Kategori',

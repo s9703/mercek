@@ -86,6 +86,8 @@ interface StageProps {
   bridgeLinks?: readonly number[] | null
   /** Karşılaştırma çifti [zA, zB] */
   comparePair?: readonly [number, number] | null
+  /** Odak görünümü: tam görünür kalacak elementler; null = hiçbir kutu solmaz (DESIGN.md §6.8) */
+  focusIds?: ReadonlySet<number> | null
   onSelect: (z: number, shiftKey?: boolean) => void
   onFocusZ: (z: number) => void
   /** Fare bir elementin üzerine gelince veya ayrılınca (canlı okuma probu için) */
@@ -483,6 +485,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     neighborLinks,
     bridgeLinks = null,
     comparePair = null,
+    focusIds = null,
     onSelect,
     onFocusZ,
     onHoverZ,
@@ -520,6 +523,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const hoveredRef = useRef<number | null>(null)
   const matchedIdsRef = useRef<ReadonlySet<number> | null>(matchedIds)
   const undiscoveredRef = useRef<ReadonlySet<number> | null>(undiscoveredIds)
+  const focusIdsRef = useRef<ReadonlySet<number> | null>(focusIds)
   const linkRefs = useRef(new Map<number, SVGLineElement | null>())
   const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
   const bridgeRefs = useRef(new Map<number, SVGPathElement | null>())
@@ -784,6 +788,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
 
     const matched = matchedIdsRef.current
     const undiscovered = undiscoveredRef.current
+    const focusSet = focusIdsRef.current
 
     for (const [z, q] of projectedMap) {
       const el = tileRefs.current.get(z)
@@ -796,7 +801,9 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       if (el.style.zIndex !== order) el.style.zIndex = order
 
       // Hacimsel 3B sahnelerde hafif derinlik ipucu (sönük/keşfedilmemiş CSS durumunu ezmez)
-      const isDimmed = (matched !== null && !matched.has(z)) || (undiscovered?.has(z) ?? false)
+      // Odak dışında kalan kutunun solgunluğu CSS'tedir (data-odak-disi); derinlik ipucu onu ezmez.
+      const isDimmed =
+        (matched !== null && !matched.has(z)) || (undiscovered?.has(z) ?? false) || (focusSet !== null && !focusSet.has(z))
       if (useDepthCue && !q.pinned && !isDimmed && !highlightSet.has(z) && !isFocused) {
         const depthT = (q.depth - minDepth) / depthSpan
         const op = (1 - 0.36 * depthT).toFixed(2)
@@ -1249,6 +1256,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     compareZRef.current = compareZ
     matchedIdsRef.current = matchedIds
     undiscoveredRef.current = undiscoveredIds
+    focusIdsRef.current = focusIds
     linksRef.current = neighborLinks
     bridgesRef.current = bridgeLinks
     comparePairRef.current = comparePair
@@ -1261,6 +1269,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     compareZ,
     matchedIds,
     undiscoveredIds,
+    focusIds,
     neighborLinks,
     bridgeLinks,
     comparePair,
@@ -1918,6 +1927,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
             selected={selectedZ === element.z}
             compareSelected={compareZ === element.z}
             dimmed={matchedIds !== null && !matchedIds.has(element.z)}
+            outOfFocus={focusIds !== null && !focusIds.has(element.z)}
             marked={markedIds?.has(element.z) ?? false}
             colorMode={colorMode}
             fill={fills?.get(element.z) ?? null}

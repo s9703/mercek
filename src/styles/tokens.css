@@ -30,6 +30,9 @@
   /* Opaklık ve hareket (DESIGN.md §6.1, §7) */
   --opaklik-sonuk: 0.34;
   --opaklik-duzlem: 0.92;
+  /* Odak görünümü (DESIGN.md §6.8): seçime bağlı olmayan kutular */
+  --opaklik-odak: 0.22;
+  --opaklik-odak-uzerinde: 0.72;
 
   /* Komşuluk çizgileri (DESIGN.md §6.6) */
   --komsu-kalin: 2px;
@@ -39,6 +42,7 @@
   --opaklik-kopan: 0.75;
   --hareket-durum: 120ms;
   --hareket-cekmece: 220ms;
+  --hareket-odak: 200ms;
 
   /* İnceleme çekmecesi (DESIGN.md §6.3) */
   --cekmece-genislik: 320px;
@@ -236,5 +240,6 @@
   :root {
     --hareket-durum: 0ms;
     --hareket-cekmece: 0ms;
+    --hareket-odak: 0ms;
   }
 }

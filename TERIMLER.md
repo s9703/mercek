@@ -105,6 +105,7 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | Köprüler, eş değer köprüsü | Seçili elementle farklı ailelerde aynı değer bandına (±%3) giren elementleri bağlayan yay çizgileri | |
 | yapısal karşılaştırma | İki element karşılaştırmasında aile, blok, periyot ve komşuluk ortaklıkları ve farkları | yapısal ortaklıklar |
 | Odaklan | Seçili elementi ortalayıp yakınlaştıran düğme | |
+| Odak, odak görünümü | Bir element seçilince ona çizgiyle bağlı olmayan elementlerin solduğu görünüm; alt çubuktaki anahtarın adı "Odak". Solan kutu "solgun"dur ("sönük" arama ve zaman filtresine ayrılmıştır). "Odaklan" düğmesiyle karıştırılmasın diye düğme adı fiil değil addır. | spot ışığı, vurgu kipi |
 | büyüteç | Mobilde basılı tutup sürükleyince açılan hassas seçim aracı | optik nişangâh |
 | Seçenek, Katman, Tam aç | Mobil alt çubuk ve inceleme sayfası düğmeleri | |
 | Komşular | Seçili elemente o mercekte en yakın elementler |
@@ -149,3 +150,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-13 | Aşama 5–6 terimleri: faz (katı, sıvı, gaz), süblimleşme, doğal bolluk, orbital kutusu, spin, görelilikli / göreliliksiz, çapraz ilişki, kısayollar. | Plan onayı (2026-12-13); terim yazımları inşa rolü önerisi |
 | 2026-12-13 | Derinlik (Öğrenci ↔ Teknik) ayarı kaldırıldı (kullanıcının kendi commit'i `6487925`); yeni terimler: Kimyasal hatlar, Üstten (bakış), korunan komşuluk, geçiş özeti, komşuluk uyumu. | Kullanıcı (Derinlik kararı); terim yazımları inşa rolü önerisi (Aşama 8) |
 | 2026-12-13 | Aşama 9 Türkçe denetimi (R4): Tahminler (eski "Tahminleri göster"), yükseklik ölçütü, kimyasal aile, eş değer, Boyut, Tablo, hazır uzaylar, blok odağı, özellik kabartması, hat filtresi, Köprüler, yapısal karşılaştırma, Odaklan, büyüteç, iyonik yarıçap, yük/yarıçap oranı, başvuru izotopu, doğal radyoaktif izotop, Van Arkel–Ketelaar bağ üçgeni, görelilikli büzülme, katı veya sıvı hâl, elde etmek; spin–yörünge istisnası; Derinlik kalıntıları kaldırıldı. | İnşa rolü önerisi (denetim raporu `docs/review/ASAMA-9-turkce.md`); kullanıcı onayı bekliyor |
+| 2026-12-14 | Yeni terim: Odak (odak görünümü), solgun. | Kullanıcı (odaklanma efekti isteği, 2026-12-14); terim inşa rolü önerisi |

@@ -51,6 +51,9 @@ interface BottomBarProps {
   bridgesAvailable: boolean
   bridgesOn: boolean
   onBridgesOnChange: (on: boolean) => void
+  /** Odak görünümü (DESIGN.md §6.8) */
+  focusOn: boolean
+  onFocusOnChange: (on: boolean) => void
   /** Çubuğun genişliğini değiştiren her şeyin özeti; değişince yoğunluk yeniden ölçülür */
   fitKey: string
 }
@@ -95,6 +98,8 @@ export function BottomBar({
   bridgesAvailable,
   bridgesOn,
   onBridgesOnChange,
+  focusOn,
+  onFocusOnChange,
   fitKey,
 }: BottomBarProps) {
   const [open, setOpen] = useState<PopoverId | null>(null)
@@ -268,6 +273,15 @@ export function BottomBar({
               {tr.bridges.toggleLabel}
             </button>
           ) : null}
+          <button
+            type="button"
+            className={dock.segment}
+            aria-label={tr.focus.toggleAria}
+            aria-pressed={focusOn}
+            onClick={() => onFocusOnChange(!focusOn)}
+          >
+            {tr.focus.toggleLabel}
+          </button>
         </div>
       </div>
     </nav>
