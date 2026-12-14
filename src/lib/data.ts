@@ -6,7 +6,6 @@ import rawRelativityCards from '../data/relativity_cards.json'
 import type {
   GeneratedBlock,
   GeneratedCategoryCode,
-  GeneratedElementDetail,
   GeneratedPropertyId,
   GeneratedValueStatus,
 } from '../data/types.generated.ts'
@@ -278,22 +277,6 @@ export const ELEMENTS: readonly ElementRecord[] = rawElements.map((raw) => {
 })
 
 export const ELEMENTS_BY_Z: ReadonlyMap<number, ElementRecord> = new Map(ELEMENTS.map((e) => [e.z, e]))
-
-let elementDetailCache: Readonly<Record<string, GeneratedElementDetail>> | null = null
-let elementDetailPromise: Promise<Readonly<Record<string, GeneratedElementDetail>>> | null = null
-
-/** İnceleme paneli ayrıntı paketi (elements_detail.json) tembel yükleyicisi. */
-export function loadElementDetails(): Promise<Readonly<Record<string, GeneratedElementDetail>>> {
-  if (elementDetailCache) return Promise.resolve(elementDetailCache)
-  if (!elementDetailPromise) {
-    elementDetailPromise = import('../data/elements_detail.json').then((mod) => {
-      const data = mod.default as Record<string, GeneratedElementDetail>
-      elementDetailCache = data
-      return data
-    })
-  }
-  return elementDetailPromise
-}
 
 export const LAYOUTS: Record<string, LayoutData> = rawLayouts
 

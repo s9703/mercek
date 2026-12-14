@@ -1,4 +1,4 @@
-// Bu dosya pipeline/build_95_split_and_types.py tarafından otomatik üretilir; elle düzenlenmez.
+// Bu dosya pipeline/build_95_types.py tarafından otomatik üretilir; elle düzenlenmez.
 
 export type GeneratedCategoryCode = 'actinide' | 'alkali_metal' | 'alkaline_earth_metal' | 'halogen' | 'lanthanide' | 'metalloid' | 'noble_gas' | 'post_transition_metal' | 'reactive_nonmetal' | 'transition_metal'
 export type GeneratedPropertyId = 'atomic_mass' | 'atomic_radius' | 'covalent_radius' | 'en_pauling' | 'en_allen' | 'ionization_energy_1' | 'electron_affinity' | 'density' | 'melting_point' | 'boiling_point' | 'mendeleev_number'

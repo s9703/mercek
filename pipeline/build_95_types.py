@@ -1,13 +1,15 @@
-"""Veri paketi ayrımı (core / detail) ve TypeScript tip üretici (v2.0).
+"""TypeScript tip üretici.
 
-Girdiler (src/data/):
-- elements.json, layouts.json, properties.json, relativity_cards.json, diagonals.json,
-  similarity.json, neighbors.json, spectra.json
+Girdiler (src/data/): elements.json, layouts.json, properties.json
 
-Çıktılar (src/data/):
-- elements_core.json: Sahne ilk açılışı için hafif element kayıtları
-- elements_detail.json: İnceleme paneli açıldığında tembel yüklenebilen ayrıntı kayıtları
-- types.generated.ts: Veri hattından türetilmiş kesin TypeScript arayüzleri (`as unknown as` kullanmadan)
+Çıktı (src/data/): types.generated.ts — veri hattından türetilmiş TypeScript türleri
+(kategori kodları, özellik kimlikleri, düzen anahtarları ve veri dosyalarının biçimi).
+
+Not (2026-12-14): Önceki sürüm elements.json'ı elements_core.json / elements_detail.json
+olarak da bölüyordu, ama arayüz bu dosyaları hiç kullanmıyordu. Ölçüm: inceleme paneli
+ayrıntısını ayırmak element verisini yalnızca ~%18 (≈49 KB, sıkıştırmasız) küçültür;
+kule ve kutular dizilim alt kabuklarına ve basamak bilgisine ilk çizimde ihtiyaç duyar.
+Ayrım bu yüzden kaldırıldı; gerekçe docs/FIKIRLER.md içinde.
 """
 
 from __future__ import annotations
@@ -18,63 +20,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "data"
-
-
-def split_elements() -> tuple[int, int]:
-    elements = json.loads((DATA_DIR / "elements.json").read_text(encoding="utf-8"))
-    core: list[dict[str, object]] = []
-    detail: dict[str, dict[str, object]] = {}
-
-    for el in elements:
-        z = el["z"]
-        econf = el["electron_configuration"]
-        disc = el["discovery"]
-        core.append(
-            {
-                "z": z,
-                "symbol": el["symbol"],
-                "name_tr": el["name_tr"],
-                "period": el["period"],
-                "group": el["group"],
-                "block": el["block"],
-                "category": el["category"],
-                "superheavy": el["superheavy"],
-                "sublimes": el["sublimes"],
-                "discovery": {
-                    "year": disc["year"],
-                    "ancient": disc["ancient"],
-                    "source": disc["source"],
-                },
-                "electron_configuration": {
-                    "shorthand": econf["shorthand"],
-                    "status": econf["status"],
-                    "note": econf["note"],
-                    "source": econf["source"],
-                },
-                "properties": el["properties"],
-            }
-        )
-        detail[str(z)] = {
-            "z": z,
-            "precision": el.get("precision", {}),
-            "standard_atomic_weight": el["standard_atomic_weight"],
-            "reference_isotope": el["reference_isotope"],
-            "discovery": {
-                "criterion": disc.get("criterion"),
-                "note_tr": disc.get("note_tr"),
-            },
-            "electron_configuration": {
-                "full": econf["full"],
-                "subshells": econf["subshells"],
-            },
-            "sources": el.get("sources", []),
-        }
-
-    core_text = json.dumps(core, ensure_ascii=False, separators=(",", ":")) + "\n"
-    detail_text = json.dumps(detail, ensure_ascii=False, separators=(",", ":")) + "\n"
-    (DATA_DIR / "elements_core.json").write_text(core_text, encoding="utf-8")
-    (DATA_DIR / "elements_detail.json").write_text(detail_text, encoding="utf-8")
-    return len(core_text.encode("utf-8")), len(detail_text.encode("utf-8"))
 
 
 def generate_types() -> None:
@@ -89,7 +34,7 @@ def generate_types() -> None:
     def union_literal(values: list[str]) -> str:
         return " | ".join(f"'{v}'" for v in values)
 
-    ts = f"""// Bu dosya pipeline/build_95_split_and_types.py tarafından otomatik üretilir; elle düzenlenmez.
+    ts = f"""// Bu dosya pipeline/build_95_types.py tarafından otomatik üretilir; elle düzenlenmez.
 
 export type GeneratedCategoryCode = {union_literal(categories)}
 export type GeneratedPropertyId = {union_literal(prop_ids)}
@@ -244,13 +189,8 @@ export interface GeneratedSpectraDataset {{
 
 
 def main() -> int:
-    core_bytes, detail_bytes = split_elements()
     generate_types()
-    full_bytes = (DATA_DIR / "elements.json").stat().st_size
-    print(
-        f"Veri ayrımı ve tip üretimi tamamlandı: elements.json={full_bytes} B, "
-        f"core={core_bytes} B, detail={detail_bytes} B, types.generated.ts yazıldı."
-    )
+    print("Tip üretimi tamamlandı: types.generated.ts yazıldı.")
     return 0
 
 
