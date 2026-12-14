@@ -28,12 +28,14 @@
   flex-direction: column;
   gap: var(--bosluk-3);
   padding-bottom: var(--bosluk-3);
-  /* Etiket şeridi (DESIGN.md §6.3): Ayıraç etiketi temasında kategori renginde kalın üst bant;
-     diğer temalarda --kutu-serit 0 olduğundan görünmez. */
+  /* Etiket kartı (DESIGN.md §6.3, 2026-12-14): Ayıraç etiketi temasında başlık, kategori renginde
+     kalın üst bandı ve mürekkep çerçevesiyle şişe etiketi gibi okunur. Diğer temalarda --kutu-serit 0,
+     --kutu-kenar tanımsız olduğundan bant ve çerçeve görünmez. */
   border-top: calc(var(--kutu-serit) * 3) solid var(--serit-renk, transparent);
-  margin-top: calc(var(--kutu-serit) * -1);
-  padding-top: var(--kutu-serit);
+  border-right: calc(var(--kutu-serit) / 2) solid var(--kutu-kenar, transparent);
   border-bottom: calc(var(--kutu-serit) / 2) solid var(--kutu-kenar, transparent);
+  border-left: calc(var(--kutu-serit) / 2) solid var(--kutu-kenar, transparent);
+  padding: calc(var(--kutu-serit) * 2) calc(var(--kutu-serit) * 3) var(--bosluk-3);
 }
 
 .headerTop,
@@ -79,19 +81,19 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
-  column-gap: var(--bosluk-3);
+  column-gap: var(--bosluk-4);
   row-gap: var(--bosluk-1);
-  align-items: baseline;
+  align-items: end;
 }
 
 .symbol {
   grid-row: 1 / span 2;
   font-family: var(--font-sembol);
   font-stretch: var(--sembol-genislik);
-  /* Panelde sembol en büyük öğedir: ad ile arasında açık bir ölçek farkı (≥ 1,6×). */
-  font-size: calc(var(--yazi-xl) * 1.6);
+  /* Etiket kartında sembol en büyük öğedir: adın yaklaşık 2,8 katı (DESIGN.md §6.3). */
+  font-size: calc(var(--yazi-xl) * 2.8);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.85;
   letter-spacing: -0.02em;
   align-self: center;
 }
@@ -99,9 +101,10 @@
 .name {
   margin: 0;
   font-family: var(--font-sembol);
-  font-size: var(--yazi-lg);
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: var(--yazi-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  align-self: end;
 }
 
 /* Başlık etkileşimli değil: panel ya da sayfa açılınca ekran okuyucu için odaklanır, görünür halka çizilmez. */
@@ -111,6 +114,7 @@
 }
 
 .ordinal {
+  align-self: start;
   font-size: var(--yazi-xs);
   color: var(--metin-ikincil);
   font-variant-numeric: tabular-nums;
@@ -670,6 +674,11 @@
 @media (max-width: 860px) {
   .header {
     gap: var(--bosluk-2);
+  }
+
+  /* Telefonda yarı açık sayfa kısa: sembol küçülür ki temel özellikler ilk bakışta görünsün. */
+  .symbol {
+    font-size: calc(var(--yazi-xl) * 1.9);
   }
 
   .headerTop {

@@ -11,7 +11,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - **Sağ üst:** arama + tek Menü (yedi bağlantının yerine; `src/controls/MainMenu.tsx`, eski `TopUtilityMenus.tsx` silindi).
 - **Alt:** mürekkep zeminli mercek şeridi solda; Bakış, Renk, Katmanlar açılır grupları sağda.
 - **Testler:** 175 Vitest, 114 Playwright (e2e + ekran görüntüleri), `npm run lint`. E2e testleri düğmelerin yeni yerine göre güncellendi (Menü, Bakış ve Katmanlar panelleri önce açılır). `focus.spec` solma opaklığı paralel koşuda bir kez 0,41 okudu (geçiş sürerken), tek başına geçiyor.
-- **Açık kalan:** telefonda kule hâlâ dar (genişlik sınırlı, 390 px'te kutular küçük); inceleme paneli henüz büyük etiket kartı biçimine geçmedi.
+- **Gece eki (kullanıcı uyurken, aynı PR):** telefonda kule büyütüldü (eğik bakış yaw −0,45, kulede sağ pay 56 → 16 px, f-bloğu 10 satır aşağıda; 390 px'te Fe kutusu 10 → 13 px). İnceleme panelinin başı etiket kartı oldu (çerçeve, büyük sembol). 176 Vitest, 114 Playwright, 2 alt yol, 190 pytest, lint, build.
+- **Açık kalan:** telefonda kule hâlâ genişliğe takılıyor (18 sütun 390 px'e sığmak zorunda); üstten bakışta telefonda 6 f-bloğu sembolü p-bloğunun arkasında kalıyor (bu oturumdan önce de 7 idi).
 
 **Yeniden tasarım: "Ayıraç etiketi" ve metinler** (2026-12-14 akşam, Claude Code; kullanıcı isteği: tasarım ve Hakkında/Yöntem metinleri "AI slop" gibi duruyordu). Araştırma ve yön önizlemeleri proje dosyalarında `mercek/tasarim-arastirma/`.
 

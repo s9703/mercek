@@ -23,6 +23,13 @@ describe('responsive stage geometry & touch helpers', () => {
     expect(desktop2d.top).toBeGreaterThan(phone2d.top)
   })
 
+  it('telefonda kule sağ kenarı pusulaya bırakmaz, öteki 3B sahneler eksen yazıları için bırakır', () => {
+    const tower = getStagePad(390, true, 'tower-compact')
+    const scatter = getStagePad(390, true, 'property-3d')
+    expect(tower.right).toBeLessThan(scatter.right)
+    expect(scatter.right).toBe(getStagePad(390, true).right)
+  })
+
   it('switches pinned "Veri yok" rail to horizontal bottom bar on narrow screens (<= 720px)', () => {
     const narrow = computePinnedRailMetrics(22, 340, 560, 375)
     expect(narrow.orientation).toBe('bottom')

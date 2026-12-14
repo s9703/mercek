@@ -390,7 +390,7 @@ Kullanıcı üç yerleşim önizlemesinden "Tam ekran sahne"yi seçti (gerekçe:
 - **Sağ üst:** yalnızca arama ve **Menü**. Keşifler, Bağlantı, SVG/PNG indirme, Nasıl kullanılır?, Klavye kısayolları, Hakkında, Yöntem ve Tema menünün panelindedir (`MainMenu`). Panelden açılan pencere kapanınca odak Menü düğmesine döner.
 - **Sol alt:** mercek şeridi, mürekkep (`--metin`) zeminli tek parça; etkin mercek `--yuzey` zeminle ayrılır.
 - **Sağ alt:** üç açılır grup: Bakış (merceğe göre "Tablo", "Boyut" vb.), Renk, Katmanlar. Katmanlar düğmesi açık katman sayısını küçük bir sayıyla gösterir.
-- **Kulenin eğik bakışı alttan bakar** (`pitch` −0,5, `distance` 46): arka bloklar (f) sol alta, ön blok (s) sağ üste basamaklanır; sol üst köşe başlığa kalır ve sahne başlığın altına itilmez. Derinlik anlamı değişmez (ℓ büyüdükçe uzak). Telefonda f-bloğu d, p, s'nin hemen altına iner (`COMPACT_F_ROW_OFFSET` 4).
+- **Kulenin eğik bakışı alttan bakar** (`pitch` −0,5, `distance` 46): arka bloklar (f) sol alta, ön blok (s) sağ üste basamaklanır; sol üst köşe başlığa kalır ve sahne başlığın altına itilmez. Derinlik anlamı değişmez (ℓ büyüdükçe uzak). Telefonda eğik bakış biraz daha döner (`TOWER_COMPACT_OBLIQUE`, yaw −0,45), sahnenin sağ payı kulede pusula genişliğinde bırakılmaz (yalnızca üst bant) ve f-bloğu on satır aşağıdadır (`COMPACT_F_ROW_OFFSET` 10; üstten bakışta d ve p'nin arkasında kalmasın diye). 390 px'te kutular 10 px'ten 13 px'e büyüdü.
 
 ### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
 
@@ -408,6 +408,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 ### 6.3 İnceleme çekmecesi
 
+- **Etiket kartı başlığı (2026-12-14):** Panelin başı şişe etiketi gibidir: Ayıraç etiketi temasında kategori renginde kalın üst bant ve dört yanda mürekkep çerçeve (`--kutu-serit`, `--kutu-kenar`; öteki temalarda görünmez). Sembol başlığın en büyük öğesidir (`--yazi-xl` × 2,8, telefonda × 1,9), yanında ad (`--yazi-xl`) ve sıra numarası; altında kategori, blok, periyot satırları ve Bağlantı / Karşılaştır düğmeleri.
 - Sağdan açılan **sabit sütun**dur: `--cekmece-genislik` (320 px; 2026-12-13'te 380 px'ten indirildi, kullanıcı kararı) genişliktedir; masaüstünde alt çubuğun üstünde biter. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
 - Element seçilince (tıklama ya da `Enter`) açılır; `Esc`, "Kapat" düğmesi ya da sahnenin boş yerine tıklama kapatır ve seçimi kaldırır. Odak açılınca panel başlığına, kapanınca elementin kutusuna döner. Seçim ve panel mercek değişince korunur.
 - Masaüstünde (> 860 px) çekmece açıkken sahne her genişlikte kalan alana yumuşakça yeniden sığdırılır ve ortalanır; hiçbir kutu çekmecenin altında kalmaz (kullanıcı kararı, 2026-12-13; önceki "≤ 1320 px'te üstüne biner" kuralının yerine). Sağ üstteki tema ve arama grubu ile görünüm kontrolü çekmece genişliği kadar sola kayar (`translate`).

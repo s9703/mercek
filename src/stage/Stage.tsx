@@ -227,7 +227,7 @@ interface StageSize {
 }
 
 function availableSize(size: StageSize, scene: SceneSpec) {
-  const basePad = getStagePad(size.w, scene.rotatable)
+  const basePad = getStagePad(size.w, scene.rotatable, scene.id)
   const pad = { ...basePad, top: Math.max(basePad.top, size.top) }
   const totalW = Math.max(size.w - pad.left - pad.right - size.right, 200)
   const totalH = Math.max(size.h - pad.top - Math.max(pad.bottom, size.bottom), 180)
@@ -1333,7 +1333,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   useLayoutEffect(() => {
     const s = anim.current
     if (!s) return
-    const pad = getStagePad(s.size.w, sceneRef.current.rotatable)
+    const pad = getStagePad(s.size.w, sceneRef.current.rotatable, sceneRef.current.id)
     const bottom = Math.max(pad.bottom, bottomInset + 10)
     if (s.size.bottom === bottom) return
     const large = Math.abs(s.size.bottom - bottom) >= 48
