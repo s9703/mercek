@@ -29,6 +29,13 @@ export interface GuideText {
   tone: 'axis' | 'series' | 'blockLabel' | 'placeholderText'
   /** 3B ressam sırası için derinlik grubu kimliği. */
   depthGroup?: string
+  /**
+   * Yazının bağlı olduğu nokta (ör. eksen çizgisi) ve ekranda ondan en az uzaklığı (px). Küçük ekranda
+   * dünya birimindeki aralık birkaç piksele iner ve yazı eksene ya da tik yazısına biner; bu durumda yazı
+   * aynı yönde en az minPx uzağa itilir.
+   */
+  anchorFrom?: WorldPoint
+  minPx?: number
 }
 
 export type Guide = GuideShape | GuideText

@@ -363,8 +363,9 @@ export function App() {
         elevationLog: elevationLog && logOk(elevationProp),
         showEstimates,
         camera: linesCamera,
+        compact: isMobile,
       }),
-    [lines3d, linesOrder, elevationProp, elevationLog, showEstimates, linesCamera],
+    [lines3d, linesOrder, elevationProp, elevationLog, showEstimates, linesCamera, isMobile],
   )
 
   const scene =
@@ -509,6 +510,7 @@ export function App() {
   const [bottomInset, setBottomInset] = useState(0)
   const [mobileSheetHeight, setMobileSheetHeight] = useState(0)
   const [dockSheetHeight, setDockSheetHeight] = useState(0)
+  const [loupeTipHeight, setLoupeTipHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
 
   useLayoutEffect(() => {
@@ -912,7 +914,7 @@ export function App() {
   const mobileSheetOpen = isMobile && showInspector && mobileSheetHeight > 0
   const dockSheetOpen = isMobile && mobileSheet !== null && dockSheetHeight > 0
   const coveringSheet = Math.max(mobileSheetOpen ? mobileSheetHeight : 0, dockSheetOpen ? dockSheetHeight : 0)
-  const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58) : bottomInset
+  const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58 + loupeTipHeight) : bottomInset
 
   useEffect(() => {
     if (!mobileSheetOpen || selectedZ === null) return
@@ -1419,6 +1421,8 @@ export function App() {
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
           onSheetHeightChange={setDockSheetHeight}
+          hideLoupeTip={showInspector}
+          onLoupeTipHeightChange={setLoupeTipHeight}
         />
       ) : (
         <BottomBar

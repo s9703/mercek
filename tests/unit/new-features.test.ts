@@ -72,6 +72,40 @@ describe('kimyasal hatlar (5. mercek)', () => {
     expect(na.x).toBeGreaterThan(li.x)
   })
 
+  it('dar ekranda uzun hatları en çok 15 elementlik satırlara böler; kutular ve aile adları çakışmaz', () => {
+    const res = getLinesScene({
+      is3d: false,
+      elevationProp: 'melting_point',
+      elevationLog: false,
+      showEstimates: false,
+      compact: true,
+    })
+    const pts = [...res.scene.positions.values()]
+    expect(pts).toHaveLength(118)
+    const xs = pts.map((p) => p.x)
+    // Genişlik 15 kutu: 390 px telefonda kutu ~20 px (tek satırda 34 kutu ~5 px'e iniyordu)
+    expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(15 * 1.06)
+    for (let i = 0; i < pts.length; i += 1) {
+      for (let j = i + 1; j < pts.length; j += 1) {
+        const a = pts[i]!
+        const b = pts[j]!
+        expect(Math.abs(a.x - b.x) >= 1 || Math.abs(a.y - b.y) >= 1).toBe(true)
+      }
+    }
+    // Aile adı kendi hattının üstünde, hiçbir kutu satırıyla aynı yükseklikte değil
+    const rowYs = new Set(pts.map((p) => p.y.toFixed(3)))
+    const labels = res.scene.guides.filter((g) => g.kind === 'text')
+    expect(labels).toHaveLength(10)
+    for (const l of labels) {
+      if (l.kind !== 'text') continue
+      for (const y of rowYs) expect(Math.abs(Number(y) - l.at.y)).toBeGreaterThan(0.5)
+    }
+    // Sc ile Tc aynı satırda (geçiş metallerinin ilk 15'i), Ru alt satırda
+    const sc = res.scene.positions.get(21)!
+    expect(res.scene.positions.get(43)!.y).toBe(sc.y)
+    expect(res.scene.positions.get(44)!.y).toBeGreaterThan(sc.y)
+  })
+
   it('3B kipte geçerli değerleri yükseltir, verisi olmayanları taban düzlemde ayırır', () => {
     const res = getLinesScene({
       is3d: true,

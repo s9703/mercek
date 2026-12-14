@@ -5,6 +5,16 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 ## Şu anki aşama
 
 **"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
+**Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
+
+- **Üzerine gelme kartı yanlış elementi gösteriyordu:** Bir kutuya tıklayınca panel açılıyor, sahne yeniden sığıyor ve imlecin altına başka bir kutu geliyordu; tarayıcı bunun için "pointerenter" verdiğinden kart Hg seçiliyken "Ar Argon" gösteriyordu (v2.0 eleştirisi §2.6). Sahne yeniden sığınca (mercek, panel, boyut) kart susturulur, imleç gerçekten kımıldayınca yeniden çalışır (`Stage.tsx`, `hoverArmedRef`).
+- **Başlıklarda kutu çerçevesi:** Bağlantıyla açılan inceleme panelinde ve Hakkında / Yöntem sayfalarında başlık, ekran okuyucu için odaklandığında görünür bir odak çerçevesi çiziyordu. Başlıklar etkileşimli olmadığından çerçeve kaldırıldı; odak taşınmaya devam eder.
+- **Panelde "Geçiş / metali":** 320 px panelde Bağlantı ve Karşılaştır düğmeleri kategori adını ikiye bölüyordu. Ad tek satırda kalır, yer yoksa düğmeler alta geçer.
+- **Telefonda Kimyasal hatlar okunmuyordu:** 34 elementlik geçiş metali hattı 390 px'e sığdırılınca kutular ≈5 px'e iniyor, aile adları üst üste biniyordu. Dar ekranda (≤ 860 px) hatlar en çok 15 elementlik satırlara bölünür, aile adı hattın üstüne yazılır; kutular ≈20 px.
+- **Telefonda eksen yazıları:** Özellik uzayında "Atom yarıçapı (pm)" başlığı tik yazısına biniyordu. Eksen yazılarının dünya birimindeki aralığına ekranda en az piksel uzaklığı eklendi (`GuideText.anchorFrom` / `minPx`).
+- **Büyüteç ipucu:** Telefondaki "Bir elemente basılı tutulduğunda büyüteç açılır." şeridi sahnenin alt satırını örtüyordu (Hatlar'da soy gazlar), inceleme sayfası açıkken de sayfanın üstünde kalıyordu. Sahne artık ipucunun üstüne sığar; inceleme sayfası açıkken ipucu gizlenir.
+- **Testler:** `tests/e2e/regressions.spec.ts` (4 test, eski kodda dördü de kırmızı) ve Hatlar dar ekran birim testi. 167 Vitest, 57 Playwright e2e + 1 akıcılık, 190 pytest (+1 atlanan), `npm run lint`, `npm run build`.
+- **Açık kalan (tasarım kararı):** Kule açılışta 1440×900'de ekranın ortasında ince bir şerit; telefonda inceleme sayfası yarı açıkken sahne yine küçük kalıyor. Bunlar "Açık denetim maddeleri"ndeki telefon yerleşimi kararına bağlı.
 
 **v2.0 onarımı** (2026-12-14, Claude Code; eleştiri: proje dosyalarında `mercek/ELESTIRI-v2.md`). Aşağıdaki v2.0 kaydı "doğrulandı" diyordu, ama pytest (4 hata) ve Playwright (7 hata) hiç çalıştırılmamıştı; bazı maddeler yarım kalmıştı. Bu onarımda:
 

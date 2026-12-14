@@ -33,6 +33,10 @@ interface MobileBottomDockProps {
   phaseBar?: PhaseBarState | null
   /** Açık Seçenek/Katman sayfasının yüksekliği (kapalıyken 0); sahne bunun üstüne sığdırılır. */
   onSheetHeightChange?: (height: number) => void
+  /** İnceleme sayfası açıkken büyüteç ipucu gizlenir (sayfanın içeriğini örtüyordu). */
+  hideLoupeTip?: boolean
+  /** Büyüteç ipucunun yüksekliği; sahne ipucunun üstüne sığar (alt satırlar ipucunun arkasında kalıyordu). */
+  onLoupeTipHeightChange?: (height: number) => void
   /** Merceğe özgü seçenekler (bakış, sütun, eksenler, vektör, hatlar; LensOptions.tsx) */
   lensOptions: ReactNode
   /** Katmanlar alt sayfası içeriği (ColorPanel embedded) */
@@ -56,9 +60,12 @@ export function MobileBottomDock({
   lensOptions,
   layersContent,
   onSheetHeightChange,
+  hideLoupeTip = false,
+  onLoupeTipHeightChange,
 }: MobileBottomDockProps) {
   const railRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLElement>(null)
+  const loupeTipRef = useRef<HTMLDivElement>(null)
   const [loupeTipOpen, setLoupeTipOpen] = useState(() => !readLoupeTipDismissed())
 
   const dismissLoupeTip = () => {
@@ -85,6 +92,21 @@ export function MobileBottomDock({
     return () => observer.disconnect()
   }, [sheet, onSheetHeightChange])
   useEffect(() => () => onSheetHeightChange?.(0), [onSheetHeightChange])
+
+  const showLoupeTip = sheet === null && loupeTipOpen && !hideLoupeTip
+  useLayoutEffect(() => {
+    if (!onLoupeTipHeightChange) return
+    const el = loupeTipRef.current
+    if (!showLoupeTip || !el) {
+      onLoupeTipHeightChange(0)
+      return
+    }
+    const report = () => onLoupeTipHeightChange(Math.round(el.getBoundingClientRect().height))
+    report()
+    const observer = new ResizeObserver(report)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [showLoupeTip, onLoupeTipHeightChange])
 
   // Etkin mercek düğmesi şeridin görünen kısmında tutulur.
   useEffect(() => {
@@ -144,8 +166,8 @@ export function MobileBottomDock({
         </section>
       )}
 
-      {sheet === null && loupeTipOpen ? (
-        <div className={styles.loupeTip} role="status">
+      {showLoupeTip ? (
+        <div ref={loupeTipRef} className={styles.loupeTip} role="status">
           <span>{tr.mobile.loupeTip}</span>
           <button type="button" className={styles.loupeTipBtn} onClick={dismissLoupeTip}>
             {tr.mobile.loupeTipDismiss}
