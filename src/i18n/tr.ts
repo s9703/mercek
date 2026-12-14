@@ -409,7 +409,7 @@ export const tr = {
     atomicMass: 'Atom kütlesi',
     noStandardWeight: 'standart atom kütlesi yok',
     referenceIsotope: 'başvuru izotopu',
-    iupacBracketNote: 'Standart atom kütlesi yok; en uzun ömürlü başvuru izotopunun kütle numarası (IUPAC gösterimi).',
+    iupacBracketNote: 'Standart atom kütlesi yok; başvuru izotopunun kütle numarası köşeli parantez içinde (IUPAC gösterimi).',
     category: 'Kategori',
     block: 'Blok',
     blockSuffix: '-bloğu',
@@ -880,6 +880,7 @@ export const tr = {
   journeys: {
     button: 'Keşifler',
     menuLabel: 'Rehberli bilimsel keşifler',
+    start: 'Keşfi başlat',
     stepPrefix: 'Adım',
     prev: 'Önceki',
     next: 'Sonraki',
@@ -911,15 +912,15 @@ export const tr = {
         steps: [
           {
             title: 'Oda sıcaklığında sıvı tek metal: cıva',
-            body: 'Faz katmanında 298\u00A0K sıcaklığında cıva sıvı görünür; göreliliksiz hesapta 648\u00A0K olan erime noktası görelilikle 234\u00A0K düzeyine iner.',
+            body: 'Faz katmanında 298\u00A0K sıcaklığında cıva sıvı görünür. Erime noktası göreliliksiz hesapta 648\u00A0K, görelilikli hesapta 231\u00A0K; ölçülen değer 234\u00A0K.',
           },
           {
             title: 'Altının sarı rengi',
-            body: 'Altında 5d–6s bant aralığı görelilikle 3,5\u00A0eV düzeyinden 2,4\u00A0eV soğurma başlangıcına daralır; mavi ışık soğurulur ve yüzey sarı yansır.',
+            body: 'Altının soğurma eşiği göreliliksiz hesapta 3,5\u00A0eV (morötesinde), görelilikli hesapta 1,85\u00A0eV; ölçülen soğurma başlangıcı 2,4\u00A0eV. Eşik görünür bölgeye indiği için mavi ışık soğurulur ve yüzey sarı yansır.',
           },
           {
             title: '12. grubun ucunda kopernikyum',
-            body: 'Kopernikyumda aynı görelilikli 7s büzülmesi çok daha güçlüdür; kuramsal hesaplar oda sıcaklığına yakın kaynayan uçucu bir sıvı öngörür.',
+            body: 'Hesaplar kopernikyumu 283\u00A0K civarında eriyen ve 340\u00A0K civarında kaynayan uçucu bir sıvı olarak öngörür; göreliliksiz hesapta erime noktası 643\u00A0K.',
           },
         ],
       },

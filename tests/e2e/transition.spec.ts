@@ -39,6 +39,7 @@ test.describe('mercek geçiş özeti', () => {
     await expect(table).toBeVisible()
     await expect(table.locator('td[data-satir="classic"][data-sutun="tower"]')).toHaveText('%98')
     await expect(table.locator('td[data-satir="tower"][data-sutun="tower"]')).toHaveText('—')
-    await expect(table.locator('tbody tr')).toHaveCount(6)
+    // Beş mercek, Mat2Vec ve Kimyasal hatların Mendeleev sırası (v2).
+    await expect(table.locator('tbody tr')).toHaveCount(7)
   })
 })

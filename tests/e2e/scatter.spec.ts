@@ -19,6 +19,12 @@ async function overlappingPairs(page: Page) {
   })
 }
 
+/** Mercek seçenekleri alt çubuğa sığmayıp açılır panele geçtiyse paneli açar (açıksa dokunmaz). */
+async function openLensOptionsIfCollapsed(page: Page) {
+  const options = page.locator('[data-acilir="options"]')
+  if ((await options.count()) && (await options.getAttribute('aria-expanded')) !== 'true') await options.click()
+}
+
 test.describe('dağılım mercekleri', () => {
   test('2 ile Özellik uzayı: eksenler, şerit, eksen değişimi geçiştir, 118 öğe', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -31,6 +37,10 @@ test.describe('dağılım mercekleri', () => {
     await expect(page.locator('button[data-z]')).toHaveCount(118)
     await page.waitForTimeout(900)
     expect(await overlappingPairs(page)).toEqual([])
+
+    // v2'de eğilim ve "Gerçek konumlar" denetimleri eklendi; çubuk 1440 px'e sığmazsa
+    // eksen seçicileri "Boyut: 2B" açılır paneline geçer (DESIGN.md §6.2).
+    await openLensOptionsIfCollapsed(page)
 
     // Eksen değişimi anında sıçrama değil, geçiş: 60 ms sonra konum ne eski ne yeni.
     const fe = page.locator('button[data-symbol="Fe"]')
@@ -53,10 +63,10 @@ test.describe('dağılım mercekleri', () => {
     await expect(page.locator('button[data-symbol="Og"]')).toHaveAttribute('title', /birinci iyonlaşma enerjisi: /)
     await page.getByRole('button', { name: 'Tahminler' }).click()
     await expect(page.getByRole('button', { name: 'Tahminler' })).toHaveAttribute('aria-pressed', 'true')
+    await openLensOptionsIfCollapsed(page)
     await page.getByRole('button', { name: '3B' }).click()
-    // 3B'de eksen seçicileri çubuğa sığmazsa "Eksenler: 3B" açılır paneline geçer.
-    const options = page.locator('[data-acilir="options"]')
-    if (await options.count()) await options.click()
+    // 3B'de eksen seçicileri çubuğa sığmazsa "Boyut: 3B" açılır paneline geçer.
+    await openLensOptionsIfCollapsed(page)
     await expect(page.getByRole('combobox', { name: 'Z ekseni' })).toBeVisible()
     await expect(page.locator('button[data-z]')).toHaveCount(118)
   })

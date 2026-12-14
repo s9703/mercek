@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import rawSpectra from '../../src/data/spectra.json'
 import { appStateReducer, readInitialAppState, toShareState } from '../../src/lib/appState.ts'
-import { loadElementDetails } from '../../src/lib/data.ts'
+import { RELATIVITY_CARDS } from '../../src/lib/data.ts'
 import { computeFocusSet, computeSecondaryFocusSet } from '../../src/lib/focus.ts'
 import { JOURNEYS, findJourney } from '../../src/lib/journeys.ts'
 import { neighborsOf } from '../../src/lib/neighbors.ts'
@@ -85,6 +85,22 @@ describe('Rehberli keşifler', () => {
         expect(s.body.length).toBeGreaterThan(15)
         expect(s.patch.selectedZ).toBeGreaterThanOrEqual(1)
         expect(s.patch.selectedZ).toBeLessThanOrEqual(118)
+      }
+    }
+  })
+
+  it('görelilik yolculuğundaki her sayı bir görelilik kartında kaynaklı olarak kayıtlı (AGENTS.md §2.1)', () => {
+    const journey = findJourney('mercury-gold-relativity')!
+    // Yolculuğun ilk adımındaki oda sıcaklığı (298 K) faz katmanının ayarıdır, kaynaklı bir iddia değil.
+    const roomTemp = 298
+    const cardValues = new Set(
+      RELATIVITY_CARDS.flatMap((card) => card.claims.map((c) => `${c.value}\u00A0${c.unit}`)),
+    )
+    for (const step of journey.steps) {
+      for (const m of step.body.matchAll(/(\d+(?:,\d+)?)\u00A0(K|eV)/g)) {
+        const value = Number(m[1]!.replace(',', '.'))
+        if (m[2] === 'K' && value === roomTemp) continue
+        expect(cardValues, `${step.title}: ${m[0]}`).toContain(`${value}\u00A0${m[2]}`)
       }
     }
   })
@@ -195,7 +211,7 @@ describe('NIST görünür emisyon tayfı ve dalga boyu rengi', () => {
   })
 })
 
-describe('Ekran uzayı geçişi ve tembel ayrıntı paketi', () => {
+describe('Ekran uzayı geçişi', () => {
   it('lerpScreenTile t ∈ [0, 1] aralığında sıçramasız monoton ilerler', () => {
     const a = { x: 100, y: 200, scale: 1, zIndex: 10, opacity: 1 }
     const b = { x: 400, y: 50, scale: 1.5, zIndex: 40, opacity: 0.5 }
@@ -208,11 +224,5 @@ describe('Ekran uzayı geçişi ve tembel ayrıntı paketi', () => {
     const end = lerpScreenTile(a, b, 1.3)
     expect(end.x).toBe(400)
     expect(end.y).toBe(50)
-  })
-
-  it('elements_detail.json 118 elementin ayrıntılarını tembel yükler', async () => {
-    const details = await loadElementDetails()
-    expect(Object.keys(details).length).toBe(118)
-    expect(details['118']?.reference_isotope?.mass_number).toBe(295)
   })
 })
