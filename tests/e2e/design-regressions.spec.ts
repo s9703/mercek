@@ -134,4 +134,17 @@ test.describe('tam ekran sahne düzeltmeleri', () => {
       expect(covered, `${size.width}×${size.height}`).toEqual([])
     }
   })
+
+  test('mürekkep zeminli mercek şeridinde klavye odağı görünür', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    await sceneReady(page)
+    const btn = page.getByRole('button', { name: '2 Özellik uzayı' })
+    await btn.focus()
+    const [outline, strip] = await btn.evaluate((el) => [
+      getComputedStyle(el).outlineColor,
+      getComputedStyle(el.parentElement!).backgroundColor,
+    ])
+    expect(outline).not.toBe(strip)
+  })
 })
