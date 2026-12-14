@@ -33,6 +33,7 @@ export function LensCaption({
   legend = null,
   children,
   onBottomChange,
+  onCornerChange,
 }: {
   lens: LensId
   metric: PropertyId
@@ -54,6 +55,11 @@ export function LensCaption({
   children?: ReactNode
   /** Açıklamanın alt kenarı (px, görünüm alanının üstünden); sahne bunun altına sığdırılır */
   onBottomChange?: (bottom: number) => void
+  /**
+   * Başlığın sahnede kapladığı sol üst köşe: yazı bloğu ve (varsa) dar lejant sütunu ayrı dikdörtgenlerdir
+   * (sağ ve alt kenar, px). Kulenin eğik bakışında sığdırma bu köşeleri boş bırakır.
+   */
+  onCornerChange?: (rects: ReadonlyArray<{ right: number; bottom: number }>) => void
 }) {
   const [detailsOpen, setDetailsOpen] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
@@ -61,15 +67,31 @@ export function LensCaption({
   useLayoutEffect(() => {
     const el = ref.current
     if (!el || !onBottomChange) return
-    const measure = () => onBottomChange(Math.round(el.getBoundingClientRect().bottom))
+    const measure = () => {
+      const rect = el.getBoundingClientRect()
+      onBottomChange(Math.round(rect.bottom))
+      if (onCornerChange) {
+        const legendEl = el.querySelector<HTMLElement>('[data-lejant]')
+        if (legendEl) {
+          const lr = legendEl.getBoundingClientRect()
+          onCornerChange([
+            { right: Math.round(rect.right), bottom: Math.round(lr.top) },
+            { right: Math.round(lr.right), bottom: Math.round(lr.bottom) },
+          ])
+        } else {
+          onCornerChange([{ right: Math.round(rect.right), bottom: Math.round(rect.bottom) }])
+        }
+      }
+    }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => {
       observer.disconnect()
       onBottomChange(0)
+      onCornerChange?.([])
     }
-  }, [onBottomChange])
+  }, [onBottomChange, onCornerChange])
 
   const primaryLine =
     lens === 'tower'

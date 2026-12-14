@@ -514,6 +514,7 @@ export function App() {
   const [dockSheetHeight, setDockSheetHeight] = useState(0)
   const [loupeTipHeight, setLoupeTipHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
+  const [captionCorner, setCaptionCorner] = useState<ReadonlyArray<{ right: number; bottom: number }>>([])
 
   useLayoutEffect(() => {
     const el = dockRef.current
@@ -920,6 +921,8 @@ export function App() {
   // basamaklanır ve sol üst köşe boş kalır: sahne başlığın altına itilmez, ekranın bütün yüksekliğini kullanır.
   const captionOverlaysStage = lens === 'tower' && towerView === 'oblique' && towerBlockFocus === null
   const stageTopInset = isMobile || captionOverlaysStage ? 0 : captionBottom
+  // Ara boyutlarda (ör. 1024×768, 1120×600) kule başlığın altına giriyordu; sığdırma o köşeyi boş bırakır.
+  const stageAvoidCorner = !isMobile && captionOverlaysStage ? captionCorner : null
   // Lejant yalnızca başlığın sahneye binmediği bakışta sürekli görünür; öteki merceklerde sahnenin
   // yüksekliğini yemesin diye Renk panelinde kalır.
   const captionLegend = !captionOverlaysStage
@@ -1284,6 +1287,7 @@ export function App() {
         phases={phases}
         bottomInset={stageBottomInset}
         topInset={stageTopInset}
+        avoidCorner={stageAvoidCorner}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
@@ -1320,6 +1324,7 @@ export function App() {
           activeJourney={activeJourney}
           legend={captionLegend}
           onBottomChange={setCaptionBottom}
+          onCornerChange={setCaptionCorner}
         >
           {lensTransition ? (
             <TransitionNote transition={lensTransition} total={ELEMENTS.length} onSelect={handleSelectFromPanel} />

@@ -5,10 +5,14 @@
   z-index: 40000;
   /* Tam ekran sahne düzeni: sol üst köşe başlığındır; sağdaki arama ve menü için yer bırakılır. */
   max-width: min(34rem, calc(100vw - 30rem - var(--cekmece-payi, 0px)));
-  /* Sahne zemini: yakınlaştırılan kutular yazının altından geçerken iki yazı karışmaz (çerçeve ya da kart değil). */
   padding-bottom: var(--bosluk-1);
-  background-color: var(--zemin);
   pointer-events: none;
+}
+
+/* Sahne zemini: yakınlaştırılan kutular yazının altından geçerken iki yazı karışmaz (çerçeve ya da kart değil).
+   Zemin kutunun tamamına değil yazılara verilir: dar lejant sütununun sağı sahneye aittir. */
+.caption > * {
+  background-color: var(--zemin);
 }
 
 .brandRow {
@@ -73,6 +77,7 @@
 /* Kategori/blok lejandı: başlığın altında sabit sütun; tek bakışta renklerin anlamı. */
 .legend {
   display: grid;
+  width: max-content;
   gap: var(--bosluk-2);
   margin: var(--bosluk-4) 0 0;
   padding: 0;

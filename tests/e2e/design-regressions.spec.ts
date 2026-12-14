@@ -104,4 +104,34 @@ test.describe('tam ekran sahne düzeltmeleri', () => {
     await page.keyboard.press('Escape')
     await expect(page.getByRole('group', { name: 'Zaman katmanı: keşif yılı' })).toBeVisible()
   })
+
+  test('kulenin eğik bakışında hiçbir kutu sol üstteki başlığın ve lejantın altında kalmaz', async ({ page }) => {
+    // Başlık pointer-events: none olduğundan elementFromPoint onu görmez; dikdörtgenler karşılaştırılır.
+    for (const size of [
+      { width: 1440, height: 900 },
+      { width: 1280, height: 720 },
+      { width: 1120, height: 600 },
+      { width: 1024, height: 768 },
+      { width: 900, height: 700 },
+    ]) {
+      await page.setViewportSize(size)
+      await page.goto('/')
+      await sceneReady(page)
+      await page.waitForTimeout(300)
+      const covered = await page.evaluate(() => {
+        const caption = document.querySelector('[data-lejant]')?.parentElement
+        if (!caption) return ['başlık yok']
+        const rects = [...caption.children].map((c) => c.getBoundingClientRect())
+        const out: string[] = []
+        for (const b of document.querySelectorAll('button[data-z]')) {
+          const r = b.getBoundingClientRect()
+          if (rects.some((c) => r.left < c.right - 1 && r.right > c.left + 1 && r.top < c.bottom - 1 && r.bottom > c.top + 1)) {
+            out.push(b.getAttribute('data-z') ?? '')
+          }
+        }
+        return out
+      })
+      expect(covered, `${size.width}×${size.height}`).toEqual([])
+    }
+  })
 })

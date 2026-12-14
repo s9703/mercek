@@ -78,6 +78,12 @@ interface StageProps {
   topInset?: number
   /** Sağdaki inceleme çekmecesinin genişliği (px); açıkken sahne kalan alana sığdırılır */
   rightInset: number
+  /**
+   * Sahnenin üstünde duran sol üst kutu (başlık ve lejant; sağ ve alt kenarı, px). Sahne bütün ekrana
+   * sığdırılır; kutular veya blok adları bu köşeye girerse sahne köşenin altına ya da sağına
+   * (hangisi daha büyük kutu veriyorsa) sığdırılır.
+   */
+  avoidCorner?: ReadonlyArray<{ right: number; bottom: number }> | null
   /** Sahnenin boş yerine tıklandı (sürükleme değil) */
   onBackgroundClick?: () => void
   undiscoveredIds: ReadonlySet<number> | null
@@ -224,6 +230,8 @@ interface StageSize {
   top: number
   bottom: number
   right: number
+  /** Sahnenin üstünde duran sol üst kutu (bkz. StageProps.avoidCorner) */
+  avoid?: ReadonlyArray<{ right: number; bottom: number }> | null
 }
 
 function availableSize(size: StageSize, scene: SceneSpec) {
@@ -236,6 +244,9 @@ function availableSize(size: StageSize, scene: SceneSpec) {
   const plotH = Math.max(totalH - rail.railH, 160)
   return { w: plotW, h: plotH, totalW, totalH, pad, rail }
 }
+
+/** Sol üst köşe kutusu ile sahne arasında bırakılan boşluk (px). */
+const CORNER_GAP = 14
 
 /** Kılavuz yazısının yaklaşık genişliği (dünya birimi / karakter); sığdırmada yazının ucu da hesaba katılır. */
 const TEXT_WORLD_PER_CHAR = 0.13
@@ -297,7 +308,56 @@ function computeFit(
   // Yazı genişliği birime bağlı olduğundan sığdırma birkaç adımda yakınsatılır.
   let fit = fitWith(Infinity)
   for (let i = 0; i < 3; i++) fit = fitWith(fit.unit)
-  return fit
+
+  const corner = (size.avoid ?? []).filter((r) => r.right > 0 && r.bottom > 0)
+  if (corner.length === 0) return fit
+  // Sol üst köşedeki başlık sahnenin üstündedir. Sahne köşeye girmiyorsa bütün ekranı kullanır;
+  // giriyorsa köşenin basamaklarının altındaki ve sağındaki alanlar denenir, kutuları en büyük çizen seçilir.
+  const cx = avail.pad.left + avail.w / 2
+  const cy = avail.pad.top + avail.h / 2
+  const intrudes = (f: Fit) => {
+    for (const p of [...base, ...guidePoints(scene.guides, f.unit)]) {
+      const q = projectPoint(p, cam)
+      const half = 0.5 * q.scale * f.unit
+      const x = cx + (q.x + f.offsetX) * f.unit
+      const y = cy + (q.y + f.offsetY) * f.unit
+      for (const r of corner) {
+        if (x - half < r.right + CORNER_GAP && y - half * scene.cellAspect < r.bottom + CORNER_GAP) return true
+      }
+    }
+    return false
+  }
+  if (!intrudes(fit)) return fit
+  const fitIn = (left: number, top: number): Fit | null => {
+    const right = avail.pad.left + avail.w
+    const bottom = avail.pad.top + avail.h
+    const w = right - Math.max(avail.pad.left, left)
+    const h = bottom - Math.max(avail.pad.top, top)
+    if (w < 160 || h < 120) return null
+    const inArea = (unit: number) =>
+      fitToViewport(
+        projectedBounds([...base, ...guidePoints(scene.guides, unit)], cam, 0.5, 0.5 * scene.cellAspect),
+        w,
+        h,
+      )
+    let f = inArea(Infinity)
+    for (let i = 0; i < 3; i++) f = inArea(f.unit)
+    // Alt alanın merkezi tam alanın merkezine göre kaydırılır; çizim her karede tam alana göre yapılır.
+    const subCx = right - w / 2
+    const subCy = bottom - h / 2
+    return { unit: f.unit, offsetX: f.offsetX + (subCx - cx) / f.unit, offsetY: f.offsetY + (subCy - cy) / f.unit }
+  }
+  // Basamaklar: üstten başlayan alan bütün dikdörtgenlerin sağında, bir dikdörtgenin altından başlayan
+  // alan yalnızca ondan daha aşağı inenlerin sağında olmalıdır.
+  const tops = [0, ...corner.map((r) => r.bottom + CORNER_GAP)]
+  let best: Fit | null = null
+  for (const top of tops) {
+    const blocking = corner.filter((r) => r.bottom + CORNER_GAP > top)
+    const left = blocking.length > 0 ? Math.max(...blocking.map((r) => r.right)) + CORNER_GAP : 0
+    const f = fitIn(left, top)
+    if (f && (!best || f.unit > best.unit)) best = f
+  }
+  return best ?? fit
 }
 
 /** Ekran noktalarının dışbükey örtüsü (monoton zincir); kalınlıklı tepsi siluetleri için. */
@@ -371,6 +431,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     bottomInset,
     topInset = 0,
     rightInset,
+    avoidCorner = null,
     onBackgroundClick,
     undiscoveredIds,
     tileNotes,
@@ -1327,6 +1388,31 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
       renderFrame()
     }
   }, [topInset, applyTileSize, renderFrame])
+
+  // Sol üst başlığın boyu ya da eni değişince (lejant, geçiş özeti, kule bakışı) köşe yeniden hesaplanır.
+  const avoidKey = (avoidCorner ?? []).map((r) => `${r.right}x${r.bottom}`).join(',')
+  useLayoutEffect(() => {
+    const s = anim.current
+    if (!s) return
+    const prevKey = (s.size.avoid ?? []).map((r) => `${r.right}x${r.bottom}`).join(',')
+    if (prevKey === avoidKey) return
+    s.size = {
+      ...s.size,
+      avoid: avoidKey
+        ? avoidKey.split(',').map((p) => {
+            const [right, bottom] = p.split('x').map(Number)
+            return { right: right ?? 0, bottom: bottom ?? 0 }
+          })
+        : null,
+    }
+    s.fitFrom = s.fit
+    s.fitTo = computeFit(sceneRef.current, s.camTo, s.size)
+    if (s.raf === null) {
+      s.fit = s.fitTo
+      applyTileSize()
+      renderFrame()
+    }
+  }, [avoidKey, applyTileSize, renderFrame])
 
   // Alt paneller büyüyüp küçülünce yeniden sığdır: küçük değişimde geçişsiz, büyükte (mobilde alt sayfanın
   // açılıp kapanması) yumuşakça.
