@@ -11,7 +11,7 @@
   align-items: stretch;
   text-align: center;
   border-radius: var(--yaricap-kutu);
-  border: 1px solid var(--tile-border, var(--cizgi));
+  border: var(--kutu-cerceve) solid var(--tile-border, var(--cizgi));
   background-color: var(--tile-bg, var(--yuzey));
   /* Kutu düzlemden hafifçe kalkar (DESIGN.md §6.1); gölge katmanla birlikte taşınır, karede yeniden çizilmez. */
   box-shadow: var(--golge-kutu);
@@ -46,7 +46,7 @@
 .tile[data-karsilastir='true'] {
   border-color: var(--odak);
   border-style: double;
-  border-width: 2px;
+  border-width: calc(var(--kutu-cerceve) + 1px);
   box-shadow: var(--golge-kutu);
 }
 

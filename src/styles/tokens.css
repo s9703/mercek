@@ -15,11 +15,6 @@
   --yazi-lg: 1.2rem;
   --yazi-xl: 1.44rem;
 
-  /* Köşe yarıçapları (DESIGN.md §5; dış = iç + iç boşluk) */
-  --yaricap-kutu: 3px;
-  --yaricap-ic: 3px;
-  --yaricap-panel: 6px;
-
   /* Boşluk ritmi */
   --bosluk-1: 3px;
   --bosluk-2: 6px;
@@ -30,27 +25,32 @@
   /* Opaklık ve hareket (DESIGN.md §6.1, §7) */
   --opaklik-sonuk: 0.34;
   --opaklik-duzlem: 0.92;
-  /* Odak görünümü (DESIGN.md §6.8): seçime bağlı olmayan kutular */
-  --opaklik-odak: 0.22;
+  /* Odak görünümü (DESIGN.md §6.8): üzerine gelinen solgun kutu; solgunluk temadadır */
   --opaklik-odak-uzerinde: 0.72;
 
-  /* Komşuluk çizgileri (DESIGN.md §6.6) */
-  --komsu-kalin: 2px;
-  --komsu-ince: 1.5px;
+  /* Komşuluk çizgileri (DESIGN.md §6.6); kalınlıklar temadadır */
   --komsu-kesik: 6 4;
   --komsu-nokta: 0.5 5;
   --opaklik-kopan: 0.75;
   --hareket-durum: 120ms;
   --hareket-cekmece: 220ms;
   --hareket-odak: 200ms;
+  --hareket-tema: 180ms;
 
   /* İnceleme çekmecesi (DESIGN.md §6.3) */
   --cekmece-genislik: 320px;
   --egri-yavaslayan: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Seçilen yön: C — "Spektrometre odası" (koyu); DESIGN.md §2 */
-:root {
+/*
+ * Temalar (DESIGN.md §2). Her blok hem sayfanın köküne (`data-tema`) hem tema seçicisindeki
+ * önizlemelere (`data-tema-onizleme`) uygulanır; böylece önizleme aynı token'larla çizilir.
+ * Veri paletlerinin ton açıları bütün temalarda aynıdır; açıklık ve doygunluk temaya göredir.
+ */
+
+/* Seçilen yön: C — "Spektrometre odası" (koyu, varsayılan); DESIGN.md §2 */
+:root,
+[data-tema-onizleme='koyu'] {
   color-scheme: dark;
   --zemin: #17191c;
   --yuzey: #1f2226;
@@ -69,6 +69,15 @@
   --duzlem-ust: #23272d;
   --duzlem-kenar: #0f1113;
   --duzlem-cizgi: #4a5059;
+
+  /* Biçim: temanın malzemesine göre (DESIGN.md §2, §5); dış yarıçap = iç + iç boşluk */
+  --kutu-cerceve: 1px;
+  --yaricap-kutu: 3px;
+  --yaricap-ic: 3px;
+  --yaricap-panel: 6px;
+  --komsu-kalin: 2px;
+  --komsu-ince: 1.5px;
+  --opaklik-odak: 0.22;
 
   /* Veri paleti: 10 mat mineral pigment kategorisi (DESIGN.md §3.2; 2026-12-13 açıklık 0,345) */
   --kat-alkali_metal-zemin: #502f29;
@@ -145,7 +154,8 @@
 }
 
 /* İkinci tema: açık, "Kâğıt" (kullanıcı kararı 2026-12-13; varsayılan koyu). DESIGN.md §2.1 */
-:root[data-tema='acik'] {
+:root[data-tema='acik'],
+[data-tema-onizleme='acik'] {
   color-scheme: light;
   --zemin: #f1eee7;
   --yuzey: #fbfaf6;
@@ -163,6 +173,15 @@
   --duzlem-ust: #e8e4da;
   --duzlem-kenar: #cdc6b6;
   --duzlem-cizgi: #b3ac9d;
+
+  /* Biçim: temanın malzemesine göre (DESIGN.md §2, §5); dış yarıçap = iç + iç boşluk */
+  --kutu-cerceve: 1px;
+  --yaricap-kutu: 3px;
+  --yaricap-ic: 3px;
+  --yaricap-panel: 6px;
+  --komsu-kalin: 2px;
+  --komsu-ince: 1.5px;
+  --opaklik-odak: 0.3;
 
   --kat-alkali_metal-zemin: #f5d8d2;
   --kat-alkali_metal-cizgi: #a85e50;
@@ -236,10 +255,308 @@
   --palet-5: #f4eeb9;
 }
 
+/* Üçüncü tema: "Kara tahta" (koyu). DESIGN.md §2.2 */
+:root[data-tema='tahta'],
+[data-tema-onizleme='tahta'] {
+  color-scheme: dark;
+  --zemin: #1b2923;
+  --yuzey: #24312b;
+  --yuzey-etkin: #303e38;
+  --cizgi: #3a4942;
+  --cizgi-guclu: #75857d;
+  --metin: #efede4;
+  --metin-ikincil: #c6c4bc;
+  --odak: #efede4;
+  --tarama: rgba(239, 237, 228, 0.12);
+  --secim-zemin: #3d4c45;
+
+  --golge-kutu: none;
+  --golge-cekmece: none;
+  --duzlem-ust: #22302a;
+  --duzlem-kenar: #0f1d17;
+  --duzlem-cizgi: #4d5c55;
+
+  /* Biçim: temanın malzemesine göre (DESIGN.md §2) */
+  --kutu-cerceve: 1.5px;
+  --yaricap-kutu: 3px;
+  --yaricap-ic: 3px;
+  --yaricap-panel: 6px;
+  --komsu-kalin: 2px;
+  --komsu-ince: 1.5px;
+  --opaklik-odak: 0.22;
+
+  --kat-alkali_metal-zemin: #4c2d27;
+  --kat-alkali_metal-cizgi: #f7a695;
+  --kat-alkali_metal-hover: #583732;
+
+  --kat-alkaline_earth_metal-zemin: #41351a;
+  --kat-alkaline_earth_metal-cizgi: #dbb96f;
+  --kat-alkaline_earth_metal-hover: #4c3f24;
+
+  --kat-transition_metal-zemin: #313740;
+  --kat-transition_metal-cizgi: #b1bfd2;
+  --kat-transition_metal-hover: #3b424a;
+
+  --kat-post_transition_metal-zemin: #263a41;
+  --kat-post_transition_metal-cizgi: #8fc8d8;
+  --kat-post_transition_metal-hover: #30454c;
+
+  --kat-metalloid-zemin: #3b3724;
+  --kat-metalloid-cizgi: #cebe7e;
+  --kat-metalloid-hover: #46412e;
+
+  --kat-reactive_nonmetal-zemin: #27384e;
+  --kat-reactive_nonmetal-cizgi: #91c1fd;
+  --kat-reactive_nonmetal-hover: #314259;
+
+  --kat-halogen-zemin: #223d33;
+  --kat-halogen-cizgi: #87cfb3;
+  --kat-halogen-hover: #2c483d;
+
+  --kat-noble_gas-zemin: #433139;
+  --kat-noble_gas-cizgi: #e5aac6;
+  --kat-noble_gas-hover: #4d3b44;
+
+  --kat-lanthanide-zemin: #3f3526;
+  --kat-lanthanide-cizgi: #d9b889;
+  --kat-lanthanide-hover: #4a3f30;
+
+  --kat-actinide-zemin: #3b3248;
+  --kat-actinide-cizgi: #caaff1;
+  --kat-actinide-hover: #453c53;
+
+  --blok-s-zemin: #522a20;
+  --blok-s-cizgi: #f1a997;
+  --blok-s-hover: #5d352a;
+  --blok-p-zemin: #023d4f;
+  --blok-p-cizgi: #7bcaea;
+  --blok-p-hover: #12485a;
+  --blok-d-zemin: #313644;
+  --blok-d-cizgi: #b1bed5;
+  --blok-d-hover: #3b414f;
+  --blok-f-zemin: #3e3707;
+  --blok-f-cizgi: #cac07a;
+  --blok-f-hover: #484214;
+  --faz-kati-zemin: #32373e;
+  --faz-kati-cizgi: #b2bfd2;
+  --faz-kati-hover: #3d4148;
+  --faz-sivi-zemin: #1b3b48;
+  --faz-sivi-cizgi: #7bcae8;
+  --faz-sivi-hover: #264652;
+  --faz-gaz-zemin: #45331c;
+  --faz-gaz-cizgi: #e7b371;
+  --faz-gaz-hover: #503d26;
+
+  --palet-1: #0c2f5d;
+  --palet-2: #2e3b5d;
+  --palet-3: #48494b;
+  --palet-4: #5e5630;
+  --palet-5: #6e651e;
+}
+
+/* Dördüncü tema: "Mavi baskı" (siyanotip, koyu). DESIGN.md §2.3 */
+:root[data-tema='mavi'],
+[data-tema-onizleme='mavi'] {
+  color-scheme: dark;
+  --zemin: #023553;
+  --yuzey: #0f3e5d;
+  --yuzey-etkin: #224c69;
+  --cizgi: #375973;
+  --cizgi-guclu: #839caf;
+  --metin: #ecf5fa;
+  --metin-ikincil: #c5d7e3;
+  --odak: #ecf5fa;
+  --tarama: rgba(236, 245, 250, 0.13);
+  --secim-zemin: #365974;
+
+  --golge-kutu: none;
+  --golge-cekmece: none;
+  --duzlem-ust: #0e3d5b;
+  --duzlem-kenar: #00253d;
+  --duzlem-cizgi: #607e96;
+
+  /* Biçim: temanın malzemesine göre (DESIGN.md §2) */
+  --kutu-cerceve: 1px;
+  --yaricap-kutu: 1px;
+  --yaricap-ic: 1px;
+  --yaricap-panel: 4px;
+  --komsu-kalin: 2px;
+  --komsu-ince: 1.5px;
+  --opaklik-odak: 0.24;
+
+  --kat-alkali_metal-zemin: #46414d;
+  --kat-alkali_metal-cizgi: #fec4b8;
+  --kat-alkali_metal-hover: #524d5a;
+
+  --kat-alkaline_earth_metal-zemin: #3a4745;
+  --kat-alkaline_earth_metal-cizgi: #efd090;
+  --kat-alkaline_earth_metal-hover: #465351;
+
+  --kat-transition_metal-zemin: #2a475f;
+  --kat-transition_metal-cizgi: #c9d5e6;
+  --kat-transition_metal-hover: #36536c;
+
+  --kat-post_transition_metal-zemin: #1d4960;
+  --kat-post_transition_metal-cizgi: #acdeec;
+  --kat-post_transition_metal-hover: #2a556d;
+
+  --kat-metalloid-zemin: #34484b;
+  --kat-metalloid-cizgi: #e3d59d;
+  --kat-metalloid-hover: #405457;
+
+  --kat-reactive_nonmetal-zemin: #1f466a;
+  --kat-reactive_nonmetal-cizgi: #b8d7fe;
+  --kat-reactive_nonmetal-hover: #2b5377;
+
+  --kat-halogen-zemin: #174c55;
+  --kat-halogen-cizgi: #a5e4cb;
+  --kat-halogen-hover: #255862;
+
+  --kat-noble_gas-zemin: #3c425a;
+  --kat-noble_gas-cizgi: #f8c3db;
+  --kat-noble_gas-hover: #484e67;
+
+  --kat-lanthanide-zemin: #38464c;
+  --kat-lanthanide-cizgi: #edcfa6;
+  --kat-lanthanide-hover: #445259;
+
+  --kat-actinide-zemin: #354265;
+  --kat-actinide-cizgi: #dec9fe;
+  --kat-actinide-hover: #414e72;
+
+  --blok-s-zemin: #4b4048;
+  --blok-s-cizgi: #ffc4b5;
+  --blok-s-hover: #574c55;
+  --blok-p-zemin: #004a67;
+  --blok-p-cizgi: #9be0fc;
+  --blok-p-hover: #035778;
+  --blok-d-zemin: #2a4662;
+  --blok-d-cizgi: #c9d5e9;
+  --blok-d-hover: #36526f;
+  --blok-f-zemin: #36493d;
+  --blok-f-cizgi: #dfd699;
+  --blok-f-hover: #425549;
+  --faz-kati-zemin: #2b475d;
+  --faz-kati-cizgi: #c9d5e6;
+  --faz-kati-hover: #37536a;
+  --faz-sivi-zemin: #104965;
+  --faz-sivi-cizgi: #9be0fa;
+  --faz-sivi-hover: #1f5672;
+  --faz-gaz-zemin: #3e4546;
+  --faz-gaz-cizgi: #f9cb92;
+  --faz-gaz-hover: #4a5153;
+
+  --palet-1: #1a3d6c;
+  --palet-2: #39466a;
+  --palet-3: #515255;
+  --palet-4: #665e38;
+  --palet-5: #736a24;
+}
+
+/* Beşinci tema: "Projeksiyon" (yüksek kontrast, açık). DESIGN.md §2.4 */
+:root[data-tema='projeksiyon'],
+[data-tema-onizleme='projeksiyon'] {
+  color-scheme: light;
+  --zemin: #fbfaf8;
+  --yuzey: #fefdfb;
+  --yuzey-etkin: #ecebe9;
+  --cizgi: #cbcac8;
+  --cizgi-guclu: #646361;
+  --metin: #100f0d;
+  --metin-ikincil: #3e3d38;
+  --odak: #100f0d;
+  --tarama: rgba(16, 15, 13, 0.12);
+  --secim-zemin: #d8d7d5;
+
+  --golge-kutu: none;
+  --golge-cekmece: none;
+  --duzlem-ust: #f1f0ee;
+  --duzlem-kenar: #d1d1cf;
+  --duzlem-cizgi: #939290;
+
+  /* Biçim: temanın malzemesine göre (DESIGN.md §2) */
+  --kutu-cerceve: 2px;
+  --yaricap-kutu: 3px;
+  --yaricap-ic: 3px;
+  --yaricap-panel: 6px;
+  --komsu-kalin: 3px;
+  --komsu-ince: 2.5px;
+  --opaklik-odak: 0.28;
+
+  --kat-alkali_metal-zemin: #fec7bc;
+  --kat-alkali_metal-cizgi: #953928;
+  --kat-alkali_metal-hover: #ffb3a5;
+
+  --kat-alkaline_earth_metal-zemin: #f4d187;
+  --kat-alkaline_earth_metal-cizgi: #735603;
+  --kat-alkaline_earth_metal-hover: #e6c57b;
+
+  --kat-transition_metal-zemin: #c5d8f0;
+  --kat-transition_metal-cizgi: #4d5c71;
+  --kat-transition_metal-hover: #b8cbe2;
+
+  --kat-post_transition_metal-zemin: #a7e0f3;
+  --kat-post_transition_metal-cizgi: #0c6578;
+  --kat-post_transition_metal-hover: #9bd3e6;
+
+  --kat-metalloid-zemin: #e3d6a2;
+  --kat-metalloid-cizgi: #6b5a01;
+  --kat-metalloid-hover: #d6c996;
+
+  --kat-reactive_nonmetal-zemin: #bcd8ff;
+  --kat-reactive_nonmetal-cizgi: #1e5ba0;
+  --kat-reactive_nonmetal-hover: #a6ccfe;
+
+  --kat-halogen-zemin: #9ee8cb;
+  --kat-halogen-cizgi: #006b50;
+  --kat-halogen-hover: #91dbbe;
+
+  --kat-noble_gas-zemin: #f8c5dd;
+  --kat-noble_gas-cizgi: #834164;
+  --kat-noble_gas-hover: #eab8d0;
+
+  --kat-lanthanide-zemin: #eed1a7;
+  --kat-lanthanide-cizgi: #78520f;
+  --kat-lanthanide-hover: #e1c49b;
+
+  --kat-actinide-zemin: #e0cbff;
+  --kat-actinide-cizgi: #694793;
+  --kat-actinide-hover: #d5bbfa;
+
+  --blok-s-zemin: #fec7b8;
+  --blok-s-cizgi: #903f2b;
+  --blok-s-hover: #ffb4a0;
+  --blok-p-zemin: #9ae2ff;
+  --blok-p-cizgi: #016481;
+  --blok-p-hover: #71d8ff;
+  --blok-d-zemin: #c6d6fb;
+  --blok-d-cizgi: #4d5b75;
+  --blok-d-hover: #b9c9ed;
+  --blok-f-zemin: #ead85f;
+  --blok-f-cizgi: #675c02;
+  --blok-f-hover: #ddcb51;
+  --faz-kati-zemin: #cad7ea;
+  --faz-kati-cizgi: #4d5c71;
+  --faz-kati-hover: #bdcadc;
+  --faz-sivi-zemin: #9ae2ff;
+  --faz-sivi-cizgi: #04657e;
+  --faz-sivi-hover: #80d6f8;
+  --faz-gaz-zemin: #ffcb8f;
+  --faz-gaz-cizgi: #7c5002;
+  --faz-gaz-hover: #f2be81;
+
+  --palet-1: #93c0ff;
+  --palet-2: #b3c9fe;
+  --palet-3: #d4d6d9;
+  --palet-4: #efe3ab;
+  --palet-5: #fef292;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --hareket-durum: 0ms;
     --hareket-cekmece: 0ms;
     --hareket-odak: 0ms;
+    --hareket-tema: 0ms;
   }
 }

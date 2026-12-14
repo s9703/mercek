@@ -6,7 +6,7 @@ import { DIAGONAL_PAIRS, ELEMENTS, RELATIVITY_Z_SET } from '../lib/data.ts'
 import type { Theme } from '../lib/theme.ts'
 import { formatNumber } from '../lib/tr.ts'
 import { madelungAnomalies } from '../lenses/tower.ts'
-import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
+import { ThemePicker } from '../controls/ThemePicker.tsx'
 import { NeighborDiagram, ProjectionDiagram, TowerSectionDiagram } from './AboutDiagrams.tsx'
 import styles from './AboutPage.module.css'
 import { pathFor } from '../lib/route.ts'
@@ -62,7 +62,7 @@ export function AboutPage({ theme, onThemeChange, onBack, onOpenLens, onOpenMeth
             {tr.about.openMethod}
           </a>
         </div>
-        <ThemeSwitch theme={theme} onChange={onThemeChange} />
+        <ThemePicker theme={theme} onChange={onThemeChange} />
       </header>
 
       <article className={styles.article} aria-labelledby="hakkinda-baslik">

@@ -9,6 +9,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
+import { flushSync } from 'react-dom'
 import { BottomBar } from './controls/BottomBar.tsx'
 import { ClassicOptions, LinesOptions, PropertyOptions, SimilarityOptions, TowerOptions } from './controls/LensOptions.tsx'
 import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
@@ -16,8 +17,8 @@ import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
 import searchStyles from './controls/SearchBar.module.css'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
-import { ThemeSwitch } from './controls/ThemeSwitch.tsx'
-import { applyTheme, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
+import { ThemePicker } from './controls/ThemePicker.tsx'
+import { applyThemeWithTransition, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { tr } from './i18n/tr.ts'
 import { trSentence } from './lib/tr.ts'
 import { getClassicScene } from './lenses/classic.ts'
@@ -259,9 +260,9 @@ export function App() {
   const [linesCamera, setLinesCamera] = useState<Camera>(LINES_3D_CAMERA)
 
   const handleThemeChange = useCallback((next: Theme) => {
-    applyTheme(next)
+    // Kısa çapraz solma (DESIGN.md §7); React durumu aynı karede yazılır ki seçici de birlikte solsun.
+    applyThemeWithTransition(next, () => flushSync(() => setTheme(next)))
     storeTheme(next)
-    setTheme(next)
   }, [])
 
   // Tarayıcı geri/ileri tuşlarıyla / ↔ /hakkinda ↔ /yontem senkronizasyonu ve belge başlığı
@@ -1285,9 +1286,9 @@ export function App() {
                 aria-expanded={shortcutsOpen}
                 onClick={() => setShortcutsOpen((prev) => !prev)}
               >
-                {tr.controls.shortcutsLabel}
+                <span>{tr.controls.shortcutsLabel}</span>
               </button>
-              <ThemeSwitch theme={theme} onChange={handleThemeChange} />
+              <ThemePicker theme={theme} onChange={handleThemeChange} />
             </>
           }
         />

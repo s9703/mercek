@@ -4,7 +4,7 @@ import { ELEMENTS_BY_Z } from '../lib/data.ts'
 import type { Theme } from '../lib/theme.ts'
 import { trSentence } from '../lib/tr.ts'
 import colorStyles from './ColorPanel.module.css'
-import { ThemeSwitch } from './ThemeSwitch.tsx'
+import { ThemePicker } from './ThemePicker.tsx'
 import styles from './MobileTopBar.module.css'
 import { pathFor } from '../lib/route.ts'
 
@@ -208,7 +208,7 @@ export function MobileTopBar({
           <div className={styles.menuPanel} role="dialog" aria-label={tr.mobile.menuLabel}>
             <div className={styles.menuRow}>
               <span className={styles.menuLabel}>{tr.mobile.themeLabel}</span>
-              <ThemeSwitch theme={theme} onChange={onThemeChange} />
+              <ThemePicker theme={theme} onChange={onThemeChange} />
             </div>
 
             <div className={styles.menuLinks}>

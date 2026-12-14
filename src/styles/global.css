@@ -60,3 +60,10 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+/* Tema değişimi: kısa çapraz solma (DESIGN.md §7). Yalnızca opaklık; azaltılmış harekette 0 ms. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--hareket-tema);
+  animation-timing-function: var(--egri-yavaslayan);
+}

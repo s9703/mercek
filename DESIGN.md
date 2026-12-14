@@ -1,6 +1,6 @@
 # DESIGN.md — Mercek
 
-> **Durum: Kesin (2026-12-04, 2026-12-13'te genişletildi).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. 2026-12-13'te kullanıcı ikinci bir açık tema istedi; varsayılan koyu kalır (§2.1). Kutu gölgesi, kalınlıklı blok tepsileri ve yeni eğik bakış aynı gün eklendi.
+> **Durum: Kesin (2026-12-04, 2026-12-13'te genişletildi).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. 2026-12-13'te kullanıcı ikinci bir açık tema istedi; varsayılan koyu kalır (§2.1). Kutu gölgesi, kalınlıklı blok tepsileri ve yeni eğik bakış aynı gün eklendi. 2026-12-14'te üç tema daha (Kara tahta, Mavi baskı, Projeksiyon; §2.2), odak görünümü (§6.8) ve tema seçicisi (§6.9) eklendi.
 
 Bu belge Google'ın açık DESIGN.md yaklaşımını izler: önce gerekçeler ve ilkeler, sonra kesin değerler (token'lar). Koddaki her görsel değer `src/styles/tokens.css` dosyasından gelir ve o dosya bu belgeyle birebir eşleşir.
 
@@ -46,7 +46,7 @@ Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Y
 
 Sıcak, mat bir kâğıt zemini. Kategori ve blok tonları aynı ton açılarında, açık zemine uyarlanmış pastellerdir. Serif başlık ve vurgu rengi yoktur; §9'daki "krem zemin + serif başlık + kiremit vurgu" üçlüsüne girmez.
 
-- **Seçim:** Arama kutusunun solunda "Zemin rengi" grubu: **Koyu** ve **Açık** düğmeleri (`aria-pressed`). Varsayılan koyudur; işletim sisteminin açık/koyu tercihi izlenmez (kullanıcı kararı). Seçim tarayıcıda saklanır (`localStorage`, anahtar `mercek-tema`) ve sayfa çizilmeden önce uygulanır.
+- **Seçim:** Tema seçicide (§6.9) "Kâğıt" adıyla. Varsayılan koyudur; işletim sisteminin açık/koyu tercihi izlenmez (kullanıcı kararı). Seçim tarayıcıda saklanır (`localStorage`, anahtar `mercek-tema`) ve sayfa çizilmeden önce uygulanır. (2026-12-13'teki iki düğmeli "Zemin rengi: Koyu / Açık" seçicisi 2026-12-14'te tema seçicisine dönüştü.)
 - **Uygulama:** `document.documentElement` üzerinde `data-tema="acik"`; token'lar `tokens.css` içinde `:root[data-tema='acik']` bloğundadır. Bileşenler yalnızca token kullandığı için temaya özel bileşen kuralı yoktur.
 
 | Token | Değer | Not |
@@ -66,6 +66,174 @@ Sıcak, mat bir kâğıt zemini. Kategori ve blok tonları aynı ton açıların
 | `--duzlem-ust` | `#E8E4DA` | Tepsi üst yüzü |
 | `--duzlem-kenar` | `#CDC6B6` | Tepsi kalınlığı |
 | `--duzlem-cizgi` | `#B3AC9D` | Tepsi kenar çizgisi |
+
+### 2.2 Beş tema (2026-12-14, kullanıcı isteği)
+
+Kullanıcı 2026-12-14'te "temalarına emek gösterilmiş" farklı temalar istedi. Yön, `heydamir/unslop` ve `erkamyaman/unslop-anything` kurallarına göre kuruldu (`docs/plan/ASAMA-10.md`): her tema ürünün dünyasından (optik laboratuvarı ve kimya sınıfı) bir malzemeden türer; yalnızca renk değil, o malzemeye uyan birkaç **biçim token'ı** da değişir. Varsayılan koyu kalır; işletim sisteminin tercihi izlenmez.
+
+| Tema | Kod | Dünya | Biçim farkı |
+|---|---|---|---|
+| Koyu (varsayılan) | `koyu` | Karanlık ölçüm odası (§2) | — |
+| Kâğıt | `acik` | Gün ışığında mat kâğıt (§2.1) | — |
+| Kara tahta | `tahta` | Sınıf tahtası: yeşilimsi arduvaz, tebeşir beyazı yazı, renkli tebeşir çerçeveler | Gölge yok (tebeşir düz yüzeydedir); 1,5 px çerçeve; açık pastel çerçeveler kategoriyi taşır |
+| Mavi baskı | `mavi` | Siyanotip: demir tuzlarıyla yapılan baskının Prusya mavisi zemini, beyaz çizgiler | Gölge yok; keskin köşe (1 px kutu, 4 px panel); dolgular zeminin mavisinde kalır, kategori tonu %45 karışır, kategoriyi açık çizgi taşır |
+| Projeksiyon | `projeksiyon` | Sınıftaki projektör ve güçlü ışık | Neredeyse beyaz zemin, doygun dolgular, 2 px çerçeve, 3 px komşuluk çizgisi, gölge yok |
+
+**Ortak kurallar**
+
+- **Ton açıları bütün temalarda aynıdır.** Kategori, blok ve faz tonlarının OKLCH ton açısı ve göreli doygunluğu koyu temadan (§3.2) alınır; temaya göre yalnızca açıklık ve doygunluk çarpanı değişir. Alkali metaller her temada kiremit, halojenler her temada yeşildir: tema değişince renk dili yeniden öğrenilmez.
+- **Değerler hesapla üretilir, elle seçilmez:** nötrler temanın ton açısında tek bir OKLCH rampasıdır; veri tonları `L` (zemin, hover, çerçeve) ve doygunluk çarpanıyla türetilir. Sıralı palet cividis'in ton ve doygunluk yolunu izler, açıklığı temanın aralığına sıkıştırılır.
+- **Denetim:** `tests/unit/themes.test.ts` her temada şunları hesaplar: ana metin zemin, yüzey ve bütün veri dolgularında ≥ 7:1; ikincil metin ≥ 4,5:1; kontrol kenarı ve veri çerçeveleri zemine karşı ≥ 3:1; sıralı palette ana metin ≥ 4,5:1; iki kategori çerçevede ya da dolguda OKLab'de ≥ 0,02 ayrı; beş tema aynı token kümesini tanımlar.
+- **Uygulama:** `<html data-tema="kod">` (koyu için öznitelik yoktur); aynı bloklar `[data-tema-onizleme="kod"]` seçicisiyle tema seçicisindeki önizlemelere de uygulanır. `<meta name="theme-color">` temanın `--zemin` rengine güncellenir. Eski `mercek-tema=acik` kaydı Kâğıt'a açılır.
+- **Gerekçeli istisna (§10):** Mavi baskının zemini belirgin biçimde mavidir; unslop, uygulama zeminlerinin renkli okunmamasını önerir. Tema isteğe bağlıdır ve dünyası gereği mavidir.
+
+#### Kara tahta: nötrler ve biçim
+
+| Token | Değer |
+|---|---|
+| `--zemin` | `#1B2923` |
+| `--yuzey` | `#24312B` |
+| `--yuzey-etkin` | `#303E38` |
+| `--cizgi` | `#3A4942` |
+| `--cizgi-guclu` | `#75857D` |
+| `--metin` | `#EFEDE4` |
+| `--metin-ikincil` | `#C6C4BC` |
+| `--tarama` | `rgba(239, 237, 228, 0.12)` |
+| `--secim-zemin` | `#3D4C45` |
+| `--duzlem-ust` | `#22302A` |
+| `--duzlem-kenar` | `#0F1D17` |
+| `--duzlem-cizgi` | `#4D5C55` |
+| `--golge-kutu` | `none` |
+| `--golge-cekmece` | `none` |
+| `--kutu-cerceve` | `1.5px` |
+| `--yaricap-kutu` | `3px` |
+| `--yaricap-ic` | `3px` |
+| `--yaricap-panel` | `6px` |
+| `--komsu-kalin` | `2px` |
+| `--komsu-ince` | `1.5px` |
+| `--opaklik-odak` | `0.22` |
+
+#### Kara tahta: veri paletleri
+
+| Grup | Zemin | Çerçeve | Hover |
+|---|---|---|---|
+| `kat-alkali_metal` | `#4C2D27` | `#F7A695` | `#583732` |
+| `kat-alkaline_earth_metal` | `#41351A` | `#DBB96F` | `#4C3F24` |
+| `kat-transition_metal` | `#313740` | `#B1BFD2` | `#3B424A` |
+| `kat-post_transition_metal` | `#263A41` | `#8FC8D8` | `#30454C` |
+| `kat-metalloid` | `#3B3724` | `#CEBE7E` | `#46412E` |
+| `kat-reactive_nonmetal` | `#27384E` | `#91C1FD` | `#314259` |
+| `kat-halogen` | `#223D33` | `#87CFB3` | `#2C483D` |
+| `kat-noble_gas` | `#433139` | `#E5AAC6` | `#4D3B44` |
+| `kat-lanthanide` | `#3F3526` | `#D9B889` | `#4A3F30` |
+| `kat-actinide` | `#3B3248` | `#CAAFF1` | `#453C53` |
+| `blok-s` | `#522A20` | `#F1A997` | `#5D352A` |
+| `blok-p` | `#023D4F` | `#7BCAEA` | `#12485A` |
+| `blok-d` | `#313644` | `#B1BED5` | `#3B414F` |
+| `blok-f` | `#3E3707` | `#CAC07A` | `#484214` |
+| `faz-kati` | `#32373E` | `#B2BFD2` | `#3D4148` |
+| `faz-sivi` | `#1B3B48` | `#7BCAE8` | `#264652` |
+| `faz-gaz` | `#45331C` | `#E7B371` | `#503D26` |
+| Sıralı palet (1–5) | `#0C2F5D`, `#2E3B5D`, `#48494B`, `#5E5630`, `#6E651E` | | |
+
+#### Mavi baskı: nötrler ve biçim
+
+| Token | Değer |
+|---|---|
+| `--zemin` | `#023553` |
+| `--yuzey` | `#0F3E5D` |
+| `--yuzey-etkin` | `#224C69` |
+| `--cizgi` | `#375973` |
+| `--cizgi-guclu` | `#839CAF` |
+| `--metin` | `#ECF5FA` |
+| `--metin-ikincil` | `#C5D7E3` |
+| `--tarama` | `rgba(236, 245, 250, 0.13)` |
+| `--secim-zemin` | `#365974` |
+| `--duzlem-ust` | `#0E3D5B` |
+| `--duzlem-kenar` | `#00253D` |
+| `--duzlem-cizgi` | `#607E96` |
+| `--golge-kutu` | `none` |
+| `--golge-cekmece` | `none` |
+| `--kutu-cerceve` | `1px` |
+| `--yaricap-kutu` | `1px` |
+| `--yaricap-ic` | `1px` |
+| `--yaricap-panel` | `4px` |
+| `--komsu-kalin` | `2px` |
+| `--komsu-ince` | `1.5px` |
+| `--opaklik-odak` | `0.24` |
+
+#### Mavi baskı: veri paletleri
+
+| Grup | Zemin | Çerçeve | Hover |
+|---|---|---|---|
+| `kat-alkali_metal` | `#46414D` | `#FEC4B8` | `#524D5A` |
+| `kat-alkaline_earth_metal` | `#3A4745` | `#EFD090` | `#465351` |
+| `kat-transition_metal` | `#2A475F` | `#C9D5E6` | `#36536C` |
+| `kat-post_transition_metal` | `#1D4960` | `#ACDEEC` | `#2A556D` |
+| `kat-metalloid` | `#34484B` | `#E3D59D` | `#405457` |
+| `kat-reactive_nonmetal` | `#1F466A` | `#B8D7FE` | `#2B5377` |
+| `kat-halogen` | `#174C55` | `#A5E4CB` | `#255862` |
+| `kat-noble_gas` | `#3C425A` | `#F8C3DB` | `#484E67` |
+| `kat-lanthanide` | `#38464C` | `#EDCFA6` | `#445259` |
+| `kat-actinide` | `#354265` | `#DEC9FE` | `#414E72` |
+| `blok-s` | `#4B4048` | `#FFC4B5` | `#574C55` |
+| `blok-p` | `#004A67` | `#9BE0FC` | `#035778` |
+| `blok-d` | `#2A4662` | `#C9D5E9` | `#36526F` |
+| `blok-f` | `#36493D` | `#DFD699` | `#425549` |
+| `faz-kati` | `#2B475D` | `#C9D5E6` | `#37536A` |
+| `faz-sivi` | `#104965` | `#9BE0FA` | `#1F5672` |
+| `faz-gaz` | `#3E4546` | `#F9CB92` | `#4A5153` |
+| Sıralı palet (1–5) | `#1A3D6C`, `#39466A`, `#515255`, `#665E38`, `#736A24` | | |
+
+#### Projeksiyon: nötrler ve biçim
+
+| Token | Değer |
+|---|---|
+| `--zemin` | `#FBFAF8` |
+| `--yuzey` | `#FEFDFB` |
+| `--yuzey-etkin` | `#ECEBE9` |
+| `--cizgi` | `#CBCAC8` |
+| `--cizgi-guclu` | `#646361` |
+| `--metin` | `#100F0D` |
+| `--metin-ikincil` | `#3E3D38` |
+| `--tarama` | `rgba(16, 15, 13, 0.12)` |
+| `--secim-zemin` | `#D8D7D5` |
+| `--duzlem-ust` | `#F1F0EE` |
+| `--duzlem-kenar` | `#D1D1CF` |
+| `--duzlem-cizgi` | `#939290` |
+| `--golge-kutu` | `none` |
+| `--golge-cekmece` | `none` |
+| `--kutu-cerceve` | `2px` |
+| `--yaricap-kutu` | `3px` |
+| `--yaricap-ic` | `3px` |
+| `--yaricap-panel` | `6px` |
+| `--komsu-kalin` | `3px` |
+| `--komsu-ince` | `2.5px` |
+| `--opaklik-odak` | `0.28` |
+
+#### Projeksiyon: veri paletleri
+
+| Grup | Zemin | Çerçeve | Hover |
+|---|---|---|---|
+| `kat-alkali_metal` | `#FEC7BC` | `#953928` | `#FFB3A5` |
+| `kat-alkaline_earth_metal` | `#F4D187` | `#735603` | `#E6C57B` |
+| `kat-transition_metal` | `#C5D8F0` | `#4D5C71` | `#B8CBE2` |
+| `kat-post_transition_metal` | `#A7E0F3` | `#0C6578` | `#9BD3E6` |
+| `kat-metalloid` | `#E3D6A2` | `#6B5A01` | `#D6C996` |
+| `kat-reactive_nonmetal` | `#BCD8FF` | `#1E5BA0` | `#A6CCFE` |
+| `kat-halogen` | `#9EE8CB` | `#006B50` | `#91DBBE` |
+| `kat-noble_gas` | `#F8C5DD` | `#834164` | `#EAB8D0` |
+| `kat-lanthanide` | `#EED1A7` | `#78520F` | `#E1C49B` |
+| `kat-actinide` | `#E0CBFF` | `#694793` | `#D5BBFA` |
+| `blok-s` | `#FEC7B8` | `#903F2B` | `#FFB4A0` |
+| `blok-p` | `#9AE2FF` | `#016481` | `#71D8FF` |
+| `blok-d` | `#C6D6FB` | `#4D5B75` | `#B9C9ED` |
+| `blok-f` | `#EAD85F` | `#675C02` | `#DDCB51` |
+| `faz-kati` | `#CAD7EA` | `#4D5C71` | `#BDCADC` |
+| `faz-sivi` | `#9AE2FF` | `#04657E` | `#80D6F8` |
+| `faz-gaz` | `#FFCB8F` | `#7C5002` | `#F2BE81` |
+| Sıralı palet (1–5) | `#93C0FF`, `#B3C9FE`, `#D4D6D9`, `#EFE3AB`, `#FEF292` | | |
+
 
 ## 3. Renk
 
@@ -257,6 +425,13 @@ Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görün�
 - **Anahtar:** Alt çubukta, Köprüler'in sağında "Odak" (`aria-pressed`, varsayılan açık); mobilde Katman sayfasında. Kapalıyken adres `odak=0` taşır.
 - Klasik'teki "57–71" gibi yer tutucular, eksen ve blok etiketleri solmaz: bunlar element değil, sahnenin kılavuzlarıdır.
 
+### 6.9 Tema seçici (2026-12-14)
+
+- Sağ üstte, arama kutusunun solunda tek düğme: geçerli temanın adı ve küçük yön işareti ("Kara tahta ⌄"); erişilebilir adı "Tema: Kara tahta". Çerçevesizdir; üzerine gelince ve açıkken yalnızca yüzey tonu değişir.
+- Düğmenin altında açılan panel (`--yuzey`, `--cizgi-guclu` çerçeve, gölgesiz) bir **radyo grubudur**: her satırda temanın kendi token'larıyla çizilmiş dört kutuluk önizleme (Na, Fe, Cl, Ne), adı ve tek satırlık dünyası. Seçili satır `--yuzey-etkin` zemin ve çerçeveyle gösterilir.
+- Klavye: açılınca odak seçili temaya geçer; ok tuşları, Home ve End temayı **hemen uygular** (canlı önizleme); Enter ve Esc paneli kapatıp odağı düğmeye döndürür. Dışarı tıklama kapatır. Esc o sırada seçimi veya aramayı kapatmaz.
+- Hakkında ve Yöntem sayfalarının başlığında ve mobil menüde aynı bileşen kullanılır.
+
 ### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
 
 - **`/yontem`:** Tek sütunlu, satırları en fazla ~70 karakter olan (her metin bloğu kendi puntosuna göre `max-width: 34em`; `70ch` Türkçe metinde 100 karakteri aşıyordu), tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.
@@ -270,6 +445,8 @@ Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görün�
 | `--hareket-kademe` | En fazla 120 ms (mesafeye göre) | Geçişte kademeli başlangıç |
 | `--hareket-durum` | 120 ms, yavaşlayan eğri | Hover ve odak |
 | `--hareket-cekmece` | ≈220 ms, yavaşlayan eğri | Çekmece açılışı |
+| `--hareket-odak` | 200 ms, yavaşlayan eğri | Odak görünümünde solma (§6.8) |
+| `--hareket-tema` | 180 ms, yavaşlayan eğri | Tema değişiminde sayfanın çapraz solması (View Transitions; desteklenmiyorsa anında) |
 | Süzülme (kod sabiti) | Üstel sönüm, zaman sabiti 220 ms; hız en çok 0,004 rad/ms | Sürükleme bırakıldıktan sonra kulenin dönmeyi sürdürmesi |
 
 - Yalnızca `transform` ve `opacity` animasyonu yapılır.
@@ -327,6 +504,7 @@ Bunlardan biri görülürse hatadır.
 
 - **`monotonous-spacing` (canlı `impeccable` taraması, 2026-12-13):** Dedektör her sayfada "~4 px, 21–22 ölçümün 16–17'si" bildiriyor. Sayfalardaki hesaplanmış iç pay, dış pay ve aralık değerleri tek tek sayıldığında boşluklar tanımlı ölçeğe dağılıyor: Hakkında'da 3, 6, 10, 16, 24, 36, 48 ve 72 px; Yöntem'de 3, 6, 10, 16, 24 ve 48 px; ana sahnede baskın değerler kutu içi 2 px ile kontrol grubu 6 ve 10 px (§4 boşluk token'ları). Dedektörün örneklediği 4 px'lik değerler, sahnede yoğun veri ızgarasının (kutular arası) ve kontrol gruplarının bilinçli sıkı gruplamasından geliyor; gruplar arası ayrım ince çizgi ve 10–24 px'lik boşluklarla yapılıyor (§5 "Boşluk ritmi"). Bulgu ritim eksikliğine değil örneklemeye işaret ettiği için istisna olarak kabul edildi; öteki bütün canlı tarama bulguları (satır uzunluğu, iç içe kart, kontrast) düzeltildi.
 - **`flat-type-hierarchy` (canlı tarama tavsiye notu, 2026-12-13):** Dedektör ardışık başlık boyutları arasında en az 1,25 kat fark bekliyor. Mercek'in yazı ölçeği bilinçli olarak 1,2 oranlıdır (§4); başlıklar boyutun yanında ağırlıkla (600–700) ve üstlerindeki boşlukla ayrılır. Hakkında başlığı R3 Ö9 gereği Yöntem'le aynı `--yazi-xl` boyutuna indirildi: daha büyük bir adım, yasaklı karşılama başlığına (hero) geri döner.
+- **Mavi baskının mavi zemini (2026-12-14):** unslop, uygulamalarda zeminin bir renk olarak okunmamasını, rengin içerikte kalmasını önerir. Mavi baskı isteğe bağlı bir temadır ve dünyası (siyanotip) gereği mavidir; varsayılan değildir. Veri dolguları zeminin mavisinde kalır, kategori bilgisini açık renkli çerçeveler taşır; bütün kontrastlar `tests/unit/themes.test.ts` ile denetlenir.
 - **`repeating-stripes-gradient` (canlı tarama tavsiye notu, 2026-12-13):** Hakkında Şekil 4'teki "Veri yok" örneği ve sahnedeki taramalı kutular `--tarama` desenini kullanır. Bu desen süs değildir; veri durumunu (veri yok, süper ağır element) renkten bağımsız kodlar (§6.1).
 
 ## Ek: Aşama 8 bileşenleri (2026-12-13)

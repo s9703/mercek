@@ -308,7 +308,7 @@ export const tr = {
     layersTitle: 'Renk ve katmanlar',
     menuLabel: 'Menü',
     menuAria: 'Menüyü aç veya kapat',
-    themeLabel: 'Zemin rengi',
+    themeLabel: 'Tema',
     touchHintTitle: 'Dokunmatik kullanım',
     touchHintBody:
       'Tek parmak 3B sahneyi döndürür; iki parmak yakınlaştırır ve kaydırır. Basılı tutup sürükleyince büyüteç açılır; parmak kalkınca altındaki element seçilir.',
@@ -321,10 +321,23 @@ export const tr = {
     cycleViewAria: '3B bakış düzlemini değiştir',
     closeSheet: 'Kapat',
   },
+  /** Temalar (DESIGN.md §2; TERIMLER.md "Tema") */
   theme: {
-    groupLabel: 'Zemin rengi',
-    dark: 'Koyu',
-    light: 'Açık',
+    groupLabel: 'Tema',
+    names: {
+      koyu: 'Koyu',
+      acik: 'Kâğıt',
+      tahta: 'Kara tahta',
+      mavi: 'Mavi baskı',
+      projeksiyon: 'Projeksiyon',
+    },
+    worlds: {
+      koyu: 'Karanlık ölçüm odası; ışık yalnızca veriden gelir. Varsayılan.',
+      acik: 'Gün ışığında okunan mat kâğıt.',
+      tahta: 'Sınıf tahtası: arduvaz zemin, renkli tebeşir çizgiler, gölgesiz.',
+      mavi: 'Siyanotip: demir tuzlarıyla yapılan baskının Prusya mavisi zemini.',
+      projeksiyon: 'Projektör ve güçlü ışık için yüksek kontrast, kalın çerçeve.',
+    },
   },
   search: {
     openLabel: 'Element ara',

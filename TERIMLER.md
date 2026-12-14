@@ -120,7 +120,8 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | Tahminler | Tahmini değer anahtarı (alt çubukta; mobilde Katman sayfasında). Kapalıyken tahmini değer kutuda "—", ipucunda "tahmini (gizli)" yazar. |
 | Faz | 1 atm basınçta katı, sıvı, gaz renk katmanı ve sıcaklık kaydırıcısı ("sürgü" denmez) |
 | Kısayollar | `?` tuşuyla açılan klavye kısayolları penceresi |
-| Zemin rengi: Koyu / Açık | Tema seçicisi (arama kutusunun solunda). "Tema", "karanlık mod" ve "aydınlık mod" denmez. |
+| Tema: Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon | Tema seçicisi (arama kutusunun solunda). Açık tema "Kâğıt" adıyla anılır. "Karanlık mod", "aydınlık mod" ve "dark mode" denmez. 2026-12-14'e kadar "Zemin rengi: Koyu / Açık" idi. |
+| siyanotip | Demir tuzlarıyla yapılan, Prusya mavisi zeminli eski baskı yöntemi; Mavi baskı temasının dünyası | ozalit (başka bir kopya yöntemidir) |
 
 ## 5. Yazım ve biçim
 
@@ -151,3 +152,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-13 | Derinlik (Öğrenci ↔ Teknik) ayarı kaldırıldı (kullanıcının kendi commit'i `6487925`); yeni terimler: Kimyasal hatlar, Üstten (bakış), korunan komşuluk, geçiş özeti, komşuluk uyumu. | Kullanıcı (Derinlik kararı); terim yazımları inşa rolü önerisi (Aşama 8) |
 | 2026-12-13 | Aşama 9 Türkçe denetimi (R4): Tahminler (eski "Tahminleri göster"), yükseklik ölçütü, kimyasal aile, eş değer, Boyut, Tablo, hazır uzaylar, blok odağı, özellik kabartması, hat filtresi, Köprüler, yapısal karşılaştırma, Odaklan, büyüteç, iyonik yarıçap, yük/yarıçap oranı, başvuru izotopu, doğal radyoaktif izotop, Van Arkel–Ketelaar bağ üçgeni, görelilikli büzülme, katı veya sıvı hâl, elde etmek; spin–yörünge istisnası; Derinlik kalıntıları kaldırıldı. | İnşa rolü önerisi (denetim raporu `docs/review/ASAMA-9-turkce.md`); kullanıcı onayı bekliyor |
 | 2026-12-14 | Yeni terim: Odak (odak görünümü), solgun. | Kullanıcı (odaklanma efekti isteği, 2026-12-14); terim inşa rolü önerisi |
+| 2026-12-14 | "Zemin rengi" yerine "Tema"; tema adları Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon; siyanotip. | Kullanıcı ("farklı temalar" isteği, 2026-12-14); adlar inşa rolü önerisi |

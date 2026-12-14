@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test'
+
+// Tema seçici (docs/plan/ASAMA-10.md G3; DESIGN.md §2, §6.9)
+test.describe('temalar', () => {
+  test('seçici beş temayı önizlemesiyle listeler; tıklama temayı uygular ve saklar', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    const trigger = page.getByRole('button', { name: 'Tema: Koyu' })
+    await trigger.click()
+    const group = page.getByRole('radiogroup', { name: 'Tema' })
+    await expect(group.getByRole('radio')).toHaveCount(5)
+    await expect(group.getByRole('radio', { name: /Koyu/ })).toHaveAttribute('aria-checked', 'true')
+    // Önizlemeler kendi temasının token'larıyla çizilir
+    const previewBg = await page
+      .locator('[data-tema-secenek="tahta"] [data-tema-onizleme="tahta"]')
+      .evaluate((el) => getComputedStyle(el).backgroundColor)
+    const pageBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    expect(previewBg).not.toBe(pageBg)
+
+    await group.getByRole('radio', { name: /Kara tahta/ }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'tahta')
+    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#1b2923')
+
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'tahta')
+    await expect(page.getByRole('button', { name: 'Tema: Kara tahta' })).toBeVisible()
+  })
+
+  test('klavye: ok tuşları temayı hemen değiştirir, Esc paneli kapatıp odağı düğmeye döndürür', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Tema: Koyu' }).click()
+    await expect(page.getByRole('radio', { name: /Koyu/ })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'acik')
+    await page.keyboard.press('End')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'projeksiyon')
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('radiogroup')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Tema: Projeksiyon' })).toBeFocused()
+    // Esc yalnızca paneli kapatır; seçim veya arama açılmaz
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  })
+
+  test('iki temalı sürümden kalan "acik" kaydı Kâğıt temasına açılır', async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem('mercek-tema', 'acik'))
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'acik')
+    await expect(page.getByRole('button', { name: 'Tema: Kâğıt' })).toBeVisible()
+  })
+})

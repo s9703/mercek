@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import rawSources from '../data/sources.json'
 import { tr } from '../i18n/tr.ts'
 import type { Theme } from '../lib/theme.ts'
-import { ThemeSwitch } from '../controls/ThemeSwitch.tsx'
+import { ThemePicker } from '../controls/ThemePicker.tsx'
 import { LensMatrix } from './LensMatrix.tsx'
 import styles from './MethodPage.module.css'
 import { pathFor } from '../lib/route.ts'
@@ -80,7 +80,7 @@ export function MethodPage({ theme, onThemeChange, onBack, onOpenAbout, focusSou
             </a>
           ) : null}
         </div>
-        <ThemeSwitch theme={theme} onChange={onThemeChange} />
+        <ThemePicker theme={theme} onChange={onThemeChange} />
       </header>
 
       <article className={styles.article} aria-labelledby="yontem-baslik">
