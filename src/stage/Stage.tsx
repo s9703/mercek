@@ -86,6 +86,8 @@ interface StageProps {
   bridgeLinks?: readonly number[] | null
   /** Karşılaştırma çifti [zA, zB] */
   comparePair?: readonly [number, number] | null
+  /** Karşılaştırılan iki element arasındaki en kısa komşuluk yolu (uçlar dahil); çizgi bu yoldan geçer (DESIGN.md §6.10) */
+  comparePath?: readonly number[] | null
   /** Odak görünümü: tam görünür kalacak elementler; null = hiçbir kutu solmaz (DESIGN.md §6.8) */
   focusIds?: ReadonlySet<number> | null
   onSelect: (z: number, shiftKey?: boolean) => void
@@ -485,6 +487,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     neighborLinks,
     bridgeLinks = null,
     comparePair = null,
+    comparePath = null,
     focusIds = null,
     onSelect,
     onFocusZ,
@@ -528,8 +531,9 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const linksRef = useRef<readonly NeighborLink[] | null>(neighborLinks)
   const bridgeRefs = useRef(new Map<number, SVGPathElement | null>())
   const bridgesRef = useRef<readonly number[] | null>(bridgeLinks)
-  const compareLineRef = useRef<SVGLineElement | null>(null)
+  const compareLineRef = useRef<SVGPolylineElement | null>(null)
   const comparePairRef = useRef<readonly [number, number] | null>(comparePair)
+  const comparePathRef = useRef<readonly number[] | null>(comparePath)
   const onCameraFrameRef = useRef(onCameraFrame)
   const onViewportInfoRef = useRef(onViewportInfo)
   const onTouchLoupeRef = useRef(onTouchLoupe)
@@ -857,14 +861,19 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     const pair = comparePairRef.current
     const cmpNode = compareLineRef.current
     if (pair && cmpNode) {
-      const pA = s.screen.get(pair[0])
-      const pB = s.screen.get(pair[1])
-      if (pA && pB) {
-        cmpNode.setAttribute('x1', pA.x.toFixed(1))
-        cmpNode.setAttribute('y1', pA.y.toFixed(1))
-        cmpNode.setAttribute('x2', pB.x.toFixed(1))
-        cmpNode.setAttribute('y2', pB.y.toFixed(1))
+      // Komşuluk yolu varsa çizgi yolun düğümlerinden geçer; yoksa iki uç arasında düz çizgi.
+      const path = comparePathRef.current
+      const ids = path && path.length >= 2 && path[0] === pair[0] && path[path.length - 1] === pair[1] ? path : pair
+      const pts: string[] = []
+      for (const z of ids) {
+        const p = s.screen.get(z)
+        if (!p) {
+          pts.length = 0
+          break
+        }
+        pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`)
       }
+      if (pts.length >= 2) cmpNode.setAttribute('points', pts.join(' '))
     }
 
     // 6) Canlı yönelim pusulası bildirimi (React yeniden çizimi yok)
@@ -1260,6 +1269,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     linksRef.current = neighborLinks
     bridgesRef.current = bridgeLinks
     comparePairRef.current = comparePair
+    comparePathRef.current = comparePath
     renderFrame()
   }, [
     compact,
@@ -1273,6 +1283,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
     neighborLinks,
     bridgeLinks,
     comparePair,
+    comparePath,
     renderFrame,
   ])
 
@@ -1898,10 +1909,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         )}
 
         {comparePair && (
-          <line
+          <polyline
             ref={compareLineRef}
             className={styles.compareLine}
             data-karsilastir-cizgi={`${comparePair[0]}-${comparePair[1]}`}
+            data-komsuluk-yolu={comparePath && comparePath.length > 2 ? comparePath.join('-') : undefined}
           />
         )}
 

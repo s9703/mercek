@@ -193,13 +193,19 @@
   pointer-events: none;
 }
 
-/* İki element karşılaştırma bağlantısı */
+/* İki element karşılaştırma bağlantısı; komşuluk yolu varsa yolun düğümlerinden kesikli geçer (DESIGN.md §6.10) */
 .compareLine {
   fill: none;
   stroke: var(--odak);
   stroke-width: 2px;
   stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: none;
+}
+
+.compareLine[data-komsuluk-yolu] {
+  stroke-width: var(--komsu-kalin);
+  stroke-dasharray: 6 4;
 }
 
 .pickBanner {

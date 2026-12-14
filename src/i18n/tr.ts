@@ -207,6 +207,19 @@ export const tr = {
     triangleDiffLabel: 'Elektronegatiflik farkı (|⁠Δχ⁠|)',
     triangleUnavailable:
       'En az bir elementin Pauling elektronegatifliği tanımsız veya eksik olduğu için bağ üçgeni konumu hesaplanamaz.',
+    pathTitle: 'Komşuluk yolu',
+    pathStepsPrefix: 'Bu mercekte',
+    pathStepsSuffix: 'adım',
+    pathSame: 'İki element bu mercekte doğrudan komşu.',
+    pathNone: 'Bu mercekte iki element arasında komşuluk yolu yok.',
+    pathListLabel: 'Bu mercekteki en kısa komşuluk yolu',
+    pathLensCol: 'Mercek',
+    pathStepsCol: 'Adım',
+    pathNoLink: 'Yol yok',
+    pathCurrent: '(sahnede)',
+    pathPropertyNote: 'seçili eksenler',
+    pathNote:
+      'Her adım o mercekteki bir komşuluktur; en kısa yol gösterilir. Aynı iki element arasındaki adım sayısı merceğe göre değişir: düzen, hangi elementleri yan yana getirdiğine göre yakınlığı yeniden tanımlar.',
     triangleScaleNote:
       'Konum Pauling elektronegatifliğinden hesaplanır; başvuru noktaları (Cs, F₂, CsF, SiC) aynı veriden türetilir. Bölgeler arasındaki sınırlar kaynaktan kaynağa değiştiği için bağ türü etiketi verilmez.',
   },
@@ -611,6 +624,9 @@ export const tr = {
       'Her hücre, satırdaki mercekten sütundaki merceğe geçildiğinde komşulukların yüzde kaçının korunduğunu gösterir. Hesap sahnedeki geçiş özetiyle aynıdır ve bu sayfa açıldığında tarayıcıda, sitedeki veriden yapılır: her element için önceki komşulardan kaçının yeni mercekte de komşu kaldığı sayılır ve 118 element üzerinden toplanır.',
     matrixNote:
       'Tablo simetrik değildir, çünkü her mercekte bir elementin komşu sayısı farklıdır: Klasik ızgarada 4 komşusu olan bir elementin kulede 3 komşusu varsa, iki yönde farklı oranlar çıkar. Komşu listesi olmayan elementler (ör. Magpie vektörü bulunmayan Cf–Og) o çiftte karşılaştırmaya girmez. Özellik uzayı varsayılan eksenlerle (atom yarıçapı ve birinci iyonlaşma enerjisi) hesaplanmıştır; eksen değişince sonuç da değişir.',
+    pathTitle: 'Komşuluk yolu',
+    pathBody:
+      'İki element karşılaştırılırken (Shift + tık) her merceğin komşuluk tanımı bir ağ olarak ele alınır: iki element, birinin komşu listesinde öteki varsa bağlıdır. İki element arasındaki en kısa yol bu ağda genişlik öncelikli aramayla bulunur; eşit uzunlukta birden çok yol varsa her adımda atom numarası küçük olan komşu seçilir. Adım sayısı yolun içerdiği komşuluk sayısıdır. Kimyasal hatlarda komşuluk yalnızca aynı aile içinde tanımlı olduğundan farklı ailelerdeki iki element arasında yol yoktur. Hesap tarayıcıda, sitedeki komşuluk verisinden yapılır; yeni veri eklenmez.',
     matrixCorner: 'Önceki → Yeni',
     matrixDiagonal: '—',
     matrixCaption: 'Korunan komşuluk oranı (satır: önceki mercek, sütun: yeni mercek)',

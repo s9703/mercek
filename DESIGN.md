@@ -432,6 +432,13 @@ Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görün�
 - Klavye: açılınca odak seçili temaya geçer; ok tuşları, Home ve End temayı **hemen uygular** (canlı önizleme); Enter ve Esc paneli kapatıp odağı düğmeye döndürür. Dışarı tıklama kapatır. Esc o sırada seçimi veya aramayı kapatmaz.
 - Hakkında ve Yöntem sayfalarının başlığında ve mobil menüde aynı bileşen kullanılır.
 
+### 6.10 Komşuluk yolu (2026-12-14)
+
+- İki element karşılaştırılırken (Shift + tık) sahnedeki merceğin komşuluk ağında en kısa yol bulunur. Karşılaştırma çizgisi (`--odak`) yol varsa yolun düğümlerinden geçen kırık çizgidir: kalınlık `--komsu-kalin`, kesik deseni `6 4`, köşeler yuvarlak. Doğrudan komşu ya da yol yoksa eski düz çizgi kalır.
+- Yolun elementleri odak kümesine girer (§6.8); yani yolun dışındaki kutular solarken zincir okunur kalır.
+- Karşılaştırma panelinde "Yapısal karşılaştırma"nın altında **Komşuluk yolu** bölümü: tek cümle ("Bu mercekte 3 adım."), yolun sembol düğmeleri (uçlar `--odak` çerçeveli, aralarında 10 px kesikli bağ; düğme o elementi tek başına seçer) ve beş merceğin adım sayısı tablosu. Sahnedeki merceğin satırı `--metin` ve kalın; ötekiler `--metin-ikincil`. Yol yoksa hücrede "Yol yok".
+- Renk yalnızca `--odak` (ilişkiyi kodlar); yeni renk, gölge ya da süre yoktur.
+
 ### 6.7 Yöntem ve kaynaklar sayfası ile kısayol penceresi
 
 - **`/yontem`:** Tek sütunlu, satırları en fazla ~70 karakter olan (her metin bloğu kendi puntosuna göre `max-width: 34em`; `70ch` Türkçe metinde 100 karakteri aşıyordu), tamamen nötr okuma sayfası. Üstte "Sahneye dön" düğmesi; bölümler (periyodik sistem, mercek hesapları, kaynak ve lisans tablosu, bilinen sınırlamalar) ince çizgilerle ayrılır. Kaynak satırları `#kaynak-<kimlik>` çapa kimliği taşır; inceleme panelindeki bağlantılar doğrudan ilgili satıra gider.

@@ -138,6 +138,13 @@ export function MethodPage({ theme, onThemeChange, onBack, onOpenAbout, focusSou
           <p className={styles.note}>{tr.method.matrixNote}</p>
         </section>
 
+        <section className={styles.section} aria-labelledby="yontem-yol">
+          <h2 id="yontem-yol" className={styles.heading}>
+            {tr.method.pathTitle}
+          </h2>
+          <p className={styles.body}>{tr.method.pathBody}</p>
+        </section>
+
         <section className={styles.section} aria-labelledby="yontem-kaynaklar">
           <h2 id="yontem-kaynaklar" className={styles.heading}>
             {tr.method.sourcesTitle}

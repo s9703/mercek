@@ -15,6 +15,7 @@ import { NBSP, formatNumber, trSentence } from '../lib/tr.ts'
 import type { NeighborView } from './useNeighbors.ts'
 import { configParts, formatPanelValue, sentenceCase, shellCountsText, sourceInfo, statusNote } from './format.ts'
 import { ComparePanel } from './ComparePanel.tsx'
+import type { NeighborPathView } from '../lib/neighborPath.ts'
 import { DiagonalSection } from './DiagonalSection.tsx'
 import { OrbitalBoxes, OrbitalShape, ShellDiagram } from './ElectronDiagrams.tsx'
 import { IsotopeStrip } from './IsotopeStrip.tsx'
@@ -41,6 +42,8 @@ interface InspectorProps {
   neighbors: NeighborView | null
   bridges?: IsoBridgeResult | null
   comparison?: ElementComparison | null
+  /** Karşılaştırmada komşuluk yolu: sahnedeki yol ve her mercekte adım sayısı */
+  neighborPaths?: NeighborPathView<InspectorLens> | null
   comparePicking?: boolean
   onStartCompare?: () => void
   onSwapCompare?: () => void
@@ -216,6 +219,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     neighbors,
     bridges = null,
     comparison = null,
+    neighborPaths = null,
     comparePicking = false,
     onStartCompare,
     onSwapCompare,
@@ -403,6 +407,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     const compareContent = (
       <ComparePanel
         comparison={comparison}
+        neighborPaths={neighborPaths}
         showEstimates={showEstimates}
         headingRef={setHeadingRef}
         onSwap={onSwapCompare}

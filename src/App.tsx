@@ -67,7 +67,8 @@ import {
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
-import { classicLayout, type NeighborSpec } from './lib/neighbors.ts'
+import { classicLayout, neighborSpecKey, type NeighborSpec } from './lib/neighbors.ts'
+import { pathSteps, shortestNeighborPath, type NeighborPathView } from './lib/neighborPath.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
 import { computeFocusSet } from './lib/focus.ts'
 import { compareElements } from './lib/compare.ts'
@@ -97,6 +98,9 @@ function readRoute(): { page: AppPage; sourceId: string | null } {
 }
 
 export type LensId = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
+
+/** Mercek sırası (klavye 1–5 ile aynı) */
+const LENS_ORDER: readonly LensId[] = ['tower', 'property', 'similarity', 'classic', 'lines']
 
 const LENS_BY_KEY: Readonly<Record<string, LensId>> = {
   '1': 'tower',
@@ -383,25 +387,25 @@ export function App() {
             ? linesScene.scene
             : classicScene
 
-  const neighborSpec: NeighborSpec =
-    lens === 'tower'
-      ? { kind: 'grid', layout: 'janet' }
-      : lens === 'classic'
-        ? { kind: 'grid', layout: classicLayout(columns, group3) }
-        : lens === 'similarity'
-          ? { kind: 'similarity', vectors }
-          : lens === 'lines'
-            ? { kind: 'lines' }
-            : {
-                kind: 'property',
-                x: axisX,
-                y: axisY,
-                z: property3d ? axisZ : undefined,
-                xLog: axisXLog && logOk(axisX),
-                yLog: axisYLog && logOk(axisY),
-                zLog: property3d ? axisZLog && logOk(axisZ) : undefined,
-                showEstimates,
-              }
+  // Her merceğin komşuluk tanımı (karşılaştırmadaki komşuluk yolu tablosu hepsini kullanır)
+  const lensNeighborSpecs: Record<LensId, NeighborSpec> = {
+    tower: { kind: 'grid', layout: 'janet' },
+    property: {
+      kind: 'property',
+      x: axisX,
+      y: axisY,
+      z: property3d ? axisZ : undefined,
+      xLog: axisXLog && logOk(axisX),
+      yLog: axisYLog && logOk(axisY),
+      zLog: property3d ? axisZLog && logOk(axisZ) : undefined,
+      showEstimates,
+    },
+    similarity: { kind: 'similarity', vectors },
+    classic: { kind: 'grid', layout: classicLayout(columns, group3) },
+    lines: { kind: 'lines' },
+  }
+  const neighborSpec: NeighborSpec = lensNeighborSpecs[lens]
+  const lensSpecsKey = LENS_ORDER.map((id) => neighborSpecKey(lensNeighborSpecs[id])).join('|')
 
   const neighbors = useNeighbors(neighborSpec, selectedZ)
   const lensTransition = useLensTransition(lens, neighborSpec)
@@ -466,6 +470,20 @@ export function App() {
     return compareElements(selectedZ, compareZ, neighborSet, showEstimates)
   }, [selectedZ, compareZ, neighbors, showEstimates])
 
+  // Komşuluk yolu: karşılaştırılan iki element arasındaki en kısa komşu zinciri (DESIGN.md §6.10)
+  const neighborPaths = useMemo<NeighborPathView<LensId> | null>(() => {
+    if (selectedZ === null || compareZ === null || selectedZ === compareZ) return null
+    let path: number[] | null = null
+    const rows = LENS_ORDER.map((id) => {
+      const p = shortestNeighborPath(lensNeighborSpecs[id], selectedZ, compareZ)
+      if (id === lens) path = p
+      return { lens: id, steps: pathSteps(p), current: id === lens }
+    })
+    return { path, rows }
+    // lensNeighborSpecs her çizimde yeniden kurulur; içeriği lensSpecsKey ile izlenir.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedZ, compareZ, lens, lensSpecsKey])
+
   // Odak görünümü: seçime çizgiyle bağlı olmayan kutular solar (DESIGN.md §6.8)
   const focusIds = useMemo(
     () =>
@@ -475,9 +493,9 @@ export function App() {
         linkedZ: stageNeighborLinks?.map((l) => l.z) ?? [],
         compareZ,
         bridgeZ: stageBridgeLinks ?? [],
-        pathZ: [],
+        pathZ: neighborPaths?.path ?? [],
       }),
-    [focusOn, selectedZ, stageNeighborLinks, compareZ, stageBridgeLinks],
+    [focusOn, selectedZ, stageNeighborLinks, compareZ, stageBridgeLinks, neighborPaths],
   )
 
   const comparePair = useMemo(
@@ -1321,6 +1339,7 @@ export function App() {
         neighborLinks={stageNeighborLinks}
         bridgeLinks={stageBridgeLinks}
         comparePair={comparePair}
+        comparePath={neighborPaths?.path ?? null}
         focusIds={focusIds}
         selectedZ={selectedZ}
         compareZ={compareZ}
@@ -1396,6 +1415,7 @@ export function App() {
             neighbors={neighbors}
             bridges={isoBridges}
             comparison={comparison}
+            neighborPaths={neighborPaths}
             comparePicking={comparePicking}
             onStartCompare={handleStartCompare}
             onSwapCompare={handleSwapCompare}

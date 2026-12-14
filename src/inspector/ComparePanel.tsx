@@ -1,12 +1,17 @@
 import { tr } from '../i18n/tr.ts'
 import type { ElementComparison } from '../lib/compare.ts'
+import { ELEMENTS_BY_Z } from '../lib/data.ts'
+import type { NeighborPathView } from '../lib/neighborPath.ts'
 import { NBSP, formatNumber, formatQuantity, trSentence } from '../lib/tr.ts'
 import { formatPanelValue, sentenceCase } from './format.ts'
 import inspectorStyles from './Inspector.module.css'
 import styles from './ComparePanel.module.css'
 
+type PathLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
+
 interface ComparePanelProps {
   comparison: ElementComparison
+  neighborPaths?: NeighborPathView<PathLens> | null
   showEstimates: boolean
   headingRef: (node: HTMLHeadingElement | null) => void
   onSwap: () => void
@@ -21,6 +26,71 @@ function formatDelta(delta: number | null, unit: string | null): string {
   const abs = Math.abs(delta)
   const num = formatNumber(abs, { maximumFractionDigits: abs < 1 ? 3 : 2 })
   return unit ? `${sign}${num}${NBSP}${unit}` : `${sign}${num}`
+}
+
+/** Komşuluk yolu: sahnedeki mercekte en kısa zincir ve her mercekte adım sayısı (DESIGN.md §6.10). */
+function NeighborPathSection({
+  view,
+  onSelectSingle,
+}: {
+  view: NeighborPathView<PathLens>
+  onSelectSingle: (z: number) => void
+}) {
+  const current = view.rows.find((r) => r.current)
+  const steps = current?.steps ?? null
+  const lead =
+    steps === null
+      ? tr.compare.pathNone
+      : steps === 1
+        ? tr.compare.pathSame
+        : `${tr.compare.pathStepsPrefix} ${formatNumber(steps)} ${tr.compare.pathStepsSuffix}.`
+  return (
+    <section className={inspectorStyles.section} aria-labelledby="karsilastir-yol" data-komsuluk-yolu-bolumu="">
+      <h3 id="karsilastir-yol">{tr.compare.pathTitle}</h3>
+      <p className={styles.pathLead}>{lead}</p>
+      {view.path && view.path.length > 2 ? (
+        <ol className={styles.pathList} aria-label={tr.compare.pathListLabel}>
+          {view.path.map((z) => {
+            const el = ELEMENTS_BY_Z.get(z)
+            if (!el) return null
+            return (
+              <li key={z}>
+                <button
+                  type="button"
+                  className={styles.pathSymbol}
+                  aria-label={`${el.name_tr} (${el.z})`}
+                  onClick={() => onSelectSingle(z)}
+                >
+                  <span translate="no">{el.symbol}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      ) : null}
+      <table className={styles.pathTable}>
+        <thead>
+          <tr>
+            <th scope="col">{tr.compare.pathLensCol}</th>
+            <th scope="col">{tr.compare.pathStepsCol}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {view.rows.map((row) => (
+            <tr key={row.lens} data-sahnede={row.current ? 'true' : undefined}>
+              <th scope="row">
+                {tr.lenses[row.lens]}
+                {row.lens === 'property' ? ` (${tr.compare.pathPropertyNote})` : ''}
+                {row.current ? ` ${tr.compare.pathCurrent}` : ''}
+              </th>
+              <td>{row.steps === null ? tr.compare.pathNoLink : formatNumber(row.steps)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={styles.pathNote}>{tr.compare.pathNote}</p>
+    </section>
+  )
 }
 
 /** Van Arkel–Ketelaar bağ üçgeni SVG (veriden türetilmiş koordinatlar). */
@@ -166,6 +236,7 @@ function BondTriangle({ comparison }: { comparison: ElementComparison }) {
 
 export function ComparePanel({
   comparison,
+  neighborPaths = null,
   showEstimates,
   headingRef,
   onSwap,
@@ -228,6 +299,8 @@ export function ComparePanel({
           {comparison.isDiagonalPair ? <li>{tr.compare.diagonalPair}</li> : null}
         </ul>
       </section>
+
+      {neighborPaths ? <NeighborPathSection view={neighborPaths} onSelectSingle={onSelectSingle} /> : null}
 
       <section className={inspectorStyles.section} aria-labelledby="karsilastir-ucgen">
         <h3 id="karsilastir-ucgen">{tr.compare.triangleTitle}</h3>
