@@ -25,6 +25,8 @@ interface MobileTopBarProps {
   onCopyLink?: () => void
   linkCopied?: boolean
   onStartJourney?: (id: string) => void
+  /** "Nasıl kullanılır?" rehberini açar */
+  onOpenHelp?: () => void
 }
 
 function SearchIcon() {
@@ -87,6 +89,7 @@ export function MobileTopBar({
   onCopyLink,
   linkCopied = false,
   onStartJourney,
+  onOpenHelp,
 }: MobileTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -245,6 +248,18 @@ export function MobileTopBar({
                     </button>
                   ))
                 : null}
+              {onOpenHelp ? (
+                <button
+                  type="button"
+                  className={styles.menuLink}
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onOpenHelp()
+                  }}
+                >
+                  <span>{tr.help.buttonLabel}</span>
+                </button>
+              ) : null}
               <a
                 href={pathFor('about')}
                 className={styles.menuLink}

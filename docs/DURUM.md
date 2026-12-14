@@ -4,6 +4,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
+
 **v2.0 onarımı** (2026-12-14, Claude Code; eleştiri: proje dosyalarında `mercek/ELESTIRI-v2.md`). Aşağıdaki v2.0 kaydı "doğrulandı" diyordu, ama pytest (4 hata) ve Playwright (7 hata) hiç çalıştırılmamıştı; bazı maddeler yarım kalmıştı. Bu onarımda:
 
 - **Testler yeşil:** 166 Vitest, 53 Playwright e2e, 190 pytest (+1 platforma bağlı atlanan), `npm run lint`, `npm run build`.
