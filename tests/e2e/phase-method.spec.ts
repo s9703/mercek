@@ -37,6 +37,8 @@ test.describe('faz katmanı, yöntem sayfası, kısayollar ve dar ekran', () => 
   test('? tuşu klavye kısayolları penceresini açar, Esc kapatır', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
+    // Kısayol dinleyicisi sahne kurulunca bağlanır; paralel koşuda tuş erken basılınca test ara sıra kırmızıydı.
+    await expect(page.locator('button[data-z]')).toHaveCount(118)
     await page.keyboard.press('?')
     const dialog = page.getByRole('dialog', { name: 'Klavye kısayolları' })
     await expect(dialog).toBeVisible()

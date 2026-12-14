@@ -54,6 +54,8 @@ interface BottomBarProps {
   range: TimeRange
   onTimeOnChange: (on: boolean) => void
   onYearChange: (year: number) => void
+  /** Zaman katmanı açıkken seçili yılda bilinen element sayısı (alt çubuktaki zaman şeridinde) */
+  knownCount?: number | null
   relativityOn: boolean
   onRelativityOnChange: (on: boolean) => void
   showEstimates: boolean
@@ -102,6 +104,7 @@ export function BottomBar({
   range,
   onTimeOnChange,
   onYearChange,
+  knownCount = null,
   relativityOn,
   onRelativityOnChange,
   showEstimates,
@@ -141,12 +144,14 @@ export function BottomBar({
   useEffect(() => {
     if (openPopover === null) return
     const wrapEl = popRefs.current[openPopover]
+    // Odak dışarı geçince panel kapanır; yeniden çizimden önce gelen Esc artık aramaya aittir.
+    let active = true
     const onPointerDown = (event: PointerEvent) => {
       if (wrapEl && event.target instanceof Node && wrapEl.contains(event.target)) return
       setOpen(null)
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (!active || event.key !== 'Escape') return
       event.preventDefault()
       event.stopPropagation()
       setOpen(null)
@@ -154,11 +159,22 @@ export function BottomBar({
         wrapEl.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus()
       }
     }
+    // Odak klavyeyle panelin dışına geçince ("/" ile arama, Tab) panel kapanır.
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node | null
+      if (target && target !== document.body && wrapEl && !wrapEl.contains(target)) {
+        active = false
+        setOpen(null)
+      }
+    }
     document.addEventListener('pointerdown', onPointerDown, true)
     window.addEventListener('keydown', onKeyDown, true)
+    document.addEventListener('focusin', onFocusIn)
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true)
       window.removeEventListener('keydown', onKeyDown, true)
+      document.removeEventListener('focusin', onFocusIn)
+      active = false
     }
   }, [openPopover])
 
@@ -222,6 +238,9 @@ export function BottomBar({
     <nav ref={setNavRef} className={styles.bar} aria-label={tr.controls.regionLabel} data-alt-cubuk="">
       {phaseBar ? (
         <div className={styles.phaseStrip} role="group" aria-label={tr.phaseBar.regionLabel} data-faz-seridi="">
+          <span className={styles.stripLabel} aria-hidden="true">
+            {tr.layers.phase}
+          </span>
           <input
             type="range"
             className={styles.phaseRange}
@@ -261,6 +280,31 @@ export function BottomBar({
               {trSentence(tr.layers.phaseGas)}: {phaseBar.counts.gas}
             </span>
           </div>
+        </div>
+      ) : null}
+
+      {timeOn ? (
+        <div className={styles.phaseStrip} role="group" aria-label={tr.timeBar.regionLabel} data-zaman-seridi="">
+          <span className={styles.stripLabel} aria-hidden="true">
+            {tr.layers.timeLabel}
+          </span>
+          <input
+            type="range"
+            className={styles.phaseRange}
+            aria-label={tr.layers.timeSlider}
+            aria-valuetext={yearText}
+            min={range.ancient}
+            max={range.max}
+            step={1}
+            value={year}
+            onChange={(event) => onYearChange(Number(event.target.value))}
+          />
+          <span className={styles.phaseTemp}>{yearText}</span>
+          {knownCount !== null ? (
+            <span className={styles.phaseCounts} aria-live="polite">
+              {tr.timeBar.known(knownCount)}
+            </span>
+          ) : null}
         </div>
       ) : null}
 

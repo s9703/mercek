@@ -1403,6 +1403,9 @@ export function App() {
           layersActive={layersActive}
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
           phaseBar={phaseBar}
+          timeBar={
+            timeOn ? { year, range: TIME_RANGE, onYearChange: (y) => dispatch({ type: 'SET_YEAR', year: y }) } : null
+          }
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
           onSheetHeightChange={setDockSheetHeight}
@@ -1424,6 +1427,7 @@ export function App() {
           range={TIME_RANGE}
           onTimeOnChange={(on) => dispatch({ type: 'SET_TIME_ON', on })}
           onYearChange={(y) => dispatch({ type: 'SET_YEAR', year: y })}
+          knownCount={undiscovered ? ELEMENTS.length - undiscovered.size : null}
           relativityOn={relativityOn}
           onRelativityOnChange={(on) => dispatch({ type: 'SET_RELATIVITY_ON', on })}
           showEstimates={showEstimates}

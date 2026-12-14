@@ -117,6 +117,16 @@
   font-size: var(--yazi-xs);
 }
 
+.stripLabel {
+  min-width: 3.5rem;
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.phaseStrip + .phaseStrip {
+  margin-top: calc(-1 * var(--bosluk-1));
+}
+
 .phaseRange {
   width: 11rem;
   flex-shrink: 0;

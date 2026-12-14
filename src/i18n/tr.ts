@@ -1081,6 +1081,10 @@ export const tr = {
     exportPng: 'PNG indir',
     exportFooter: 'Mercek — Kaynaklı canlı periyodik sistem',
   },
+  timeBar: {
+    regionLabel: 'Zaman katmanı: keşif yılı',
+    known: (n: number) => `Bu yılda bilinen: ${n} element`,
+  },
   phaseBar: {
     regionLabel: '1\u00A0atm faz sıcaklığı ve sayım özeti',
     presetsLabel: 'Fiziksel sıcaklık referansları',

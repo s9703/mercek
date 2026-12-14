@@ -47,11 +47,14 @@ export function MainMenu({
 
   useEffect(() => {
     if (!open) return
+    // Odak dışarı geçip menü kapanmaya karar verdiğinde, React yeniden çizene kadar gelen Esc
+    // artık menünün değildir (ör. "/" ile açılan aramayı kapatır); dinleyiciler hemen susar.
+    let active = true
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (!active || event.key !== 'Escape') return
       // Tema seçicinin paneli açıksa Esc önce onu kapatır (kendi dinleyicisi).
       if (rootRef.current?.querySelector('[role="radiogroup"]')) return
       event.preventDefault()
@@ -59,11 +62,23 @@ export function MainMenu({
       setOpen(false)
       triggerRef.current?.focus()
     }
+    // Odak klavyeyle menünün dışına geçince (Tab, "/" ile arama, kısayolla açılan pencere) menü kapanır;
+    // yoksa panel arama sonuçlarının ve inceleme panelinin üstünde açık kalıyordu.
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node | null
+      if (target && target !== document.body && !rootRef.current?.contains(target)) {
+        active = false
+        setOpen(false)
+      }
+    }
     window.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('keydown', onKeyDown, true)
+    document.addEventListener('focusin', onFocusIn)
     return () => {
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('keydown', onKeyDown, true)
+      document.removeEventListener('focusin', onFocusIn)
+      active = false
     }
   }, [open])
 

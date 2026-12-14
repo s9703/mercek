@@ -93,6 +93,23 @@ export function MobileTopBar({
 }: MobileTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null)
+
+  // Esc menüyü kapatır ve odağı menü düğmesine döndürür (klavyeli tabletler, ≤ 860 px).
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      // Tema seçicinin paneli açıksa Esc önce onu kapatır (kendi dinleyicisi).
+      if (document.querySelector('[data-mobil-menu] [role="radiogroup"]')) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      setMenuOpen(false)
+      menuBtnRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [menuOpen])
 
   useEffect(() => {
     if (searchOpen) {
@@ -138,6 +155,7 @@ export function MobileTopBar({
               <button
                 type="button"
                 className={styles.iconBtn}
+                ref={menuBtnRef}
                 aria-label={tr.mobile.menuAria}
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((prev) => !prev)}
@@ -214,7 +232,7 @@ export function MobileTopBar({
       {menuOpen && (
         <>
           <div className={styles.menuBackdrop} onClick={() => setMenuOpen(false)} aria-hidden="true" />
-          <div className={styles.menuPanel} role="dialog" aria-label={tr.mobile.menuLabel}>
+          <div className={styles.menuPanel} role="dialog" aria-label={tr.mobile.menuLabel} data-mobil-menu="">
             <div className={styles.menuRow}>
               <span className={styles.menuLabel}>{tr.mobile.themeLabel}</span>
               <ThemePicker theme={theme} onChange={onThemeChange} />
@@ -233,6 +251,7 @@ export function MobileTopBar({
                   <span>{linkCopied ? tr.share.copied : tr.share.copyLink}</span>
                 </button>
               ) : null}
+              {onStartJourney ? <p className={styles.menuGroupTitle}>{tr.mobile.menuJourneys}</p> : null}
               {onStartJourney
                 ? tr.journeys.items.map((j) => (
                     <button
@@ -248,12 +267,15 @@ export function MobileTopBar({
                     </button>
                   ))
                 : null}
+              <p className={styles.menuGroupTitle}>{tr.mobile.menuPages}</p>
               {onOpenHelp ? (
                 <button
                   type="button"
                   className={styles.menuLink}
                   onClick={() => {
                     setMenuOpen(false)
+                    // Rehber kapanınca odak, kaybolan menü maddesine değil menü düğmesine dönsün.
+                    menuBtnRef.current?.focus()
                     onOpenHelp()
                   }}
                 >

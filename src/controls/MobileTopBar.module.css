@@ -248,6 +248,18 @@
   padding-top: var(--bosluk-2);
 }
 
+.menuGroupTitle {
+  margin: var(--bosluk-2) 0 0;
+  padding: 0 var(--bosluk-2);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-xs);
+  font-weight: 500;
+}
+
+.menuGroupTitle:first-child {
+  margin-top: 0;
+}
+
 .menuLink {
   display: flex;
   align-items: center;
