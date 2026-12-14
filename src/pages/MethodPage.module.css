@@ -72,9 +72,11 @@
 
 .title {
   margin: 0;
-  font-size: var(--yazi-xl);
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
@@ -97,12 +99,14 @@
   gap: var(--bosluk-3);
   padding-top: var(--bosluk-5);
   border-top: 1px solid var(--cizgi);
+  border-top-color: var(--kutu-kenar, var(--cizgi));
 }
 
 .heading {
   margin: 0;
-  font-size: var(--yazi-lg);
-  font-weight: 600;
+  font-family: var(--font-sembol);
+  font-size: var(--yazi-xl);
+  font-weight: 700;
   line-height: 1.3;
 }
 

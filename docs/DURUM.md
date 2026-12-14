@@ -4,6 +4,15 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Yeniden tasarım: "Ayıraç etiketi" ve metinler** (2026-12-14 akşam, Claude Code; kullanıcı isteği: tasarım ve Hakkında/Yöntem metinleri "AI slop" gibi duruyordu). Araştırma ve yön önizlemeleri proje dosyalarında `mercek/tasarim-arastirma/`.
+
+- **Skill'ler:** `pbakaus/impeccable` depoya eklendi (`.claude/skills/impeccable/`, Apache 2.0; telemetri `.impeccable/config.json` ile kapalı, kancalar kurulmadı). Türkçe metinler için kullanıcı hesabına `turkce-sade-yazim` skill'i kaydedildi. `theclaymethod/unslop` (yalnız İngilizce) ve `taste-skill` (şirket sitesi kuralları Mercek'le çelişiyor) elendi.
+- **Teşhis:** impeccable koyu varsayılanı "tek vurgulu gri ekran" olarak işaretledi. Dedektör: Hakkında telefonda 266 px sağdan taşıyordu (geniş şekil ızgara sütununu esnetiyordu), başlık ölçeği düzdü (1,2:1).
+- **Yeni varsayılan tema `etiket`** (DESIGN.md §2.0): beyaz etiket kutular, mürekkep kenar, kategori renginde üst şerit, Archivo dar kesim semboller; panel başı kategori şeridiyle açılır. Koyu tema `data-tema="koyu"` ile isteğe bağlı. Tanımsız `--yazi-baslik` / `--yazi-sm` token'ları (marka yazısı, dışa aktarım) düzeltildi.
+- **Metinler:** Hakkında baştan yazıldı (somut neon örneğiyle açılır, "X değil, Y" zinciri, noktalı virgül yığınları ve savunmacı cümleler çıktı; bütün sayılar, atıflar ve tarihler korundu). Yöntem'in Hakkında'yı tekrar eden giriş paragrafı yeniden yazıldı, sınırlamalardaki noktalı virgüller bölündü.
+- **Testler:** 175 Vitest, 59 Playwright e2e, 2 alt yol testi, 190 pytest (+1 atlanan), `eslint`, `tsc -b`, `vite build`.
+- **Açık kalan:** Kule masaüstünde hâlâ ekranın ortasında ince bir şerit; alt çubuk kalabalığı (≈20 denetim tek satırda) gruplanmadı. Diğer beş temaya etiket şeridi uygulanmadı (bilinçli: şerit `--kutu-serit: 0px`).
+
 **"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
 **Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
 

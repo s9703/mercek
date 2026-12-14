@@ -1,11 +1,11 @@
 /**
- * Temalar (DESIGN.md §2): varsayılan koyu, dört isteğe bağlı tema.
+ * Temalar (DESIGN.md §2): varsayılan Ayıraç etiketi, beş isteğe bağlı tema.
  * Seçim tarayıcıda saklanır; tema `<html data-tema>` özniteliğiyle uygulanır, böylece
  * bütün renkler tokens.css'teki tek kaynaktan gelir.
  */
 
 /** Tema kodları; arayüzdeki adlar ve dünyaları `tr.theme` içindedir. Sıra seçicideki sıradır. */
-export const THEMES = ['koyu', 'acik', 'tahta', 'mavi', 'projeksiyon'] as const
+export const THEMES = ['etiket', 'koyu', 'acik', 'tahta', 'mavi', 'projeksiyon'] as const
 
 export type Theme = (typeof THEMES)[number]
 
@@ -19,10 +19,10 @@ export function readStoredTheme(): Theme {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     // Eski kayıt "acik" (iki temalı sürüm) aynı kodla Kâğıt'a açılır.
-    return isTheme(stored) ? stored : 'koyu'
+    return isTheme(stored) ? stored : 'etiket'
   } catch {
     // Depolama kapalıysa (gizli pencere, kısıtlı tarayıcı) varsayılan tema.
-    return 'koyu'
+    return 'etiket'
   }
 }
 
@@ -37,7 +37,7 @@ function syncThemeColor(): void {
 
 export function applyTheme(theme: Theme): void {
   const root = document.documentElement
-  if (theme === 'koyu') delete root.dataset.tema
+  if (theme === 'etiket') delete root.dataset.tema
   else root.dataset.tema = theme
   syncThemeColor()
 }

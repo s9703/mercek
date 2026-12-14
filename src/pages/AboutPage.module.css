@@ -80,10 +80,13 @@
 
 .title {
   margin: 0;
-  font-size: var(--yazi-xl);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  /* Sayfanın tek büyük öğesi (DESIGN.md §4): etiket temasında dar kesim, açık ölçek farkı */
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
   text-wrap: balance;
 }
 
@@ -95,9 +98,9 @@
 
 .lead {
   margin: 0;
-  font-size: var(--yazi-md);
-  line-height: 1.55;
-  color: var(--metin-ikincil);
+  font-size: var(--yazi-lg);
+  line-height: 1.5;
+  color: var(--metin);
 }
 
 /* Asimetrik iki sütunlu editoryal bölümler */
@@ -107,6 +110,8 @@
   gap: var(--bosluk-5);
   padding-top: calc(var(--bosluk-5) * 1.5);
   border-top: 1px solid var(--cizgi);
+  /* Etiket temasında bölümler mürekkep çizgisiyle ayrılır */
+  border-top-color: var(--kutu-kenar, var(--cizgi));
   align-items: start;
 }
 
@@ -118,8 +123,9 @@
 
 .heading {
   margin: 0;
-  font-size: var(--yazi-lg);
-  font-weight: 600;
+  font-family: var(--font-sembol);
+  font-size: var(--yazi-xl);
+  font-weight: 700;
   line-height: 1.28;
   text-wrap: balance;
 }
@@ -658,7 +664,8 @@
   }
 
   .band {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): içerideki geniş şekil sütunu esnetip sayfayı sağdan taşırmasın (yatay kaydırma şekilde kalır) */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--bosluk-4);
   }
 
@@ -679,7 +686,7 @@
   }
 
   .title {
-    font-size: var(--yazi-xl);
+    font-size: 2rem;
   }
 
   .backBtn,

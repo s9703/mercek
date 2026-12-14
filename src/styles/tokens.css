@@ -8,6 +8,7 @@
 :root {
   /* Tipografi — modüler ölçek (1,2 oranı; DESIGN.md §4) */
   --font-ana: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-etiket: 'Archivo', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
   --yazi-2xs: 0.694rem;
   --yazi-xs: 0.833rem;
@@ -50,8 +51,122 @@
  * Veri paletlerinin ton açıları bütün temalarda aynıdır; açıklık ve doygunluk temaya göredir.
  */
 
-/* Seçilen yön: C — "Spektrometre odası" (koyu, varsayılan); DESIGN.md §2 */
+/*
+ * Seçilen yön (2026-12-14, kullanıcı kararı): "Ayıraç etiketi" (açık, varsayılan). DESIGN.md §2.
+ * Her element laboratuvar şişesindeki beyaz etiket gibidir: mürekkep siyahı ince çerçeve, üstte
+ * kategoriyi kodlayan kalın renk şeridi, dar kesim sembol. Renk şeritte; etiketin kendisi beyazdır.
+ */
 :root,
+[data-tema-onizleme='etiket'] {
+  color-scheme: light;
+  --zemin: #e4e8e3;
+  --yuzey: #fbfbf8;
+  --yuzey-etkin: #edf0eb;
+  --cizgi: #c5cac4;
+  --cizgi-guclu: #5e645e;
+  --metin: #151515;
+  --metin-ikincil: #4a4e4a;
+  --odak: #151515;
+  --tarama: rgba(21, 21, 21, 0.12);
+  --secim-zemin: #cfd6cd;
+
+  --golge-kutu: 0 1px 0 rgba(21, 21, 21, 0.16);
+  --golge-cekmece: -6px 0 18px rgba(21, 21, 21, 0.1);
+  --duzlem-ust: #d9ded8;
+  --duzlem-kenar: #b9bfb8;
+  --duzlem-cizgi: #8d948c;
+
+  /* Biçim: kâğıt etiket; köşeler neredeyse keskin, çerçeve mürekkep siyahı */
+  --kutu-cerceve: 1px;
+  --yaricap-kutu: 1px;
+  --yaricap-ic: 1px;
+  --yaricap-panel: 2px;
+  --komsu-kalin: 2.5px;
+  --komsu-ince: 1.5px;
+  --opaklik-odak: 0.28;
+
+  /* Etiket biçimi: dar kesim sembol, kategori şeridi, mürekkep çerçeve */
+  --font-sembol: var(--font-etiket);
+  --sembol-genislik: 75%;
+  --kutu-serit: 4px;
+  --kutu-kenar: #151515;
+
+  /* Veri paleti: etiket beyaz; kategori üstteki şeritte (çizgi rengi). Şeritler zemine ≥ 4:1 */
+  --kat-alkali_metal-zemin: #fbfbf8;
+  --kat-alkali_metal-cizgi: #c0392b;
+  --kat-alkali_metal-hover: #edf0eb;
+
+  --kat-alkaline_earth_metal-zemin: #fbfbf8;
+  --kat-alkaline_earth_metal-cizgi: #a85a0c;
+  --kat-alkaline_earth_metal-hover: #edf0eb;
+
+  --kat-transition_metal-zemin: #fbfbf8;
+  --kat-transition_metal-cizgi: #5f6b76;
+  --kat-transition_metal-hover: #edf0eb;
+
+  --kat-post_transition_metal-zemin: #fbfbf8;
+  --kat-post_transition_metal-cizgi: #24726c;
+  --kat-post_transition_metal-hover: #edf0eb;
+
+  --kat-metalloid-zemin: #fbfbf8;
+  --kat-metalloid-cizgi: #7d6a10;
+  --kat-metalloid-hover: #edf0eb;
+
+  --kat-reactive_nonmetal-zemin: #fbfbf8;
+  --kat-reactive_nonmetal-cizgi: #2a5fa8;
+  --kat-reactive_nonmetal-hover: #edf0eb;
+
+  --kat-halogen-zemin: #fbfbf8;
+  --kat-halogen-cizgi: #1f7744;
+  --kat-halogen-hover: #edf0eb;
+
+  --kat-noble_gas-zemin: #fbfbf8;
+  --kat-noble_gas-cizgi: #7442a0;
+  --kat-noble_gas-hover: #edf0eb;
+
+  --kat-lanthanide-zemin: #fbfbf8;
+  --kat-lanthanide-cizgi: #a83a68;
+  --kat-lanthanide-hover: #edf0eb;
+
+  --kat-actinide-zemin: #fbfbf8;
+  --kat-actinide-cizgi: #7e3324;
+  --kat-actinide-hover: #edf0eb;
+
+  /* Blok paleti */
+  --blok-s-zemin: #fbfbf8;
+  --blok-s-cizgi: #b0462c;
+  --blok-s-hover: #edf0eb;
+  --blok-p-zemin: #fbfbf8;
+  --blok-p-cizgi: #1e6f8c;
+  --blok-p-hover: #edf0eb;
+  --blok-d-zemin: #fbfbf8;
+  --blok-d-cizgi: #5a6472;
+  --blok-d-hover: #edf0eb;
+  --blok-f-zemin: #fbfbf8;
+  --blok-f-cizgi: #7a6a12;
+  --blok-f-hover: #edf0eb;
+
+  /* Faz paleti (1 atm) */
+  --faz-kati-zemin: #fbfbf8;
+  --faz-kati-cizgi: #55606c;
+  --faz-kati-hover: #edf0eb;
+  --faz-sivi-zemin: #fbfbf8;
+  --faz-sivi-cizgi: #2d6e8e;
+  --faz-sivi-hover: #edf0eb;
+  --faz-gaz-zemin: #fbfbf8;
+  --faz-gaz-cizgi: #9a5a1e;
+  --faz-gaz-hover: #edf0eb;
+
+  /* Sıralı palet: dolgu olarak çizilir (Özellik rengi); açık zemine uyarlanmış cividis */
+  --palet-1: #a2c0ea;
+  --palet-2: #bbc9e8;
+  --palet-3: #d3d4d6;
+  --palet-4: #e7e0c1;
+  --palet-5: #f4eeb9;
+}
+
+/* Eski varsayılan: C — "Spektrometre odası" (koyu); 2026-12-14'ten beri isteğe bağlı. DESIGN.md §2.2 */
+:root[data-tema='koyu'],
 [data-tema-onizleme='koyu'] {
   color-scheme: dark;
   --zemin: #17191c;
@@ -80,6 +195,12 @@
   --komsu-kalin: 2px;
   --komsu-ince: 1.5px;
   --opaklik-odak: 0.22;
+
+  /* Etiket biçimi yalnızca Ayıraç etiketi temasındadır (DESIGN.md §2); burada kapalı */
+  --font-sembol: var(--font-ana);
+  --sembol-genislik: 100%;
+  --kutu-serit: 0px;
+  --kutu-kenar: initial;
 
   /* Veri paleti: 10 mat mineral pigment kategorisi (DESIGN.md §3.2; 2026-12-13 açıklık 0,345) */
   --kat-alkali_metal-zemin: #502f29;
@@ -185,6 +306,12 @@
   --komsu-ince: 1.5px;
   --opaklik-odak: 0.3;
 
+  /* Etiket biçimi yalnızca Ayıraç etiketi temasındadır (DESIGN.md §2); burada kapalı */
+  --font-sembol: var(--font-ana);
+  --sembol-genislik: 100%;
+  --kutu-serit: 0px;
+  --kutu-kenar: initial;
+
   --kat-alkali_metal-zemin: #f5d8d2;
   --kat-alkali_metal-cizgi: #a85e50;
   --kat-alkali_metal-hover: #e9cdc7;
@@ -287,6 +414,12 @@
   --komsu-ince: 1.5px;
   --opaklik-odak: 0.22;
 
+  /* Etiket biçimi yalnızca Ayıraç etiketi temasındadır (DESIGN.md §2); burada kapalı */
+  --font-sembol: var(--font-ana);
+  --sembol-genislik: 100%;
+  --kutu-serit: 0px;
+  --kutu-kenar: initial;
+
   --kat-alkali_metal-zemin: #4c2d27;
   --kat-alkali_metal-cizgi: #f7a695;
   --kat-alkali_metal-hover: #583732;
@@ -386,6 +519,12 @@
   --komsu-ince: 1.5px;
   --opaklik-odak: 0.24;
 
+  /* Etiket biçimi yalnızca Ayıraç etiketi temasındadır (DESIGN.md §2); burada kapalı */
+  --font-sembol: var(--font-ana);
+  --sembol-genislik: 100%;
+  --kutu-serit: 0px;
+  --kutu-kenar: initial;
+
   --kat-alkali_metal-zemin: #46414d;
   --kat-alkali_metal-cizgi: #fec4b8;
   --kat-alkali_metal-hover: #524d5a;
@@ -484,6 +623,12 @@
   --komsu-kalin: 3px;
   --komsu-ince: 2.5px;
   --opaklik-odak: 0.28;
+
+  /* Etiket biçimi yalnızca Ayıraç etiketi temasındadır (DESIGN.md §2); burada kapalı */
+  --font-sembol: var(--font-ana);
+  --sembol-genislik: 100%;
+  --kutu-serit: 0px;
+  --kutu-kenar: initial;
 
   --kat-alkali_metal-zemin: #fec7bc;
   --kat-alkali_metal-cizgi: #953928;

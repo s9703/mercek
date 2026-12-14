@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 
 // Tema seçici (docs/plan/ASAMA-10.md G3; DESIGN.md §2, §6.9)
 test.describe('temalar', () => {
-  test('seçici beş temayı önizlemesiyle listeler; tıklama temayı uygular ve saklar', async ({ page }) => {
+  test('seçici altı temayı önizlemesiyle listeler; tıklama temayı uygular ve saklar', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
-    const trigger = page.getByRole('button', { name: 'Tema: Koyu' })
+    const trigger = page.getByRole('button', { name: 'Tema: Etiket' })
     await trigger.click()
     const group = page.getByRole('radiogroup', { name: 'Tema' })
-    await expect(group.getByRole('radio')).toHaveCount(5)
-    await expect(group.getByRole('radio', { name: /Koyu/ })).toHaveAttribute('aria-checked', 'true')
+    await expect(group.getByRole('radio')).toHaveCount(6)
+    await expect(group.getByRole('radio', { name: /Etiket/ })).toHaveAttribute('aria-checked', 'true')
     // Önizlemeler kendi temasının token'larıyla çizilir
     const previewBg = await page
       .locator('[data-tema-secenek="tahta"] [data-tema-onizleme="tahta"]')
@@ -29,10 +29,10 @@ test.describe('temalar', () => {
   test('klavye: ok tuşları temayı hemen değiştirir, Esc paneli kapatıp odağı düğmeye döndürür', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
-    await page.getByRole('button', { name: 'Tema: Koyu' }).click()
-    await expect(page.getByRole('radio', { name: /Koyu/ })).toBeFocused()
+    await page.getByRole('button', { name: 'Tema: Etiket' }).click()
+    await expect(page.getByRole('radio', { name: /Etiket/ })).toBeFocused()
     await page.keyboard.press('ArrowDown')
-    await expect(page.locator('html')).toHaveAttribute('data-tema', 'acik')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'koyu')
     await page.keyboard.press('End')
     await expect(page.locator('html')).toHaveAttribute('data-tema', 'projeksiyon')
     await page.keyboard.press('Escape')

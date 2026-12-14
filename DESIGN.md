@@ -1,6 +1,6 @@
 # DESIGN.md — Mercek
 
-> **Durum: Kesin (2026-12-04, 2026-12-13'te genişletildi).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. 2026-12-13'te kullanıcı ikinci bir açık tema istedi; varsayılan koyu kalır (§2.1). Kutu gölgesi, kalınlıklı blok tepsileri ve yeni eğik bakış aynı gün eklendi. 2026-12-14'te üç tema daha (Kara tahta, Mavi baskı, Projeksiyon; §2.2), odak görünümü (§6.8) ve tema seçicisi (§6.9) eklendi.
+ **2026-12-14 (akşam): varsayılan yön "Ayıraç etiketi" oldu (§2.0); koyu "Spektrometre odası" isteğe bağlı temaya geçti.**
 
 Bu belge Google'ın açık DESIGN.md yaklaşımını izler: önce gerekçeler ve ilkeler, sonra kesin değerler (token'lar). Koddaki her görsel değer `src/styles/tokens.css` dosyasından gelir ve o dosya bu belgeyle birebir eşleşir.
 
@@ -14,7 +14,35 @@ Mercek bir **bilimsel ölçüm aracı** gibi davranır: sakin, kesin, gösteriş
 - **Akılda kalacak tek an mercek geçişidir.** Bütün hareket bütçesi oraya harcanır; başka yerde efekt yoktur.
 - **Renk yalnızca veriyi kodlar.** Menüler, butonlar, kaydırıcılar ve başlıklar renksizdir.
 
-## 2. Görsel yön: C — "Spektrometre odası" (koyu, varsayılan)
+## 2.0 Varsayılan yön: "Ayıraç etiketi" (2026-12-14, kullanıcı kararı)
+
+**Neden değişti:** `impeccable critique` koyu varsayılanı "tek vurgu renkli gri ekran", yani kategorinin varsayılanı olarak işaretledi; Anthropic `frontend-design` da "koyu zemin + tek vurgu" ve "ince çizgili gazete düzeni"ni bugünkü yapay zekâ kalıpları arasında sayıyor. Üç yön (Ayıraç etiketi, Milimetrik defter, Alışılmış poster) aynı ekranda çizildi; kullanıcı Ayıraç etiketini seçti. Önizlemeler ve gerekçe proje dosyalarında: `mercek/tasarim-arastirma/`.
+
+**Dünya:** Laboratuvar dolabındaki ayıraç şişelerinin etiketleri. Her element beyaz bir kâğıt etikettir: mürekkep siyahı ince çerçeve, üstte kategoriyi kodlayan kalın renk şeridi, dar kesim kalın sembol. Şişelerin cam rengi zemindir (soluk yeşilimsi gri).
+
+**İşleyiş kuralları**
+
+- **Renk şeritte, etiket beyaz.** Kategori, blok ve faz renkleri kutunun üst şeridindedir (`--kutu-serit`, 4 px + çerçeve). Dolgu beyazdır; yalnızca sıralı palet (Özellik rengi) dolgu olarak çizilir, çünkü sürekli bir değeri şerit taşıyamaz.
+- **Mürekkep kenar.** Yan ve alt kenarlar `--kutu-kenar` (#151515). Diğer temalarda bu token tanımsızdır (`initial`) ve kutu eskisi gibi tek renk çerçevelenir.
+- **Dar kesim sembol.** Element sembolü, panel başlığı, marka ve sayfa başlıkları Archivo'nun dar kesimiyle (`font-stretch: 75%`, 700–800) yazılır (`--font-sembol`, `--sembol-genislik`). Gövde, düğmeler ve küçük etiketler Atkinson Hyperlegible Next'te kalır (§4).
+- **Panel bir etikettir.** İnceleme panelinin başı, seçili elementin kategori renginde kalın bir şeritle (`--kutu-serit` × 3) açılır, altında mürekkep çizgi vardır.
+- **Ölçek farkı.** Panelde sembol adın en az 1,6 katı; Hakkında ve Yöntem başlıkları `clamp(2–2,2rem … 3–3,6rem)`. `impeccable detect` "düz başlık hiyerarşisi" bulgusu böylece kapandı.
+- **Gölge neredeyse yok.** Kâğıt etiket düz durur: `--golge-kutu` yalnızca 1 px alt çizgi.
+
+| Token | Değer | Not |
+|---|---|---|
+| `--zemin` | `#E4E8E3` | Şişe camı; ikincil metin 6,8:1 |
+| `--yuzey` | `#FBFBF8` | Etiket kâğıdı, panel ve alt çubuk |
+| `--metin` | `#151515` | Mürekkep |
+| `--metin-ikincil` | `#4A4E4A` | |
+| `--cizgi-guclu` | `#5E645E` | Zemine 4,9:1 |
+| `--kutu-kenar` | `#151515` | Yalnızca bu temada |
+| `--kutu-serit` | `4px` | Diğer temalarda `0px` |
+| Kategori şeritleri | alkali `#C0392B`, toprak alkali `#A85A0C`, geçiş `#5F6B76`, geçiş sonrası `#24726C`, yarı metal `#7D6A10`, ametal `#2A5FA8`, halojen `#1F7744`, soy gaz `#7442A0`, lantanit `#A83A68`, aktinit `#7E3324` | Hepsi zemine ≥ 4:1 |
+
+Diğer beş tema (Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon) tema seçicisinde kalır. Koyu artık `data-tema="koyu"` ile uygulanır; özniteliği olmayan kök Ayıraç etiketidir. Kaydı olmayan ziyaretçi Ayıraç etiketiyle açar.
+
+## 2. Görsel yön: C — "Spektrometre odası" (koyu; 2026-12-14'e kadar varsayılan)
 
 Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Yön, konunun kendisinden (spektroskopi) türetilmiştir; bilinen yapay zekâ kalıplarından kaçınmak için bilerek seçilmiştir.
 
@@ -304,7 +332,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ## 4. Tipografi
 
-- **Tek yazı ailesi:** Hem arayüz hem veri aynı aileyle yazılır. Sembollerde kalın kesim kullanılır.
+- **İki yazı ailesi (2026-12-14'ten beri):** Arayüz, gövde ve veri değerleri Atkinson Hyperlegible Next ile yazılır. Ayıraç etiketi temasında element sembolleri, panel başlığı, marka ve sayfa başlıkları Archivo dar kesimiyle (`--font-sembol`; OFL, `public/fonts/archivo-*`, latin + latin-ext). Diğer temalarda `--font-sembol` Atkinson'dur.
 - **Zorunlu özellikler:**
   - Türkçe karakterlerin (ç, ğ, ı, İ, ö, ş, ü) eksiksiz ve düzgün çizimi
   - Eşit genişlikli rakamlar (`font-variant-numeric: tabular-nums`)

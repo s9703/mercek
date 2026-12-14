@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
@@ -521,7 +522,11 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
 
   // Başlık: sembol, ad, sıra; altında kategori, blok ve periyot ayrı etiketli satırlarda (nokta ayraçlı tek satır değil).
   const header = (
-    <header className={styles.header}>
+    <header
+      className={styles.header}
+      // Etiket şeridi kategorinin çizgi rengini taşır (DESIGN.md §6.3); renk token'dan gelir.
+      style={{ '--serit-renk': `var(--kat-${element.category.code}-cizgi)` } as CSSProperties}
+    >
       <div className={styles.headerTop}>
         <div className={styles.title}>
           <span className={styles.symbol} translate="no">

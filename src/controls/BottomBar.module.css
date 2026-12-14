@@ -8,6 +8,8 @@
   z-index: 40002;
   padding: var(--bosluk-2) var(--bosluk-4);
   border-top: 1px solid var(--cizgi);
+  /* Ayıraç etiketi temasında çubuk etiketin alt kenarı gibi mürekkep çizgiyle ayrılır. */
+  border-top-color: var(--kutu-kenar, var(--cizgi));
   background-color: var(--yuzey);
 }
 

@@ -28,6 +28,12 @@
   flex-direction: column;
   gap: var(--bosluk-3);
   padding-bottom: var(--bosluk-3);
+  /* Etiket şeridi (DESIGN.md §6.3): Ayıraç etiketi temasında kategori renginde kalın üst bant;
+     diğer temalarda --kutu-serit 0 olduğundan görünmez. */
+  border-top: calc(var(--kutu-serit) * 3) solid var(--serit-renk, transparent);
+  margin-top: calc(var(--kutu-serit) * -1);
+  padding-top: var(--kutu-serit);
+  border-bottom: calc(var(--kutu-serit) / 2) solid var(--kutu-kenar, transparent);
 }
 
 .headerTop,
@@ -80,8 +86,11 @@
 
 .symbol {
   grid-row: 1 / span 2;
-  font-size: var(--yazi-xl);
-  font-weight: 700;
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
+  /* Panelde sembol en büyük öğedir: ad ile arasında açık bir ölçek farkı (≥ 1,6×). */
+  font-size: calc(var(--yazi-xl) * 1.6);
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
   align-self: center;
@@ -89,6 +98,7 @@
 
 .name {
   margin: 0;
+  font-family: var(--font-sembol);
   font-size: var(--yazi-lg);
   font-weight: 600;
   line-height: 1.2;

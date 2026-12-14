@@ -80,11 +80,11 @@ function inlineSvgStyles(source: SVGElement, target: SVGElement): void {
 
 export function buildExportSvg(snapshot: StageExportSnapshot, title: string, subtitle: string): string {
   const rootStyle = window.getComputedStyle(document.documentElement)
-  const bg = rootStyle.getPropertyValue('--zemin').trim() || '#17191C'
-  const textColor = rootStyle.getPropertyValue('--metin').trim() || '#EBE8E0'
-  const mutedColor = rootStyle.getPropertyValue('--metin-ikincil').trim() || '#A3A7AE'
-  const fontBody = rootStyle.getPropertyValue('--yazi-govde').trim() || 'system-ui, sans-serif'
-  const fontHeading = rootStyle.getPropertyValue('--yazi-baslik').trim() || fontBody
+  const bg = rootStyle.getPropertyValue('--zemin').trim() || '#E4E8E3'
+  const textColor = rootStyle.getPropertyValue('--metin').trim() || '#151515'
+  const mutedColor = rootStyle.getPropertyValue('--metin-ikincil').trim() || '#4A4E4A'
+  const fontBody = rootStyle.getPropertyValue('--font-ana').trim() || 'system-ui, sans-serif'
+  const fontHeading = rootStyle.getPropertyValue('--font-sembol').trim() || fontBody
 
   const w = Math.max(600, Math.round(snapshot.width))
   const h = Math.max(400, Math.round(snapshot.height))
