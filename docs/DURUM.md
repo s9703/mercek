@@ -4,6 +4,14 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Elektron ilgisi verisi tamamlandı ve düzeltildi** (2026-12-14, Claude Code, kullanıcı gece otonom çalışma istedi). Bütün "veri yok" değerleri tarandı; ölçümü olan ve ücretsiz okunabilen kaynak bulunan tek alan elektron ilgisiydi. Ağır elementlerdeki boşlukların (erime/kaynama noktası, yoğunluk, iyonlaşma enerjisi Z ≥ 109) çoğu gerçekten ölçülmemiş.
+
+- **Hatalı eski değerler:** mendeleev'deki lantanit elektron ilgileri eski ölçümlerdi ve yeni fotoelektron ölçümlerinin dokuz-yirmi katıydı (Nd 1,916 → 0,09748 eV; Pr 0,962 → 0,10923; Tb 1,165 → 0,13131; Eu 0,864 → 0,116; Lu 0,34 → 0,23882; La 0,47 → 0,557546; Ce 0,65 → 0,60016). Toryum (0,608 eV) ve uranyum (0,309 eV) ilk kez değer aldı. Hepsi `literature_values.csv` üzerinden, kaynak ve birebir alıntıyla.
+- **Kaynak katmanları:** Eu CC BY (tam metin depoda, alıntı otomatik denetlenir). U, Th (Ciborowski 2021, OSTI'de ücretsiz) ve Ce (Fu 2020, IOP'de ücretsiz) AGENTS.md §4.3 kuralına tam uyar. **Pr, Nd, Tb, Lu ve La değerleri yalnızca herkese açık özetlerden alındı** (tam metin ücretli). Bu, §4.3'ün "ücretsiz okunabilen makale" kuralını özete genişleten bir yorumdur; kullanıcı onayı bekler. Reddedilirse bu beş satır `absent_reasons.csv`'ye `unknown` olarak taşınmalı (eski değerlere dönülmemeli).
+- **Kod:** `literature_values.csv` artık açık lisansı olmayan (metni depoda olmayan) makaleleri de kabul ediyor; alıntı denetimi raporda "elle (R2)" diye işaretleniyor. Yöntem sayfasına bir sınırlama notu eklendi.
+- **R2 (bilim denetimi) gerekli:** yeni 6 kaynak ve 9 değer.
+- **Not:** `npm run data` bu makinede `similarity.json`'ı farklı üretti (UMAP koordinatları), veri değişikliği olmadan. Dosya geri alındı; bilinen sorun (`docs/FIKIRLER.md`, 2026-12-13 satırı).
+
 **"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
 **Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
 

@@ -19,6 +19,7 @@ EXPECTED_SOURCES = {
     "smits2020-og", "mewes2019-og", "mewes2019-cn", "mewes2021-g12", "leimbach2020-at",
     "glantschnig2010-au", "pyykko1988-au", "iupac-twg-1993", "iupac-jwp-2016", "openstax-chem2e",
     "calvo2013-hg", "nist-handbook",
+    "cheng2015-eu", "ciborowski2021-u", "fu2020-ce", "fu2020-prndtb", "fu2019-lu", "blondel2020-la",
 }
 
 

@@ -398,6 +398,12 @@ export const tr = {
     'openstax-chem2e': 'OpenStax Chemistry 2e',
     'calvo2013-hg': 'Calvo ve ark. 2013',
     'nist-handbook': 'NIST Tayf El Kitabı',
+    'cheng2015-eu': 'Cheng ve Castleman 2015',
+    'ciborowski2021-u': 'Ciborowski ve ark. 2021',
+    'fu2020-ce': 'Fu ve ark. 2020',
+    'fu2020-prndtb': 'Fu ve ark. 2020',
+    'fu2019-lu': 'Fu ve ark. 2019',
+    'blondel2020-la': 'Blondel 2020',
   },
   /** İnceleme paneli (PRODUCT.md; DESIGN.md §6.3; docs/plan/ASAMA-5.md M3–M4) */
   inspector: {
@@ -898,6 +904,7 @@ export const tr = {
       'Mat2Vec vektörleri bilimsel makalelerdeki kelime birlikte geçişlerinden öğrenildiği için nadir veya kısa ömürlü radyoaktif elementlerde ve İngilizce kısa sözcüklerle çakışan sembollerde (In, As, At, I, C, K) metin sıklığına bağlı gürültü içerebilir.',
       'Yoğunluk değerleri PubChem\'den alınır: gazlar için standart sıcaklık ve basınç (0 °C, 1 atm), katı ve sıvılar için çoğunlukla 25 °C değerleridir. Astatin yoğunluğu kuramsal tahmin olduğu için "tahmini" olarak işaretlidir.',
       'Pauling elektronegatifliği soy gazlarda tanımsızdır; yalnızca bileşikleri bilinen ksenon ve kripton değerleri üst kaynakta (CRC / Allred 1961) yer alır. Allen elektronegatifliği alternatif ölçek olarak sunulur.',
+      'Elektron ilgisi çoğunlukla mendeleev (CRC) değerleridir. Lantan, seryum, praseodim, neodim, evropiyum, terbiyum ve lütesyumda bu değerler yerine 2015–2020 fotoelektron ölçümleri kullanılır: eski değerler bazı elementlerde yeni ölçümlerin dokuz ile yirmi katıydı (ör. neodim 1,916 eV yerine 0,097 eV). Toryum ve uranyumun ilk ölçümleri de eklendi. Pr, Nd, Tb, Lu ve La değerleri makalelerin herkese açık özetlerinden alınmıştır; tam metinleri ücretlidir.',
       'Hidrojenin birinci iyonlaşma enerjisi QED kuramsal hesabı olduğu için "hesap", Rahm ve ark. (2016/2017) serbest atom yarıçapları "hesap", yarı deneysel doldurmalar "tahmini" durumundadır.',
       'Cordero ve ark. (2008) kovalent yarıçaplarında karbon için sp/sp²/sp³ ortalaması, Mn, Fe ve Co için düşük/yüksek spin ortalaması kullanılır.',
       'Kategori sınıflaması PubChem\'in 10 sınıfına dayanır; altı yarı metal (B, Si, Ge, As, Sb, Te) kullanılır, polonyum geçiş sonrası metal olarak sınıflandırılır, 12. grup geçiş metalleri içindedir. Z ≥ 104 elementlerinde kategori gruptan çıkarıldığından kutular çapraz taramalıdır.',

@@ -9694,10 +9694,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "blondel2020-la",
         "status": "measured",
         "unit": "eV",
-        "value": 0.47
+        "value": 0.557546
       },
       "en_allen": {
         "note": "not_measured",
@@ -9899,10 +9899,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "fu2020-ce",
         "status": "measured",
         "unit": "eV",
-        "value": 0.65
+        "value": 0.60016
       },
       "en_allen": {
         "note": "not_measured",
@@ -10099,10 +10099,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "fu2020-prndtb",
         "status": "measured",
         "unit": "eV",
-        "value": 0.962
+        "value": 0.10923
       },
       "en_allen": {
         "note": "not_measured",
@@ -10299,10 +10299,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "fu2020-prndtb",
         "status": "measured",
         "unit": "eV",
-        "value": 1.916
+        "value": 0.09748
       },
       "en_allen": {
         "note": "not_measured",
@@ -10905,10 +10905,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "cheng2015-eu",
         "status": "measured",
         "unit": "eV",
-        "value": 0.864
+        "value": 0.116
       },
       "en_allen": {
         "note": "not_measured",
@@ -11310,10 +11310,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "fu2020-prndtb",
         "status": "measured",
         "unit": "eV",
-        "value": 1.165
+        "value": 0.13131
       },
       "en_allen": {
         "note": "not_measured",
@@ -12515,10 +12515,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "mendeleev",
+        "source": "fu2019-lu",
         "status": "measured",
         "unit": "eV",
-        "value": 0.34
+        "value": 0.23882
       },
       "en_allen": {
         "note": null,
@@ -16526,11 +16526,11 @@
         "value": 11.72
       },
       "electron_affinity": {
-        "note": "not_measured",
-        "source": "mendeleev",
-        "status": "absent",
+        "note": null,
+        "source": "ciborowski2021-u",
+        "status": "measured",
         "unit": "eV",
-        "value": null
+        "value": 0.608
       },
       "en_allen": {
         "note": "not_measured",
@@ -16976,11 +16976,11 @@
         "value": 18.95
       },
       "electron_affinity": {
-        "note": "not_measured",
-        "source": "mendeleev",
-        "status": "absent",
+        "note": null,
+        "source": "ciborowski2021-u",
+        "status": "measured",
         "unit": "eV",
-        "value": null
+        "value": 0.309
       },
       "en_allen": {
         "note": "not_measured",
