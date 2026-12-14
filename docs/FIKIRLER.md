@@ -19,7 +19,6 @@ v1 sırasında ortaya çıkan ama kapsam dışı kalan fikirler buraya yazılır
 |---|---|---|---|
 | Pettifor (Mendeleev numarası) dizisi | Yeni mercek: elementler kimyasal benzerlik ölçeğinde tek bir çizgide | `mendeleev_number` (var) | v2 |
 | Alexander–Chancourtois silindiri | Sarmal merceğiyle birlikte değerlendirilir | Yeni veri gerekmez | v2 (Sarmal kararıyla) |
-| Radyal olasılık grafiği, 3B orbital bulutu | Teknik modda; "hidrojen benzeri yaklaşım" etiketiyle | Hesaplanır | v2 |
 | Spektrum çizgileri ve sese dönüştürme | `PRODUCT.md` v2'deki spektrum ve ses katmanı | NIST ASD anlık görüntüsü | v2 (zaten listede) |
 | Kimyasal "metro ağı"nda en kısa yol | Kimyasal hatlar (5. mercek) ve köprüler üzerinde rota | Savunulabilir bir bağlantı tanımı gerekir | v2, tanım netleşirse (hatlar ve köprüler 2026-12-13'te v1'e girdi; rota girmedi) |
 | Seçilmiş tepkimeler ve entalpiler | İki element seçilince tepkime kartı | NIST-JANAF gibi lisanslı bir kaynak | Kapsam dışı |

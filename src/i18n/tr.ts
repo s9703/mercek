@@ -435,9 +435,16 @@ export const tr = {
     boxesCore: 'Soy gaz çekirdeğinin dışındaki alt kabuklar\u00A0gösterilir.',
     boxesElectrons: 'elektron',
     boxesOrbitals: 'orbital',
-    orbitalShape: 'Orbital tipinin şekli (açısal kısım; elemente özgü değildir)',
+    orbitalShape: 'Orbital şekli (elemente özgü değildir)',
     orbitalTab2d: '2B kesit',
     orbitalTab3d: '3B bulut',
+    orbitalTabRadial: 'Radyal dağılım',
+    radialAriaPrefix: 'Hidrojen benzeri radyal olasılık dağılımı:',
+    radialAxisNucleus: 'çekirdek',
+    radialAxisDistance: 'uzaklık',
+    radialNodes: 'radyal düğüm',
+    radialNote:
+      'Hidrojen benzeri yaklaşım: dış alt kabukların tek elektronlu atomdaki radyal olasılık dağılımı (r²R²). Eğrilerin biçimi, düğüm sayısı ve sırası anlamlıdır; uzaklık ölçeği elemente özgü değildir, iç elektronların perdelemesi hesaba katılmaz.',
     orbitalCloudHintPrefix: 'Bulutu döndürmek için sürüklenir; yoğunluk |Y',
     orbitalCloudHintSub: 'ℓm',
     orbitalCloudHintSuffix: '(θ, φ)|² açısal dağılımından örneklenir.',
@@ -751,6 +758,10 @@ export const tr = {
           {
             term: 'İnceleme paneli',
             desc: 'Seçili elementin elektron dizilimi, orbital kutuları, bu mercekteki komşuları, temel özellikleri, izotopları ve atomik yayma tayfı. Her değerin yanında ölçüm, hesap veya tahmini olduğu ve kaynağı yazar; kaynak adı Yöntem sayfasındaki kayda götürür.',
+          },
+          {
+            term: 'Orbital şekli: 2B kesit, 3B bulut, Radyal dağılım',
+            desc: 'Seçili elementin bloğundaki orbital tipinin açısal şekli (2B kesit ve döndürülebilir 3B bulut) ve dış alt kabuklarının radyal olasılık dağılımı. Radyal dağılım hidrojen benzeri yaklaşımla çizilir: eğriler alt kabukların çekirdeğe ne kadar sokulduğunu ve kaç radyal düğümü olduğunu gösterir (ör. demirde 4s ile 3d); uzaklık ölçeği elemente özgü değildir.',
           },
           {
             term: 'Karşılaştır (veya Shift + tık)',

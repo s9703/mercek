@@ -4,6 +4,8 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Radyal dağılım sekmesi** (2026-12-14 gecesi, Claude Code; kullanıcı gece boyunca özelliği inşa rolünün seçmesine izin verdi). İnceleme panelindeki orbital şekline üçüncü sekme: dış alt kabukların hidrojen benzeri radyal olasılık dağılımı r²R² (`src/lib/radial.ts`, `RadialPlot` `ElectronDiagrams.tsx` içinde). Seçim gerekçesi: `FIKIRLER.md`'deki kalan fikirlerden yeni veri ve kaynak gerektirmeyen, yeniden tasarımla (PR 7) ve gece çalışan veri işiyle çakışmayan, öğrenciye bir ders kitabı kavramını (alt kabukların çekirdeğe sokulması, ör. demirde 4s ile 3d) element üstünde gösteren tek fikir. Eksende sayı yok: Z = 1 ölçeği elemente özgü değildir; yeni bilimsel değer ekranda görünmez, R2 gerekmez. `tests/unit/radial.test.ts` (48 test: Laguerre ve kapalı biçimler, n ≤ 7 ve ℓ ≤ 3 için normalizasyon, ⟨r⟩ = [3n² − ℓ(ℓ+1)]/2, düğüm sayısı, ℓ = n − 1 tepesi n²), `tests/e2e/radial.spec.ts`. Testler: 224 Vitest, 60 Playwright e2e + 1 akıcılık, 190 pytest (+1 atlanan), `npm run lint`, `npm run build`. PR 7 dalının üstüne kuruldu.
+
 **Tam ekran sahne düzeni** (2026-12-14 gece, Claude Code; kullanıcı Ayıraç etiketi sonucunu beğenmedi, en çok yerleşim ve boşluktan rahatsızdı, üç önizlemeden "Tam ekran sahne"yi seçti). Ayrıntı `DESIGN.md` §6.0; önizlemeler proje dosyalarında `mercek/tasarim-arastirma/yerlesim/`.
 
 - **Kule:** eğik bakış alttan bakar (`TOWER_CAMERAS.oblique` = yaw −0,32, pitch −0,5, distance 46). Bloklar sol alttan sağ üste basamaklanır; 1440×900'de kule yüksekliğin ≈%45'i yerine ≈%65'ini kaplar. Başlık bu bakışta sahneyi aşağı itmez. Telefonda f-bloğu yukarı alındı.
