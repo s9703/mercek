@@ -147,4 +147,17 @@ test.describe('tam ekran sahne düzeltmeleri', () => {
     ])
     expect(outline).not.toBe(strip)
   })
+
+  test('yakınlaştırılmış sahne durunca kutular katmandan çıkar (yazılar bulanık büyümez)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    await sceneReady(page)
+    const tile = page.locator('button[data-z="26"]')
+    await expect(tile).toHaveCSS('will-change', 'transform')
+    for (let i = 0; i < 3; i++) await page.keyboard.press('+')
+    await expect(page.getByRole('button', { name: /Yakınlaştırmayı sıfırla/ })).not.toHaveText('%100')
+    await expect(tile).toHaveCSS('will-change', 'auto')
+    await page.keyboard.press('0')
+    await expect(tile).toHaveCSS('will-change', 'transform')
+  })
 })

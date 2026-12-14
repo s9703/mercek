@@ -197,6 +197,7 @@ export const tr = {
     buttonActive: 'Karşılaştırma seçimi…',
     pickHintPrefix: 'Karşılaştırma:',
     pickHintSuffix: 'İkinci element için sahnede başka bir elemente tıklanır (veya Shift + tık).',
+    pickHintSuffixTouch: 'İkinci element için sahnede başka bir elemente dokunulur.',
     cancelPick: 'Vazgeç',
     title: 'İki element karşılaştırması',
     swap: 'Yer değiştir',

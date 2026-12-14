@@ -1208,7 +1208,7 @@ export function App() {
         <div className={stageStyles.pickBanner} role="status">
           <span>{tr.compare.pickHintPrefix}</span>
           <span className={stageStyles.pickBannerText}>
-            {selectedElement.name_tr} — {tr.compare.pickHintSuffix}
+            {selectedElement.name_tr} — {isMobile ? tr.compare.pickHintSuffixTouch : tr.compare.pickHintSuffix}
           </span>
           <button
             type="button"

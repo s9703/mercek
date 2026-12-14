@@ -634,6 +634,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
 
   const emitViewportInfo = useCallback((vp: ViewportTransform) => {
     const zoomPct = Math.round(vp.zoom * 100)
+    // Yakınlaştırılmış sahnede kutular durunca yeniden boyansın diye (bkz. ElementTile.module.css).
+    containerRef.current?.toggleAttribute('data-yakin', vp.zoom > 1.02)
     const transformed = Math.abs(vp.zoom - 1) > 0.015 || Math.hypot(vp.panX, vp.panY) > 2
     const prev = lastVpInfoRef.current
     if (prev.zoomPct !== zoomPct || prev.transformed !== transformed) {
