@@ -18,6 +18,7 @@ EXPECTED_SOURCES = {
     "tubitak-bt-poster", "meb-kimya10", "tdk-gts", "iupac-redbook-2005",
     "smits2020-og", "mewes2019-og", "mewes2019-cn", "mewes2021-g12", "leimbach2020-at",
     "glantschnig2010-au", "pyykko1988-au", "iupac-twg-1993", "iupac-jwp-2016", "openstax-chem2e",
+    "calvo2013-hg", "nist-handbook",
 }
 
 
