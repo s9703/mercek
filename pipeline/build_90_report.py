@@ -20,6 +20,7 @@ from mercek_pipeline.inputs import (
 from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR, DATA_DIR, REPO_DIR
 from mercek_pipeline.properties import PROPERTIES
+from mercek_pipeline.sources import article_in_repo
 
 OUT = REPO_DIR / "docs" / "veri-raporu.md"
 STATUSES = ("measured", "calculated", "estimated", "absent")
@@ -208,10 +209,13 @@ def main() -> int:
     L += [f"Ayrıca {n_mass} elementin atom kütlesi CIAAW standart değeri olmadığı için `absent/undefined` (bölüm 6).", ""]
 
     L += ["### Literatür değerleri (`literature_values.csv`)", "",
-          "Birincil kaynaktaki değerin yerine, depodaki açık erişimli makaleden alınan değerler. Alıntı her çalıştırmada makale metninde aranır.", ""]
+          "Birincil kaynaktaki değerin yerine hakemli makalelerden alınan değerler. Tam metni depoda olan (açık lisanslı) makalelerde "
+          "alıntı her çalıştırmada makale metninde aranır; açık lisansı olmayan makalelerin metni depoya alınmaz (AGENTS.md §4.3), "
+          "bu alıntılar bilim denetiminde (R2) elle kontrol edilir.", ""]
     replaced = {(s["z"], s["property"]): s["raw"] for s in REPLACED}
-    L += table(["Z", "Sembol", "Özellik", "Değer", "Durum", "Kaynak", "Yer", "Birincil kaynaktaki değer"],
+    L += table(["Z", "Sembol", "Özellik", "Değer", "Durum", "Kaynak", "Yer", "Alıntı denetimi", "Birincil kaynaktaki değer"],
                [[int(r["z"]), r["sembol"], PROP_TR[r["property"]], float(r["value"]), STATUS_TR[r["status"]], r["source"], r["locator"],
+                 "otomatik" if article_in_repo(r["source"]) else "elle (R2)",
                  replaced.get((int(r["z"]), r["property"])) or "yok"] for r in read_curated_csv("literature_values.csv")])
 
     L += ["### Faz satırı seçimleri ve süblimleşme", ""]

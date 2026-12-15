@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 83206,
+      "name": "PMC4510523.xml",
+      "sha256": "5cc6b90502a55320d98f4e8e42a146b6878cbee0d5839908d9d844fae6d82a07",
+      "stored": true,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4510523/fullTextXML"
+    }
+  ],
+  "id": "cheng2015-eu",
+  "pmcid": "PMC4510523",
+  "retrieved": "2026-12-14"
+}

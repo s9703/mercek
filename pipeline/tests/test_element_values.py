@@ -170,3 +170,21 @@ def test_literature_values_are_applied() -> None:
 def test_no_float_noise() -> None:
     text = (DATA_DIR / "elements.json").read_text(encoding="utf-8")
     assert "99999999" not in text and "00000001" not in text
+
+
+def test_lanthanide_and_actinide_affinities_use_modern_measurements() -> None:
+    # 2026-12-14: mendeleev'deki eski lantanit değerleri (ör. Nd 1,916 eV) fotoelektron görüntüleme
+    # ölçümlerinin dokuz-yirmi katıydı; yerlerine güncel ölçümler girdi. Th ve U ilk kez ölçümle dolar.
+    expected = {
+        "La": ("blondel2020-la", 0.557546), "Ce": ("fu2020-ce", 0.60016), "Pr": ("fu2020-prndtb", 0.10923),
+        "Nd": ("fu2020-prndtb", 0.09748), "Eu": ("cheng2015-eu", 0.116), "Tb": ("fu2020-prndtb", 0.13131),
+        "Lu": ("fu2019-lu", 0.23882), "Th": ("ciborowski2021-u", 0.608), "U": ("ciborowski2021-u", 0.309),
+    }
+    for sym, (source, value) in expected.items():
+        ea = v(sym, "electron_affinity")
+        assert ea == {"value": value, "unit": "eV", "status": "measured", "source": source, "note": None}, sym
+    # Ölçülmüş lantanit elektron ilgilerinin hiçbiri 0,7 eV'yi geçmez (Tm hariç: 1,029 eV, Davis ve Thompson 2001).
+    for z in range(57, 72):
+        ea = next(e for e in ELEMENTS if e["z"] == z)["properties"]["electron_affinity"]
+        if ea["status"] == "measured" and z != 69:
+            assert ea["value"] < 0.7, z
