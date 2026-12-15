@@ -30,13 +30,15 @@
   pointer-events: auto;
 }
 
-/* Mercek şeridi: mürekkep zeminli tek parça; etkin mercek açık zeminle ayrılır (DESIGN.md §6.2). */
+/* Mercek şeridi (DESIGN.md §6.2): sağdaki açılır düğmelerle aynı malzeme — temanın yüzeyi ve kutu
+   kenarı. Eski ters (mürekkep zeminli) şerit koyu temalarda beyaz bir blok gibi parlıyordu.
+   Etkin mercek, etiketteki kategori şeridi gibi altında kalın bir mürekkep bantla ayrılır. */
 .lenses {
   flex-shrink: 0;
   padding: 3px;
-  border: 1px solid var(--metin);
+  border: 1px solid var(--kutu-kenar, var(--cizgi-guclu));
   border-radius: var(--yaricap-panel);
-  background-color: var(--metin);
+  background-color: var(--yuzey);
 }
 
 .lenses > button {
@@ -44,34 +46,25 @@
   padding-inline: var(--bosluk-3);
   border-color: transparent;
   background-color: transparent;
-  color: var(--zemin);
+  color: var(--metin-ikincil);
   font-size: var(--yazi-xs);
 }
 
 .lenses > button:hover {
-  background-color: color-mix(in srgb, var(--zemin) 14%, transparent);
-  color: var(--zemin);
-}
-
-.lenses > button[aria-pressed='true'] {
-  border-color: var(--yuzey);
-  background-color: var(--yuzey);
+  background-color: var(--yuzey-etkin);
   color: var(--metin);
 }
 
-/* Mürekkep zeminde genel odak halkası (--odak ≈ --metin) görünmez; halka zeminin tonunda, içe çizilir. */
-.lenses > button:focus-visible {
-  outline: 2px solid var(--zemin);
-  outline-offset: -4px;
-}
-
-.lenses > button[aria-pressed='true']:focus-visible {
-  outline-color: var(--metin);
+.lenses > button[aria-pressed='true'] {
+  border-color: transparent;
+  background-color: var(--yuzey-etkin);
+  box-shadow: inset 0 -3px 0 var(--metin);
+  color: var(--metin);
 }
 
 .lenses > button > span:first-child {
   color: inherit;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .groups {

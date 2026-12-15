@@ -135,7 +135,7 @@ test.describe('tam ekran sahne düzeltmeleri', () => {
     }
   })
 
-  test('mürekkep zeminli mercek şeridinde klavye odağı görünür', async ({ page }) => {
+  test('mercek şeridinde klavye odağı görünür', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     await sceneReady(page)
