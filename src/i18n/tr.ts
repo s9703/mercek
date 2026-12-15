@@ -22,7 +22,7 @@ export const tr = {
     lanthanide: 'lantanitler',
     actinide: 'aktinitler',
   },
-  /** Erişilebilir tekil kategori adları (DESIGN.md §8: "Demir, atom numarası 26, geçiş metali"). */
+  /** Erişilebilir tekil kategori adları (DESIGN.md §8: "Fe, Demir, atom numarası 26, geçiş metali"). */
   categorySingular: {
     alkali_metal: 'alkali metal',
     alkaline_earth_metal: 'toprak alkali metal',
@@ -298,6 +298,7 @@ export const tr = {
     zoomIn: 'Yakınlaştır',
     zoomOut: 'Uzaklaştır',
     resetZoom: 'Yakınlaştırmayı sıfırla (%100)',
+    resetZoomAria: 'yakınlaştırmayı %100’e sıfırla',
     focusSelected: 'Odaklan',
     resetAll: 'Sıfırla',
     probeZPrefix: 'Z =',
@@ -311,7 +312,6 @@ export const tr = {
     methodLink: 'Yöntem',
     methodAria: 'Yöntem ve kaynaklar sayfasını aç',
     shortcutsLabel: '?',
-    shortcutsAria: 'Klavye kısayollarını göster',
   },
   /** Masaüstü alt çubuğu (DESIGN.md §6.2): seçenekler açılır paneldeyken düğme yazısı "Bakış: Eğik" biçimindedir. */
   bar: {
@@ -551,7 +551,6 @@ export const tr = {
     /** Kaynak ile yer bilgisi arasında (iç içe parantez yerine): "Ölçüm; Tablo 2, Hg satırı" */
     locatorSep: ';',
     /** Element düğmelerinin erişilebilir adı: "Mangan (Mn)" ({ad} ve {sembol} yerine konur) */
-    elementButtonLabel: '{ad} ({sembol})',
     diagonalMetrics: {
       en_pauling: 'Pauling elektronegatifliği',
       covalent_radius: 'Kovalent yarıçap',
@@ -592,7 +591,6 @@ export const tr = {
   /** "Nasıl kullanılır?" rehberi (DESIGN.md §6.7): her denetimin ne işe yaradığı; terim adları arayüzdekiyle aynıdır. */
   help: {
     buttonLabel: 'Nasıl kullanılır?',
-    buttonAria: 'Merceklerin, seçeneklerin ve katmanların ne işe yaradığını anlatan rehberi aç',
     title: 'Nasıl kullanılır?',
     close: 'Kapat',
     intro:
@@ -1084,7 +1082,7 @@ export const tr = {
   },
   share: {
     copyLink: 'Bağlantı',
-    copyLinkAria: 'Geçerli görünümün paylaşım bağlantısını kopyala',
+    copyLinkAria: 'Bağlantı: geçerli görünümün paylaşım adresini kopyala',
     copied: 'Kopyalandı',
     exportBtn: 'Dışa aktar',
     exportAria: 'Geçerli görünümü SVG veya PNG olarak indir',

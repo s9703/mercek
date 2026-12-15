@@ -254,7 +254,7 @@ Her madde: Sorun → Kanıt (dosya:satır, ekran görüntüsü veya kaynak) → 
 
 Bir görev ancak şu koşulların hepsi sağlanınca bitmiş sayılır:
 
-- `npm run test`, `npm run test:data`, `npm run lint` ve `npm run build` hatasız geçer.
+- `npm run verify` (lint, Vitest, derleme, kalıp taraması, pytest, Playwright) hatasız geçer. Playwright'taki axe-core taraması (`tests/e2e/a11y.spec.ts`) WCAG A/AA ihlali bulmaz.
 - Değişiklik görsel bir şeyse, Playwright ekran görüntüleri 1440×900 ve 1280×720 boyutlarında alınmış ve `DESIGN.md` ile karşılaştırılmıştır.
 - Yeni arayüz metni `src/i18n/tr.ts` içindedir ve `TERIMLER.md` ile uyumludur.
 - `npx impeccable detect src/` yeni bulgu üretmez.
@@ -276,5 +276,6 @@ Bir görev ancak şu koşulların hepsi sağlanınca bitmiş sayılır:
 | `npm run data` | Veri hattını çalıştırır ve `src/data/` dosyalarını üretir |
 | `npm run test:data` | pytest veri testleri |
 | `npm run check:slop` | `npx impeccable detect src/` |
+| `npm run verify` | Lint, Vitest, derleme, kalıp taraması, pytest ve Playwright (erişilebilirlik taraması dahil) art arda; "doğrulandı" demeden önce çalıştırılır |
 | `npm run build:pages` | `/mercek/` taban yoluyla derleme (`dist-pages/`, GitHub Pages) |
 | `npm run test:pages` | Alt yolda yayın denemesi (Playwright, Pages benzeri yerel sunucu) |

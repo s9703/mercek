@@ -16,9 +16,11 @@
     "data": "cd pipeline && uv run python run_all.py",
     "data:fetch": "cd pipeline && uv run python fetch_sources.py",
     "test:data": "cd pipeline && uv run pytest",
-    "check:slop": "impeccable detect src/"
+    "check:slop": "impeccable detect src/",
+    "verify": "npm run lint && npm run test && npm run build && npm run check:slop && npm run test:data && npm run test:e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",

@@ -374,8 +374,13 @@ export const DIAGONAL_BY_Z: ReadonlyMap<number, { pair: DiagonalPair; partnerZ: 
 })()
 
 /** Erişilebilir element adı: "Demir, atom numarası 26, geçiş metali" (DESIGN.md §8). */
+/**
+ * Kutunun erişilebilir adı: "Fe, Demir, atom numarası 26, geçiş metali".
+ * Görünen sembol adın başındadır (WCAG 2.5.3 "Label in Name"; sesli komutla "Fe" denince kutu bulunur).
+ * Kutudaki atom numarası ve özellik değeri adın parçası değil, veridir (bkz. tests/e2e/a11y.spec.ts).
+ */
 export function accessibleElementName(element: ElementRecord): string {
-  return `${element.name_tr}, ${tr.element.atomicNumberPrefix} ${element.z}, ${tr.categorySingular[element.category.code]}`
+  return `${element.symbol}, ${element.name_tr}, ${tr.element.atomicNumberPrefix} ${element.z}, ${tr.categorySingular[element.category.code]}`
 }
 
 /** Seçili bilimsel özelliği Türkçe kurallarla biçimler; veri yoksa "—" döner. */

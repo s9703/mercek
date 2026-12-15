@@ -509,7 +509,7 @@ Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görün�
 
 - WCAG 2.2 AA kontrastı: metinde ≥ 4,5:1, büyük metin ve arayüz öğelerinde ≥ 3:1.
 - Her şey klavyeyle yapılabilir (kısayollar `AGENTS.md` §3.5).
-- Element kutularının erişilebilir adları anlamlıdır, ör. "Demir, atom numarası 26, geçiş metali".
+- Element kutularının erişilebilir adları anlamlıdır, ör. "Fe, Demir, atom numarası 26, geçiş metali" (görünen sembol başta, WCAG 2.5.3).
 - Mercek değişimi ekran okuyucuya kısa bir duyuruyla bildirilir.
 
 ## 9. Yasak listesi (anti-slop)

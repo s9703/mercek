@@ -199,7 +199,7 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
           <button
             type="button"
             className={styles.compassBtn}
-            aria-label={tr.mobile.cycleViewAria}
+            aria-label={activePreset ? `${activePreset.label}, ${tr.mobile.cycleViewAria}` : tr.mobile.cycleViewAria}
             onClick={handleCyclePreset}
           >
             {compassSvg}
@@ -254,7 +254,7 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
           <button
             type="button"
             className={styles.zoomPct}
-            aria-label={tr.viewport.resetZoom}
+            aria-label={`%${zoomPct}, ${tr.viewport.resetZoomAria}`}
             title={tr.viewport.resetZoom}
             onClick={onResetZoom}
           >
