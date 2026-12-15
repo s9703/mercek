@@ -113,7 +113,22 @@ const MENDELEEV_TRACKS: readonly LineTrack[] = (() => {
   return tracks
 })()
 
+let cache: { key: string; result: LinesScene } | null = null
+
+/**
+ * Döndürme yalnızca kamerayı değiştirir. Konum haritası aynı nesne kalmalı: sahne, konumlar değişince
+ * yakınlaştırmayı ve kaydırmayı %100'e sıfırlar (yeni düzen sayar), aynı kalınca korur.
+ */
 export function getLinesScene(o: LinesLensOptions): LinesScene {
+  const key = [o.is3d, o.order ?? 'category', o.elevationProp, o.elevationLog, o.showEstimates, o.compact].join('|')
+  if (cache?.key !== key) cache = { key, result: buildLinesScene(o) }
+  const base = cache.result
+  const camera = o.is3d ? (o.camera ?? LINES_3D_CAMERA) : base.scene.camera
+  if (base.scene.camera === camera) return base
+  return { ...base, scene: { ...base.scene, camera } }
+}
+
+function buildLinesScene(o: LinesLensOptions): LinesScene {
   const order: LinesOrderMode = o.order ?? 'category'
   const tracks = order === 'mendeleev' ? MENDELEEV_TRACKS : FAMILY_TRACKS
   const maxTrackLen = Math.max(...tracks.map((t) => t.members.length))

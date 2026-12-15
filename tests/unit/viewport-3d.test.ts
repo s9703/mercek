@@ -140,3 +140,20 @@ describe('Kuantum kulesi ve 3B Kimyasal hatlar derinlik düzeni', () => {
     expect(typeof res.scene.floorY).toBe('number')
   })
 })
+
+describe('Kimyasal hatlar: döndürme konumları yeniden üretmez', () => {
+  // Sahne, konum haritası değişince yakınlaştırmayı %100'e sıfırlar; döndürmede harita aynı kalmalı.
+  const base = { is3d: true, elevationProp: 'melting_point', elevationLog: false, showEstimates: false } as const
+  it('kamera değişince konum haritası aynı nesne kalır, kamera yenisi olur', () => {
+    const a = getLinesScene({ ...base, camera: LINES_3D_CAMERAS.oblique })
+    const b = getLinesScene({ ...base, camera: { ...LINES_3D_CAMERAS.oblique, yaw: 1.1 } })
+    expect(b.scene.positions).toBe(a.scene.positions)
+    expect(b.scene.camera.yaw).toBeCloseTo(1.1, 6)
+    expect(a.scene.camera).toBe(LINES_3D_CAMERAS.oblique)
+  })
+  it('özellik değişince konumlar yeniden üretilir', () => {
+    const a = getLinesScene({ ...base })
+    const b = getLinesScene({ ...base, elevationProp: 'density' })
+    expect(b.scene.positions).not.toBe(a.scene.positions)
+  })
+})
