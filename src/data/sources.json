@@ -1,6 +1,30 @@
 [
   {
     "attribution_required": true,
+    "citation": "Blondel, C. (2020). Comment on \"Measurement of the electron affinity of the lanthanum atom\". Phys. Rev. A 101, 016501. doi:10.1103/PhysRevA.101.016501",
+    "files": [
+      {
+        "name": "PhysRevA_101_016501_ozet.html",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1103/PhysRevA.101.016501"
+      }
+    ],
+    "id": "blondel2020-la",
+    "license": "Açık lisans yok (© American Physical Society)",
+    "license_note": "Yazarın kabul edilmiş metni HAL'de ücretsiz (hal-02928751), ancak bu oturumda bot korumasından açılamadı; değer herkese açık özetten birebir alıntıyla alınır, depoya alınmaz. Ölçümün kendisi Lu ve ark., Phys. Rev. A 99, 062507 (2019); Blondel aynı eşik verilerini yeniden değerlendirir. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_url": "https://hal.science/hal-02928751",
+    "name": "Blondel (2020) — Lantan atomunun elektron ilgisi üzerine yorum",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1103/PhysRevA.101.016501",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "Phys. Rev. A 101, 016501 (2020)"
+  },
+  {
+    "attribution_required": true,
     "citation": "Calvo, F., Pahl, E., Wormit, M., Schwerdtfeger, P. (2013). Evidence for Low-Temperature Melting of Mercury owing to Relativity. Angew. Chem. Int. Ed. 52, 7583–7585. doi:10.1002/anie.201302742",
     "files": [
       {
@@ -22,6 +46,30 @@
     "verified_by": "Claude Code (Opus 5.5), 2026-12-13",
     "verified_on": "2026-12-13",
     "version": "Angew. Chem. Int. Ed. 52, 7583–7585 (2013)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Cheng, S.-B., Castleman, A. W. Jr. (2015). Direct experimental observation of weakly-bound character of the attached electron in europium anion. Sci. Rep. 5, 12414. doi:10.1038/srep12414",
+    "files": [
+      {
+        "name": "PMC4510523.xml",
+        "sha256": "5cc6b90502a55320d98f4e8e42a146b6878cbee0d5839908d9d844fae6d82a07",
+        "stored": true,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4510523/fullTextXML"
+      }
+    ],
+    "id": "cheng2015-eu",
+    "license": "CC BY 4.0",
+    "license_note": "Europe PMC tam metni (XML) depoda; lisans metni makalenin kendisinde (PMC4510523).",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "Cheng ve Castleman (2015) — Evropiyum anyonunda zayıf bağlı elektron",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": true,
+    "upstream": [],
+    "url": "https://doi.org/10.1038/srep12414",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "Sci. Rep. 5, 12414 (2015); PMC4510523"
   },
   {
     "attribution_required": true,
@@ -66,6 +114,30 @@
     "verified_by": "Claude Code (Opus 5.5), G1a; Antigravity (R2 düzeltmesi)",
     "verified_on": "2026-12-03",
     "version": "2024 standart/kısaltılmış atom kütleleri (Gd, Lu, Zr 2024'te güncellendi); radyoaktif elementler 2026-12-02 (Nubase2026)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Ciborowski, S. M., Liu, G., Blankenhorn, M., Harris, R. M., Marshall, M. A., Zhu, Z., Bowen, K. H., Peterson, K. A. (2021). The electron affinity of the uranium atom. J. Chem. Phys. 154, 224307. doi:10.1063/5.0046315",
+    "files": [
+      {
+        "name": "osti-1832017.pdf",
+        "sha256": "c747f45e2581d1f86f0a8c17defdeaf3e3dc071e3d133338982fbd5e39e01fb4",
+        "stored": false,
+        "url": "https://www.osti.gov/pages/servlets/purl/1832017"
+      }
+    ],
+    "id": "ciborowski2021-u",
+    "license": "Açık lisans yok (© yazarlar; AIP Publishing'e münhasır lisans)",
+    "license_note": "Tam metin OSTI üzerinden herkese ücretsiz açık (ABD Enerji Bakanlığı kamu erişimi, osti.gov 1832017); depoya alınmaz, yalnızca sha256 kaydedilir (AGENTS.md §4.3). Uranyumun ölçülen elektron ilgisi (özet ve sonuç bölümü) ile toryumun ölçülen değeri (özet; kaynak 27 = Tang ve ark., Phys. Rev. Lett. 123, 203002, 2019) birebir alıntıyla kullanılır.",
+    "license_url": "https://www.osti.gov/pages/biblio/1832017",
+    "name": "Ciborowski ve ark. (2021) — The electron affinity of the uranium atom",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1063/5.0046315",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "J. Chem. Phys. 154, 224307 (2021)"
   },
   {
     "attribution_required": true,
@@ -128,6 +200,78 @@
     "verified_by": "Claude Code (Opus 5.5), G1a",
     "verified_on": "2026-12-03",
     "version": "commit 5ebc15430ef1ed013b82046bf96ef5e7a133dcd7 (2026-11-03)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Fu, X.-X., Tang, R.-L., Lu, Y.-Z., Ning, C.-G. (2019). Measurement of electron affinity of atomic lutetium via the cryo-SEVI method. Chin. J. Chem. Phys. 32, 187–192. doi:10.1063/1674-0068/cjcp1812293",
+    "files": [
+      {
+        "name": "CJCP_2019_32_187_ozet.html",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1063/1674-0068/cjcp1812293"
+      }
+    ],
+    "id": "fu2019-lu",
+    "license": "Açık lisans yok (© Chinese Physical Society)",
+    "license_note": "Tam metin ücretli; yalnızca özet herkese açık. Değer özetten birebir alıntıyla alınır, tam metin okunmadı ve depoya alınmaz. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_url": "https://doi.org/10.1063/1674-0068/cjcp1812293",
+    "name": "Fu ve ark. (2019) — Measurement of electron affinity of atomic lutetium",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1063/1674-0068/cjcp1812293",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "Chin. J. Chem. Phys. 32, 187 (2019)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Fu, X.-X., Tang, R.-L., Lu, Y.-Z., Ning, C.-G. (2020). Accurate electron affinity of atomic cerium and excited states of its anion. Chin. Phys. B 29, 073201. doi:10.1088/1674-1056/ab90e9",
+    "files": [
+      {
+        "name": "ChinPhysB_2020_29_073201.pdf",
+        "sha256": null,
+        "stored": false,
+        "url": "https://iopscience.iop.org/article/10.1088/1674-1056/ab90e9/pdf"
+      }
+    ],
+    "id": "fu2020-ce",
+    "license": "Açık lisans yok (© Chinese Physical Society ve IOP Publishing)",
+    "license_note": "Yayıncı sitesinde herkese ücretsiz okunur (açık lisanssız); depoya alınmaz (AGENTS.md §4.3). Özetteki değer birebir alıntıyla kullanılır.",
+    "license_url": "https://iopscience.iop.org/article/10.1088/1674-1056/ab90e9",
+    "name": "Fu ve ark. (2020) — Accurate electron affinity of atomic cerium",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1088/1674-1056/ab90e9",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "Chin. Phys. B 29, 073201 (2020)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Fu, X., Lu, Y., Tang, R., Ning, C. (2020). Electron affinity measurements of lanthanide atoms: Pr, Nd, and Tb. Phys. Rev. A 101, 022502. doi:10.1103/PhysRevA.101.022502",
+    "files": [
+      {
+        "name": "PhysRevA_101_022502_ozet.html",
+        "sha256": null,
+        "stored": false,
+        "url": "https://doi.org/10.1103/PhysRevA.101.022502"
+      }
+    ],
+    "id": "fu2020-prndtb",
+    "license": "Açık lisans yok (© American Physical Society)",
+    "license_note": "Tam metin ücretli; yalnızca yayıncı sayfasındaki özet herkese açık. Üç değer özetten birebir alıntıyla alınır, tam metin okunmadı ve depoya alınmaz. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_url": "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.101.022502",
+    "name": "Fu ve ark. (2020) — Electron affinity measurements of lanthanide atoms: Pr, Nd, and Tb",
+    "retrieved": "2026-12-14",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1103/PhysRevA.101.022502",
+    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
+    "verified_on": "2026-12-14",
+    "version": "Phys. Rev. A 101, 022502 (2020)"
   },
   {
     "attribution_required": true,

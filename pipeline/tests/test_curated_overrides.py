@@ -13,7 +13,7 @@ from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR
 from mercek_pipeline.properties import BASIS_PREFIXES, PROPERTY_IDS
 from mercek_pipeline.schema import ABSENT_NOTES, STATUSES
-from mercek_pipeline.sources import article_text
+from mercek_pipeline.sources import article_in_repo, article_text, ungroup_digits
 
 REGISTERED = {s["id"] for s in load_json(CURATED_DIR / "sources.json")}
 SYMBOLS = {z: r["Symbol"] for z, r in pubchem_rows().items()}
@@ -55,9 +55,17 @@ def test_literature_values_are_valid() -> None:
     for row in rows:
         assert row["property"] in PROPERTY_IDS
         assert row["status"] in STATUSES - {"absent"}
-        assert row["source"] in sources and sources[row["source"]]["license"].startswith("CC BY")
+        src = sources[row["source"]]
         assert row["locator"].strip() and row["reason"].strip()
-        assert row["value"] in row["match"] and row["match"] in article_text(row["source"])
+        assert row["value"] in ungroup_digits(row["match"])
+        if src["stored_in_repo"]:
+            # Açık lisanslı tam metin depoda: alıntı her çalıştırmada metinde aranır.
+            assert src["license"].startswith("CC BY") and article_in_repo(row["source"])
+            assert row["match"] in article_text(row["source"])
+        else:
+            # Açık lisansı olmayan makale (AGENTS.md §4.3): metin depoda yok, DOI ve birebir alıntı zorunlu.
+            assert not article_in_repo(row["source"])
+            assert src["url"].startswith("https://doi.org/") and len(row["match"]) >= 10
     others = {(r["z"], r["property"]) for name in ("absent_reasons.csv", "status_overrides.csv") for r in read_curated_csv(name)}
     assert not {(r["z"], r["property"]) for r in rows} & others
 

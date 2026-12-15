@@ -152,6 +152,8 @@ Lisans ve kullanım koşulları her kaynak için `sources.json` içine yazılır
 
 **Açık lisansı olmayan hakemli makaleler** (kullanıcı kararı, 2026-12-13): Herkesin ücretsiz okuyabildiği hakemli bir makaleden sayı veya iddia alınabilir. Kaydında DOI, sayfa (veya tablo/bölüm) ve sayının geçtiği birebir alıntı bulunur; makalenin tam metni depoya konmaz. Kullanıcının indirip verdiği kopyalar da depoya konmaz. Açık lisanslı makalelerde olduğu gibi alıntı otomatik denetlenemediği için bu değerler bilim denetiminde (R2) ayrıca kontrol edilir.
 
+**Yalnızca özeti açık makaleler** (kullanıcı kararı, 2026-12-15): Tam metni ücretli olsa da yayıncı sayfasında veya bir dizinde herkese açık olan özet, ücretsiz okunabilir kaynak sayılır. Sayı yalnızca özette geçiyorsa alınabilir; kayıtta yer "Özet" olarak yazılır, `sources.json` lisans notunda tam metnin okunmadığı belirtilir ve değer R2'de ayrıca kontrol edilir.
+
 ### 4.4 Hesaplama kuralları
 
 - **Klasik düzen:** Grup ve periyot verisinden hesaplanır. 3. grup için üç seçenek bulunur: varsayılan (IUPAC'ın yayımladığı güncel tablodaki gösterim, derleme sırasında doğrulanır), La–Ac ve Lu–Lr.

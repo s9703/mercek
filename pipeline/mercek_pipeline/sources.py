@@ -73,3 +73,13 @@ def article_text(source_id: str) -> str:
     raw = source_path(source_id, entry["name"]).read_text(encoding="utf-8")
     text = html.unescape(re.sub(r"<[^>]+>", "", raw))
     return re.sub(r"\s+", " ", text)
+
+
+def article_in_repo(source_id: str) -> bool:
+    """Makalenin tam metni depoda mı? Değilse alıntı otomatik denetlenemez (AGENTS.md §4.3, R2'de elle denetlenir)."""
+    return all(f["stored"] for f in load_manifest(source_id)["files"])
+
+
+def ungroup_digits(text: str) -> str:
+    """Yayıncıların basamak gruplama boşluklarını kaldırır: "0.109 23(46)" → "0.10923(46)"."""
+    return re.sub(r"(?<=\d)[   ](?=\d)", "", text)

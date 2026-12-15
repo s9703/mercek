@@ -4,6 +4,14 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 ## Şu anki aşama
 
+**Elektron ilgisi verisi tamamlandı ve düzeltildi** (2026-12-14, Claude Code, kullanıcı gece otonom çalışma istedi). Bütün "veri yok" değerleri tarandı; ölçümü olan ve ücretsiz okunabilen kaynak bulunan tek alan elektron ilgisiydi. Ağır elementlerdeki boşlukların (erime/kaynama noktası, yoğunluk, iyonlaşma enerjisi Z ≥ 109) çoğu gerçekten ölçülmemiş.
+
+- **Hatalı eski değerler:** mendeleev'deki lantanit elektron ilgileri eski ölçümlerdi ve yeni fotoelektron ölçümlerinin dokuz-yirmi katıydı (Nd 1,916 → 0,09748 eV; Pr 0,962 → 0,10923; Tb 1,165 → 0,13131; Eu 0,864 → 0,116; Lu 0,34 → 0,23882; La 0,47 → 0,557546; Ce 0,65 → 0,60016). Toryum (0,608 eV) ve uranyum (0,309 eV) ilk kez değer aldı. Hepsi `literature_values.csv` üzerinden, kaynak ve birebir alıntıyla.
+- **Kaynak katmanları:** Eu CC BY (tam metin depoda, alıntı otomatik denetlenir). U, Th (Ciborowski 2021, OSTI'de ücretsiz) ve Ce (Fu 2020, IOP'de ücretsiz) AGENTS.md §4.3 kuralına tam uyar. **Pr, Nd, Tb, Lu ve La değerleri yalnızca herkese açık özetlerden alındı** (tam metin ücretli). Kullanıcı kararı (2026-12-15): herkese açık özet, ücretsiz okunabilir kaynak sayılır; kural AGENTS.md §4.3'e eklendi.
+- **Kod:** `literature_values.csv` artık açık lisansı olmayan (metni depoda olmayan) makaleleri de kabul ediyor; alıntı denetimi raporda "elle (R2)" diye işaretleniyor. Yöntem sayfasına bir sınırlama notu eklendi.
+- **R2 (bilim denetimi) gerekli:** yeni 6 kaynak ve 9 değer.
+- **Not:** `npm run data` bu makinede `similarity.json`'ı farklı üretti (UMAP koordinatları), veri değişikliği olmadan. Dosya geri alındı; bilinen sorun (`docs/FIKIRLER.md`, 2026-12-13 satırı).
+
 **Tam ekran sahne düzeni** (2026-12-14 gece, Claude Code; kullanıcı Ayıraç etiketi sonucunu beğenmedi, en çok yerleşim ve boşluktan rahatsızdı, üç önizlemeden "Tam ekran sahne"yi seçti). Ayrıntı `DESIGN.md` §6.0; önizlemeler proje dosyalarında `mercek/tasarim-arastirma/yerlesim/`.
 
 - **Kule:** eğik bakış alttan bakar (`TOWER_CAMERAS.oblique` = yaw −0,32, pitch −0,5, distance 46). Bloklar sol alttan sağ üste basamaklanır; 1440×900'de kule yüksekliğin ≈%45'i yerine ≈%65'ini kaplar. Başlık bu bakışta sahneyi aşağı itmez. Telefonda f-bloğu yukarı alındı.
