@@ -51,6 +51,8 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | doğal bolluk | Bir izotopun doğadaki yüzde oranı (`%` işareti sayıdan önce) | |
 | yarılanma süresi | Ders kitaplarındaki yaygın biçim. Birimler açık yazılır (dakika, saat, gün, yıl); 10¹⁵ yıl ve üstü bilimsel gösterimle (`2,25 × 10²⁴ yıl`) | yarı ömür (parantez içinde verilebilir); katrilyon, kentilyon, sekstilyon, septilyon; dk, sa |
 | orbital | | yörünge (atom bağlamında yanlış). İstisna: "spin–yörünge etkileşimi" ve "spin–yörünge yarılması" yerleşik fizik terimi olarak kullanılır. |
+| radyal dağılım | Bir alt kabuğun çekirdekten uzaklığa göre olasılık dağılımı (r²R²); arayüzde hidrojen benzeri yaklaşımla | radyal yoğunluk |
+| radyal düğüm | Radyal dağılımın sıfıra indiği iç uzaklık; sayısı n − ℓ − 1 | |
 | orbital kutusu | Bir alt kabuktaki tek tek orbitalleri ve elektron spinlerini gösteren diyagram | |
 | spin | Elektronun yukarı veya aşağı okla gösterilen içsel açısal momentumu | |
 | kabuk | Arayüzdeki "Katman" ayarıyla karışmaması için | katman. Ders kitapları "katman" (K, L, M…) da kullandığından, açıklama metninde ilk geçtiği yerde "kabuk (katman)" yazılabilir. |
@@ -158,3 +160,4 @@ Bu sözlük, sitede kullanılan her terimin **tek doğru biçimidir**. Arayüz m
 | 2026-12-14 | "Zemin rengi" yerine "Tema"; tema adları Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon; siyanotip. | Kullanıcı ("farklı temalar" isteği, 2026-12-14); adlar inşa rolü önerisi |
 | 2026-12-14 | Yeni terimler: gerçek konumlar, eğilim çizgisi, rehberli keşifler (Keşifler), dışa aktar, Mendeleev sırası (Pettifor), 3B bulut, atomik yayma tayfı, fiziksel sıcaklık referansları. | Kullanıcı (v1.1–v2.0 iyileştirme isteği, 2026-12-14) |
 | 2026-12-14 | Yeni terim: Nasıl kullanılır? (rehber penceresi). | Kullanıcı ("Nasıl kullanılır?" düğmesi önerisi, 2026-12-14) |
+| 2026-12-14 | Yeni terimler: radyal dağılım, radyal düğüm, hidrojen benzeri yaklaşım. | Kullanıcı (gece boyunca özellik seçimi inşa rolüne bırakıldı, 2026-12-14); terim inşa rolü önerisi |

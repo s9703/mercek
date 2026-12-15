@@ -59,8 +59,8 @@ describe('erişilebilir element adları', () => {
   it('DESIGN.md §8 örneğiyle birebir eşleşir', () => {
     const fe = ELEMENTS_BY_Z.get(26)
     expect(fe).toBeDefined()
-    expect(accessibleElementName(fe!)).toBe('Demir, atom numarası 26, geçiş metali')
-    expect(accessibleElementName(ELEMENTS_BY_Z.get(118)!)).toBe('Oganesson, atom numarası 118, soy gaz')
+    expect(accessibleElementName(fe!)).toBe('Fe, Demir, atom numarası 26, geçiş metali')
+    expect(accessibleElementName(ELEMENTS_BY_Z.get(118)!)).toBe('Og, Oganesson, atom numarası 118, soy gaz')
   })
 
   it('çok küçük pozitif değerleri sıfıra yuvarlamadan bilimsel gösterimle biçimler', () => {

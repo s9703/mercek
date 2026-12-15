@@ -58,7 +58,7 @@ function NeighborPathSection({
                 <button
                   type="button"
                   className={styles.pathSymbol}
-                  aria-label={`${el.name_tr} (${el.z})`}
+                  aria-label={`${el.symbol} ${el.name_tr} (${el.z})`}
                   onClick={() => onSelectSingle(z)}
                 >
                   <span translate="no">{el.symbol}</span>

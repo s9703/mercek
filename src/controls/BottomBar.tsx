@@ -272,11 +272,11 @@ export function BottomBar({
               type="button"
               className={dock.segment}
               aria-pressed={lens === l.id}
-              aria-label={`${l.key} ${tr.lenses[l.id]}`}
+              aria-keyshortcuts={l.key}
               title={tr.lenses[l.id]}
               onClick={() => onLensChange(l.id)}
             >
-              <span className={dock.keyNum}>{l.key}</span>
+              <span className={dock.keyNum}>{l.key}</span>{' '}
               <span className={styles.fullName}>{tr.lenses[l.id]}</span>
               <span className={styles.shortName}>{tr.mobile.lensShort[l.id]}</span>
             </button>

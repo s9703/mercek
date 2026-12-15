@@ -65,7 +65,7 @@ olarak gösterilir. Panelde iki mercek arasındaki komşuluk örtüşmesi tek bi
 - Ad, sembol, atom numarası, atom kütlesi, elektron dizilimi
 - Kabuk diyagramı (2B SVG)
 - Orbital kutuları (Aufbau ve Hund kuralı): elektron diziliminden hesaplanan alt kabuk kutuları ve spin okları; ideal sıradan sapan elementlerde gerçek dizilim kullanılır (2026-12-13)
-- Orbital tipinin şekli (2B kesit SVG). Etiketi: "Orbital tipinin şekli (açısal kısım; elemente özgü değildir)"
+- Orbital şekli: 2B kesit, 3B bulut ve **radyal dağılım** sekmeleri. Etiketi: "Orbital şekli (elemente özgü değildir)". Radyal dağılım (2026-12-14, kullanıcının gece boyunca kendi seçtiğim özellikleri ekleme izniyle; `docs/FIKIRLER.md`'den taşındı): dış alt kabukların hidrojen benzeri r²R² eğrileri; eksende sayı yoktur, çünkü Z = 1 ölçeği elemente özgü değildir. Biçim, radyal düğüm sayısı (n − ℓ − 1) ve sıra gösterilir.
 - İzotop şeridi (kararlı / radyoaktif)
 - Temel özellikler, durum ve kaynaklarıyla
 - Bu mercekteki komşular ve kalıcılık durumu

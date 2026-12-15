@@ -14,7 +14,7 @@ test.describe('Klasik mercek (4), arama ve klavye', () => {
 
     await expect(page.locator('button[data-z]')).toHaveCount(118)
     await expect(
-      page.getByRole('button', { name: 'Demir, atom numarası 26, geçiş metali' }),
+      page.getByRole('button', { name: 'Fe, Demir, atom numarası 26, geçiş metali' }),
     ).toBeVisible()
     expect(errors).toEqual([])
   })

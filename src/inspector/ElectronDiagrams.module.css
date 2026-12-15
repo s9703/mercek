@@ -245,3 +245,62 @@
   cursor: grabbing;
 }
 
+
+/* Radyal dağılım (hidrojen benzeri yaklaşım): renksiz, eğriler çizgi biçimiyle ayrılır. */
+.radialWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bosluk-2);
+  max-width: 100%;
+}
+
+.radialSvg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.radialAxis {
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1;
+}
+
+.radialAxisText {
+  fill: var(--metin-ikincil);
+  font-size: var(--yazi-2xs);
+}
+
+.radialCurve {
+  fill: none;
+  stroke: var(--metin);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.radialLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-1) var(--bosluk-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--yazi-xs);
+  color: var(--metin-ikincil);
+  font-variant-numeric: tabular-nums;
+}
+
+.radialLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-1);
+}
+
+.radialLegend b {
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.radialSwatch {
+  display: block;
+}

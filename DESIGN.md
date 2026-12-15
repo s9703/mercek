@@ -416,7 +416,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 - **Sıra (2026-12-13, kullanıcı kararı):** başlık (sembol, ad, sıra; altında **Kategori**, **Blok**, **Periyot** ayrı etiketli satırlarda; nokta ayraçlı tek satır kullanılmaz; sağda Kapat ve Karşılaştır) → **Elektron dizilimi** (kısa ve açık yazım, kabuklardaki elektron sayıları; yanında küçük kabuk diyagramı) → **Orbital kutuları** → **Komşular** (kalıcı / yeni / kopan) → (Köprüler açıksa eş-değer köprüleri) → **Temel özellikler** → Görelilik kartı → **Kimlik** (atom numarası, atom kütlesi, grup, keşif yılı) → orbital tipinin şekli → izotoplar → çapraz ilişki.
 - **Katlanabilir bölümler:** Elektron dizilimi, Orbital kutuları, Komşular ve Temel özellikler. Başlık tam genişlikte bir düğmedir (`aria-expanded`), sağında küçük yön işareti; üzerine gelince yalnızca işaretin tonu değişir. Katlanan bölüm sayfa açık kaldıkça (element değişince, panel kapanıp açılınca) kapalı kalır. Bölümler ince `--cizgi` çizgileriyle ayrılır.
 - Bölüm başlıkları sade metindir; büyük harfli küçük etiketler kullanılmaz. Satırlar iki sütunlu etiket / değer listesidir; değerin altında durum ve kaynağın kısa adı (`/yontem#kaynak-<id>` bağlantısı) yazılır.
-- **Orbital tipinin şekli:** En dış alt kabuğun açısal olasılık yoğunluğunun (`|Y_ℓm(θ)|²`) 2B kesitidir; işaret farkı renk yerine dolu dolgu ve tarama deseniyle gösterilir. Başlık açıkça "Orbital tipinin şekli (açısal kısım; elemente özgü değildir)" yazar.
+- **Orbital tipinin şekli:** En dış alt kabuğun açısal olasılık yoğunluğunun (`|Y_ℓm(θ)|²`) 2B kesitidir; işaret farkı renk yerine dolu dolgu ve tarama deseniyle gösterilir. Başlık açıkça "Orbital şekli (elemente özgü değildir)" yazar. Üçüncü sekme **Radyal dağılım** (2026-12-14): dış alt kabukların hidrojen benzeri radyal olasılık dağılımı (r²R², Z = 1). Eğriler renk yerine çizgi biçimiyle ayrılır (düz, kesikli, noktalı, kesik-noktalı; `--metin`, 1,5 px); eksen `--cizgi-guclu`, yalnızca "çekirdek" ve "uzaklık →" yazar, sayı yoktur. Altında her eğrinin adı ve radyal düğüm sayısı, sonra yaklaşımın sınırını anlatan not.
 - **İzotop şeridi:** Yatay, renksiz bir özet şerididir; kararlı izotoplar doğal bolluk yüzdesiyle, doğal radyoaktif ve en uzun ömürlü radyoaktif izotoplar yarılanma süresiyle yazılır.
 - **Görelilik kartı:** Yalnızca kaynağı doğrulanmış elementlerde (Au, Hg, Cn, Og) görünür. Görelilikli ve göreliliksiz değerler yan yana tablo/satır biçiminde, durum etiketi, kaynak yeri ve DOI bağlantısıyla verilir.
 - Komşu listesi düz bir listedir; mercek değişmişse her satırda durum yazılır ve yanında sahnedeki çizginin küçük bir örneği bulunur.
@@ -509,7 +509,7 @@ Bir element seçilince sahnede ona **çizgiyle bağlı** elementler tam görün�
 
 - WCAG 2.2 AA kontrastı: metinde ≥ 4,5:1, büyük metin ve arayüz öğelerinde ≥ 3:1.
 - Her şey klavyeyle yapılabilir (kısayollar `AGENTS.md` §3.5).
-- Element kutularının erişilebilir adları anlamlıdır, ör. "Demir, atom numarası 26, geçiş metali".
+- Element kutularının erişilebilir adları anlamlıdır, ör. "Fe, Demir, atom numarası 26, geçiş metali" (görünen sembol başta, WCAG 2.5.3).
 - Mercek değişimi ekran okuyucuya kısa bir duyuruyla bildirilir.
 
 ## 9. Yasak listesi (anti-slop)

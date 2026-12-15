@@ -55,7 +55,7 @@ test.describe('okunabilirlik ve yerleşim (R3)', () => {
   test('komşu düğmesinin erişilebilir adı "Ad (Sembol)" biçimindedir', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik&el=Fe')
-    await expect(page.locator('[data-inceleme]').getByRole('button', { name: 'Mangan (Mn)' })).toBeVisible()
+    await expect(page.locator('[data-inceleme]').getByRole('button', { name: 'Mn Mangan' })).toBeVisible()
   })
 
   test('pusula eksen adları noktaya binmez ve pusula kutusunda kalır', async ({ page }) => {

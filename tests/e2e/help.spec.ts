@@ -8,7 +8,7 @@ test.describe('Nasıl kullanılır? rehberi', () => {
     // Rehber sağ üstteki Menü'dedir; pencere kapanınca odak Menü düğmesine döner.
     const trigger = page.getByRole('button', { name: 'Menüyü aç veya kapat' })
     await trigger.click()
-    const item = page.getByRole('button', { name: /rehberi aç/ })
+    const item = page.getByRole('button', { name: 'Nasıl kullanılır?' })
     await expect(item).toHaveText('Nasıl kullanılır?')
     await item.click()
 

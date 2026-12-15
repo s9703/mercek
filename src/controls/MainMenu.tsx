@@ -138,10 +138,10 @@ export function MainMenu({
 
           <section className={styles.section}>
             <p className={styles.sectionTitle}>{tr.mobile.menuPages}</p>
-            <button type="button" className={styles.item} aria-label={tr.help.buttonAria} onClick={run(onOpenHelp)}>
+            <button type="button" className={styles.item} onClick={run(onOpenHelp)}>
               {tr.help.buttonLabel}
             </button>
-            <button type="button" className={styles.item} aria-label={tr.controls.shortcutsAria} onClick={run(onOpenShortcuts)}>
+            <button type="button" className={styles.item} onClick={run(onOpenShortcuts)}>
               {tr.mobile.shortcutsItem}
             </button>
             <a

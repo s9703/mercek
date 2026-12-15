@@ -3,6 +3,7 @@ import { tr } from '../i18n/tr.ts'
 import { shellCounts, valenceSubshells, type OrbitalBox } from '../lib/electrons.ts'
 import type { ElementRecord } from '../lib/data.ts'
 import { orbitalLobes, orbitalMetaForElement } from '../lib/orbitals.ts'
+import { coverageRadius, radialCurve, radialNodeCount } from '../lib/radial.ts'
 import { trSentence } from '../lib/tr.ts'
 import { shellCountsText } from './format.ts'
 import styles from './ElectronDiagrams.module.css'
@@ -141,12 +142,99 @@ export function OrbitalBoxes({ element }: { element: ElementRecord }) {
   )
 }
 
+/** Eğrileri renk yerine çizgi biçimiyle ayırır (arayüz renksizdir, DESIGN.md §6.3). */
+const RADIAL_DASHES = ['', '5 3', '1.5 3', '8 3 1.5 3'] as const
+const RADIAL_W = 280
+const RADIAL_H = 112
+const RADIAL_PAD = { left: 4, right: 4, top: 6, bottom: 18 }
+
+/**
+ * Dış alt kabukların hidrojen benzeri radyal olasılık dağılımı P(r) = r²R² (`lib/radial.ts`).
+ * Eksende sayı yoktur: Z = 1 ölçeği elemente özgü değildir; anlamlı olan biçim, düğüm ve sıradır.
+ */
+export function RadialPlot({ element }: { element: ElementRecord }) {
+  const seen = new Set<string>()
+  const shells = valenceSubshells(element).filter((s) => {
+    const key = `${s.n}${s.letter}`
+    if (s.l > 3 || seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  const rMax = Math.max(...shells.map((s) => coverageRadius(s.n, s.l, 0.995)))
+  const curves = shells.map((s) => ({ ...s, curve: radialCurve(s.n, s.l, rMax, 240) }))
+  const pMax = Math.max(...curves.flatMap((c) => c.curve.p)) * 1.06
+  const plotW = RADIAL_W - RADIAL_PAD.left - RADIAL_PAD.right
+  const plotH = RADIAL_H - RADIAL_PAD.top - RADIAL_PAD.bottom
+  const baseY = RADIAL_PAD.top + plotH
+  const toX = (r: number) => RADIAL_PAD.left + (r / rMax) * plotW
+  const toY = (p: number) => baseY - (p / pMax) * plotH
+  const names = curves.map((c) => `${c.n}${c.letter}`)
+  const ariaLabel = `${tr.inspector.radialAriaPrefix} ${names.join(', ')}`
+
+  return (
+    <div className={styles.radialWrap} data-radyal="">
+      <svg
+        className={styles.radialSvg}
+        viewBox={`0 0 ${RADIAL_W} ${RADIAL_H}`}
+        width={RADIAL_W}
+        height={RADIAL_H}
+        role="img"
+        aria-label={ariaLabel}
+      >
+        <line x1={RADIAL_PAD.left} y1={baseY} x2={RADIAL_W - RADIAL_PAD.right} y2={baseY} className={styles.radialAxis} />
+        <line x1={RADIAL_PAD.left} y1={RADIAL_PAD.top} x2={RADIAL_PAD.left} y2={baseY} className={styles.radialAxis} />
+        <text x={RADIAL_PAD.left} y={RADIAL_H - 4} className={styles.radialAxisText}>
+          {tr.inspector.radialAxisNucleus}
+        </text>
+        <text x={RADIAL_W - RADIAL_PAD.right} y={RADIAL_H - 4} className={styles.radialAxisText} textAnchor="end">
+          {`${tr.inspector.radialAxisDistance} →`}
+        </text>
+        {curves.map((c, i) => (
+          <path
+            key={`${c.n}${c.letter}`}
+            data-radyal-egri={`${c.n}${c.letter}`}
+            className={styles.radialCurve}
+            strokeDasharray={RADIAL_DASHES[i % RADIAL_DASHES.length] || undefined}
+            d={c.curve.r
+              .map((r, k) => `${k === 0 ? 'M' : 'L'}${toX(r).toFixed(2)},${toY(c.curve.p[k]!).toFixed(2)}`)
+              .join('')}
+          />
+        ))}
+      </svg>
+      <ul className={styles.radialLegend}>
+        {curves.map((c, i) => (
+          <li key={`${c.n}${c.letter}`}>
+            <svg width={22} height={8} aria-hidden="true" className={styles.radialSwatch}>
+              <line
+                x1={1}
+                y1={4}
+                x2={21}
+                y2={4}
+                className={styles.radialCurve}
+                strokeDasharray={RADIAL_DASHES[i % RADIAL_DASHES.length] || undefined}
+              />
+            </svg>
+            <span>
+              <b translate="no">
+                {c.n}
+                {c.letter}
+              </b>
+              {`, ${radialNodeCount(c.n, c.l)} ${tr.inspector.radialNodes}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.note}>{tr.inspector.radialNote}</p>
+    </div>
+  )
+}
+
 /**
  * Orbital tipinin şekli (G5 + v2.0): 2B kesit veya tembel yüklenen etkileşimli 3B açısal bulut.
  * İşaret farkı renk yerine dolu (+) ve tarama/halka (−) ile gösterilir (DESIGN.md §6.3).
  */
 export function OrbitalShape({ element }: { element: ElementRecord }) {
-  const [mode, setMode] = useState<'2d' | '3d'>('2d')
+  const [mode, setMode] = useState<'2d' | '3d' | 'radial'>('2d')
   const meta = orbitalMetaForElement(element)
   const lobes = orbitalLobes(meta.letter, 40)
   const hasNegative = lobes.some((l) => l.sign === -1)
@@ -174,9 +262,20 @@ export function OrbitalShape({ element }: { element: ElementRecord }) {
         >
           {tr.inspector.orbitalTab3d}
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'radial'}
+          className={styles.orbitalTab}
+          onClick={() => setMode('radial')}
+        >
+          {tr.inspector.orbitalTabRadial}
+        </button>
       </div>
 
-      {mode === '3d' ? (
+      {mode === 'radial' ? (
+        <RadialPlot element={element} />
+      ) : mode === '3d' ? (
         <div className={styles.orbitalCloudWrap}>
           <Suspense fallback={<p className={styles.note}>{tr.inspector.spectrumLoading}</p>}>
             <OrbitalCloud3D letter={meta.letter} symbol={meta.symbol.replace('_', '')} />

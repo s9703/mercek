@@ -29,11 +29,6 @@ import { sourceHref } from '../lib/route.ts'
 const SpectrumStrip = lazy(() => import('./SpectrumStrip.tsx'))
 const SPECTRUM_SECTION_ID = 'tayf' as const
 
-/** Sembol ile ad ekran okuyucuda tek sözcük ("MnMangan") okunmasın diye düğmeye ayrı ad verilir. */
-function elementButtonLabel(name: string, symbol: string): string {
-  return tr.inspector.elementButtonLabel.replace('{ad}', name).replace('{sembol}', symbol)
-}
-
 export type InspectorLens = 'tower' | 'property' | 'similarity' | 'classic' | 'lines'
 
 type SheetDetent = 'peek' | 'full'
@@ -656,12 +651,11 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                   <button
                     type="button"
                     className={styles.neighbor}
-                    aria-label={elementButtonLabel(n.name_tr, n.symbol)}
                     onClick={() => onSelect(z)}
                   >
                     <span className={styles.neighborSymbol} translate="no">
                       {n.symbol}
-                    </span>
+                    </span>{' '}
                     <span>{n.name_tr}</span>
                   </button>
                   {state ? (
@@ -699,12 +693,11 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
                     <button
                       type="button"
                       className={styles.neighbor}
-                      aria-label={elementButtonLabel(target.name_tr, target.symbol)}
                       onClick={() => onSelect(m.z)}
                     >
                       <span className={styles.neighborSymbol} translate="no">
                         {target.symbol}
-                      </span>
+                      </span>{' '}
                       <span>{target.name_tr}</span>
                     </button>
                     <span className={styles.bridgeMeta}>{formatBridgeDelta(m.delta, m.unit)}</span>

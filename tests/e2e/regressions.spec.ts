@@ -10,7 +10,7 @@ test.describe('canlı site düzeltmeleri', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     const probe = page.locator('[data-canli-prob]')
-    const hg = page.getByRole('button', { name: /^Cıva, atom/ })
+    const hg = page.getByRole('button', { name: /^Hg, Cıva, atom/ })
     await hg.hover()
     await expect(probe).toContainText('Cıva')
     await hg.click()
@@ -20,7 +20,7 @@ test.describe('canlı site düzeltmeleri', () => {
     const text = (await probe.count()) > 0 ? await probe.innerText() : ''
     expect(text === '' || text.includes('Cıva')).toBe(true)
     // İmleç gerçekten kımıldayınca kart yeniden çalışır.
-    const fe = page.getByRole('button', { name: /^Demir, atom/ })
+    const fe = page.getByRole('button', { name: /^Fe, Demir, atom/ })
     await fe.hover()
     await expect(probe).toContainText('Demir')
   })
@@ -52,7 +52,7 @@ test.describe('canlı site düzeltmeleri', () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/?mercek=hatlar')
-    const og = page.getByRole('button', { name: /^Oganesson, atom/ })
+    const og = page.getByRole('button', { name: /^Og, Oganesson, atom/ })
     await expect.poll(async () => (await og.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(16)
     const labels = await page.locator('svg text').evaluateAll((nodes) =>
       nodes
