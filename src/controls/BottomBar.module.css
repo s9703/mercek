@@ -85,9 +85,11 @@
 .badge {
   min-width: 1.3em;
   padding: 0 4px;
+  border: 1px solid var(--cizgi-guclu);
   border-radius: var(--yaricap-ic);
-  background-color: var(--metin);
-  color: var(--yuzey);
+  /* Ters (mürekkep) zemin koyu temalarda beyaz leke gibi duruyordu; şeritle aynı malzeme. */
+  background-color: var(--yuzey-etkin);
+  color: var(--metin);
   font-size: var(--yazi-2xs);
   font-weight: 700;
   text-align: center;
