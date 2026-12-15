@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import rawSpectra from '../../src/data/spectra.json'
-import { appStateReducer, readInitialAppState, toShareState } from '../../src/lib/appState.ts'
-import { RELATIVITY_CARDS } from '../../src/lib/data.ts'
+import { readInitialAppState, toShareState } from '../../src/lib/appState.ts'
 import { computeFocusSet, computeSecondaryFocusSet } from '../../src/lib/focus.ts'
-import { JOURNEYS, findJourney } from '../../src/lib/journeys.ts'
 import { neighborsOf } from '../../src/lib/neighbors.ts'
 import { wavelengthToRgb } from '../../src/lib/spectrum.ts'
 import { buildSearch } from '../../src/lib/urlState.ts'
@@ -61,48 +59,10 @@ describe('v1.1–v2.0 urlState ve appState', () => {
     expect(buildSearch(toShareState(parsed))).toBe(query)
   })
 
-  it('rehberli keşif URL parametresini ve adımlarını uygular', () => {
+  it('kaldırılan keşif parametresini (eski bağlantılar) yok sayar', () => {
     const state = readInitialAppState('?kesif=helium-two-places&adim=2')
-    expect(state.activeJourneyId).toBe('helium-two-places')
-    expect(state.journeyStepIndex).toBe(1)
-    expect(state.lens).toBe('tower')
-    expect(state.selectedZ).toBe(2)
-
-    const next = appStateReducer(state, { type: 'STEP_JOURNEY', delta: 1 })
-    expect(next.journeyStepIndex).toBe(2)
-    expect(next.lens).toBe('similarity')
-  })
-})
-
-describe('Rehberli keşifler', () => {
-  it('4 geçerli bilimsel keşif ve tutarlı atom numaraları içerir', () => {
-    expect(JOURNEYS.length).toBe(4)
-    for (const j of JOURNEYS) {
-      expect(findJourney(j.id)).toBe(j)
-      expect(j.steps.length).toBeGreaterThanOrEqual(2)
-      for (const s of j.steps) {
-        expect(s.title.length).toBeGreaterThan(3)
-        expect(s.body.length).toBeGreaterThan(15)
-        expect(s.patch.selectedZ).toBeGreaterThanOrEqual(1)
-        expect(s.patch.selectedZ).toBeLessThanOrEqual(118)
-      }
-    }
-  })
-
-  it('görelilik yolculuğundaki her sayı bir görelilik kartında kaynaklı olarak kayıtlı (AGENTS.md §2.1)', () => {
-    const journey = findJourney('mercury-gold-relativity')!
-    // Yolculuğun ilk adımındaki oda sıcaklığı (298 K) faz katmanının ayarıdır, kaynaklı bir iddia değil.
-    const roomTemp = 298
-    const cardValues = new Set(
-      RELATIVITY_CARDS.flatMap((card) => card.claims.map((c) => `${c.value}\u00A0${c.unit}`)),
-    )
-    for (const step of journey.steps) {
-      for (const m of step.body.matchAll(/(\d+(?:,\d+)?)\u00A0(K|eV)/g)) {
-        const value = Number(m[1]!.replace(',', '.'))
-        if (m[2] === 'K' && value === roomTemp) continue
-        expect(cardValues, `${step.title}: ${m[0]}`).toContain(`${value}\u00A0${m[2]}`)
-      }
-    }
+    expect(state).toEqual(readInitialAppState(''))
+    expect(buildSearch(toShareState(state))).toBe('')
   })
 })
 

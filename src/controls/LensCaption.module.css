@@ -99,65 +99,6 @@
   border-radius: var(--yaricap-kutu);
 }
 
-/* Etkin rehberli keşif çubuğu */
-.journeyBox {
-  pointer-events: auto;
-  margin-top: var(--bosluk-2);
-  padding: var(--bosluk-2) var(--bosluk-3);
-  border: 1px solid var(--cizgi-guclu);
-  border-radius: var(--yaricap-panel);
-  background-color: var(--yuzey);
-}
-
-.journeyHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bosluk-2);
-  margin-bottom: var(--bosluk-1);
-}
-
-.journeyTitle {
-  font-size: var(--yazi-xs);
-  font-weight: 600;
-  color: var(--metin);
-}
-
-.journeyNav {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--bosluk-1);
-}
-
-.journeyBtn {
-  padding: 2px var(--bosluk-2);
-  border: 1px solid var(--cizgi-guclu);
-  border-radius: var(--yaricap-ic);
-  background: transparent;
-  color: var(--metin);
-  font: inherit;
-  font-size: var(--yazi-2xs);
-  cursor: pointer;
-  transition: background-color var(--hareket-durum) var(--egri-yavaslayan);
-}
-
-.journeyBtn:hover:not(:disabled) {
-  background-color: var(--yuzey-etkin);
-}
-
-.journeyBtn:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.journeyBody {
-  margin: 0;
-  color: var(--metin-ikincil);
-  font-size: var(--yazi-xs);
-  line-height: 1.45;
-}
-
 /* Geçiş özeti: açıklamanın altında, ince bir ayraçla; element düğmeleri tıklanabilir. */
 .transition {
   margin-top: var(--bosluk-2);

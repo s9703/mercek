@@ -340,7 +340,6 @@ export const tr = {
     menuLabel: 'Menü',
     menuAria: 'Menüyü aç veya kapat',
     menuButton: 'Menü',
-    menuJourneys: 'Keşifler',
     menuShare: 'Paylaş',
     menuPages: 'Sayfalar',
     shortcutsItem: 'Klavye kısayolları',
@@ -622,7 +621,7 @@ export const tr = {
           },
           {
             term: 'Telefonda',
-            desc: 'Mercek seçenekleri alttaki Seçenek, renk ve katmanlar Katman düğmesiyle açılır. Tema, Bağlantı, Keşifler, Hakkında ve Yöntem sağ üstteki menüdedir. Basılı tutup sürüklemek büyüteç açar; parmak kalkınca altındaki element seçilir.',
+            desc: 'Mercek seçenekleri alttaki Seçenek, renk ve katmanlar Katman düğmesiyle açılır. Tema, Bağlantı, Hakkında ve Yöntem sağ üstteki menüdedir. Basılı tutup sürüklemek büyüteç açar; parmak kalkınca altındaki element seçilir.',
           },
           {
             term: 'Geçiş özeti',
@@ -782,10 +781,6 @@ export const tr = {
         id: 'araclar',
         title: 'Menüdeki araçlar',
         items: [
-          {
-            term: 'Keşifler',
-            desc: 'Adım adım ilerleyen rehberli anlatımlar (ör. Helyum neden iki yerde); her adım ilgili merceği ve katmanı kendisi açar.',
-          },
           {
             term: 'Bağlantı',
             desc: 'Geçerli görünümün (mercek, seçenekler, katmanlar ve seçili element) adresini panoya kopyalar; bağlantıyı açan kişi aynı görünümü görür.',
@@ -1082,7 +1077,7 @@ export const tr = {
     },
     footerPrompt: 'Hesaplama adımları, lisanslar ve bilinen sınırlamalar Yöntem ve kaynaklar sayfasında.',
   },
-  /** Paylaşım, dışa aktarma, faz şeridi, açıklama aç/kapa ve rehberli keşifler (v1.1–v2.0) */
+  /** Paylaşım, dışa aktarma, faz şeridi, açıklama aç/kapa (v1.1–v2.0) */
   captionUi: {
     brand: 'Mercek',
     showDetails: 'Ayrıntı',
@@ -1112,89 +1107,6 @@ export const tr = {
       { id: 'water', tempK: 373.15, label: 'Su kaynama (373\u00A0K)' },
       { id: 'iron', tempK: 1811, label: 'Demir erime (1.811\u00A0K)' },
       { id: 'sun', tempK: 5778, label: 'Güneş yüzeyi (5.778\u00A0K)' },
-    ],
-  },
-  journeys: {
-    button: 'Keşifler',
-    menuLabel: 'Rehberli bilimsel keşifler',
-    start: 'Keşfi başlat',
-    stepPrefix: 'Adım',
-    prev: 'Önceki',
-    next: 'Sonraki',
-    close: 'Kapat',
-    items: [
-      {
-        id: 'helium-two-places',
-        title: 'Helyum neden iki yerde',
-        summary: 'Elektron dizilimi 1s² olan helyumun Klasik tabloda soy gazlarla, Kuantum kulesinde ise berilyumla komşu olmasının nedeni.',
-        steps: [
-          {
-            title: 'Klasik tabloda 18. grup',
-            body: 'Klasik düzende helyum kapalı kabuğu ve tepkisizliği nedeniyle neonun üstünde, soy gazlar sütununda yer alır.',
-          },
-          {
-            title: 'Kuantum kulesinde s-bloğu',
-            body: 'Kuantum kulesine geçildiğinde helyum bütün komşularını değiştirir ve 1s² dizilimi gereği berilyumun üstüne, s-bloğuna yerleşir.',
-          },
-          {
-            title: 'Benzerlik haritasında soy gaz kümesi',
-            body: 'Çok boyutlu özellik uzayında (Magpie) helyum yeniden soy gazlarla aynı kümede toplanır; iki konum farklı bir soruya yanıt verir.',
-          },
-        ],
-      },
-      {
-        id: 'mercury-gold-relativity',
-        title: 'Cıva neden sıvı, altın neden sarı',
-        summary: 'Ağır çekirdeklerde 6s orbitalinin görelilikli büzülmesinin iki belirgin makroskopik sonucu.',
-        steps: [
-          {
-            title: 'Oda sıcaklığında sıvı tek metal: cıva',
-            body: 'Faz katmanında 298\u00A0K sıcaklığında cıva sıvı görünür. Erime noktası göreliliksiz hesapta 648\u00A0K, görelilikli hesapta 231\u00A0K; ölçülen değer 234\u00A0K.',
-          },
-          {
-            title: 'Altının sarı rengi',
-            body: 'Altının soğurma eşiği göreliliksiz hesapta 3,5\u00A0eV (morötesinde), görelilikli hesapta 1,85\u00A0eV; ölçülen soğurma başlangıcı 2,4\u00A0eV. Eşik görünür bölgeye indiği için mavi ışık soğurulur ve yüzey sarı yansır.',
-          },
-          {
-            title: '12. grubun ucunda kopernikyum',
-            body: 'Hesaplar kopernikyumu 283\u00A0K civarında eriyen ve 340\u00A0K civarında kaynayan uçucu bir sıvı olarak öngörür; göreliliksiz hesapta erime noktası 643\u00A0K.',
-          },
-        ],
-      },
-      {
-        id: 'diagonal-li-mg',
-        title: 'Çapraz benzerlik: lityum ve magnezyum',
-        summary: 'Farklı gruplarda olmalarına karşın benzer yük/yarıçap oranına sahip çapraz çiftlerin kimyasal yakınlığı.',
-        steps: [
-          {
-            title: 'Klasik tabloda çapraz komşuluk',
-            body: 'Lityum (1. grup) ve magnezyum (2. grup) tabloda sağ-alt çaprazdadır; inceleme panelinde iyonik yarıçap ve yük/yarıçap oranları yan yana görülür.',
-          },
-          {
-            title: 'Özellik uzayında yakın konum',
-            body: 'Elektronegatiflik ve kovalent yarıçap eksenlerinde lityum ile magnezyum kendi gruplarındaki ağır komşularından çok birbirine yaklaşır.',
-          },
-          {
-            title: 'Karşılaştırma ve bağ üçgeni',
-            body: 'İki element doğrudan karşılaştırıldığında Pauling elektronegatifliği ve kovalent yarıçap farklarının küçüklüğü sayısal olarak izlenir.',
-          },
-        ],
-      },
-      {
-        id: 'iso-bridges-families',
-        title: 'Aynı sayısal değer, bambaşka aileler',
-        summary: 'Farklı kimyasal ailelerden elementlerin aynı fiziksel özellik bandında buluşması.',
-        steps: [
-          {
-            title: 'Kimyasal hatlarda eş değer köprüleri',
-            body: 'Eş değer köprüleri açıldığında, seçili demirle aynı elektronegatiflik veya yarıçap bandına (±%3) giren başka ailelerden elementler yay çizgisiyle bağlanır.',
-          },
-          {
-            title: 'Mendeleev sırasına göre sürekli dizi',
-            body: 'Hat sırası Mendeleev numarasına çevrildiğinde elementler aile duvarlarını aşarak tek bir kimyasal benzerlik ekseninde sıralanır.',
-          },
-        ],
-      },
     ],
   },
   matrixExtra: {

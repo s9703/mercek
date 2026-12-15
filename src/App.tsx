@@ -19,7 +19,7 @@ import { SearchBar } from './controls/SearchBar.tsx'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { HelpDialog } from './controls/HelpDialog.tsx'
 import { MainMenu } from './controls/MainMenu.tsx'
-import { LensCaption, type ActiveJourneyState } from './controls/LensCaption.tsx'
+import { LensCaption } from './controls/LensCaption.tsx'
 import { TransitionNote } from './controls/TransitionNote.tsx'
 import { useLensTransition } from './controls/useLensTransition.ts'
 import { ColorPanel, type LegendHighlight } from './controls/ColorPanel.tsx'
@@ -28,7 +28,6 @@ import { trSentence } from './lib/tr.ts'
 import { applyThemeWithTransition, readStoredTheme, storeTheme, type Theme } from './lib/theme.ts'
 import { appStateReducer, readInitialAppState, toShareState } from './lib/appState.ts'
 import { buildSearch, LENS_SLUG } from './lib/urlState.ts'
-import { findJourney } from './lib/journeys.ts'
 import { downloadPng, downloadSvg } from './lib/exportView.ts'
 import {
   DIAGONAL_BY_Z,
@@ -196,8 +195,6 @@ export function App() {
     comparePicking,
     inspectorOpen,
     focusedZ,
-    activeJourneyId,
-    journeyStepIndex,
   } = state
 
   const undiscovered = useMemo(() => (timeOn ? undiscoveredAt(ELEMENTS, year) : null), [timeOn, year])
@@ -256,18 +253,6 @@ export function App() {
     setRoute({ page: 'stage', sourceId: null })
     setAnnouncement(LENS_ANNOUNCE[next])
   }, [])
-
-  const handleStartJourney = useCallback((id: string) => {
-    dispatch({ type: 'START_JOURNEY', id })
-    setMobileSheet(null)
-    setSearchOpen(false)
-    if (route.page !== 'stage') {
-      window.history.pushState(null, '', pathFor('stage'))
-      setRoute({ page: 'stage', sourceId: null })
-    }
-    const journey = findJourney(id)
-    if (journey) setAnnouncement(journey.title)
-  }, [route.page])
 
   const handleCopyLink = useCallback(() => {
     const href = window.location.href
@@ -952,18 +937,6 @@ export function App() {
     (lens === 'property' && property3d && propertyView !== 'iso') ||
     (lens === 'lines' && lines3d && linesView !== 'oblique')
 
-  const activeJourney: ActiveJourneyState | null = useMemo(() => {
-    const journey = findJourney(activeJourneyId)
-    if (!journey) return null
-    return {
-      journey,
-      stepIndex: journeyStepIndex,
-      onPrev: () => dispatch({ type: 'STEP_JOURNEY', delta: -1 }),
-      onNext: () => dispatch({ type: 'STEP_JOURNEY', delta: 1 }),
-      onClose: () => dispatch({ type: 'CLOSE_JOURNEY' }),
-    }
-  }, [activeJourneyId, journeyStepIndex])
-
   if (route.page === 'about') {
     return (
       <main aria-label={tr.about.pageTitle}>
@@ -977,7 +950,6 @@ export function App() {
             onBack={closeSubpage}
             onOpenLens={openLensFromAbout}
             onOpenMethod={() => openMethod()}
-            onStartJourney={handleStartJourney}
           />
         </Suspense>
       </main>
@@ -1237,7 +1209,6 @@ export function App() {
           onOpenMethod={() => openMethod()}
           onCopyLink={handleCopyLink}
           linkCopied={linkCopied}
-          onStartJourney={handleStartJourney}
           onOpenHelp={openHelp}
         />
       ) : (
@@ -1255,10 +1226,8 @@ export function App() {
             <MainMenu
               theme={theme}
               onThemeChange={handleThemeChange}
-              activeJourneyId={activeJourneyId}
               linkCopied={linkCopied}
-              onStartJourney={handleStartJourney}
-              onCopyLink={handleCopyLink}
+                onCopyLink={handleCopyLink}
               onExportSvg={handleExportSvg}
               onExportPng={handleExportPng}
               onOpenHelp={openHelp}
@@ -1321,7 +1290,6 @@ export function App() {
           similarityLoading={lens === 'similarity' && !similarityReady}
           hint={dragHint}
           notes={layerNotes}
-          activeJourney={activeJourney}
           legend={captionLegend}
           onBottomChange={setCaptionBottom}
           onCornerChange={setCaptionCorner}
