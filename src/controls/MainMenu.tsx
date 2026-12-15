@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { tr } from '../i18n/tr.ts'
-import { JOURNEYS } from '../lib/journeys.ts'
 import { pathFor } from '../lib/route.ts'
 import type { Theme } from '../lib/theme.ts'
 import { ThemePicker } from './ThemePicker.tsx'
@@ -9,9 +8,7 @@ import styles from './MainMenu.module.css'
 interface MainMenuProps {
   theme: Theme
   onThemeChange: (theme: Theme) => void
-  activeJourneyId: string | null
   linkCopied: boolean
-  onStartJourney: (id: string) => void
   onCopyLink: () => void
   onExportSvg: () => void
   onExportPng: () => void
@@ -23,16 +20,14 @@ interface MainMenuProps {
 
 /**
  * Masaüstü üst menüsü (DESIGN.md §6.1, tam ekran sahne düzeni): sağ üstte aramanın yanında tek düğme.
- * Keşifler, paylaşım, dışa aktarım, rehber, kısayollar, Hakkında, Yöntem ve tema bu panelde toplanır;
+ * Paylaşım, dışa aktarım, rehber, kısayollar, Hakkında, Yöntem ve tema bu panelde toplanır;
  * sahnenin üstünde yalnızca arama ve bu düğme kalır.
  * Panelden bir pencere açılınca odak önce Menü düğmesine döner, pencere kapanınca da oraya geri gelir.
  */
 export function MainMenu({
   theme,
   onThemeChange,
-  activeJourneyId,
   linkCopied,
-  onStartJourney,
   onCopyLink,
   onExportSvg,
   onExportPng,
@@ -122,22 +117,6 @@ export function MainMenu({
 
       {open ? (
         <div className={styles.panel} role="dialog" aria-label={tr.mobile.menuLabel} data-ana-menu="">
-          <section className={styles.section} aria-label={tr.journeys.menuLabel}>
-            <p className={styles.sectionTitle}>{tr.mobile.menuJourneys}</p>
-            {JOURNEYS.map((j) => (
-              <button
-                key={j.id}
-                type="button"
-                className={styles.item}
-                aria-pressed={activeJourneyId === j.id}
-                onClick={run(() => onStartJourney(j.id))}
-              >
-                <span className={styles.itemTitle}>{j.title}</span>
-                <span className={styles.itemDesc}>{j.summary}</span>
-              </button>
-            ))}
-          </section>
-
           <section className={styles.section}>
             <p className={styles.sectionTitle}>{tr.mobile.menuShare}</p>
             <button type="button" className={styles.item} aria-label={tr.share.copyLinkAria} onClick={onCopyLink}>

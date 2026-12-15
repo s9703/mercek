@@ -52,7 +52,6 @@ describe('Nasıl kullanılır? rehberi', () => {
       tr.inspector.orbitalTabRadial,
       tr.compare.button,
       tr.compare.pathTitle,
-      tr.journeys.button,
       tr.share.copyLink,
       tr.share.exportBtn,
       tr.controls.aboutLink,

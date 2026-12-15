@@ -44,7 +44,7 @@ Mercek 3B kullanır, ama tabloyu süs olsun diye bir şekle sarmaz. Üçüncü b
 
 ### Tek teknik standart
 
-Ayrı "Öğrenci" ve "Teknik" kipleri yoktur (kullanıcı kararı, 2026-12-13). Site her zaman birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, kaynak bağlantıları ve K (yanında °C) sıcaklıklarıyla çalışır; öğrenciye yön veren sade açıklamalar, Hakkında sayfası, rehberli keşifler ve geçiş özetidir.
+Ayrı "Öğrenci" ve "Teknik" kipleri yoktur (kullanıcı kararı, 2026-12-13). Site her zaman birimli değerler, `ölçüm/hesap/tahmini/veri yok` durumları, kaynak bağlantıları ve K (yanında °C) sıcaklıklarıyla çalışır; öğrenciye yön veren sade açıklamalar, Hakkında sayfası ve geçiş özetidir. (Rehberli keşifler 2026-12-15'te kullanıcı kararıyla kaldırıldı.)
 
 ### İmza özellik: Komşuluk kalıcılığı
 

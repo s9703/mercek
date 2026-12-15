@@ -2,17 +2,8 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import { metricCaptionName, type PropertyId } from '../lib/data.ts'
-import type { Journey } from '../lib/journeys.ts'
 import type { LinesOrderMode } from '../lib/urlState.ts'
 import styles from './LensCaption.module.css'
-
-export interface ActiveJourneyState {
-  journey: Journey
-  stepIndex: number
-  onPrev: () => void
-  onNext: () => void
-  onClose: () => void
-}
 
 /**
  * Sol üstte marka ve kısa mercek açıklaması (PRODUCT.md "İlk 30 saniye"):
@@ -29,7 +20,6 @@ export function LensCaption({
   similarityLoading = false,
   hint = null,
   notes = [],
-  activeJourney = null,
   legend = null,
   children,
   onBottomChange,
@@ -47,8 +37,6 @@ export function LensCaption({
   hint?: string | null
   /** Açık katmanların ve seçeneklerin kısa notları (Zaman, Görelilik, Tahminler, Köprüler, 32 sütun) */
   notes?: readonly string[]
-  /** Etkin rehberli keşif adımı */
-  activeJourney?: ActiveJourneyState | null
   /** Başlığın altında her zaman görünen renk lejandı (kategori veya blok kipi) */
   legend?: ReadonlyArray<{ key: string; label: string; swatch: { kind: 'kategori' | 'blok'; code: string } }> | null
   /** Açıklamanın altına eklenen içerik (ör. geçiş özeti) */
@@ -122,8 +110,6 @@ export function LensCaption({
   }
   if (hint) secondaryLines.push(hint)
 
-  const journeyStep = activeJourney ? activeJourney.journey.steps[activeJourney.stepIndex] : null
-
   return (
     <div className={styles.caption} ref={ref}>
       <p className={styles.brand}>{tr.captionUi.brand}</p>
@@ -155,39 +141,6 @@ export function LensCaption({
           {note}
         </p>
       ))}
-
-      {activeJourney && journeyStep && (
-        <section className={styles.journeyBox} aria-label={activeJourney.journey.title} data-kesif-adim="">
-          <div className={styles.journeyHead}>
-            <span className={styles.journeyTitle}>
-              {tr.journeys.stepPrefix} {activeJourney.stepIndex + 1}/{activeJourney.journey.steps.length}:{' '}
-              {journeyStep.title}
-            </span>
-            <div className={styles.journeyNav}>
-              <button
-                type="button"
-                className={styles.journeyBtn}
-                disabled={activeJourney.stepIndex === 0}
-                onClick={activeJourney.onPrev}
-              >
-                {tr.journeys.prev}
-              </button>
-              <button
-                type="button"
-                className={styles.journeyBtn}
-                disabled={activeJourney.stepIndex >= activeJourney.journey.steps.length - 1}
-                onClick={activeJourney.onNext}
-              >
-                {tr.journeys.next}
-              </button>
-              <button type="button" className={styles.journeyBtn} onClick={activeJourney.onClose}>
-                {tr.journeys.close}
-              </button>
-            </div>
-          </div>
-          <p className={styles.journeyBody}>{journeyStep.body}</p>
-        </section>
-      )}
 
       {children}
 
