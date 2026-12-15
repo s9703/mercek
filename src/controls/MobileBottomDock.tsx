@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref 
 import type { LensId } from '../App.tsx'
 import { tr } from '../i18n/tr.ts'
 import { PHASE_MAX_K, PHASE_MIN_K } from '../lib/phase.ts'
+import type { TimeRange } from '../lib/time.ts'
 import { formatQuantity } from '../lib/tr.ts'
 import type { PhaseBarState } from './BottomBar.tsx'
 import styles from './MobileBottomDock.module.css'
@@ -31,6 +32,8 @@ interface MobileBottomDockProps {
   iupacFallbackToLuLr: boolean
   /** Faz renk kipi açıkken canlı sıcaklık kaydırıcısı */
   phaseBar?: PhaseBarState | null
+  /** Zaman katmanı açıkken canlı yıl kaydırıcısı (yıl yalnızca Katman sayfasında kalınca görünmüyordu) */
+  timeBar?: { year: number; range: TimeRange; onYearChange: (year: number) => void } | null
   /** Açık Seçenek/Katman sayfasının yüksekliği (kapalıyken 0); sahne bunun üstüne sığdırılır. */
   onSheetHeightChange?: (height: number) => void
   /** İnceleme sayfası açıkken büyüteç ipucu gizlenir (sayfanın içeriğini örtüyordu). */
@@ -57,6 +60,7 @@ export function MobileBottomDock({
   layersActive,
   iupacFallbackToLuLr,
   phaseBar = null,
+  timeBar = null,
   lensOptions,
   layersContent,
   onSheetHeightChange,
@@ -122,6 +126,12 @@ export function MobileBottomDock({
   const toggleSheet = (target: Exclude<MobileSheet, null>) => {
     onSheetChange(sheet === target ? null : target)
   }
+
+  const timeYearText = timeBar
+    ? timeBar.year <= timeBar.range.ancient
+      ? tr.layers.ancient
+      : String(timeBar.year)
+    : ''
 
   const phaseTempText = phaseBar
     ? `${formatQuantity(Math.round(phaseBar.tempK), 'K', { maximumFractionDigits: 0 })} (${formatQuantity(
@@ -190,6 +200,23 @@ export function MobileBottomDock({
               onChange={(event) => phaseBar.onTempChange(Number(event.target.value))}
             />
             <span className={styles.mobilePhaseTemp}>{phaseTempText}</span>
+          </div>
+        ) : null}
+
+        {timeBar && sheet === null ? (
+          <div className={styles.mobilePhaseStrip} role="group" aria-label={tr.timeBar.regionLabel}>
+            <input
+              type="range"
+              className={styles.mobilePhaseRange}
+              aria-label={tr.layers.timeSlider}
+              aria-valuetext={timeYearText}
+              min={timeBar.range.ancient}
+              max={timeBar.range.max}
+              step={1}
+              value={timeBar.year}
+              onChange={(event) => timeBar.onYearChange(Number(event.target.value))}
+            />
+            <span className={styles.mobilePhaseTemp}>{timeYearText}</span>
           </div>
         ) : null}
 

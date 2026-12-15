@@ -41,6 +41,8 @@ const COMPASS_SMALL = { w: 68, h: 68, cx: 34, cy: 34, r: 20 } as const
 /** Eksen adının nokta ile arasındaki boşluk ve kutu kenarına olan en küçük payı (px). */
 const LABEL_GAP = 5
 const LABEL_EDGE = 1
+/** Eksen adının yarı yüksekliği (px; --yazi-2xs ≈ 11 px). */
+const LABEL_HALF_H = 5.5
 
 const AXIS_VECS: ReadonlyArray<{ id: 'x' | 'y' | 'z'; vec: WorldPoint }> = [
   { id: 'x', vec: { x: 1, y: 0, depth: 0 } },
@@ -82,44 +84,76 @@ export const ViewportHud = forwardRef<ViewportHudHandle, ViewportHudProps>(funct
   const drawCompass = (cam: Camera) => {
     // Pusula ortografiğe yakın sabit uzaklıkla çizilir ki eksenler bozulmasın.
     const orthoCam: Camera = { yaw: cam.yaw, pitch: cam.pitch, distance: 80 }
-    for (const axis of AXIS_VECS) {
+    const ends = AXIS_VECS.map((axis) => {
       const q = projectPoint(axis.vec, orthoCam)
-      const ex = geom.cx + q.x * geom.r
-      const ey = geom.cy + q.y * geom.r
-      const inFront = q.viewDepth <= 0.05
+      return { id: axis.id, q, ex: geom.cx + q.x * geom.r, ey: geom.cy + q.y * geom.r, inFront: q.viewDepth <= 0.05 }
+    })
+    // Yerleşmiş yazıların kutuları: eksen adları birbirinin ve öteki uç noktalarının üstüne binmesin.
+    const placed: Array<{ x0: number; y0: number; x1: number; y1: number }> = []
+    for (const { id, q, ex, ey, inFront } of ends) {
       const opacity = inFront ? '1' : '0.45'
 
-      const line = lineRefs.current[axis.id]
+      const line = lineRefs.current[id]
       if (line) {
         line.setAttribute('x2', ex.toFixed(1))
         line.setAttribute('y2', ey.toFixed(1))
         line.style.opacity = opacity
       }
-      const dot = dotRefs.current[axis.id]
+      const dot = dotRefs.current[id]
       if (dot) {
         dot.setAttribute('cx', ex.toFixed(1))
         dot.setAttribute('cy', ey.toFixed(1))
         dot.setAttribute('r', inFront ? '2.4' : '1.7')
         dot.style.opacity = opacity
       }
-      const txt = textRefs.current[axis.id]
+      const txt = textRefs.current[id]
       if (txt) {
-        // Eksen adı noktadan dışa doğru yaslanır (sağa giden eksende sola dayalı, sola gidende sağa dayalı);
-        // böylece nokta yazının üstüne binmez. Kutudan taşmasın diye yatayda sınırlanır.
+        // Eksen adı noktadan dışa doğru yaslanır; olmuyorsa (kutuya sığmıyor ya da başka bir ada
+        // veya uç noktasına biniyor) noktanın altı, üstü ve öbür yanı sırayla denenir.
         const len = q.x * q.x + q.y * q.y
         const ux = len > 1e-6 ? q.x / Math.sqrt(len) : 0
         const uy = len > 1e-6 ? q.y / Math.sqrt(len) : -1
         const textW =
-          typeof txt.getComputedTextLength === 'function' ? txt.getComputedTextLength() : txt.textContent!.length * 6.4
-        const clampX = (x: number) => Math.min(Math.max(x, LABEL_EDGE), geom.w - LABEL_EDGE - textW)
+          typeof txt.getComputedTextLength === 'function' && txt.getComputedTextLength() > 0
+            ? txt.getComputedTextLength()
+            : txt.textContent!.length * 6.4
+        const halfH = LABEL_HALF_H
+        const right = { x: ex + LABEL_GAP, y: ey }
+        const left = { x: ex - LABEL_GAP - textW, y: ey }
+        const below = { x: ex - textW / 2, y: ey + LABEL_GAP + halfH }
+        const above = { x: ex - textW / 2, y: ey - LABEL_GAP - halfH }
+        const [v0, v1] = uy >= 0 ? [below, above] : [above, below]
         const sideways = Math.abs(ux) > 0.35
-        const wanted = !sideways ? ex - textW / 2 : ux > 0 ? ex + LABEL_GAP : ex - LABEL_GAP - textW
-        // Yana sığmıyorsa yazı noktanın altına ya da üstüne, ortalanarak alınır.
-        const fitsSideways = sideways && Math.abs(clampX(wanted) - wanted) < 1
-        const x0 = fitsSideways ? wanted : clampX(sideways ? ex - textW / 2 : wanted)
-        const ly = fitsSideways ? ey + uy * LABEL_GAP : ey + (uy >= 0 ? 1 : -1) * (LABEL_GAP + 5)
-        txt.setAttribute('x', x0.toFixed(1))
-        txt.setAttribute('y', Math.min(Math.max(ly, 6), geom.h - 6).toFixed(1))
+        const [o0, o1] = ux >= 0 ? [right, left] : [left, right]
+        const candidates = sideways ? [o0, v0, v1, o1] : [v0, o0, o1, v1]
+        let best = candidates[0] ?? right
+        let bestCost = Infinity
+        for (const [i, c] of candidates.entries()) {
+          const x = Math.min(Math.max(c.x, LABEL_EDGE), geom.w - LABEL_EDGE - textW)
+          const y = Math.min(Math.max(c.y, halfH), geom.h - halfH)
+          const box = { x0: x, y0: y - halfH, x1: x + textW, y1: y + halfH }
+          let cost = i * 0.5 + Math.abs(x - c.x) + Math.abs(y - c.y)
+          for (const o of placed) {
+            const w = Math.min(box.x1, o.x1) - Math.max(box.x0, o.x0)
+            const h = Math.min(box.y1, o.y1) - Math.max(box.y0, o.y0)
+            if (w > 0 && h > 0) cost += w * h
+          }
+          // Uç noktaları ve eksen çizgileri (merkezden uca örneklenen noktalar) yazının altında kalmasın.
+          for (const e of ends) {
+            for (let t = 0; t <= 1.001; t += 0.25) {
+              const px = geom.cx + (e.ex - geom.cx) * t
+              const py = geom.cy + (e.ey - geom.cy) * t
+              if (px > box.x0 - 2 && px < box.x1 + 2 && py > box.y0 - 2 && py < box.y1 + 2) cost += t === 1 ? 40 : 12
+            }
+          }
+          if (cost < bestCost) {
+            bestCost = cost
+            best = { x, y }
+          }
+        }
+        placed.push({ x0: best.x, y0: best.y - halfH, x1: best.x + textW, y1: best.y + halfH })
+        txt.setAttribute('x', best.x.toFixed(1))
+        txt.setAttribute('y', best.y.toFixed(1))
         txt.style.opacity = opacity
       }
     }

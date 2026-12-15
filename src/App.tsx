@@ -514,6 +514,7 @@ export function App() {
   const [dockSheetHeight, setDockSheetHeight] = useState(0)
   const [loupeTipHeight, setLoupeTipHeight] = useState(0)
   const [captionBottom, setCaptionBottom] = useState(0)
+  const [captionCorner, setCaptionCorner] = useState<ReadonlyArray<{ right: number; bottom: number }>>([])
 
   useLayoutEffect(() => {
     const el = dockRef.current
@@ -920,6 +921,8 @@ export function App() {
   // basamaklanır ve sol üst köşe boş kalır: sahne başlığın altına itilmez, ekranın bütün yüksekliğini kullanır.
   const captionOverlaysStage = lens === 'tower' && towerView === 'oblique' && towerBlockFocus === null
   const stageTopInset = isMobile || captionOverlaysStage ? 0 : captionBottom
+  // Ara boyutlarda (ör. 1024×768, 1120×600) kule başlığın altına giriyordu; sığdırma o köşeyi boş bırakır.
+  const stageAvoidCorner = !isMobile && captionOverlaysStage ? captionCorner : null
   // Lejant yalnızca başlığın sahneye binmediği bakışta sürekli görünür; öteki merceklerde sahnenin
   // yüksekliğini yemesin diye Renk panelinde kalır.
   const captionLegend = !captionOverlaysStage
@@ -1205,7 +1208,7 @@ export function App() {
         <div className={stageStyles.pickBanner} role="status">
           <span>{tr.compare.pickHintPrefix}</span>
           <span className={stageStyles.pickBannerText}>
-            {selectedElement.name_tr} — {tr.compare.pickHintSuffix}
+            {selectedElement.name_tr} — {isMobile ? tr.compare.pickHintSuffixTouch : tr.compare.pickHintSuffix}
           </span>
           <button
             type="button"
@@ -1284,6 +1287,7 @@ export function App() {
         phases={phases}
         bottomInset={stageBottomInset}
         topInset={stageTopInset}
+        avoidCorner={stageAvoidCorner}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
@@ -1320,6 +1324,7 @@ export function App() {
           activeJourney={activeJourney}
           legend={captionLegend}
           onBottomChange={setCaptionBottom}
+          onCornerChange={setCaptionCorner}
         >
           {lensTransition ? (
             <TransitionNote transition={lensTransition} total={ELEMENTS.length} onSelect={handleSelectFromPanel} />
@@ -1403,6 +1408,9 @@ export function App() {
           layersActive={layersActive}
           iupacFallbackToLuLr={lens === 'classic' && classicScene.iupacFallbackToLuLr}
           phaseBar={phaseBar}
+          timeBar={
+            timeOn ? { year, range: TIME_RANGE, onYearChange: (y) => dispatch({ type: 'SET_YEAR', year: y }) } : null
+          }
           lensOptions={lensOptionsNode}
           layersContent={colorPanelNode}
           onSheetHeightChange={setDockSheetHeight}
@@ -1424,6 +1432,7 @@ export function App() {
           range={TIME_RANGE}
           onTimeOnChange={(on) => dispatch({ type: 'SET_TIME_ON', on })}
           onYearChange={(y) => dispatch({ type: 'SET_YEAR', year: y })}
+          knownCount={undiscovered ? ELEMENTS.length - undiscovered.size : null}
           relativityOn={relativityOn}
           onRelativityOnChange={(on) => dispatch({ type: 'SET_RELATIVITY_ON', on })}
           showEstimates={showEstimates}

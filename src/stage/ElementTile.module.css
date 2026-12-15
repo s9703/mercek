@@ -440,6 +440,13 @@
   box-shadow: none;
 }
 
+/* will-change açıkken tarayıcı kutuyu ilk ölçeğinde bir kez boyar; yakınlaştırınca yazılar bulanık
+   büyüyordu. Yakınlaştırılmış sahne durunca katman bırakılır ve kutular yeni ölçekte keskin boyanır;
+   hareket başlayınca yeniden katmana alınır (geçişlerin ilk karesi varsayılan ölçekte değişmez). */
+:global([data-yakin]:not([data-hareket])) .tile {
+  will-change: auto;
+}
+
 :global([data-hareket]) .tile[aria-pressed='true'] {
   box-shadow: inset 0 0 0 1px var(--odak);
 }

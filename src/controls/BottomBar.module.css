@@ -59,6 +59,16 @@
   color: var(--metin);
 }
 
+/* Mürekkep zeminde genel odak halkası (--odak ≈ --metin) görünmez; halka zeminin tonunda, içe çizilir. */
+.lenses > button:focus-visible {
+  outline: 2px solid var(--zemin);
+  outline-offset: -4px;
+}
+
+.lenses > button[aria-pressed='true']:focus-visible {
+  outline-color: var(--metin);
+}
+
 .lenses > button > span:first-child {
   color: inherit;
   opacity: 0.6;
@@ -115,6 +125,16 @@
   border-radius: var(--yaricap-panel);
   background-color: var(--yuzey);
   font-size: var(--yazi-xs);
+}
+
+.stripLabel {
+  min-width: 3.5rem;
+  color: var(--metin);
+  font-weight: 600;
+}
+
+.phaseStrip + .phaseStrip {
+  margin-top: calc(-1 * var(--bosluk-1));
 }
 
 .phaseRange {

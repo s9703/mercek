@@ -34,6 +34,9 @@ test.describe('odak görünümü', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/?mercek=klasik&el=Fe')
     await expect(page.locator('[data-odak-disi="true"]').first()).toBeAttached()
+    // Bağlantıyla açılan panel yüklenince odağı başlığına alır; açık bir alt çubuk paneli odak dışarı
+    // geçince kapanır. Panel yerleştikten sonra açılır.
+    await expect(page.getByRole('heading', { level: 2, name: 'Demir' })).toBeFocused()
     await page.locator('[data-acilir="layers"]').click()
     const toggle = page.getByRole('button', { name: /^Odak:/ })
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')

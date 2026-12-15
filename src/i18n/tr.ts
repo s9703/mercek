@@ -197,6 +197,7 @@ export const tr = {
     buttonActive: 'Karşılaştırma seçimi…',
     pickHintPrefix: 'Karşılaştırma:',
     pickHintSuffix: 'İkinci element için sahnede başka bir elemente tıklanır (veya Shift + tık).',
+    pickHintSuffixTouch: 'İkinci element için sahnede başka bir elemente dokunulur.',
     cancelPick: 'Vazgeç',
     title: 'İki element karşılaştırması',
     swap: 'Yer değiştir',
@@ -1096,6 +1097,10 @@ export const tr = {
     exportSvg: 'SVG indir',
     exportPng: 'PNG indir',
     exportFooter: 'Mercek — Kaynaklı canlı periyodik sistem',
+  },
+  timeBar: {
+    regionLabel: 'Zaman katmanı: keşif yılı',
+    known: (n: number) => `Bu yılda bilinen: ${n} element`,
   },
   phaseBar: {
     regionLabel: '1\u00A0atm faz sıcaklığı ve sayım özeti',
