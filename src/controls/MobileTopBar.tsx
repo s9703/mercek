@@ -24,7 +24,6 @@ interface MobileTopBarProps {
   onOpenMethod: () => void
   onCopyLink?: () => void
   linkCopied?: boolean
-  onStartJourney?: (id: string) => void
   /** "Nasıl kullanılır?" rehberini açar */
   onOpenHelp?: () => void
 }
@@ -88,7 +87,6 @@ export function MobileTopBar({
   onOpenMethod,
   onCopyLink,
   linkCopied = false,
-  onStartJourney,
   onOpenHelp,
 }: MobileTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -251,22 +249,6 @@ export function MobileTopBar({
                   <span>{linkCopied ? tr.share.copied : tr.share.copyLink}</span>
                 </button>
               ) : null}
-              {onStartJourney ? <p className={styles.menuGroupTitle}>{tr.mobile.menuJourneys}</p> : null}
-              {onStartJourney
-                ? tr.journeys.items.map((j) => (
-                    <button
-                      key={j.id}
-                      type="button"
-                      className={styles.menuLink}
-                      onClick={() => {
-                        setMenuOpen(false)
-                        onStartJourney(j.id)
-                      }}
-                    >
-                      <span>{j.title}</span>
-                    </button>
-                  ))
-                : null}
               <p className={styles.menuGroupTitle}>{tr.mobile.menuPages}</p>
               {onOpenHelp ? (
                 <button

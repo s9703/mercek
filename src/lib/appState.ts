@@ -6,7 +6,6 @@ import type { VectorSet } from '../lenses/similarity.ts'
 import { TOWER_CAMERAS, type BlockLetter, type TowerView } from '../lenses/tower.ts'
 import type { Camera } from '../stage/projection.ts'
 import type { CategoryCode, ClassicColumns, Group3Option, PropertyId } from './data.ts'
-import { findJourney, type JourneyStepPatch } from './journeys.ts'
 import type { ColorMode } from './palette.ts'
 import { PHASE_MAX_K, PHASE_MIN_K, ROOM_TEMP_K } from './phase.ts'
 import {
@@ -80,38 +79,6 @@ export interface AppState {
   comparePicking: boolean
   inspectorOpen: boolean
   focusedZ: number
-
-  activeJourneyId: string | null
-  journeyStepIndex: number
-}
-
-function applyJourneyPatch(state: AppState, patch: JourneyStepPatch): AppState {
-  const nextView = patch.view ?? state.towerView ?? 'oblique'
-  return {
-    ...state,
-    lens: patch.lens,
-    towerView: patch.lens === 'tower' ? nextView : state.towerView,
-    towerCamera: patch.lens === 'tower' ? TOWER_CAMERAS[nextView] : state.towerCamera,
-    towerBlockFocus: null,
-    selectedZ: patch.selectedZ,
-    compareZ: patch.compareZ ?? null,
-    comparePicking: false,
-    inspectorOpen: patch.openInspector ?? true,
-    focusedZ: patch.selectedZ,
-    colorMode: patch.color ?? state.colorMode,
-    colorProperty: patch.colorProp ?? state.colorProperty,
-    phaseTempK: patch.phaseTempK ?? state.phaseTempK,
-    relativityOn: patch.relativity ?? state.relativityOn,
-    bridgesOn: patch.bridges ?? state.bridgesOn,
-    focusOn: patch.focus ?? state.focusOn,
-    property3d: patch.property3d ?? state.property3d,
-    axisX: patch.axisX ?? state.axisX,
-    axisY: patch.axisY ?? state.axisY,
-    trendMode: patch.trendMode ?? state.trendMode,
-    vectors: patch.vectors ?? state.vectors,
-    lines3d: patch.lines3d ?? state.lines3d,
-    linesOrder: patch.linesOrder ?? state.linesOrder,
-  }
 }
 
 export function readInitialAppState(search?: string): AppState {
@@ -130,7 +97,7 @@ export function readInitialAppState(search?: string): AppState {
   const sicaklik = sicaklikRaw !== null && sicaklikRaw !== '' ? Number(sicaklikRaw) : NaN
   const lineCat = parseCategory(params, 'aile')
 
-  const base: AppState = {
+  return {
     lens,
     towerView,
     towerCamera: TOWER_CAMERAS[towerView],
@@ -177,26 +144,7 @@ export function readInitialAppState(search?: string): AppState {
     comparePicking: false,
     inspectorOpen: selectedZ !== null,
     focusedZ: selectedZ ?? 1,
-
-    activeJourneyId: null,
-    journeyStepIndex: 0,
   }
-
-  const journey = findJourney(params.get('kesif'))
-  if (journey) {
-    const rawStep = Number(params.get('adim'))
-    const idx =
-      Number.isInteger(rawStep) && rawStep >= 1 && rawStep <= journey.steps.length ? rawStep - 1 : 0
-    const step = journey.steps[idx]
-    if (step) {
-      return {
-        ...applyJourneyPatch(base, step.patch),
-        activeJourneyId: journey.id,
-        journeyStepIndex: idx,
-      }
-    }
-  }
-  return base
 }
 
 export function toShareState(s: AppState): ShareState {
@@ -233,8 +181,6 @@ export function toShareState(s: AppState): ShareState {
     elevationProp: s.elevationProp,
     elevationLog: s.elevationLog,
     lineFilter: firstFamily,
-    journeyId: s.activeJourneyId,
-    journeyStep: s.journeyStepIndex,
   }
 }
 
@@ -281,9 +227,6 @@ export type AppAction =
   | { type: 'EXIT_COMPARE' }
   | { type: 'CLOSE_INSPECTOR' }
   | { type: 'RESET_CAMERA' }
-  | { type: 'START_JOURNEY'; id: string }
-  | { type: 'STEP_JOURNEY'; delta: -1 | 1 }
-  | { type: 'CLOSE_JOURNEY' }
 
 export function appStateReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -443,30 +386,6 @@ export function appStateReducer(state: AppState, action: AppAction): AppState {
         return { ...state, linesView: 'oblique', linesCamera: LINES_3D_CAMERA }
       }
       return state
-    case 'START_JOURNEY': {
-      const journey = findJourney(action.id)
-      const step = journey?.steps[0]
-      if (!journey || !step) return state
-      return {
-        ...applyJourneyPatch(state, step.patch),
-        activeJourneyId: journey.id,
-        journeyStepIndex: 0,
-      }
-    }
-    case 'STEP_JOURNEY': {
-      const journey = findJourney(state.activeJourneyId)
-      if (!journey) return state
-      const nextIdx = Math.max(0, Math.min(journey.steps.length - 1, state.journeyStepIndex + action.delta))
-      const step = journey.steps[nextIdx]
-      if (!step) return state
-      return {
-        ...applyJourneyPatch(state, step.patch),
-        activeJourneyId: journey.id,
-        journeyStepIndex: nextIdx,
-      }
-    }
-    case 'CLOSE_JOURNEY':
-      return { ...state, activeJourneyId: null, journeyStepIndex: 0 }
   }
 }
 

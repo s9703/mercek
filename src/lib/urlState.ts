@@ -113,8 +113,6 @@ export interface ShareState {
   lineFilter?: CategoryCode | null
   /** Odak görünümü; varsayılan açık, kapalıysa `odak=0` yazılır */
   focus?: boolean
-  journeyId?: string | null
-  journeyStep?: number
 }
 
 export const DEFAULT_AXES: Readonly<{ x: PropertyId; y: PropertyId; z: PropertyId }> = {
@@ -177,10 +175,6 @@ export function buildSearch(s: ShareState): string {
   if (symbol) p.set('el', symbol)
   const cmpSymbol = s.compareZ != null ? Z_TO_SYMBOL.get(s.compareZ) : undefined
   if (symbol && cmpSymbol && s.compareZ !== s.selectedZ) p.set('karsilastir', cmpSymbol)
-  if (s.journeyId) {
-    p.set('kesif', s.journeyId)
-    if (s.journeyStep && s.journeyStep > 0) p.set('adim', String(s.journeyStep + 1))
-  }
   const out = p.toString()
   return out ? `?${out}` : ''
 }
