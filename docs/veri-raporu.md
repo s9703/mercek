@@ -12,7 +12,7 @@ Bu dosya `pipeline/build_90_report.py` tarafından `npm run data` sırasında ü
 | Pauling elektronegatifliği | birimsiz | 74 | 0 | 0 | 44 | ölçülmemiş 30, tanımsız 3, bilinmiyor 11 |
 | Allen elektronegatifliği | eV | 68 | 0 | 0 | 50 | ölçülmemiş 47, bilinmiyor 3 |
 | Birinci iyonlaşma enerjisi | eV | 98 | 3 | 7 | 10 | ölçülmemiş 10 |
-| Elektron ilgisi | eV | 65 | 0 | 0 | 53 | ölçülmemiş 34, tanımsız 14, bilinmiyor 5 |
+| Elektron ilgisi | eV | 67 | 0 | 0 | 51 | ölçülmemiş 32, tanımsız 14, bilinmiyor 5 |
 | Yoğunluk | g/cm³ | 95 | 0 | 1 | 22 | ölçülmemiş 22 |
 | Erime noktası | K | 94 | 0 | 0 | 24 | ölçülmemiş 21, tanımsız 3 |
 | Kaynama noktası | K | 85 | 0 | 0 | 33 | ölçülmemiş 30, tanımsız 2, bilinmiyor 1 |
@@ -335,7 +335,7 @@ Her özellik için "veri yok" olan elementler (nedenleriyle). Bu elementler aray
 | Allen elektronegatifliği | ölçülmemiş | 47 | La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Tl, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Allen elektronegatifliği | bilinmiyor | 3 | Po, At, Rn |
 | Birinci iyonlaşma enerjisi | ölçülmemiş | 10 | Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
-| Elektron ilgisi | ölçülmemiş | 34 | Pm, Sm, Gd, Ho, Er, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
+| Elektron ilgisi | ölçülmemiş | 32 | Pm, Sm, Gd, Ho, Er, Pa, Np, Pu, Am, Cm, Bk, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
 | Elektron ilgisi | tanımsız | 14 | He, Be, N, Ne, Mg, Ar, Mn, Zn, Kr, Cd, Xe, Yb, Hg, Rn |
 | Elektron ilgisi | bilinmiyor | 5 | Hf, Po, Fr, Ra, Ac |
 | Yoğunluk | ölçülmemiş | 22 | Fr, Cf, Es, Fm, Md, No, Lr, Rf, Db, Sg, Bh, Hs, Mt, Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og |
@@ -419,11 +419,20 @@ Ayrıca 34 elementin atom kütlesi CIAAW standart değeri olmadığı için `abs
 
 ### Literatür değerleri (`literature_values.csv`)
 
-Birincil kaynaktaki değerin yerine, depodaki açık erişimli makaleden alınan değerler. Alıntı her çalıştırmada makale metninde aranır.
+Birincil kaynaktaki değerin yerine hakemli makalelerden alınan değerler. Tam metni depoda olan (açık lisanslı) makalelerde alıntı her çalıştırmada makale metninde aranır; açık lisansı olmayan makalelerin metni depoya alınmaz (AGENTS.md §4.3), bu alıntılar bilim denetiminde (R2) elle kontrol edilir.
 
-| Z | Sembol | Özellik | Değer | Durum | Kaynak | Yer | Birincil kaynaktaki değer |
-|---|---|---|---|---|---|---|---|
-| 85 | At | Elektron ilgisi | 2,41578 | ölçüm | leimbach2020-at | Özet (belirsizlik son hanede ±7) | 2,8 |
+| Z | Sembol | Özellik | Değer | Durum | Kaynak | Yer | Alıntı denetimi | Birincil kaynaktaki değer |
+|---|---|---|---|---|---|---|---|---|
+| 85 | At | Elektron ilgisi | 2,41578 | ölçüm | leimbach2020-at | Özet (belirsizlik son hanede ±7) | otomatik | 2,8 |
+| 57 | La | Elektron ilgisi | 0,557546 | ölçüm | blondel2020-la | Özet (Lu ve ark. 2019 eşik ölçümlerinin yeniden değerlendirmesi; belirsizlik son hanelerde ±20) | elle (R2) | 0,47 |
+| 58 | Ce | Elektron ilgisi | 0,60016 | ölçüm | fu2020-ce | Özet | elle (R2) | 0,65 |
+| 59 | Pr | Elektron ilgisi | 0,10923 | ölçüm | fu2020-prndtb | Özet | elle (R2) | 0,962 |
+| 60 | Nd | Elektron ilgisi | 0,09748 | ölçüm | fu2020-prndtb | Özet | elle (R2) | 1,916 |
+| 63 | Eu | Elektron ilgisi | 0,116 | ölçüm | cheng2015-eu | Özet ve Tartışma (belirsizlik ±0,013 eV) | otomatik | 0,864 |
+| 65 | Tb | Elektron ilgisi | 0,13131 | ölçüm | fu2020-prndtb | Özet | elle (R2) | 1,165 |
+| 71 | Lu | Elektron ilgisi | 0,23882 | ölçüm | fu2019-lu | Özet | elle (R2) | 0,34 |
+| 90 | Th | Elektron ilgisi | 0,608 | ölçüm | ciborowski2021-u | Özet; değer kaynak 27'den (Tang ve ark., Phys. Rev. Lett. 123, 203002, 2019; özetinde 0,607690(60) eV) | elle (R2) | yok |
+| 92 | U | Elektron ilgisi | 0,309 | ölçüm | ciborowski2021-u | Özet ve Sonuç (belirsizlik ±0,025 eV) | elle (R2) | yok |
 
 ### Faz satırı seçimleri ve süblimleşme
 
@@ -516,7 +525,7 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 - Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
 - Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
-Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `calvo2013-hg`, `ciaaw`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
+Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `blondel2020-la`, `calvo2013-hg`, `ciaaw`, `ciborowski2021-u`, `fu2019-lu`, `fu2020-ce`, `fu2020-prndtb`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
 
 ## 10. Türkçe adlar
 

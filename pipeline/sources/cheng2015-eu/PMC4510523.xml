@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">1579</journal-id><journal-id journal-id-type="pmc-domain">scirep</journal-id><journal-title-group><journal-title>Scientific Reports</journal-title><abbrev-journal-title>Sci Rep</abbrev-journal-title></journal-title-group><publisher><publisher-name>Nature Publishing Group</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC4510523</article-id><article-id pub-id-type="pmcaid">4510523</article-id><article-id pub-id-type="pmcaiid">4510523</article-id><article-id pub-id-type="pmid">26198741</article-id><article-id pub-id-type="doi">10.1038/srep12414</article-id><title-group><article-title>Direct experimental observation of weakly-bound character of the attached electron in
+europium anion</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Cheng</surname><given-names initials="SB">Shi-Bo</given-names></name><xref ref-type="aff" rid="a1">1</xref></contrib><contrib><name name-style="western"><surname>Castleman</surname><given-names initials="AW">A W</given-names><suffix>Jr</suffix></name><xref ref-type="aff" rid="a1">1</xref><xref ref-type="aff" rid="a2">2</xref><xref rid="c1" ref-type="author-notes">a</xref></contrib></contrib-group><aff id="a1"><label>1</label>Department of Chemistry, The Pennsylvania State
+University, University Park, Pennsylvania
+16802, United States</aff><aff id="a2"><label>2</label>Department of Physics, The Pennsylvania State University,
+University Park, Pennsylvania
+16802, United States</aff><author-notes><fn id="c1"><label>a</label><p>Email: <email>awc@psu.edu</email></p></fn></author-notes><pub-date><day>22</day><month>7</month><year>2015</year></pub-date><volume>5</volume><fpage>12414</fpage><page-range>12414</page-range><pub-history><event event-type="pmc-release"><date><day>28</day><month>7</month><year>2015</year></date></event></pub-history><permissions><copyright-statement>Copyright © 2015, Macmillan Publishers Limited</copyright-statement><license><license-p>This work is licensed under a Creative Commons Attribution 4.0
+International License. The images or other third party material in this article are
+included in the article’s Creative Commons license, unless indicated
+otherwise in the credit line; if the material is not included under the Creative
+Commons license, users will need to obtain permission from the license holder to
+reproduce the material. To view a copy of this license, visit <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://creativecommons.org/licenses/by/4.0/" ext-link-type="uri">http://creativecommons.org/licenses/by/4.0/</ext-link></license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="srep12414.pdf" content-type="pmc-pdf"><?cloudpmc-path 91e8/4510523/98ccf5a5ec24/srep12414.pdf?><?cloudpmc-bucket app?><?size 710388?></self-uri><abstract id="abstract1"><title>Abstract</title><p>Direct experimental determination of precise electron affinities (EAs) of lanthanides
+is a longstanding challenge to experimentalists. Considerable debate exists in
+previous experiment and theory, hindering the complete understanding about the
+properties of the atomic anions. Herein, we report the first precise photoelectron
+imaging spectroscopy of europium (Eu), with the aim of eliminating prior
+contradictions. The measured EA
+(0.116 ± 0.013 eV) of Eu is in
+excellent agreement with recently reported theoretical predictions, providing direct
+spectroscopic evidence that the additional electron is weakly attached.
+Additionally, a new experimental strategy is proposed that can significantly
+increase the yield of the lanthanide anions, opening up the best opportunity to
+complete the periodic table of the atomic anions. The present findings not only
+serve to resolve previous discrepancy but also will help in improving the depth and
+accuracy of our understanding about the fundamental properties of the atomic
+anions.</p></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2015 Apr 9; Accepted 2015 Jun 22; Collection date 2015.</p></sec></notes></front><body><p>Owing to the existence of abundant unpaired <italic>f</italic> electrons, lanthanide elements form
+a very important group in the periodic table, which are highly valuable to many modern
+technologies, including clean energy, consumer electronics, and advanced transportation,
+etc. Unlike main group elements, however, the knowledge of the fundamental
+physicochemical properties of the lanthanides is extremely limited, which hinders the
+complete understanding about the properties of atoms. Specifically, one of the greatest
+concerns that has puzzled the experimentalists and theoreticians for several decades is
+the electron affinities (EAs), which can be viewed as one of the most important
+properties in ionic chemistry<xref rid="b1" ref-type="bibr"><sup>1</sup></xref>,<xref rid="b2" ref-type="bibr"><sup>2</sup></xref>,<xref rid="b3" ref-type="bibr"><sup>3</sup></xref>, of the lanthanide atoms. Note that,
+as the simplest systems, research on the EAs of atoms can be traced to 1950s and
+1960s<xref rid="b4" ref-type="bibr"><sup>4</sup></xref>,<xref rid="b5" ref-type="bibr"><sup>5</sup></xref>,<xref rid="b6" ref-type="bibr"><sup>6</sup></xref>. Pioneered by Branscomb <italic>et al</italic>., the
+photodetachment of the atomic H<sup>−</sup> and
+D<sup>−</sup> have been performed in a modulated crossed-beam
+experiment<xref rid="b4" ref-type="bibr"><sup>4</sup></xref>. Subsequently, Lineberger and co-workers made a
+significant contribution to this scientific field. Advanced dye lasers have been
+employed by them to measure the EAs of elements via high-resolution threshold
+photodetachment spectroscopy<xref rid="b7" ref-type="bibr"><sup>7</sup></xref>,<xref rid="b8" ref-type="bibr"><sup>8</sup></xref>, enabling them to obtain the total
+photodetachment cross sections of a series of atomic anions. Although the negative ion
+properties of many elements have been reported<xref rid="b9" ref-type="bibr"><sup>9</sup></xref>,<xref rid="b10" ref-type="bibr"><sup>10</sup></xref>,<xref rid="b11" ref-type="bibr"><sup>11</sup></xref>,<xref rid="b12" ref-type="bibr"><sup>12</sup></xref>, the
+information about experimental EAs of the lanthanide atoms is still limited, or even
+conflictive with respect to the theoretical predictions.</p><p>It is well-accepted that the experiments and theoretical calculations on lanthanides are
+particularly challenging. Theoretically, the large number of electrons and presence of
+open shells (<italic>d</italic> and/or <italic>f</italic>) in lanthanides result in extremely complicated
+calculations on the electronic structures of these heavy elements<xref rid="b12" ref-type="bibr"><sup>12</sup></xref>,<xref rid="b13" ref-type="bibr"><sup>13</sup></xref>.
+Experimentally, it is quite challenging to produce sufficient anions that can be used in
+the photodetachment experiments. This situation is especially true for most of the
+lanthanide anions except La<sup>−</sup> and
+Ce<sup>−</sup> since the yields of the latter were found three
+orders of magnitude greater than those of other lanthanide anions<xref rid="b14" ref-type="bibr"><sup>14</sup></xref>. In
+early 2000s, a series of measurements of EAs of lanthanides were attempted by Davis and
+Thompson, including Eu<xref rid="b15" ref-type="bibr"><sup>15</sup></xref>, Tm<xref rid="b16" ref-type="bibr"><sup>16</sup></xref>, and Pr<xref rid="b17" ref-type="bibr"><sup>17</sup></xref>.
+EAs of ~1 eV were reported for these lanthanides, implying a
+relatively strong interaction between the extra electron and the neutral. These findings
+were considered as a breakthrough in atomic negative ions field. Subsequent high-level
+theoretical calculations, however, raised questions about these measurements<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b19" ref-type="bibr"><sup>19</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref>. Theoretical EAs of most lanthanides are only dozens or hundreds
+of meV, much smaller than previous experimental results. In some cases, the experimental
+EAs are one order of magnitude larger than theory, <italic>e.g</italic>., Eu. The EA of Eu was
+measured to be 1.053 ± 0.025 eV
+(strongly-bound)<xref rid="b15" ref-type="bibr"><sup>15</sup></xref>, while the theoretical values are about 0.117 and
+0.116 eV (weakly-bound), respectively<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref>. Note that only a
+rough lower limit of the EA of Eu (≥0.05 eV) was estimated by
+Nadeau <italic>et al</italic>. due to the limitations of the experimental technique<xref rid="b14" ref-type="bibr"><sup>14</sup></xref>. Such a significant discrepancy between experiment and theory clearly shows the
+challenge in obtaining accurate EAs of lanthanides. It is necessary to mention that some
+recent studies measured the EA of another lanthanide, Ce, whose yield of the anion is
+much higher than that of Eu<sup>−14</sup>. Although Davis and Thompson
+suggested a 0.955 ± 0.026 eV EA for Ce
+based on their LPES experiment<xref rid="b21" ref-type="bibr"><sup>21</sup></xref>, a subsequent reinterpretation of the
+LPES data claimed an EA of 0.660 eV<xref rid="b22" ref-type="bibr"><sup>22</sup></xref>, which is consistent
+with later experimental results along with the theoretical predictions<xref rid="b19" ref-type="bibr"><sup>19</sup></xref>,<xref rid="b23" ref-type="bibr"><sup>23</sup></xref>,<xref rid="b24" ref-type="bibr"><sup>24</sup></xref>,<xref rid="b25" ref-type="bibr"><sup>25</sup></xref>,<xref rid="b26" ref-type="bibr"><sup>26</sup></xref>. Thus, no significant discrepancy exists in Ce, which is
+completely different from the present case, Eu. As for Eu, therefore, a central and
+important question is: can we increase the yield of Eu<sup>−</sup> to a
+detectable level and then understand the true interaction between the additional
+electron and the neutral in Eu<sup>−</sup> ion?</p><p>We explored this question by utilizing the photoelectron spectroscopy, which has been
+proven to be a powerful approach to directly probe the electronic properties of atoms
+and clusters<xref rid="b27" ref-type="bibr"><sup>27</sup></xref>,<xref rid="b28" ref-type="bibr"><sup>28</sup></xref>,<xref rid="b29" ref-type="bibr"><sup>29</sup></xref>,<xref rid="b30" ref-type="bibr"><sup>30</sup></xref>,<xref rid="b31" ref-type="bibr"><sup>31</sup></xref>,<xref rid="b32" ref-type="bibr"><sup>32</sup></xref>,<xref rid="b33" ref-type="bibr"><sup>33</sup></xref>,<xref rid="b34" ref-type="bibr"><sup>34</sup></xref>,<xref rid="b35" ref-type="bibr"><sup>35</sup></xref>,<xref rid="b36" ref-type="bibr"><sup>36</sup></xref>,<xref rid="b37" ref-type="bibr"><sup>37</sup></xref>,<xref rid="b38" ref-type="bibr"><sup>38</sup></xref>,<xref rid="b39" ref-type="bibr"><sup>39</sup></xref>,<xref rid="b40" ref-type="bibr"><sup>40</sup></xref>.
+Herein, we present direct experimental observations on the features of the electron-atom
+interaction in Eu<sup>−</sup>. The EA was measured to be
+0.116 ± 0.013 eV, representing a
+weakly-bound character between the extra electron and Eu, which is in outstanding
+agreement with recently reported high-level theoretical calculations with the values of
+0.117 and 0.116 eV, respectively<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref>. The present finding
+reveals the first precise experimental EA of Eu, clearly eliminating the longstanding
+discrepancy in previous experiment and theory. Also, the new experimental strategy
+proposed herein has been found successful in producing detectable lanthanide anions,
+providing the best opportunity in completing the periodic table of the negative
+ions.</p><sec id="sec1" disp-level="1"><title>Results</title><sec id="sec2" disp-level="2"><title>Mass spectrum of the europium (Eu) anion</title><p>The greatest challenge hindering the attainment of correct EAs of most of the
+lanthanides is the difficulty of producing sufficient anions that can be used in
+the photodetachment experiments utilizing conventional experimental method. In
+photodetachment experiments, helium (He) or argon (Ar) is widely used as an
+effective expansion or cooling gas to produce pure atomic or cluster anions<xref rid="b41" ref-type="bibr"><sup>41</sup></xref>. For example, Ce<sup>−</sup> can just be
+generated by using such experimental method<xref rid="b25" ref-type="bibr"><sup>25</sup></xref>. However, in the
+case of Eu<sup>−</sup>, employing these conventional carrier
+gases did not produce any detectable atomic anions, probably because the yield
+of Eu<sup>−</sup> is much lower than that of
+Ce<sup>−</sup><xref rid="b14" ref-type="bibr"><sup>14</sup></xref>. In one of our recent
+studies, it has been established that the addition of N<sub>2</sub>O into helium
+is beneficial to produce smaller oxide clusters, <italic>e.g</italic>.,
+MgO<sup>−</sup><xref rid="b40" ref-type="bibr"><sup>40</sup></xref>. Thus, a possible strategy
+for synthesizing Eu<sup>−</sup> is proposed as follows:
+utilizing N<sub>2</sub>O+ He as a reactant gas to increase the yield of
+EuO<sup>−</sup> followed by increasing the output of the
+ablation laser to provide sufficient energy to open the reaction channel
+dissociating EuO<sup>−</sup> into Eu<sup>−</sup>
+and O. <xref rid="f1" ref-type="fig">Figure 1</xref> displays the mass spectrum of the
+EuO<sub>x</sub><sup>−</sup>
+(x = 0–4) clusters using the abovementioned
+method. It was found that the intensity of the Eu<sup>−</sup>
+signal is very sensitive to the power of the ablation laser, and the Eu anion
+can only be observed at high laser power. The inset in <xref rid="f1" ref-type="fig">Fig.
+1</xref> is an enlarged spectrum in the range of 140 to 190 m/z
+to clearly show the peak distribution of Eu<sup>−</sup>, in
+which two isotopes at 151 and 153 amu are evidenced. The assignment of the
+Eu<sup>−</sup> peak is validated from both the
+mass-to-charge ratio and the isotopic distribution. It is worth noting that
+there may exist another dissociation channel, <italic>e.g</italic>.
+EuO<sup>−</sup> → Eu + O<sup>−</sup>,
+which is probably more favorable than the suggested channel forming
+Eu<sup>−</sup> since atomic O has a higher EA than that of
+Eu. This could be deduced from the relative low intensity of the
+Eu<sup>−</sup> peak observed here, as shown in <xref rid="f1" ref-type="fig">Fig. 1</xref>. However, the encouraging experimental fact is that,
+as will be shown in the following section, we were able to acquire the
+photoelectron image of the Eu<sup>−</sup> by photodetaching the
+experimentally produced anions. This indicates that the experimental strategy
+used here successfully increased the yield of the Eu<sup>−</sup>
+ion to a detectable level, which could be viewed as a significant advance in
+producing the gas-phase lanthanide anions. These findings open up great
+opportunity for us to correctly understand the fundamental properties of these
+heavy <italic>f</italic>-block atoms.</p><fig id="f1" position="float"><?disp-level 3?><label>Figure 1</label><caption><title>Time-of-flight mass spectrum of Eu<sup>−</sup> and
+monoeuropium oxide clusters.</title><p>The inset shows the enlarged spectrum in the range of 140 to
+190 m/z.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="srep12414-f1.jpg"><?cloudpmc-path blobs/91e8/4510523/c0a1a60e3cd1/srep12414-f1.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 851?><?original-width 1050?><?scaled-height 567?><?scaled-width 700?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="srep12414-f1.gif"><?cloudpmc-path blobs/91e8/4510523/38ef4b821aef/srep12414-f1.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec3" disp-level="2"><title>Photoelectron imaging spectroscopy and EA of Eu</title><p><xref rid="f2" ref-type="fig">Figure 2</xref> depicts the photoelectron image and corresponding
+binding energy spectrum of Eu<sup>−</sup> obtained at
+532 nm photon energy. The double yellow arrow represents the
+direction of the laser polarization. As shown in <xref rid="f2" ref-type="fig">Fig. 2</xref>,
+three prominent rings can be identified, labeled X, B and D. Careful inspection
+of the spectrum reveals many other resolved peaks at the binding energy range of
+1.63–2.30 eV, which will be discussed below. The weak
+ring X appears at the very edge of the camera, implying an extremely low binding
+energy for this transition. Among the observed peaks in the photoelectron
+spectrum, the ones lying at low binding energy region (up to 0.4 eV)
+are more interesting since they contain the EA defined transition. To clearly
+show the peak distributions of this region, an enlarged spectrum is included as
+an inset in <xref rid="f2" ref-type="fig">Fig. 2</xref>. As shown in the inset of <xref rid="f2" ref-type="fig">Fig. 2</xref>, peak X is the most intense transition in the low
+binding energy region, and the measured binding energy is
+0.116 ± 0.013 eV. In most of the
+photodetachment process, it is generally accepted that, among adjacent
+transitions, the peak with the greatest intensity results from transition
+between lowest-lying levels<xref rid="b42" ref-type="bibr"><sup>42</sup></xref>. It is, therefore, reasonable to
+temporarily assign X as the EA defined peak coming from the transition between
+the ground state of Eu<sup>−</sup> to the corresponding neutral
+ground state, and the EA of Eu is
+0.116 ± 0.013 eV.</p><fig id="f2" position="float"><?disp-level 3?><label>Figure 2</label><caption><title>Photoelectron image and corresponding photoelectron spectrum of
+Eu<sup>−</sup>.</title><p>The spectrum was obtained at 532 nm photon energy. The inset
+shows the enlarged spectrum in the range of 0 to 0.4 eV.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="srep12414-f2.jpg"><?cloudpmc-path blobs/91e8/4510523/ed602914b884/srep12414-f2.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 724?><?original-width 1575?><?scaled-height 362?><?scaled-width 787?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="srep12414-f2.gif"><?cloudpmc-path blobs/91e8/4510523/28e27028b435/srep12414-f2.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>In order to validate the above identification, we have compared the energy
+spacings of the observed peaks (<xref rid="f2" ref-type="fig">Fig. 2</xref>) with well-known Eu
+neutral spectrum<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>, which can provide the most straightforward
+and strongest support for our assignment of the EA defined peak. This is also
+the reason that we utilized 532 nm (2.33 eV) laser
+wavelength to detach Eu<sup>−</sup>, which is energetically
+accessible to generate neutral Eu in excited states, while the
+1064 nm (1.17 eV) photon energy is not sufficient to
+produce excited Eu neutral. Recently, Beck <italic>et al</italic>. theoretically suggested
+that the photodetachment channels from anionic ground state to
+<sup>10</sup>P<sub>7/2</sub> and <sup>8</sup>P<sub>5/2</sub> neutral
+thresholds of Eu will produce stronger peaks located at 1.862 and
+2.088 eV, respectively, in the photoelectron spectrum<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>. This prediction is nicely reproduced in our spectrum (<xref rid="f2" ref-type="fig">Fig.
+2</xref>) since the two strongest transitions B and D appear at 1.864 and
+2.088 eV, respectively. Therefore, considering the energies of these
+two transitions and the known term energies from previous atomic absorption
+spectroscopy<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>, the EA of Eu can be calculated to be about
+0.119 eV, which is closer to the suggested EA defined peak (X) than
+any other adjacent peaks in the low binding energy region. This provides the
+first experimental evidence that our assigned EA defined peak (X) is
+reliable.</p><p><xref rid="f3" ref-type="fig">Figure 3</xref> shows the energy levels of neutral Eu<xref rid="b43" ref-type="bibr"><sup>43</sup></xref> with those of the Eu anion sketched in. As shown in <xref rid="f3" ref-type="fig">Fig. 3</xref>, photodetachment with 532 nm photon
+energy will raise the energy of the ground-state Eu anion by 2.33 eV
+to an energy level from which it will be able to eject an electron. Taking the
+suggested EA value
+(0.116 ± 0.013 eV) of Eu into
+account, the absorbed photon energy is capable of producing neutral atom either
+in ground state (<sup>8</sup>S<sub>7/2</sub>) or in one of several excited
+states (<sup>10</sup>D<sub><italic>J’</italic></sub>,
+<sup>10</sup>P<sub><italic>J’</italic></sub>,
+<sup>8</sup>D<sub><italic>J’</italic></sub>,
+<sup>8</sup>P<sub><italic>J’</italic></sub>, or
+<sup>6</sup>P<sub><italic>J’</italic></sub>). Therefore, the PES
+can be expected to consist of six groups of peaks. Moreover, the <italic>j</italic>-level
+fine structure resulting from the spin-orbit splitting of these levels should
+produce structures in each of these peaks. To observe the fine structures
+clearly, the higher binding energy region (1.63–2.30 eV)
+of the spectrum (<xref rid="f2" ref-type="fig">Fig. 2</xref>) has been enlarged, and is shown
+as <xref rid="f4" ref-type="fig">Fig. 4</xref>. Note that all peaks in <xref rid="f4" ref-type="fig">Fig.
+4</xref> represent the transitions between the anionic Eu level and the
+excited states of neutral Eu. As shown in <xref rid="f4" ref-type="fig">Fig. 4</xref>, five
+groups of peaks are observed, labeled as A<sub><italic>i</italic></sub>,
+B<sub><italic>i</italic></sub>, C<sub><italic>i</italic></sub>, D, and E, respectively,
+corresponding to the transitions to different excited states of neutral Eu.
+These fine structures allow us to further verify the assignment of the EA
+defined peak suggested here by comparing them with the known neutral
+excited-state term energies<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>. In <xref rid="t1" ref-type="table">Table
+1</xref>, the binding energies of different peaks are listed along with the
+energy levels of neutral Eu extracted from the present measurements. The known
+excited states of neutral Eu are also summarized for comparison<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>. As shown in <xref rid="t1" ref-type="table">Table 1</xref>, good agreement between the
+present measurements and the well-established electronic structures of neutral
+Eu<xref rid="b43" ref-type="bibr"><sup>43</sup></xref> is evidenced with the maximum deviation of only
+0.018 eV, giving us further confidence that our assignment of the EA
+defined peak (X) is correct. Note that the electron configuration of the
+ground-state Eu<sup>−</sup> is
+4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup> 6p (vide infra). And, according to the electronic
+structures of Eu<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>, the electron configurations for the final
+neutral excited states corresponding to the peaks B<sub><italic>i</italic></sub>, D and E
+are 4<italic>f</italic><sup>  7</sup> 6<italic>s</italic> 6<italic>p</italic>,
+while those of the peaks A<sub><italic>i</italic></sub> and C<sub><italic>i</italic></sub> are
+4<italic>f</italic><sup>  7</sup> 5<italic>d</italic> 6<italic>s</italic>.
+Thus, the peaks B<sub><italic>i</italic></sub>, D and E could occur from direct
+photodetachment of a 6<italic>s</italic> electron. In the case of peaks
+A<sub><italic>i</italic></sub> and C<sub><italic>i</italic></sub>, they may be formed via
+multi-step processes. Here, we provide one possible explanation about the
+formation of peaks A<sub><italic>i</italic></sub> and C<sub><italic>i</italic></sub>, which is as
+follows: the absorption of the photon energy (2.33 eV) may promote
+the ground-state Eu<sup>−</sup> ion to an excited anionic state
+probably with a 4<italic>f</italic><sup>  7</sup> 5<italic>d</italic>
+6<italic>s</italic><sup>2</sup> electron configuration followed by a 6<italic>s</italic>
+orbital detachment to form the final neutral thresholds since the photoelectron
+angular distributions (PADs) of these peaks (see <xref rid="f2" ref-type="fig">Fig. 2</xref>)
+are preferably oriented parallel to the laser polarization, which imply that the
+photoelectron detachment occurs from atomic orbital of a mainly <italic>s</italic>-type
+character. Lastly, Beck <italic>et al</italic>. suggested that the cross sections of the
+4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup>
+6<italic>p</italic> → 4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic> 6<italic>p</italic> channels should be much larger than those in the
+4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup> 6<italic>p</italic> (electron configuration of ground-state
+Eu<sup>−</sup>) → 4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup> (electron configuration of ground-state Eu)
+photodetachment channels<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>, which is also evidenced in the
+present experiments since the intensities of peaks B and D (<italic>s</italic>-electron
+detachment transitions) are much stronger than that of the <italic>p</italic>-electron
+detachment band (X) (<xref rid="f2" ref-type="fig">Fig. 2</xref>). Therefore, based on all
+these findings, it is reasonable to conclude that the peak X in <xref rid="f2" ref-type="fig">Fig. 2</xref> represents the transition from the ground state of
+Eu<sup>−</sup> to the corresponding neutral ground state,
+and the EA of Eu is determined to be
+0.116 ± 0.013 eV. Additionally,
+it is necessary to mention that the electron configuration of the ground state
+of Eu<sup>−</sup> should be
+4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup> 6<italic>p</italic> (<sup>9</sup>P<sub>3</sub>) since
+the measured EA of Eu is in excellent agreement with the theoretical value
+calculated by Beck <italic>et al</italic>. with the basic assumption that it is the
+<italic>p</italic>-electron attachment leading to the formation of ground-state
+Eu<sup>−</sup> from neutral Eu
+(4<italic>f</italic><sup>  7</sup>
+6<italic>s</italic><sup>2</sup>) atom<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>.</p><fig id="f3" position="float"><?disp-level 3?><label>Figure 3</label><caption><title>Schematic of energy levels in neutral and anionic Eu observed in the
+experiment.</title><p>The energy levels of the neutral Eu are obtained from Ref. <xref rid="b43" ref-type="bibr">43</xref>, while those of the anionic Eu are acquired from the
+present experiment. The EA of Eu is defined as the energy difference between
+the lowest energy levels of the neutral and the anion. Leading electronic
+configurations and LS terms are included.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="srep12414-f3.jpg"><?cloudpmc-path blobs/91e8/4510523/8a3906fa6002/srep12414-f3.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 901?><?original-width 1050?><?scaled-height 601?><?scaled-width 700?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="srep12414-f3.gif"><?cloudpmc-path blobs/91e8/4510523/b272bf0513c3/srep12414-f3.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><fig id="f4" position="float"><?disp-level 3?><label>Figure 4</label><caption><title>Enlarged photoelectron spectrum of Eu<sup>−</sup> between 1.63 and 2.30 eV.</title><p>Transitions from anionic ground state to
+different excited states of neutral Eu atom are labeled using different
+letter series (A<sub><italic>i</italic></sub>, B<sub><italic>i</italic></sub>, …),
+and are indicated by different color lines. Transitions from one excited
+anionic state are marked with apostrophe.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="srep12414-f4.jpg"><?cloudpmc-path blobs/91e8/4510523/aece7c7315bb/srep12414-f4.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1197?><?original-width 1050?><?scaled-height 798?><?scaled-width 700?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="srep12414-f4.gif"><?cloudpmc-path blobs/91e8/4510523/f62f516db655/srep12414-f4.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><table-wrap id="t1" position="float"><?disp-level 3?><label>Table 1</label><caption><title>Atomic energy levels (in eV) in Eu<sup>0/−</sup>.</title></caption><table frame="hsides" rules="groups" border="1"><colgroup span="1"><col align="left" span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="center" span="1"/><col align="center" span="1"/></colgroup><thead valign="bottom"><tr><th align="left" valign="top" charoff="50" colspan="1" rowspan="1">Band</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Binding energy (eV)</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Atomic energy level (eV) (this work)</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Atomic energy level (eV) (Ref. <xref rid="b43" ref-type="bibr"><sup>43</sup></xref>)</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Term of final state</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">X'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.039</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">−0.077</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">—</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">—</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">X</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.116</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>S</italic>
+<sub>7/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.725</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.609</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.602</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>D</italic>
+<sub>5/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>1</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.746</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.630</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.618</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>D</italic>
+<sub>7/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.773</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.657</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.639</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>D</italic>
+<sub>9/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>3</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.797</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.681</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.668</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>D</italic>
+<sub>11/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>4</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.830</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.718</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.708</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>D</italic>
+<sub>13/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">B</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.864</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.748</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.744</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>P</italic>
+<sub>7/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">B<sub>1</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.910</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.794</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.806</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>P</italic>
+<sub>9/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.995</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.879</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.877</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>D</italic>
+<sub>3/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C<sub>1</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.009</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.893</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.891</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>D</italic>
+<sub>5/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.024</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.908</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.912</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>D</italic>
+<sub>7/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">B<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.044</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.928</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.932</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>10</sup>
+<italic>P</italic>
+<sub>11/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C<sub>3</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.063</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.947</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.944</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>D</italic>
+<sub>9/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">D</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.088</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.972</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.970</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>8</sup>
+<italic>P</italic>
+<sub>5/2</sub>
+</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">E</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.261</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.145</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.150</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">
+<sup>6</sup>
+<italic>P</italic>
+<sub>7/2</sub>
+</td></tr></tbody></table><table-wrap-foot><fn id="t1-fn1"><p>Experimental binding energies (BEs) have an uncertainty of
+±0.013 eV. The present atomic energy
+levels are obtained by calculating the energy differences
+between peak X and other peaks observed in the photoelectron
+spectrum. The referenced spectroscopic data are obtained
+from Ref. <xref rid="b43" ref-type="bibr">43</xref>.</p></fn></table-wrap-foot></table-wrap><p>It is apparent that the newly established EA value
+(0.116 ± 0.013 eV) of Eu here
+differs considerably from Davis and Thompson’s result
+(1.053 ± 0.025 eV)<xref rid="b15" ref-type="bibr"><sup>15</sup></xref>, but is in outstanding agreement with recently reported
+theoretical predictions<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref>. We believe our EA
+(0.116 ± 0.013 eV) obtained here
+is more reliable since, based on the above discussions, the present measurement
+is not only consistent with the high-level calculations<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref> but
+also in excellent agreement with the well-established neutral electronic
+structures of Eu<xref rid="b43" ref-type="bibr"><sup>43</sup></xref>. It was suggested that the significant
+overestimation in previous measurement<xref rid="b15" ref-type="bibr"><sup>15</sup></xref> may originate from
+following reasons: (a) the transition is likely from the anionic ground state to
+the excited state of neutral, or (b) from long-lived metastable states of anion
+to the excited state of Eu<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>. The first possibility can be easily
+ruled out since no peaks were found around 1 eV in our PES. Thus,
+one possible explanation for the overestimation in previous measurement is that
+the produced anions were not in their ground state, and the observed peaks may
+originate from transitions between the anionic metastable states and the excited
+states of Eu. To verify this suggestion, more accurate theoretical methods are
+urgently desired to quantitatively locate the relevant excited states of
+Eu<sup>−</sup>. Additionally, another possibility is that
+the photodetached species were other species rather than the
+Eu<sup>−</sup> ion, <italic>e.g</italic>.
+EuH<sup>−</sup>. To testify this assumption, photodetachment
+experiments on EuH<sup>−</sup> need to be done and compared with
+previous spectrum.</p><p>Having presented the novel experimental strategy for increasing the yield of the
+lanthanide anions and determined the EA of Eu, which are the focus of this
+study, we now turn our attention to other spectroscopic features observed in the
+photoelectron spectrum (<xref rid="f2" ref-type="fig">Fig. 2</xref>). As shown in <xref rid="f2" ref-type="fig">Fig. 2</xref>, a weaker band, marked as X’, appears at
+lower binding energy with respect to peak X. The binding energy for this
+transition is 0.039 eV, which is very close to the energy level of
+one excited state (<sup>9</sup>P<sub>5</sub>) of
+Eu<sup>−</sup> (0.041 eV) calculated by
+O’Malley and Beck<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>. Thus, this peak most likely
+originates from this excited state of the anion to the ground state of neutral,
+establishing the splitting between the ground and excited state of
+Eu<sup>−</sup> to be 0.077 eV. To rationalize
+this identification, one may expect to find transitions coming from this anionic
+excited state to the excited neutral states in higher binding energy region of
+the spectrum. Therefore, observation of pair of peaks separated by about
+0.077 eV would then be a strong indication of this anionic excited
+state. After carefully inspecting the spectrum (<xref rid="f4" ref-type="fig">Fig. 4</xref>),
+six additional peaks, marked as A', A<sub>1</sub>',
+A<sub>2</sub>', C', C<sub>2</sub>', and
+B<sub>2</sub>', are found to have such energy interval with
+respect to their paired peaks originating from the anionic ground state, which
+are shown in <xref rid="t2" ref-type="table">Table 2</xref>. This finding provides direct
+experimental evidence about the existence of this excited state of
+Eu<sup>−</sup>. In addition, there seem to be several other
+peaks at higher energy side (up to 0.4 eV) to peak X, which probably
+come from the transitions between the excited states of
+Eu<sup>−</sup> and the excited states of the neutral. The
+precise assignment of these peaks needs further high-level calculations
+considering the excited states to make, which is beyond the scope of this study
+and our ability.</p><table-wrap id="t2" position="float"><?disp-level 3?><label>Table 2</label><caption><title>Observed transitions originating from one excited state of
+Eu<sup>−</sup>, in eV.</title></caption><table frame="hsides" rules="groups" border="1"><colgroup span="1"><col align="left" span="1"/><col align="char" char="." span="1"/><col align="center" span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/></colgroup><thead valign="bottom"><tr><th align="left" valign="top" charoff="50" colspan="1" rowspan="1">Band</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Binding energy (eV)</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Paired peak</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">Binding energy (eV)</th><th align="center" valign="top" charoff="50" colspan="1" rowspan="1">ΔE (eV)</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.650</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">A</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.725</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.075</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>1</sub>'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.672</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>1</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.746</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.074</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>2</sub>'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.699</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">A<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.773</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.074</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.920</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">C</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.995</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.075</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">C<sub>2</sub>'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.950</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">C<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.024</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.074</td></tr><tr><td align="left" valign="top" charoff="50" colspan="1" rowspan="1">B<sub>2</sub>'</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">1.967</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">B<sub>2</sub></td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">2.044</td><td align="center" valign="top" charoff="50" colspan="1" rowspan="1">0.077</td></tr></tbody></table><table-wrap-foot><fn id="t2-fn1"><p>Experimental binding energies (BEs) have an uncertainty of
+± 0.013 eV. ΔE represent
+the energy differences between peaks A' and A,
+A<sub>1</sub>' and A<sub>1</sub>,
+A<sub>2</sub>' and A<sub>2</sub> and so
+on.</p></fn></table-wrap-foot></table-wrap></sec></sec><sec id="sec4" disp-level="1"><title>Discussion</title><p>The present study provides the first precise photoelectron imaging spectroscopy of
+the Eu anion, revealing the character of the electron-atom interaction in
+Eu<sup>−</sup>. By introducing a new experimental strategy,
+Eu<sup>−</sup> with detectable intensity was produced, and the
+EA was directly measured to be
+0.116 ± 0.013 eV, which is in
+outstanding agreement with the recent high-level theoretical results<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b20" ref-type="bibr"><sup>20</sup></xref>. Such a low EA reveals that the additional electron is attached
+weakly to Eu neutral, resolving the longstanding and significant discrepancy between
+previous experiment and theory. Moreover, the validation and accuracy of the EA is
+further verified by comparing the fine structures observed here with the
+well-established spectroscopic data for neutral. The present experimental results
+also verify the power of recently advanced theoretical methods in predicting the
+electronic properties of Eu<sup>−</sup>. For some of other
+lanthanides, however, significant discrepancy still exists in different theoretical
+methods with the deviation by factors varying from about 5 to 8<xref rid="b18" ref-type="bibr"><sup>18</sup></xref>,<xref rid="b19" ref-type="bibr"><sup>19</sup></xref>. Thus, to obtain a complete and correct understanding about the lanthanide
+chemistry, further experiments regarding other lanthanides are urgently desired,
+which can provide a benchmark to test the accuracy of theory. In fact, we have
+already acquired the images of several other lanthanides, which will be discussed in
+other individual works. We believe our experimental findings highlighted here will
+stimulate further interests and efforts in exploring the fundamental properties of
+these challenging heavy elements in the periodic table.</p></sec><sec id="sec5" disp-level="1"><title>Methods</title><p>The Eu<sup>−</sup> was produced in our laser vaporization source,
+where a 532 nm second harmonic Nd:YAG laser was used to ablate a
+1/4″ Eu “rod” which was made by wrapping an Eu
+foil around an Al rod. Helium seeded with 5% N<sub>2</sub>O (typically 50 psi) was
+used as a carrier gas, and the generated Eu<sup>−</sup> was mass
+analyzed using a time-of-flight mass spectrometer<xref rid="b44" ref-type="bibr"><sup>44</sup></xref>. Another second
+harmonic of a Nd:YAG laser (532 nm) was used for photodetaching excess
+electrons from <sup>151</sup>Eu<sup>−</sup>. Photoelectrons were
+accelerated toward position sensitive detectors where the resulting two-dimensional
+velocity distribution was recorded with a charge-coupled device camera. Then, the
+three-dimensional distribution was reconstructed from the photoelectron image using
+the BASEX<xref rid="b45" ref-type="bibr"><sup>45</sup></xref> and pBASEX<xref rid="b46" ref-type="bibr"><sup>46</sup></xref> programs, which yielded
+similar results. The photoelectron spectrum was calibrated against the known
+Bi<sup>−</sup> binding energy spectrum<xref rid="b47" ref-type="bibr"><sup>47</sup></xref>.</p></sec><sec id="sec6" disp-level="1"><title>Additional Information</title><p><bold>How to cite this article</bold>: Cheng, S.-B. and Castleman, A.W., Jr. Direct
+experimental observation of weakly-bound character of the attached electron in
+europium anion. <italic>Sci. Rep</italic>. <bold>5</bold>, 12414; doi: 10.1038/srep12414 (2015).</p></sec><sec id="ack1" sec-type="ack" disp-level="1"><title>Acknowledgments</title><p>This material is based upon work supported by the Air Force Office of Science
+Research under AFOSR Award No. FA9550-10-1-0071.</p></sec><sec id="fn-group1" sec-type="fn-group" disp-level="1"><title>Footnotes</title><fn-group><fn id="fn1"><p><bold>Author Contributions</bold> S.-B.C. and A.W.C. designed research, performed research, analyzed data, and wrote
+the paper. All authors reviewed the manuscript.</p></fn></fn-group></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="b1"><mixed-citation><named-content content-type="citation-string">Drzaic P. S., Marks J. &amp; Brauman J.
+I.
+In Gas-phase Ion Chemistry (Academic Press, New York, 1984).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=In Gas-phase Ion Chemistry&amp;author=P. S. Drzaic&amp;author=J. Marks&amp;author=J. I. Brauman&amp;publication_year=1984&amp;"/></mixed-citation></ref><ref id="b2"><mixed-citation><named-content content-type="citation-string">Wallington T. J.
+et al. UV-visible spectrum of the phenyl radical and kinetics of its
+reaction with NO in the gas phase. Chem. Phys. Lett.
+290, 363–370 (1998).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Phys. Lett.&amp;title=UV-visible spectrum of the phenyl radical and kinetics of its reaction with NO in the gas phase&amp;author=T. J. Wallington&amp;volume=290&amp;publication_year=1998&amp;pages=363-370&amp;"/></mixed-citation></ref><ref id="b3"><mixed-citation><named-content content-type="citation-string">Rienstra-Kiracofe J. C.,
+Tschumper G. S.,
+Schaefer H. F.,
+Nandi S. &amp;
+Ellison G. B.
+Atomic and molecular electron affinities: Photoelectron experiments and
+theoretical computations. Chem. Rev.
+102, 231–282 (2002).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/cr990044u"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="11782134"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Rev.&amp;title=Atomic and molecular electron affinities: Photoelectron experiments and theoretical computations&amp;author=J. C. Rienstra-Kiracofe&amp;author=G. S. Tschumper&amp;author=H. F. Schaefer&amp;author=S. Nandi&amp;author=G. B. Ellison&amp;volume=102&amp;publication_year=2002&amp;pages=231-282&amp;pmid=11782134&amp;doi=10.1021/cr990044u&amp;"/></mixed-citation></ref><ref id="b4"><mixed-citation><named-content content-type="citation-string">Branscomb L. M. &amp;
+Smith S. J.
+Experimental cross section for photodetachment of
+H<sup>−</sup> and D<sup>−</sup>.
+Phys. Rev.
+98, 1028–1034 (1955).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev.&amp;title=Experimental cross section for photodetachment of H− and D−&amp;author=L. M. Branscomb&amp;author=S. J. Smith&amp;volume=98&amp;publication_year=1955&amp;pages=1028-1034&amp;"/></mixed-citation></ref><ref id="b5"><mixed-citation><named-content content-type="citation-string">Berry R. S.,
+Reimann C. W. &amp;
+Spokes G. N.
+Absorption spectrum of gaseous Cl<sup>−</sup> and electron
+affinity of chlorine. J. Chem. Phys.
+35, 2237–2238 (1961).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;title=Absorption spectrum of gaseous Cl− and electron affinity of chlorine&amp;author=R. S. Berry&amp;author=C. W. Reimann&amp;author=G. N. Spokes&amp;volume=35&amp;publication_year=1961&amp;pages=2237-2238&amp;"/></mixed-citation></ref><ref id="b6"><mixed-citation><named-content content-type="citation-string">Berry R. S.,
+Reimann C. W. &amp;
+Spokes G. N.
+Absorption spectra of gaseous halide ions and halogen electron affinities:
+Chlorine, bromine, and iodine. J. Chem. Phys.
+37, 2278–2290 (1962).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;title=Absorption spectra of gaseous halide ions and halogen electron affinities: Chlorine, bromine, and iodine&amp;author=R. S. Berry&amp;author=C. W. Reimann&amp;author=G. N. Spokes&amp;volume=37&amp;publication_year=1962&amp;pages=2278-2290&amp;"/></mixed-citation></ref><ref id="b7"><mixed-citation><named-content content-type="citation-string">Lineberger W. C. &amp;
+Woodward B. W.
+High resolution photodetachment of S<sup>−</sup> near
+threshold. Phys. Rev. Lett.
+25, 424–427 (1970).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. Lett.&amp;title=High resolution photodetachment of S− near threshold&amp;author=W. C. Lineberger&amp;author=B. W. Woodward&amp;volume=25&amp;publication_year=1970&amp;pages=424-427&amp;"/></mixed-citation></ref><ref id="b8"><mixed-citation><named-content content-type="citation-string">Neumark D. M.,
+Lykke K. R.,
+Andersen T. &amp;
+Lineberger W. C.
+Laser photodetachment measurement of the electron affinity of atomic
+oxygen. Phys. Rev. A
+32, 1890–1892 (1985).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/physreva.32.1890"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="9896287"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Laser photodetachment measurement of the electron affinity of atomic oxygen&amp;author=D. M. Neumark&amp;author=K. R. Lykke&amp;author=T. Andersen&amp;author=W. C. Lineberger&amp;volume=32&amp;publication_year=1985&amp;pages=1890-1892&amp;pmid=9896287&amp;doi=10.1103/physreva.32.1890&amp;"/></mixed-citation></ref><ref id="b9"><mixed-citation><named-content content-type="citation-string">Berry R. S.
+Small free negative ions. Chem. Rev.
+69, 533–542 (1969).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Rev.&amp;title=Small free negative ions&amp;author=R. S. Berry&amp;volume=69&amp;publication_year=1969&amp;pages=533-542&amp;"/></mixed-citation></ref><ref id="b10"><mixed-citation><named-content content-type="citation-string">Hotop H. &amp;
+Lineberger W. C.
+Binding energies in atomic negative ions. J. Phys. Chem. Ref.
+Data
+4, 539–576 (1975).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. Ref. Data&amp;title=Binding energies in atomic negative ions&amp;author=H. Hotop&amp;author=W. C. Lineberger&amp;volume=4&amp;publication_year=1975&amp;pages=539-576&amp;"/></mixed-citation></ref><ref id="b11"><mixed-citation><named-content content-type="citation-string">Hotop H. &amp;
+Lineberger W. C.
+Binding Energies in Atomic Negative Ions: II. J. Phys. Chem.
+Ref. Data
+14, 731–750 (1985).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. Ref. Data&amp;title=Binding Energies in Atomic Negative Ions: II&amp;author=H. Hotop&amp;author=W. C. Lineberger&amp;volume=14&amp;publication_year=1985&amp;pages=731-750&amp;"/></mixed-citation></ref><ref id="b12"><mixed-citation><named-content content-type="citation-string">Andersen T., Haugen H. K. &amp; Hotop H.
+Binding energies in atomic negative ions: III. J. Phys. Chem.
+Ref. Data
+28, 1511–1533 (1999).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. Ref. Data&amp;title=Binding energies in atomic negative ions: III&amp;author=T. Andersen&amp;author=H. K. Haugen&amp;author=H. Hotop&amp;volume=28&amp;publication_year=1999&amp;pages=1511-1533&amp;"/></mixed-citation></ref><ref id="b13"><mixed-citation><named-content content-type="citation-string">Andersen T.
+Atomic negative ions: Structure, dynamics and collisions. Phys.
+Rep.
+394, 157–313 (2004).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rep.&amp;title=Atomic negative ions: Structure, dynamics and collisions&amp;author=T. Andersen&amp;volume=394&amp;publication_year=2004&amp;pages=157-313&amp;"/></mixed-citation></ref><ref id="b14"><mixed-citation><named-content content-type="citation-string">Nadeau M. J.,
+Garwan M. A., Zhao X. L. &amp; Litherland A.
+E.
+A negative ion survey; Towards the completion of the periodic table of the
+negative ions. Nucl. Instrum. Methods Phys. Res, Sect. B
+123, 521–526 (1997).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nucl. Instrum. Methods Phys. Res, Sect. B&amp;title=A negative ion survey; Towards the completion of the periodic table of the negative ions&amp;author=M. J. Nadeau&amp;author=M. A. Garwan&amp;author=X. L. Zhao&amp;author=A. E. Litherland&amp;volume=123&amp;publication_year=1997&amp;pages=521-526&amp;"/></mixed-citation></ref><ref id="b15"><mixed-citation><named-content content-type="citation-string">Davis V. T. &amp;
+Thompson J. S.
+An experimental investigation of the atomic europium anion. J.
+Phys. B
+37, 1961–1965 (2004).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. B&amp;title=An experimental investigation of the atomic europium anion&amp;author=V. T. Davis&amp;author=J. S. Thompson&amp;volume=37&amp;publication_year=2004&amp;pages=1961-1965&amp;"/></mixed-citation></ref><ref id="b16"><mixed-citation><named-content content-type="citation-string">Davis V. T. &amp;
+Thompson J. S.
+Measurement of the electron affinity of thulium. Phys. Rev.
+A
+65, 010501 (2002).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/PhysRevLett.88.073003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="11863893"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Measurement of the electron affinity of thulium&amp;author=V. T. Davis&amp;author=J. S. Thompson&amp;volume=65&amp;publication_year=2002&amp;pages=010501&amp;pmid=11863893&amp;doi=10.1103/PhysRevLett.88.073003&amp;"/></mixed-citation></ref><ref id="b17"><mixed-citation><named-content content-type="citation-string">Davis V. T. &amp;
+Thompson J. S.
+Measurement of the electron affinity of praseodymium. J. Phys.
+B
+35, L11–L14 (2002).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. B&amp;title=Measurement of the electron affinity of praseodymium&amp;author=V. T. Davis&amp;author=J. S. Thompson&amp;volume=35&amp;publication_year=2002&amp;pages=L11-L14&amp;"/></mixed-citation></ref><ref id="b18"><mixed-citation><named-content content-type="citation-string">O’Malley S. M. &amp;
+Beck D. R.
+Valence calculations of lanthanide anion binding energies: 6<italic>p</italic>
+attachments to 4<italic>f</italic><sup>n</sup>6<italic>s</italic><sup>2</sup>
+thresholds. Phys. Rev. A
+78, 012510 (2008).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Valence calculations of lanthanide anion binding energies: 6p attachments to 4fn6s2 thresholds&amp;author=S. M. O’Malley&amp;author=D. R. Beck&amp;volume=78&amp;publication_year=2008&amp;pages=012510&amp;"/></mixed-citation></ref><ref id="b19"><mixed-citation><named-content content-type="citation-string">Felfli Z., Msezane A. Z. &amp; Sokolovski D.
+Resonances in low-energy electron elastic cross sections for lanthanide
+atoms. Phys. Rev. A
+79, 012714 (2009).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Resonances in low-energy electron elastic cross sections for lanthanide atoms&amp;author=Z. Felfli&amp;author=A. Z. Msezane&amp;author=D. Sokolovski&amp;volume=79&amp;publication_year=2009&amp;pages=012714&amp;"/></mixed-citation></ref><ref id="b20"><mixed-citation><named-content content-type="citation-string">Felfli Z., Msezane A. Z. &amp; Sokolovski D.
+Complex angular momentum analysis of low-energy electron elastic scattering
+from lanthanide atoms. Phys. Rev. A
+81, 042707 (2010).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Complex angular momentum analysis of low-energy electron elastic scattering from lanthanide atoms&amp;author=Z. Felfli&amp;author=A. Z. Msezane&amp;author=D. Sokolovski&amp;volume=81&amp;publication_year=2010&amp;pages=042707&amp;"/></mixed-citation></ref><ref id="b21"><mixed-citation><named-content content-type="citation-string">Davis V. T. &amp;
+Thompson J. S.
+Measurement of the electron affinity of cerium. Phys. Rev.
+Lett.
+88, 073003 (2002).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1103/PhysRevLett.88.073003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="11863893"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. Lett.&amp;title=Measurement of the electron affinity of cerium&amp;author=V. T. Davis&amp;author=J. S. Thompson&amp;volume=88&amp;publication_year=2002&amp;pages=073003&amp;pmid=11863893&amp;doi=10.1103/PhysRevLett.88.073003&amp;"/></mixed-citation></ref><ref id="b22"><mixed-citation><named-content content-type="citation-string">O’Malley S. M. &amp;
+Beck D. R.
+Calculation of Ce<sup>−</sup> binding energies by analysis
+of photodetachment partial cross sections. Phys. Rev. A
+74, 042509 (2006).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Calculation of Ce− binding energies by analysis of photodetachment partial cross sections&amp;author=S. M. O’Malley&amp;author=D. R. Beck&amp;volume=74&amp;publication_year=2006&amp;pages=042509&amp;"/></mixed-citation></ref><ref id="b23"><mixed-citation><named-content content-type="citation-string">Walter C. W.
+et al. Infrared photodetachment of Ce<sup>−</sup>:
+Threshold spectroscopy and resonance structure. Phys. Rev.
+A
+76, 052702 (2007).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Infrared photodetachment of Ce−: Threshold spectroscopy and resonance structure&amp;author=C. W. Walter&amp;volume=76&amp;publication_year=2007&amp;pages=052702&amp;"/></mixed-citation></ref><ref id="b24"><mixed-citation><named-content content-type="citation-string">Walter C. W.
+et al. Experimental and theoretical study of bound and quasibound
+states of Ce<sup>−</sup>. Phys. Rev. A
+84, 032514 (2011).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Experimental and theoretical study of bound and quasibound states of Ce−&amp;author=C. W. Walter&amp;volume=84&amp;publication_year=2011&amp;pages=032514&amp;"/></mixed-citation></ref><ref id="b25"><mixed-citation><named-content content-type="citation-string">Felton J., Ray M. &amp; Jarrold C.
+C.
+Measurement of the electron affinity of atomic Ce. Phys. Rev.
+A
+89, 033407 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Measurement of the electron affinity of atomic Ce&amp;author=J. Felton&amp;author=M. Ray&amp;author=C. C. Jarrold&amp;volume=89&amp;publication_year=2014&amp;pages=033407&amp;"/></mixed-citation></ref><ref id="b26"><mixed-citation><named-content content-type="citation-string">Cao X. &amp;
+Dolg M.
+Electron affinity of Ce and electronic states of
+Ce<sup>−</sup>. Phys. Rev. A
+69, 042508 (2004).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Electron affinity of Ce and electronic states of Ce−&amp;author=X. Cao&amp;author=M. Dolg&amp;volume=69&amp;publication_year=2004&amp;pages=042508&amp;"/></mixed-citation></ref><ref id="b27"><mixed-citation><named-content content-type="citation-string">Mabbs R., Grumbling, E. R.,
+Pichugin, K. &amp; Sanov, A. Photoelectron imaging: An experimental
+window into electronic structure. Chem. Soc. Rev.
+38, 2169–2177 (2009).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/b815748k"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19623341"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Soc. Rev.&amp;title=Grumbling, E. R., Pichugin, K. &amp; Sanov, A. Photoelectron imaging: An experimental window into electronic structure&amp;author=R. Mabbs&amp;volume=38&amp;publication_year=2009&amp;pages=2169-2177&amp;pmid=19623341&amp;doi=10.1039/b815748k&amp;"/></mixed-citation></ref><ref id="b28"><mixed-citation><named-content content-type="citation-string">Grubisic A.
+et al. Photoelectron spectroscopic and computational studies of the
+Pt@Pb<sub>10</sub><sup>1−</sup> and
+Pt@Pb<sub>12</sub><sup>1−/2−</sup>
+anions. Proc. Natl. Acad. Sci. USA.
+108, 14757–14762 (2011).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1073/pnas.1105052108"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3169158"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="21876183"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Proc. Natl. Acad. Sci. USA.&amp;title=Photoelectron spectroscopic and computational studies of the Pt@Pb101− and Pt@Pb121−/2− anions&amp;author=A. Grubisic&amp;volume=108&amp;publication_year=2011&amp;pages=14757-14762&amp;pmid=21876183&amp;doi=10.1073/pnas.1105052108&amp;"/></mixed-citation></ref><ref id="b29"><mixed-citation><named-content content-type="citation-string">Anderson S. L.,
+Rider D. M. &amp;
+Zare R. N.
+Multiphoton ionization photoelectron spectroscopy: A new method for
+determining vibrational structure of molecular ions. Chem. Phys.
+Lett.
+93, 11–15 (1982).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Phys. Lett.&amp;title=Multiphoton ionization photoelectron spectroscopy: A new method for determining vibrational structure of molecular ions&amp;author=S. L. Anderson&amp;author=D. M. Rider&amp;author=R. N. Zare&amp;volume=93&amp;publication_year=1982&amp;pages=11-15&amp;"/></mixed-citation></ref><ref id="b30"><mixed-citation><named-content content-type="citation-string">Cheng S. B.,
+Berkdemir C. &amp;
+Castleman A. W. Jr.
+Mimicking the magnetic properties of rare earth elements using
+superatoms. Proc. Natl. Acad. Sci. USA.
+112, 4941–4945 (2015).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1073/pnas.1504714112"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4413328"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25848014"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Proc. Natl. Acad. Sci. USA.&amp;title=Mimicking the magnetic properties of rare earth elements using superatoms&amp;author=S. B. Cheng&amp;author=C. Berkdemir&amp;author=A. W. Castleman&amp;volume=112&amp;publication_year=2015&amp;pages=4941-4945&amp;pmid=25848014&amp;doi=10.1073/pnas.1504714112&amp;"/></mixed-citation></ref><ref id="b31"><mixed-citation><named-content content-type="citation-string">Paik D. H., Lee I. R., Yang D.
+S., Baskin J. S.
+&amp; Zewail A. H.
+Electrons in finite-sized water cavities: Hydration dynamics observed in
+real time. Science
+306, 672–675 (2004).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1126/science.1102827"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15375221"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Science&amp;title=Electrons in finite-sized water cavities: Hydration dynamics observed in real time&amp;author=D. H. Paik&amp;author=I. R. Lee&amp;author=D. S. Yang&amp;author=J. S. Baskin&amp;author=A. H. Zewail&amp;volume=306&amp;publication_year=2004&amp;pages=672-675&amp;pmid=15375221&amp;doi=10.1126/science.1102827&amp;"/></mixed-citation></ref><ref id="b32"><mixed-citation><named-content content-type="citation-string">Cheng S. B.,
+Berkdemir C. &amp;
+Castleman A. W. Jr.
+Observation of d-p hybridized aromaticity in lanthanum-doped boron
+clusters. Phys. Chem. Chem. Phys.
+16, 533–539 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c3cp53245c"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24141329"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;title=Observation of d-p hybridized aromaticity in lanthanum-doped boron clusters&amp;author=S. B. Cheng&amp;author=C. Berkdemir&amp;author=A. W. Castleman&amp;volume=16&amp;publication_year=2014&amp;pages=533-539&amp;pmid=24141329&amp;doi=10.1039/c3cp53245c&amp;"/></mixed-citation></ref><ref id="b33"><mixed-citation><named-content content-type="citation-string">Paik D. H.,
+Bernhardt T. M.,
+Kim N. J. &amp;
+Zewail A. H.
+Femtochemistry of mass-selected negative-ion clusters of dioxygen:
+Charge-transfer and solvation dynamics. J. Chem. Phys.
+115, 612–616 (2001).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;title=Femtochemistry of mass-selected negative-ion clusters of dioxygen: Charge-transfer and solvation dynamics&amp;author=D. H. Paik&amp;author=T. M. Bernhardt&amp;author=N. J. Kim&amp;author=A. H. Zewail&amp;volume=115&amp;publication_year=2001&amp;pages=612-616&amp;"/></mixed-citation></ref><ref id="b34"><mixed-citation><named-content content-type="citation-string">Eppink A. T. J. B. &amp;
+Parker D. H.
+Velocity map imaging of ions and electrons using electrostatic lenses:
+Application in photoelectron and photofragment ion imaging of molecular
+oxygen. Rev. Sci. Instrum.
+68, 3477–3484 (1997).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Sci. Instrum.&amp;title=Velocity map imaging of ions and electrons using electrostatic lenses: Application in photoelectron and photofragment ion imaging of molecular oxygen&amp;author=A. T. J. B. Eppink&amp;author=D. H. Parker&amp;volume=68&amp;publication_year=1997&amp;pages=3477-3484&amp;"/></mixed-citation></ref><ref id="b35"><mixed-citation><named-content content-type="citation-string">Ashfold M. N. R.
+et al. Imaging the dynamics of gas phase reactions. Phys.
+Chem. Chem. Phys.
+8, 26–53 (2006).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/b509304j"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16482242"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;title=Imaging the dynamics of gas phase reactions&amp;author=M. N. R. Ashfold&amp;volume=8&amp;publication_year=2006&amp;pages=26-53&amp;pmid=16482242&amp;doi=10.1039/b509304j&amp;"/></mixed-citation></ref><ref id="b36"><mixed-citation><named-content content-type="citation-string">Cheng S. B. &amp;
+Castleman A. W. Jr.
+Joint photoelectron imaging spectroscopic and theoretical characterization
+on the electronic structures of the anionic and neutral ZrC<sub>2</sub>
+clusters. J. Phys. Chem. A
+118, 6935–6939 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/jp505648u"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25099488"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. A&amp;title=Joint photoelectron imaging spectroscopic and theoretical characterization on the electronic structures of the anionic and neutral ZrC2 clusters&amp;author=S. B. Cheng&amp;author=A. W. Castleman&amp;volume=118&amp;publication_year=2014&amp;pages=6935-6939&amp;pmid=25099488&amp;doi=10.1021/jp505648u&amp;"/></mixed-citation></ref><ref id="b37"><mixed-citation><named-content content-type="citation-string">Chatterley A. S.,
+Horke D. A. &amp;
+Verlet J. R. R.
+Effects of resonant excitation, pulse duration and intensity on
+photoelectron imaging of a dianion. Phys. Chem. Chem. Phys.
+16, 489–496 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c3cp53235f"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24092279"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;title=Effects of resonant excitation, pulse duration and intensity on photoelectron imaging of a dianion&amp;author=A. S. Chatterley&amp;author=D. A. Horke&amp;author=J. R. R. Verlet&amp;volume=16&amp;publication_year=2014&amp;pages=489-496&amp;pmid=24092279&amp;doi=10.1039/c3cp53235f&amp;"/></mixed-citation></ref><ref id="b38"><mixed-citation><named-content content-type="citation-string">Cheng S. B.,
+Berkdemir C.,
+Melko J. J. &amp;
+Castleman A. W. Jr.
+S-P coupling induced unusual open-shell metal clusters. J. Am.
+Chem. Soc.
+136, 4821–4824 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/ja412637j"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24625131"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Am. Chem. Soc.&amp;title=S-P coupling induced unusual open-shell metal clusters&amp;author=S. B. Cheng&amp;author=C. Berkdemir&amp;author=J. J. Melko&amp;author=A. W. Castleman&amp;volume=136&amp;publication_year=2014&amp;pages=4821-4824&amp;pmid=24625131&amp;doi=10.1021/ja412637j&amp;"/></mixed-citation></ref><ref id="b39"><mixed-citation><named-content content-type="citation-string">Tkac O.
+et al. State-to-state resolved differential cross sections for
+rotationally inelastic scattering of ND<sub>3</sub> with He.
+Phys. Chem. Chem. Phys.
+16, 477–488 (2014).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c3cp53550a"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24084665"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Chem. Chem. Phys.&amp;title=State-to-state resolved differential cross sections for rotationally inelastic scattering of ND3 with He&amp;author=O. Tkac&amp;volume=16&amp;publication_year=2014&amp;pages=477-488&amp;pmid=24084665&amp;doi=10.1039/c3cp53550a&amp;"/></mixed-citation></ref><ref id="b40"><mixed-citation><named-content content-type="citation-string">Cheng S., Berkdemir C., Melko J. J.
+&amp; Castleman A.W. Jr.
+Probing the electronic structures and relative stabilities of monomagnesium
+oxide clusters MgO<sub>x</sub><sup>–</sup> and
+MgO<sub>x</sub> (x = 1–4): A combined photoelectron imaging
+and theoretical investigation. J. Phys. Chem. A
+117, 11896–11905 (2013).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/jp403134g"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23692206"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Phys. Chem. A&amp;title=Probing the electronic structures and relative stabilities of monomagnesium oxide clusters MgOx– and MgOx (x = 1–4): A combined photoelectron imaging and theoretical investigation&amp;author=S. Cheng&amp;author=C. Berkdemir&amp;author=J. J. Melko&amp;author=A.W. Castleman&amp;volume=117&amp;publication_year=2013&amp;pages=11896-11905&amp;pmid=23692206&amp;doi=10.1021/jp403134g&amp;"/></mixed-citation></ref><ref id="b41"><mixed-citation><named-content content-type="citation-string">Duncan M. A.
+Invited review article: Laser vaporization cluster sources. Rev.
+Sci. Instrum.
+83, 041101 (2012).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1063/1.3697599"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22559508"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Sci. Instrum.&amp;title=Invited review article: Laser vaporization cluster sources&amp;author=M. A. Duncan&amp;volume=83&amp;publication_year=2012&amp;pages=041101&amp;pmid=22559508&amp;doi=10.1063/1.3697599&amp;"/></mixed-citation></ref><ref id="b42"><mixed-citation><named-content content-type="citation-string">Corderman R. R.,
+Engelking P. C. &amp;
+Lineberger W. C.
+Laser photoelectron spectrometry of Co<sup>−</sup> and
+Ni<sup>−</sup>. J. Chem. Phys.
+70, 4474–4480 (1979).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;title=Laser photoelectron spectrometry of Co− and Ni−&amp;author=R. R. Corderman&amp;author=P. C. Engelking&amp;author=W. C. Lineberger&amp;volume=70&amp;publication_year=1979&amp;pages=4474-4480&amp;"/></mixed-citation></ref><ref id="b43"><mixed-citation><named-content content-type="citation-string">Martin W. C.,
+Zalubas R. &amp;
+Hagan L.
+Atomic Energy Levels - The Rare-Earth Elements (U.S. GPO, Washington,
+D. C., 1978).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Atomic Energy Levels - The Rare-Earth Elements&amp;author=W. C. Martin&amp;author=R. Zalubas&amp;author=L. Hagan&amp;publication_year=1978&amp;"/></mixed-citation></ref><ref id="b44"><mixed-citation><named-content content-type="citation-string">Wiley W. C. &amp;
+McLaren I. H.
+Time-of-flight mass spectrometer with improved resolution. Rev.
+Sci. Instrum.
+26, 1150–1157 (1955).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Sci. Instrum.&amp;title=Time-of-flight mass spectrometer with improved resolution&amp;author=W. C. Wiley&amp;author=I. H. McLaren&amp;volume=26&amp;publication_year=1955&amp;pages=1150-1157&amp;"/></mixed-citation></ref><ref id="b45"><mixed-citation><named-content content-type="citation-string">Dribinski V.,
+Ossadtchi A.,
+Mandelshtam V. A. &amp;
+Reisler H.
+Reconstruction of abel-transformable images: The Gaussian basis-set
+expansion abel transform method. Rev. Sci. Instrum.
+73, 2634–2642 (2002).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Sci. Instrum.&amp;title=Reconstruction of abel-transformable images: The Gaussian basis-set expansion abel transform method&amp;author=V. Dribinski&amp;author=A. Ossadtchi&amp;author=V. A. Mandelshtam&amp;author=H. Reisler&amp;volume=73&amp;publication_year=2002&amp;pages=2634-2642&amp;"/></mixed-citation></ref><ref id="b46"><mixed-citation><named-content content-type="citation-string">Garcia G. A., Nahon L. &amp; Powis I.
+Two-dimensional charged particle image inversion using a polar basis
+function expansion. Rev. Sci. Instrum.
+75, 4989–4996 (2004).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rev. Sci. Instrum.&amp;title=Two-dimensional charged particle image inversion using a polar basis function expansion&amp;author=G. A. Garcia&amp;author=L. Nahon&amp;author=I. Powis&amp;volume=75&amp;publication_year=2004&amp;pages=4989-4996&amp;"/></mixed-citation></ref><ref id="b47"><mixed-citation><named-content content-type="citation-string">Bilodeau R. C. &amp;
+Haugen H. K.
+Electron affinity of Bi using infrared laser photodetachment threshold
+spectroscopy. Phys. Rev. A
+64, 024501 (2001).</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Phys. Rev. A&amp;title=Electron affinity of Bi using infrared laser photodetachment threshold spectroscopy&amp;author=R. C. Bilodeau&amp;author=H. K. Haugen&amp;volume=64&amp;publication_year=2001&amp;pages=024501&amp;"/></mixed-citation></ref></ref-list></sec></sec></body></article>

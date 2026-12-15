@@ -153,6 +153,14 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         (RemoteFile("PMC7393155.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7393155/fullTextXML"),),
         {"pmcid": "PMC7393155"},
     ),
+    # Evropiyumun elektron ilgisi (2026-12-14), Europe PMC, CC BY. Açık lisansı olmayan diğer elektron
+    # ilgisi makalelerinin (ciborowski2021-u, fu2020-*, fu2019-lu, blondel2020-la) manifestleri elle yazıldı;
+    # metinleri depoya alınmaz (AGENTS.md §4.3).
+    Source(
+        "cheng2015-eu",
+        (RemoteFile("PMC4510523.xml", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4510523/fullTextXML"),),
+        {"pmcid": "PMC4510523"},
+    ),
     # Türkçe element adları (G2). Telifli yayınlar: yalnızca adlar alınır, dosyalar depoya girmez.
     Source(
         "tubitak-bt-poster",

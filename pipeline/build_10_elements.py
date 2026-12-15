@@ -28,7 +28,7 @@ from mercek_pipeline.madelung import block
 from mercek_pipeline.paths import DATA_DIR
 from mercek_pipeline.properties import BY_ID, PROPERTIES, PROPERTY_IDS
 from mercek_pipeline.schema import Value, absent, present, validate_value
-from mercek_pipeline.sources import article_text
+from mercek_pipeline.sources import article_in_repo, article_text, ungroup_digits
 
 SUPERHEAVY_MIN_Z = 104  # aktinitlerden (Ac–Lr; IUPAC Red Book 2005, IR-3.5) sonraki elementler
 
@@ -258,11 +258,15 @@ def raw_value(
 
 
 def literature_value(row: dict[str, str], unit: str | None) -> Value:
-    """Makaleden alınan değer: alıntı depodaki tam metinde ve değer alıntıda geçmeli."""
+    """Makaleden alınan değer: değer alıntıda geçmeli; tam metin depodaysa alıntı da metinde geçmeli.
+
+    Açık lisansı olmayan makalelerin metni depoya alınmaz (AGENTS.md §4.3); o alıntılar
+    otomatik denetlenemez, bilim denetiminde (R2) elle kontrol edilir.
+    """
     key = f"Z={row['z']} {row['property']}"
-    if row["match"] not in article_text(row["source"]):
+    if article_in_repo(row["source"]) and row["match"] not in article_text(row["source"]):
         raise ValueError(f"{key}: '{row['match']}' {row['source']} metninde yok.")
-    if row["value"] not in row["match"]:
+    if row["value"] not in ungroup_digits(row["match"]):
         raise ValueError(f"{key}: değer {row['value']} alıntıda geçmiyor.")
     return present(clean_float(float(row["value"])), unit, row["status"], row["source"])
 
