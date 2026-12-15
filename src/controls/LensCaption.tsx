@@ -30,6 +30,7 @@ export function LensCaption({
   hint = null,
   notes = [],
   activeJourney = null,
+  legend = null,
   children,
   onBottomChange,
 }: {
@@ -47,6 +48,8 @@ export function LensCaption({
   notes?: readonly string[]
   /** Etkin rehberli keşif adımı */
   activeJourney?: ActiveJourneyState | null
+  /** Başlığın altında her zaman görünen renk lejandı (kategori veya blok kipi) */
+  legend?: ReadonlyArray<{ key: string; label: string; swatch: { kind: 'kategori' | 'blok'; code: string } }> | null
   /** Açıklamanın altına eklenen içerik (ör. geçiş özeti) */
   children?: ReactNode
   /** Açıklamanın alt kenarı (px, görünüm alanının üstünden); sahne bunun altına sığdırılır */
@@ -101,9 +104,9 @@ export function LensCaption({
 
   return (
     <div className={styles.caption} ref={ref}>
+      <p className={styles.brand}>{tr.captionUi.brand}</p>
       <div className={styles.brandRow}>
-        <span className={styles.brand}>{tr.captionUi.brand}</span>
-        <span className={styles.lensTag}>{tr.lenses[lens]}</span>
+        <p className={styles.lensTag}>{tr.lenses[lens]}</p>
         {secondaryLines.length > 0 && (
           <button
             type="button"
@@ -165,6 +168,26 @@ export function LensCaption({
       )}
 
       {children}
+
+      {legend && legend.length > 0 ? (
+        <ul className={styles.legend} aria-label={tr.layers.colorLegendLabel} data-lejant="">
+          {legend.map((item) => (
+            <li key={item.key} className={styles.legendItem}>
+              <span
+                className={styles.legendSwatch}
+                style={{
+                  backgroundColor:
+                    item.swatch.kind === 'kategori'
+                      ? `var(--kat-${item.swatch.code}-cizgi)`
+                      : `var(--blok-${item.swatch.code}-cizgi)`,
+                }}
+                aria-hidden="true"
+              />
+              {item.label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   )
 }

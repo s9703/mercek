@@ -52,6 +52,7 @@ test('tahmini değer kutuda gizlidir; ipucu değer durumunu adıyla yazar', asyn
   // Hidrojenin değeri kuramsal hesaptır: ipucunda "hesap" yazar.
   await expect(page.locator('button[data-z="1"]')).toHaveAttribute('title', /eV, hesap\)/)
 
+  await page.locator('[data-acilir="layers"]').click()
   await page.getByRole('button', { name: 'Tahminler', exact: true }).click()
   await expect(pr).toContainText('5,47')
   await expect(pr).toHaveAttribute('title', /5,47\u00a0eV, tahmini\)/)

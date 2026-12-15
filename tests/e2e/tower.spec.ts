@@ -87,8 +87,9 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
     await expect(page.locator('button[data-symbol="Cu"]')).toHaveAttribute('title', /ideal dolum sırasından sapar/)
     await expect(page.locator('button[data-symbol="Fe"]')).not.toHaveAttribute('title', /sapar/)
 
-    await page.getByRole('button', { name: 'Önden' }).click()
-    await expect(page.getByRole('button', { name: 'Önden' })).toHaveAttribute('aria-pressed', 'true')
+    await page.locator('[data-acilir="options"]').click()
+    await page.getByRole('button', { name: 'Önden', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Önden', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await page.waitForTimeout(900)
 
     const fe = page.locator('button[data-symbol="Fe"]')
@@ -98,7 +99,9 @@ test.describe('Kuantum kulesi (1, varsayılan)', () => {
     await page.mouse.move(840, 760, { steps: 8 })
     await page.mouse.up()
     expect(await fe.evaluate((el) => el.style.transform)).not.toBe(before)
-    await expect(page.getByRole('button', { name: 'Önden' })).toHaveAttribute('aria-pressed', 'false')
+    // Sürükleme panelin dışına basıldığı için açılır paneli kapatır; yeniden açılıp bakılır.
+    await page.locator('[data-acilir="options"]').click()
+    await expect(page.getByRole('button', { name: 'Önden', exact: true })).toHaveAttribute('aria-pressed', 'false')
   })
 
   test('ok tuşları önden bakışta Janet komşularına gider', async ({ page }) => {

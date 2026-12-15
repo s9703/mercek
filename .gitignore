@@ -49,3 +49,6 @@ __pycache__/
 **/.impeccable/questions/
 **/.impeccable/live/
 public/assets/aistudio/
+.impeccable/questions/
+playwright.local.config.ts
+playwright.pages.local.config.ts

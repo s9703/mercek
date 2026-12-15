@@ -16,19 +16,18 @@ const LENSES: ReadonlyArray<{ id: LensId; key: string }> = [
   { id: 'lines', key: tr.lenses.linesKey },
 ]
 
-type PopoverId = 'options' | 'color'
+type PopoverId = 'options' | 'color' | 'layers'
 const OPTIONS: PopoverId = 'options'
 const COLOR: PopoverId = 'color'
+const LAYERS: PopoverId = 'layers'
 
 /**
- * Yoğunluk kademeleri (`data-yogunluk`, CSS okur): çubuk tek satıra sığmazsa sırayla
- * 0 → tam mercek adları ve satır içi seçenekler,
- * 1 → kısa mercek adları,
- * 2 → mercek seçenekleri açılır panelde.
+ * Yoğunluk kademeleri (`data-yogunluk`, CSS okur): çubuk tek satıra sığmazsa
+ * 0 → tam mercek adları, 1 → kısa mercek adları.
  * Yine sığmazsa (çok dar masaüstü) çubuk ikinci satıra kayar (`data-sar`).
  * Kademe React durumu değildir: boyamadan önce DOM'da denenip ölçülür, böylece tek geçişte yerleşir.
  */
-const DENSITIES = ['0', '1', '2'] as const
+const DENSITIES = ['0', '1'] as const
 
 export interface PhaseBarState {
   tempK: number
@@ -163,7 +162,7 @@ export function BottomBar({
     }
   }, [openPopover])
 
-  // Açılır panel görünüm alanından taşmasın: sağ kenara değiyorsa sola kaydırılır.
+  // Açılır panel görünüm alanından taşmasın: kenara değiyorsa içeri kaydırılır.
   const panelRef = useRef<HTMLDivElement | null>(null)
   useLayoutEffect(() => {
     const panel = panelRef.current
@@ -172,11 +171,12 @@ export function BottomBar({
     const rect = panel.getBoundingClientRect()
     const overflow = rect.right - (window.innerWidth - 8)
     if (overflow > 0) panel.style.translate = `${-Math.ceil(overflow)}px 0`
+    else if (rect.left < 8) panel.style.translate = `${Math.ceil(8 - rect.left)}px 0`
   }, [openPopover, colorSummary, optionsSummary])
 
   const toggle = (id: PopoverId) => setOpen((prev) => (prev === id ? null : id))
 
-  const popover = (id: PopoverId, label: string, content: ReactNode, className = '') => {
+  const popover = (id: PopoverId, label: ReactNode, groupLabel: string, content: ReactNode, className = '') => {
     const isOpen = openPopover === id
     const panelId = `alt-cubuk-${id}`
     return (
@@ -194,17 +194,19 @@ export function BottomBar({
           data-acilir={id}
           onClick={() => toggle(id)}
         >
-          <span>{label}</span>
+          {label}
           <Chevron open={isOpen} />
         </button>
         {isOpen ? (
-          <div id={panelId} ref={panelRef} className={styles.popover} role="group" aria-label={label}>
+          <div id={panelId} ref={panelRef} className={styles.popover} role="group" aria-label={groupLabel}>
             {content}
           </div>
         ) : null}
       </div>
     )
   }
+
+  const activeLayers = [timeOn, relativityOn, showEstimates, bridgesAvailable && bridgesOn, focusOn].filter(Boolean).length
 
   const yearText = year <= range.ancient ? tr.layers.ancient : String(year)
 
@@ -263,7 +265,7 @@ export function BottomBar({
       ) : null}
 
       <div ref={rowRef} className={styles.row}>
-        <div className={dock.group} role="group" aria-label={tr.lenses.groupLabel}>
+        <div className={`${dock.group} ${styles.lenses}`} role="group" aria-label={tr.lenses.groupLabel}>
           {LENSES.map((l) => (
             <button
               key={l.id}
@@ -281,71 +283,83 @@ export function BottomBar({
           ))}
         </div>
 
-        <span className={dock.divider} aria-hidden="true" />
-
-        <div className={styles.inline}>{lensOptions}</div>
-        {popover(OPTIONS, optionsSummary, <div className={styles.optionsPanel}>{lensOptions}</div>, styles.optionsPop)}
-
-        <span className={dock.divider} aria-hidden="true" />
-
-        {popover(COLOR, colorSummary, colorContent)}
-
-        <div className={dock.group} role="group" aria-label={tr.layers.legendLabel}>
-          <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
-            {tr.layers.timeLabel}
-          </button>
-          {timeOn ? (
+        <div className={styles.groups}>
+          {popover(
+            OPTIONS,
+            <span>{optionsSummary}</span>,
+            optionsSummary,
+            <div className={styles.optionsPanel}>{lensOptions}</div>,
+          )}
+          {popover(COLOR, <span>{colorSummary}</span>, colorSummary, colorContent)}
+          {popover(
+            LAYERS,
             <>
-              <input
-                type="range"
-                className={styles.range}
-                aria-label={tr.layers.timeSlider}
-                aria-valuetext={yearText}
-                min={range.ancient}
-                max={range.max}
-                step={1}
-                value={year}
-                onChange={(event) => onYearChange(Number(event.target.value))}
-              />
-              <span className={styles.year}>{yearText}</span>
-            </>
-          ) : null}
-          <button
-            type="button"
-            className={dock.segment}
-            aria-pressed={relativityOn}
-            onClick={() => onRelativityOnChange(!relativityOn)}
-          >
-            {tr.layers.relativityLabel}
-          </button>
-          <button
-            type="button"
-            className={dock.segment}
-            aria-pressed={showEstimates}
-            onClick={() => onShowEstimatesChange(!showEstimates)}
-          >
-            {tr.layers.estimatesLabel}
-          </button>
-          {bridgesAvailable ? (
-            <button
-              type="button"
-              className={dock.segment}
-              aria-label={tr.bridges.toggleAria}
-              aria-pressed={bridgesOn}
-              onClick={() => onBridgesOnChange(!bridgesOn)}
-            >
-              {tr.bridges.toggleLabel}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className={dock.segment}
-            aria-label={tr.focus.toggleAria}
-            aria-pressed={focusOn}
-            onClick={() => onFocusOnChange(!focusOn)}
-          >
-            {tr.focus.toggleLabel}
-          </button>
+              <span>{tr.layers.legendLabel}</span>
+              {activeLayers > 0 ? <span className={styles.badge}>{activeLayers}</span> : null}
+            </>,
+            tr.layers.legendLabel,
+            <div className={styles.layersPanel}>
+              <div className={styles.layerRow}>
+                <button type="button" className={dock.segment} aria-pressed={timeOn} onClick={() => onTimeOnChange(!timeOn)}>
+                  {tr.layers.timeLabel}
+                </button>
+                {timeOn ? (
+                  <>
+                    <input
+                      type="range"
+                      className={styles.range}
+                      aria-label={tr.layers.timeSlider}
+                      aria-valuetext={yearText}
+                      min={range.ancient}
+                      max={range.max}
+                      step={1}
+                      value={year}
+                      onChange={(event) => onYearChange(Number(event.target.value))}
+                    />
+                    <span className={styles.year}>{yearText}</span>
+                  </>
+                ) : null}
+              </div>
+              <div className={styles.layerRow}>
+                <button
+                  type="button"
+                  className={dock.segment}
+                  aria-pressed={relativityOn}
+                  onClick={() => onRelativityOnChange(!relativityOn)}
+                >
+                  {tr.layers.relativityLabel}
+                </button>
+                <button
+                  type="button"
+                  className={dock.segment}
+                  aria-pressed={showEstimates}
+                  onClick={() => onShowEstimatesChange(!showEstimates)}
+                >
+                  {tr.layers.estimatesLabel}
+                </button>
+                {bridgesAvailable ? (
+                  <button
+                    type="button"
+                    className={dock.segment}
+                    aria-label={tr.bridges.toggleAria}
+                    aria-pressed={bridgesOn}
+                    onClick={() => onBridgesOnChange(!bridgesOn)}
+                  >
+                    {tr.bridges.toggleLabel}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className={dock.segment}
+                  aria-label={tr.focus.toggleAria}
+                  aria-pressed={focusOn}
+                  onClick={() => onFocusOnChange(!focusOn)}
+                >
+                  {tr.focus.toggleLabel}
+                </button>
+              </div>
+            </div>,
+          )}
         </div>
       </div>
     </nav>

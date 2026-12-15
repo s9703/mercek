@@ -68,10 +68,10 @@ const SURFACE_GROUPS = [
 ]
 
 describe('temalar', () => {
-  const reference = [...block('koyu').keys()].sort()
+  const reference = [...block('etiket').keys()].sort()
 
-  it('beş tema var ve hepsi aynı token kümesini tanımlıyor', () => {
-    expect(THEMES).toEqual(['koyu', 'acik', 'tahta', 'mavi', 'projeksiyon'])
+  it('altı tema var ve hepsi aynı token kümesini tanımlıyor', () => {
+    expect(THEMES).toEqual(['etiket', 'koyu', 'acik', 'tahta', 'mavi', 'projeksiyon'])
     for (const theme of THEMES) expect([...block(theme).keys()].sort(), theme).toEqual(reference)
   })
 

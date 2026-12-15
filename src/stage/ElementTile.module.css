@@ -12,6 +12,10 @@
   text-align: center;
   border-radius: var(--yaricap-kutu);
   border: var(--kutu-cerceve) solid var(--tile-border, var(--cizgi));
+  /* Ayıraç etiketi (DESIGN.md §2): yan ve alt kenar mürekkep, üstte kategori şeridi. Diğer
+     temalarda --kutu-kenar tanımsızdır (initial) ve --kutu-serit 0'dır; çerçeve eskisi gibi tek renk. */
+  border-color: var(--kutu-kenar, var(--tile-border, var(--cizgi)));
+  border-top: calc(var(--kutu-cerceve) + var(--kutu-serit)) solid var(--tile-border, var(--cizgi));
   background-color: var(--tile-bg, var(--yuzey));
   /* Kutu düzlemden hafifçe kalkar (DESIGN.md §6.1); gölge katmanla birlikte taşınır, karede yeniden çizilmez. */
   box-shadow: var(--golge-kutu);
@@ -216,6 +220,8 @@
 }
 
 .symbol {
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
   font-size: var(--yazi-lg);
   font-weight: 700;
   line-height: 1.05;

@@ -87,6 +87,7 @@ for (const { viewport, pages } of RUNS) {
       }
       if (p.acilir) await page.locator(`[data-acilir="${p.acilir}"]`).click()
       if (p.temaSecici) {
+        await page.getByRole('button', { name: 'Menüyü aç veya kapat' }).click()
         await page.getByRole('button', { name: /^Tema:/ }).click()
         await page.waitForTimeout(200)
       }
