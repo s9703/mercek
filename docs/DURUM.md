@@ -12,6 +12,25 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 - **R2 (bilim denetimi) gerekli:** yeni 6 kaynak ve 9 değer.
 - **Not:** `npm run data` bu makinede `similarity.json`'ı farklı üretti (UMAP koordinatları), veri değişikliği olmadan. Dosya geri alındı; bilinen sorun (`docs/FIKIRLER.md`, 2026-12-13 satırı).
 
+**Tam ekran sahne düzeni** (2026-12-14 gece, Claude Code; kullanıcı Ayıraç etiketi sonucunu beğenmedi, en çok yerleşim ve boşluktan rahatsızdı, üç önizlemeden "Tam ekran sahne"yi seçti). Ayrıntı `DESIGN.md` §6.0; önizlemeler proje dosyalarında `mercek/tasarim-arastirma/yerlesim/`.
+
+- **Kule:** eğik bakış alttan bakar (`TOWER_CAMERAS.oblique` = yaw −0,32, pitch −0,5, distance 46). Bloklar sol alttan sağ üste basamaklanır; 1440×900'de kule yüksekliğin ≈%45'i yerine ≈%65'ini kaplar. Başlık bu bakışta sahneyi aşağı itmez. Telefonda f-bloğu yukarı alındı.
+- **Sol üst:** büyük marka, mercek adı başlık olarak, kulede kategori lejandı.
+- **Sağ üst:** arama + tek Menü (yedi bağlantının yerine; `src/controls/MainMenu.tsx`, eski `TopUtilityMenus.tsx` silindi).
+- **Alt:** mürekkep zeminli mercek şeridi solda; Bakış, Renk, Katmanlar açılır grupları sağda.
+- **Testler:** 175 Vitest, 114 Playwright (e2e + ekran görüntüleri), `npm run lint`. E2e testleri düğmelerin yeni yerine göre güncellendi (Menü, Bakış ve Katmanlar panelleri önce açılır). `focus.spec` solma opaklığı paralel koşuda bir kez 0,41 okudu (geçiş sürerken), tek başına geçiyor.
+- **Gece eki (kullanıcı uyurken, aynı PR):** telefonda kule büyütüldü (eğik bakış yaw −0,45, kulede sağ pay 56 → 16 px, f-bloğu 10 satır aşağıda; 390 px'te Fe kutusu 10 → 13 px). İnceleme panelinin başı etiket kartı oldu (çerçeve, büyük sembol). 176 Vitest, 114 Playwright, 2 alt yol, 190 pytest, lint, build.
+- **Açık kalan:** telefonda kule hâlâ genişliğe takılıyor (18 sütun 390 px'e sığmak zorunda); üstten bakışta telefonda 6 f-bloğu sembolü p-bloğunun arkasında kalıyor (bu oturumdan önce de 7 idi).
+
+**Yeniden tasarım: "Ayıraç etiketi" ve metinler** (2026-12-14 akşam, Claude Code; kullanıcı isteği: tasarım ve Hakkında/Yöntem metinleri "AI slop" gibi duruyordu). Araştırma ve yön önizlemeleri proje dosyalarında `mercek/tasarim-arastirma/`.
+
+- **Skill'ler:** `pbakaus/impeccable` depoya eklendi (`.claude/skills/impeccable/`, Apache 2.0; telemetri `.impeccable/config.json` ile kapalı, kancalar kurulmadı). Türkçe metinler için kullanıcı hesabına `turkce-sade-yazim` skill'i kaydedildi. `theclaymethod/unslop` (yalnız İngilizce) ve `taste-skill` (şirket sitesi kuralları Mercek'le çelişiyor) elendi.
+- **Teşhis:** impeccable koyu varsayılanı "tek vurgulu gri ekran" olarak işaretledi. Dedektör: Hakkında telefonda 266 px sağdan taşıyordu (geniş şekil ızgara sütununu esnetiyordu), başlık ölçeği düzdü (1,2:1).
+- **Yeni varsayılan tema `etiket`** (DESIGN.md §2.0): beyaz etiket kutular, mürekkep kenar, kategori renginde üst şerit, Archivo dar kesim semboller; panel başı kategori şeridiyle açılır. Koyu tema `data-tema="koyu"` ile isteğe bağlı. Tanımsız `--yazi-baslik` / `--yazi-sm` token'ları (marka yazısı, dışa aktarım) düzeltildi.
+- **Metinler:** Hakkında baştan yazıldı (somut neon örneğiyle açılır, "X değil, Y" zinciri, noktalı virgül yığınları ve savunmacı cümleler çıktı; bütün sayılar, atıflar ve tarihler korundu). Yöntem'in Hakkında'yı tekrar eden giriş paragrafı yeniden yazıldı, sınırlamalardaki noktalı virgüller bölündü.
+- **Testler:** 175 Vitest, 59 Playwright e2e, 2 alt yol testi, 190 pytest (+1 atlanan), `eslint`, `tsc -b`, `vite build`.
+- **Açık kalan:** Kule masaüstünde hâlâ ekranın ortasında ince bir şerit; alt çubuk kalabalığı (≈20 denetim tek satırda) gruplanmadı. Diğer beş temaya etiket şeridi uygulanmadı (bilinçli: şerit `--kutu-serit: 0px`).
+
 **"Nasıl kullanılır?" rehberi** (2026-12-14, kullanıcı isteği: Görelilik, Tahminler, Köprüler, Magpie, Mat2Vec, Mendeleev sırası vb. bütün seçenekler açıklansın). Üst çubukta Hakkında'nın solunda (telefonda menüde) "Nasıl kullanılır?" düğmesi; açılan pencere altı bölümde her merceği, mercek seçeneğini, renk ve katmanı, inceleme ve karşılaştırma araçlarını ve üst çubuk araçlarını anlatır. Metinler `tr.help` içinde; `tests/unit/help.test.ts` arayüzdeki bütün denetim adlarının rehberde geçtiğini, `tests/e2e/help.spec.ts` açma, kapatma, odak ve 390 px sığmayı denetler. `DESIGN.md` §6.7, `TERIMLER.md`. Yeni bilimsel sayı yok (Magpie 97 / Mat2Vec 118 ve ±%3 mevcut metinlerden).
 **Canlı site düzeltmeleri** (2026-12-14, Claude Code). Site 1440×900 ve 390×844'te gezilerek bulunan kusurlar:
 

@@ -16,11 +16,9 @@ import { ClassicOptions, LinesOptions, PropertyOptions, SimilarityOptions, Tower
 import { MobileBottomDock, type MobileSheet } from './controls/MobileBottomDock.tsx'
 import { MobileTopBar } from './controls/MobileTopBar.tsx'
 import { SearchBar } from './controls/SearchBar.tsx'
-import searchStyles from './controls/SearchBar.module.css'
 import { ShortcutsDialog } from './controls/ShortcutsDialog.tsx'
 import { HelpDialog } from './controls/HelpDialog.tsx'
-import { ThemePicker } from './controls/ThemePicker.tsx'
-import { TopUtilityMenus } from './controls/TopUtilityMenus.tsx'
+import { MainMenu } from './controls/MainMenu.tsx'
 import { LensCaption, type ActiveJourneyState } from './controls/LensCaption.tsx'
 import { TransitionNote } from './controls/TransitionNote.tsx'
 import { useLensTransition } from './controls/useLensTransition.ts'
@@ -73,6 +71,10 @@ import stageStyles from './stage/Stage.module.css'
 import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
 import { HoverProbe } from './stage/HoverProbe.tsx'
 import { useNeighbors } from './inspector/useNeighbors.ts'
+
+/** Sol üstteki sabit lejandın sırası: renk panelindeki kategori sırasıyla aynı (ELEMENTS'teki ilk görünüş). */
+const LEGEND_CATEGORIES = [...new Set(ELEMENTS.map((e) => e.category.code))] as CategoryCode[]
+const LEGEND_BLOCKS = ['s', 'p', 'd', 'f'] as const
 
 const LazyInspector = lazy(() => import('./inspector/Inspector.tsx'))
 const LazyMethodPage = lazy(() => import('./pages/MethodPage.tsx'))
@@ -914,6 +916,27 @@ export function App() {
   const mobileSheetOpen = isMobile && showInspector && mobileSheetHeight > 0
   const dockSheetOpen = isMobile && mobileSheet !== null && dockSheetHeight > 0
   const coveringSheet = Math.max(mobileSheetOpen ? mobileSheetHeight : 0, dockSheetOpen ? dockSheetHeight : 0)
+  // Sol üstteki başlık ve lejant kendi sütununda durur. Kulenin eğik bakışında bloklar sol alttan sağ üste
+  // basamaklanır ve sol üst köşe boş kalır: sahne başlığın altına itilmez, ekranın bütün yüksekliğini kullanır.
+  const captionOverlaysStage = lens === 'tower' && towerView === 'oblique' && towerBlockFocus === null
+  const stageTopInset = isMobile || captionOverlaysStage ? 0 : captionBottom
+  // Lejant yalnızca başlığın sahneye binmediği bakışta sürekli görünür; öteki merceklerde sahnenin
+  // yüksekliğini yemesin diye Renk panelinde kalır.
+  const captionLegend = !captionOverlaysStage
+    ? null
+    : colorMode === 'category'
+      ? LEGEND_CATEGORIES.map((code) => ({
+          key: code,
+          label: trSentence(tr.categories[code]),
+          swatch: { kind: 'kategori' as const, code },
+        }))
+      : colorMode === 'block'
+        ? LEGEND_BLOCKS.map((b) => ({
+            key: b,
+            label: `${b}${tr.tower.blockSuffix}`,
+            swatch: { kind: 'blok' as const, code: b },
+          }))
+        : null
   const stageBottomInset = isMobile ? (coveringSheet > 0 ? bottomInset + coveringSheet : 58 + loupeTipHeight) : bottomInset
 
   useEffect(() => {
@@ -1226,59 +1249,20 @@ export function App() {
           onSubmitFirst={handleSubmitFirstMatch}
           onClose={handleCloseSearch}
           leading={
-            <>
-              <TopUtilityMenus
-                activeJourneyId={activeJourneyId}
-                linkCopied={linkCopied}
-                onStartJourney={handleStartJourney}
-                onCopyLink={handleCopyLink}
-                onExportSvg={handleExportSvg}
-                onExportPng={handleExportPng}
-              />
-              <button
-                type="button"
-                className={searchStyles.utilBtn}
-                aria-label={tr.help.buttonAria}
-                aria-expanded={helpOpen}
-                onClick={() => setHelpOpen((prev) => !prev)}
-              >
-                {tr.help.buttonLabel}
-              </button>
-              <a
-                href={pathFor('about')}
-                className={searchStyles.utilBtn}
-                aria-label={tr.controls.aboutAria}
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                  event.preventDefault()
-                  openAbout()
-                }}
-              >
-                {tr.controls.aboutLink}
-              </a>
-              <a
-                href={pathFor('method')}
-                className={searchStyles.utilBtn}
-                aria-label={tr.controls.methodAria}
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                  event.preventDefault()
-                  openMethod()
-                }}
-              >
-                {tr.controls.methodLink}
-              </a>
-              <button
-                type="button"
-                className={`${searchStyles.utilBtn} ${searchStyles.utilIcon}`}
-                aria-label={tr.controls.shortcutsAria}
-                aria-expanded={shortcutsOpen}
-                onClick={() => setShortcutsOpen((prev) => !prev)}
-              >
-                <span>{tr.controls.shortcutsLabel}</span>
-              </button>
-              <ThemePicker theme={theme} onChange={handleThemeChange} />
-            </>
+            <MainMenu
+              theme={theme}
+              onThemeChange={handleThemeChange}
+              activeJourneyId={activeJourneyId}
+              linkCopied={linkCopied}
+              onStartJourney={handleStartJourney}
+              onCopyLink={handleCopyLink}
+              onExportSvg={handleExportSvg}
+              onExportPng={handleExportPng}
+              onOpenHelp={openHelp}
+              onOpenShortcuts={() => setShortcutsOpen(true)}
+              onOpenAbout={openAbout}
+              onOpenMethod={() => openMethod()}
+            />
           }
         />
       )}
@@ -1299,7 +1283,7 @@ export function App() {
         fills={fills}
         phases={phases}
         bottomInset={stageBottomInset}
-        topInset={isMobile ? 0 : captionBottom}
+        topInset={stageTopInset}
         rightInset={rightInset}
         onBackgroundClick={stageBackgroundClick}
         undiscoveredIds={undiscovered}
@@ -1334,6 +1318,7 @@ export function App() {
           hint={dragHint}
           notes={layerNotes}
           activeJourney={activeJourney}
+          legend={captionLegend}
           onBottomChange={setCaptionBottom}
         >
           {lensTransition ? (

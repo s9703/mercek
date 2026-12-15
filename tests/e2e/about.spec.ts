@@ -5,6 +5,8 @@ test.describe('Hakkında sayfası (/hakkinda)', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
 
+    // Hakkında, sağ üstteki Menü'dedir (tam ekran sahne düzeni).
+    await page.getByRole('button', { name: 'Menüyü aç veya kapat' }).click()
     await page.getByRole('link', { name: 'Mercek hakkında sayfasını aç' }).click()
     await expect(page).toHaveURL(/\/hakkinda$/)
     await expect(page).toHaveTitle(/Hakkında — Mercek/)

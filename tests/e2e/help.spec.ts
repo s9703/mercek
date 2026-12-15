@@ -2,16 +2,19 @@ import { expect, test } from '@playwright/test'
 
 // "Nasıl kullanılır?" rehberi (DESIGN.md §6.7)
 test.describe('Nasıl kullanılır? rehberi', () => {
-  test('masaüstünde üst çubuktan açılır, bütün bölümleri listeler, Esc kapatıp odağı düğmeye döndürür', async ({ page }) => {
+  test('masaüstünde Menü\'den açılır, bütün bölümleri listeler, Esc kapatıp odağı düğmeye döndürür', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
-    const trigger = page.getByRole('button', { name: /rehberi aç/ })
-    await expect(trigger).toHaveText('Nasıl kullanılır?')
+    // Rehber sağ üstteki Menü'dedir; pencere kapanınca odak Menü düğmesine döner.
+    const trigger = page.getByRole('button', { name: 'Menüyü aç veya kapat' })
     await trigger.click()
+    const item = page.getByRole('button', { name: /rehberi aç/ })
+    await expect(item).toHaveText('Nasıl kullanılır?')
+    await item.click()
 
     const dialog = page.getByRole('dialog', { name: 'Nasıl kullanılır?' })
     await expect(dialog).toBeVisible()
-    for (const title of ['Temel kullanım', 'Mercekler (1–5)', 'Mercek seçenekleri', 'Renk ve katmanlar', 'İnceleme ve karşılaştırma', 'Üst çubuktaki araçlar']) {
+    for (const title of ['Temel kullanım', 'Mercekler (1–5)', 'Mercek seçenekleri', 'Renk ve katmanlar', 'İnceleme ve karşılaştırma', 'Menüdeki araçlar']) {
       await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
     }
     await expect(dialog.getByText('Vektör: Magpie, Mat2Vec')).toBeVisible()

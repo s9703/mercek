@@ -1,10 +1,10 @@
 .caption {
   position: fixed;
-  top: var(--bosluk-3);
-  left: var(--bosluk-4);
+  top: var(--bosluk-4);
+  left: var(--bosluk-5);
   z-index: 40000;
-  /* Sağ üstteki araç çubuğu ve açıksa inceleme çekmecesi için yer bırakılır. */
-  max-width: min(36rem, calc(100vw - 44rem - var(--cekmece-payi, 0px)));
+  /* Tam ekran sahne düzeni: sol üst köşe başlığındır; sağdaki arama ve menü için yer bırakılır. */
+  max-width: min(34rem, calc(100vw - 30rem - var(--cekmece-payi, 0px)));
   /* Sahne zemini: yakınlaştırılan kutular yazının altından geçerken iki yazı karışmaz (çerçeve ya da kart değil). */
   padding-bottom: var(--bosluk-1);
   background-color: var(--zemin);
@@ -14,22 +14,31 @@
 .brandRow {
   display: flex;
   align-items: baseline;
-  gap: var(--bosluk-2);
-  margin-bottom: 2px;
+  gap: var(--bosluk-3);
+  margin: var(--bosluk-4) 0 var(--bosluk-1);
 }
 
+/* Marka: etiketin üst satırı gibi büyük ve dar (DESIGN.md §4, §6.1). */
 .brand {
-  font-family: var(--yazi-baslik);
-  font-size: var(--yazi-sm);
-  font-weight: 600;
+  margin: 0;
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 0.95;
   color: var(--metin);
   letter-spacing: -0.01em;
 }
 
+/* Etkin merceğin adı sahnenin başlığıdır: açıklamanın üstünde, ikinci büyüklükte. */
 .lensTag {
-  font-size: var(--yazi-xs);
-  font-weight: 500;
-  color: var(--metin-ikincil);
+  margin: 0;
+  font-family: var(--font-sembol);
+  font-stretch: var(--sembol-genislik);
+  font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--metin);
 }
 
 .detailToggle {
@@ -54,10 +63,35 @@
 }
 
 .line {
+  max-width: 30rem;
   margin: 0;
   color: var(--metin-ikincil);
   font-size: var(--yazi-xs);
   line-height: 1.45;
+}
+
+/* Kategori/blok lejandı: başlığın altında sabit sütun; tek bakışta renklerin anlamı. */
+.legend {
+  display: grid;
+  gap: var(--bosluk-2);
+  margin: var(--bosluk-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--yazi-xs);
+  color: var(--metin);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: var(--yaricap-kutu);
 }
 
 /* Etkin rehberli keşif çubuğu */

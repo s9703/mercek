@@ -1,6 +1,6 @@
 # DESIGN.md — Mercek
 
-> **Durum: Kesin (2026-12-04, 2026-12-13'te genişletildi).** Görsel yön C ("Spektrometre odası", koyu) ve Atkinson Hyperlegible Next fontu kullanıcı tarafından seçildi. 2026-12-13'te kullanıcı ikinci bir açık tema istedi; varsayılan koyu kalır (§2.1). Kutu gölgesi, kalınlıklı blok tepsileri ve yeni eğik bakış aynı gün eklendi. 2026-12-14'te üç tema daha (Kara tahta, Mavi baskı, Projeksiyon; §2.2), odak görünümü (§6.8) ve tema seçicisi (§6.9) eklendi.
+ **2026-12-14 (akşam): varsayılan yön "Ayıraç etiketi" oldu (§2.0); koyu "Spektrometre odası" isteğe bağlı temaya geçti.**
 
 Bu belge Google'ın açık DESIGN.md yaklaşımını izler: önce gerekçeler ve ilkeler, sonra kesin değerler (token'lar). Koddaki her görsel değer `src/styles/tokens.css` dosyasından gelir ve o dosya bu belgeyle birebir eşleşir.
 
@@ -14,7 +14,35 @@ Mercek bir **bilimsel ölçüm aracı** gibi davranır: sakin, kesin, gösteriş
 - **Akılda kalacak tek an mercek geçişidir.** Bütün hareket bütçesi oraya harcanır; başka yerde efekt yoktur.
 - **Renk yalnızca veriyi kodlar.** Menüler, butonlar, kaydırıcılar ve başlıklar renksizdir.
 
-## 2. Görsel yön: C — "Spektrometre odası" (koyu, varsayılan)
+## 2.0 Varsayılan yön: "Ayıraç etiketi" (2026-12-14, kullanıcı kararı)
+
+**Neden değişti:** `impeccable critique` koyu varsayılanı "tek vurgu renkli gri ekran", yani kategorinin varsayılanı olarak işaretledi; Anthropic `frontend-design` da "koyu zemin + tek vurgu" ve "ince çizgili gazete düzeni"ni bugünkü yapay zekâ kalıpları arasında sayıyor. Üç yön (Ayıraç etiketi, Milimetrik defter, Alışılmış poster) aynı ekranda çizildi; kullanıcı Ayıraç etiketini seçti. Önizlemeler ve gerekçe proje dosyalarında: `mercek/tasarim-arastirma/`.
+
+**Dünya:** Laboratuvar dolabındaki ayıraç şişelerinin etiketleri. Her element beyaz bir kâğıt etikettir: mürekkep siyahı ince çerçeve, üstte kategoriyi kodlayan kalın renk şeridi, dar kesim kalın sembol. Şişelerin cam rengi zemindir (soluk yeşilimsi gri).
+
+**İşleyiş kuralları**
+
+- **Renk şeritte, etiket beyaz.** Kategori, blok ve faz renkleri kutunun üst şeridindedir (`--kutu-serit`, 4 px + çerçeve). Dolgu beyazdır; yalnızca sıralı palet (Özellik rengi) dolgu olarak çizilir, çünkü sürekli bir değeri şerit taşıyamaz.
+- **Mürekkep kenar.** Yan ve alt kenarlar `--kutu-kenar` (#151515). Diğer temalarda bu token tanımsızdır (`initial`) ve kutu eskisi gibi tek renk çerçevelenir.
+- **Dar kesim sembol.** Element sembolü, panel başlığı, marka ve sayfa başlıkları Archivo'nun dar kesimiyle (`font-stretch: 75%`, 700–800) yazılır (`--font-sembol`, `--sembol-genislik`). Gövde, düğmeler ve küçük etiketler Atkinson Hyperlegible Next'te kalır (§4).
+- **Panel bir etikettir.** İnceleme panelinin başı, seçili elementin kategori renginde kalın bir şeritle (`--kutu-serit` × 3) açılır, altında mürekkep çizgi vardır.
+- **Ölçek farkı.** Panelde sembol adın en az 1,6 katı; Hakkında ve Yöntem başlıkları `clamp(2–2,2rem … 3–3,6rem)`. `impeccable detect` "düz başlık hiyerarşisi" bulgusu böylece kapandı.
+- **Gölge neredeyse yok.** Kâğıt etiket düz durur: `--golge-kutu` yalnızca 1 px alt çizgi.
+
+| Token | Değer | Not |
+|---|---|---|
+| `--zemin` | `#E4E8E3` | Şişe camı; ikincil metin 6,8:1 |
+| `--yuzey` | `#FBFBF8` | Etiket kâğıdı, panel ve alt çubuk |
+| `--metin` | `#151515` | Mürekkep |
+| `--metin-ikincil` | `#4A4E4A` | |
+| `--cizgi-guclu` | `#5E645E` | Zemine 4,9:1 |
+| `--kutu-kenar` | `#151515` | Yalnızca bu temada |
+| `--kutu-serit` | `4px` | Diğer temalarda `0px` |
+| Kategori şeritleri | alkali `#C0392B`, toprak alkali `#A85A0C`, geçiş `#5F6B76`, geçiş sonrası `#24726C`, yarı metal `#7D6A10`, ametal `#2A5FA8`, halojen `#1F7744`, soy gaz `#7442A0`, lantanit `#A83A68`, aktinit `#7E3324` | Hepsi zemine ≥ 4:1 |
+
+Diğer beş tema (Koyu, Kâğıt, Kara tahta, Mavi baskı, Projeksiyon) tema seçicisinde kalır. Koyu artık `data-tema="koyu"` ile uygulanır; özniteliği olmayan kök Ayıraç etiketidir. Kaydı olmayan ziyaretçi Ayıraç etiketiyle açar.
+
+## 2. Görsel yön: C — "Spektrometre odası" (koyu; 2026-12-14'e kadar varsayılan)
 
 Karanlık bir optik laboratuvarı: ışık yalnızca ölçülen şeyden gelir. Yön, konunun kendisinden (spektroskopi) türetilmiştir; bilinen yapay zekâ kalıplarından kaçınmak için bilerek seçilmiştir.
 
@@ -304,7 +332,7 @@ Arayüzde yalnızca yukarıdaki nötr token'lar kullanılır. Vurgu rengi yoktur
 
 ## 4. Tipografi
 
-- **Tek yazı ailesi:** Hem arayüz hem veri aynı aileyle yazılır. Sembollerde kalın kesim kullanılır.
+- **İki yazı ailesi (2026-12-14'ten beri):** Arayüz, gövde ve veri değerleri Atkinson Hyperlegible Next ile yazılır. Ayıraç etiketi temasında element sembolleri, panel başlığı, marka ve sayfa başlıkları Archivo dar kesimiyle (`--font-sembol`; OFL, `public/fonts/archivo-*`, latin + latin-ext). Diğer temalarda `--font-sembol` Atkinson'dur.
 - **Zorunlu özellikler:**
   - Türkçe karakterlerin (ç, ğ, ı, İ, ö, ş, ü) eksiksiz ve düzgün çizimi
   - Eşit genişlikli rakamlar (`font-variant-numeric: tabular-nums`)
@@ -354,7 +382,20 @@ Dolu kutular `--golge-kutu` ile zeminden hafifçe kalkar (§5); şeffaf zeminli 
 
 **Küçük kutu (3B bakış, 32 sütun, panel açıkken):** Kutu 52 px'ten darsa (tam düzenin sığdığı en küçük yükseklik: iç pay, numara, sembol ve ad satırı) ad düşer ve sembol kalan yüksekliğe sığacak kadar küçülür (en çok `--yazi-md`). Düzen kararı kutunun yakınlaştırmasız CSS boyutuna göre verilir; yakınlaştırma kutuyu yalnızca büyütür, içeriğini değiştirmez. Hiçbir yazı 11 px'in altına inmez; yer yetmezse satırlar düşer: 40 px'ten alçak kutuda önce atom numarası, 29 px'ten alçak kutuda yalnızca sembol kalır. Düşen bilgi erişilebilir adda, ipucunda ve inceleme panelinde durur.
 
+### 6.0 Ana ekran: tam ekran sahne (2026-12-14, kullanıcı kararı)
+
+Kullanıcı üç yerleşim önizlemesinden "Tam ekran sahne"yi seçti (gerekçe: kule küçük, ekran boş, denetimler kalabalıktı). Sahne bütün ekranı kullanır; denetimler köşelerde, kendi çerçeveleriyle sahnenin üstünde durur.
+
+- **Sol üst:** büyük "Mercek" yazısı, altında etkin merceğin adı ikinci büyüklükte başlık olarak, sonra tek satırlık açıklama, mercek geçişinin özeti ve katman notları. Kulenin eğik bakışında altında kategori (veya blok) lejandı sabit sütun hâlinde durur (`data-lejant`); öteki merceklerde ve bakışlarda lejant Renk panelinde kalır, çünkü orada başlığın altı sahneye aittir.
+- **Sağ üst:** yalnızca arama ve **Menü**. Keşifler, Bağlantı, SVG/PNG indirme, Nasıl kullanılır?, Klavye kısayolları, Hakkında, Yöntem ve Tema menünün panelindedir (`MainMenu`). Panelden açılan pencere kapanınca odak Menü düğmesine döner.
+- **Sol alt:** mercek şeridi, mürekkep (`--metin`) zeminli tek parça; etkin mercek `--yuzey` zeminle ayrılır.
+- **Sağ alt:** üç açılır grup: Bakış (merceğe göre "Tablo", "Boyut" vb.), Renk, Katmanlar. Katmanlar düğmesi açık katman sayısını küçük bir sayıyla gösterir.
+- **Kulenin eğik bakışı alttan bakar** (`pitch` −0,5, `distance` 46): arka bloklar (f) sol alta, ön blok (s) sağ üste basamaklanır; sol üst köşe başlığa kalır ve sahne başlığın altına itilmez. Derinlik anlamı değişmez (ℓ büyüdükçe uzak). Telefonda eğik bakış biraz daha döner (`TOWER_COMPACT_OBLIQUE`, yaw −0,45), sahnenin sağ payı kulede pusula genişliğinde bırakılmaz (yalnızca üst bant) ve f-bloğu on satır aşağıdadır (`COMPACT_F_ROW_OFFSET` 10; üstten bakışta d ve p'nin arkasında kalmasın diye). 390 px'te kutular 10 px'ten 13 px'e büyüdü.
+
 ### 6.2 Alt çubuk (2026-12-13; eski "Köşe kontrolü"nün yerine)
+
+> **2026-12-14:** Tam ekran sahne düzeninde (§6.0) çubuk zemin şeridi değildir; mercek seçenekleri her zaman "Bakış: Eğik" biçimli açılır düğmededir, Zaman, Görelilik, Tahminler, Köprüler ve Odak "Katmanlar" panelindedir. Sığma kademeleri yalnızca mercek adlarını kısaltır. Aşağıdaki metin tarihî kayıttır.
+
 
 Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam genişlikte **tek ince bir satırdadır** (kullanıcı kararı, 2026-12-13): `--yuzey` zemin, üstte `--cizgi` ince çizgi, köşe yarıçapı ve gölge yok. Gruplar boşlukla ve ince dikey ayraçla ayrılır; kart veya kutu içine alınmaz. Yüksekliği ölçülür ve sahne bunun üstüne sığdırılır; inceleme çekmecesi çubuğun üstünde biter.
 
@@ -367,6 +408,7 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 
 ### 6.3 İnceleme çekmecesi
 
+- **Etiket kartı başlığı (2026-12-14):** Panelin başı şişe etiketi gibidir: Ayıraç etiketi temasında kategori renginde kalın üst bant ve dört yanda mürekkep çerçeve (`--kutu-serit`, `--kutu-kenar`; öteki temalarda görünmez). Sembol başlığın en büyük öğesidir (`--yazi-xl` × 2,8, telefonda × 1,9), yanında ad (`--yazi-xl`) ve sıra numarası; altında kategori, blok, periyot satırları ve Bağlantı / Karşılaştır düğmeleri.
 - Sağdan açılan **sabit sütun**dur: `--cekmece-genislik` (320 px; 2026-12-13'te 380 px'ten indirildi, kullanıcı kararı) genişliktedir; masaüstünde alt çubuğun üstünde biter. Sayfa değişmez. Zemin `--yuzey`, solda ince çizgi ve tek yumuşak gölge (`--golge-cekmece`); açılışta `--hareket-cekmece` (220 ms) boyunca 24 px sağdan kayarak belirir.
 - Element seçilince (tıklama ya da `Enter`) açılır; `Esc`, "Kapat" düğmesi ya da sahnenin boş yerine tıklama kapatır ve seçimi kaldırır. Odak açılınca panel başlığına, kapanınca elementin kutusuna döner. Seçim ve panel mercek değişince korunur.
 - Masaüstünde (> 860 px) çekmece açıkken sahne her genişlikte kalan alana yumuşakça yeniden sığdırılır ve ortalanır; hiçbir kutu çekmecenin altında kalmaz (kullanıcı kararı, 2026-12-13; önceki "≤ 1320 px'te üstüne biner" kuralının yerine). Sağ üstteki tema ve arama grubu ile görünüm kontrolü çekmece genişliği kadar sola kayar (`translate`).

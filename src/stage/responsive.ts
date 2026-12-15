@@ -16,11 +16,14 @@ export interface StagePad {
 }
 
 /** Ekran genişliğine ve 3B/2B durumuna göre sahne kenar boşluklarını döndürür. */
-export function getStagePad(width: number, rotatable: boolean): StagePad {
+export function getStagePad(width: number, rotatable: boolean, sceneId = ''): StagePad {
   if (width <= PHONE_BREAKPOINT) {
     return {
       top: 54,
-      right: rotatable ? 56 : 50,
+      // 3B'de sağ üstteki pusula ve yakınlaştırma düğmeleri sahnenin üst bandındadır; kule bu bandın
+      // altında kalır. Kulede sağ kenarı bütün yükseklik boyunca boş bırakmak telefonda kutuları ≈%15
+      // küçültüyordu (2026-12-14). Öteki 3B sahnelerin eksen yazıları sağa uzandığı için pay korunur.
+      right: rotatable ? (sceneId.startsWith('tower') ? 16 : 56) : 50,
       bottom: 66,
       left: 10,
     }

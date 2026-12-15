@@ -72,8 +72,8 @@ const X_CENTER = (31 + 3 * TOWER_BLOCK_SPACING) / 2
 const COMPACT_UPPER_WIDTH = 17 + 2 * TOWER_BLOCK_SPACING
 const COMPACT_X_CENTER = COMPACT_UPPER_WIDTH / 2
 const COMPACT_ROW_CENTER = 5.75
-/** f-bloğu en arka düzlemdedir (ℓ = 3); eğik bakışta yukarı kayar, bu yüzden aralık geniş tutulur. */
-const COMPACT_F_ROW_OFFSET = 8
+/** f-bloğu en arka düzlemdedir (ℓ = 3): üstten bakışta yukarı, eğik (alttan) bakışta aşağı kayar. Telefonda sahne genişliğe takılır, yükseklik boştur; on satırlık aralık üstten bakışta f-bloğunun büyük kısmını d ve p bloklarının arkasından çıkarır. */
+const COMPACT_F_ROW_OFFSET = 10
 
 function blockXOffset(block: BlockLetter): number {
   // f: 0, d: 1, p: 2, s: 3 aralık
@@ -200,12 +200,19 @@ export type TowerView = 'front' | 'oblique' | 'side' | 'top'
 /** Hazır bakışlar (docs/plan/DENEME-3B.md; DESIGN.md §6.4). */
 export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
   front: { yaw: 0, pitch: 0, distance: 48 },
-  oblique: { yaw: -0.32, pitch: 0.44, distance: 34 },
+  oblique: { yaw: -0.32, pitch: -0.5, distance: 46 },
   // Daha büyük açıda veya yakın kamerada (güçlü perspektif) s-bloğu sütunları birbirini kapatıyor (2026-12-04 taraması)
   side: { yaw: 0.72, pitch: 0.2, distance: 78 },
   // Üstten eğik kat planı: dört ℓ bloğu (s, p, d, f) paralel basamaklar hâlinde ayrılır.
   top: { yaw: 0, pitch: 1.0, distance: 44 },
 }
+
+/**
+ * Dar düzende (telefon) eğik bakış biraz daha döner: yatay izdüşüm daralır, sahne genişliğe
+ * daha az takılır ve kutular ≈%17 büyür (390 px ölçümü, 2026-12-14). Yalnızca hazır eğik bakış
+ * yerine geçer; sürüklenmiş kamera olduğu gibi kalır.
+ */
+export const TOWER_COMPACT_OBLIQUE: Camera = { yaw: -0.45, pitch: -0.5, distance: 46 }
 
 export interface TowerLabels {
   blockSuffix: string
@@ -329,7 +336,7 @@ export function getTowerScene(
   return {
     id: compact ? 'tower-compact' : 'tower',
     positions,
-    camera,
+    camera: compact && camera === TOWER_CAMERAS.oblique ? TOWER_COMPACT_OBLIQUE : camera,
     cellAspect: 1,
     rotatable: true,
     guides,
