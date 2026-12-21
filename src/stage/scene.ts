@@ -52,7 +52,7 @@ export interface DepthGroup {
  */
 export interface NeighborLink {
   z: number
-  state: 'plain' | 'kept' | 'added' | 'lost' | 'diagonal'
+  state: 'plain' | 'kept' | 'added' | 'lost' | 'diagonal' | 'mapNear'
 }
 
 /** 3B sahnede yönelim pusulası eksen etiketleri */

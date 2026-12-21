@@ -32,6 +32,7 @@
   /* Komşuluk çizgileri (DESIGN.md §6.6); kalınlıklar temadadır */
   --komsu-kesik: 6 4;
   --komsu-nokta: 0.5 5;
+  --komsu-harita: 2 3;
   --opaklik-kopan: 0.75;
   --hareket-durum: 120ms;
   --hareket-cekmece: 220ms;

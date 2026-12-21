@@ -369,6 +369,12 @@
   stroke-dasharray: var(--komsu-kesik);
 }
 
+.line_mapNear {
+  stroke: var(--metin-ikincil);
+  stroke-width: 1px;
+  stroke-dasharray: var(--komsu-harita);
+}
+
 .line_lost {
   stroke: var(--metin-ikincil);
   stroke-width: var(--komsu-ince);

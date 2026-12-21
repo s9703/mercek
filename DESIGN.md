@@ -449,7 +449,9 @@ Masaüstünde (> 860 px) bütün sahne kontrolleri ekranın altında, tam geniş
 | Komşu (karşılaştırma yok) ve kalıcı | Düz, 2 px, `--metin` | `--komsu-kalin` |
 | Yeni | Kesikli (6 / 4), 1,5 px, `--metin` | `--komsu-ince`, `--komsu-kesik` |
 | Kopan | Noktalı (yuvarlak uçlu), 1,5 px, `--metin-ikincil`, opaklık 0,75 | `--komsu-nokta`, `--opaklik-kopan` |
+| Haritada yakın (yalnızca Benzerlik haritası, 2026-12-21) | Kısa kesikli (2 / 3), 1 px, `--metin-ikincil` | `--komsu-harita` |
 
+- **Benzerlik haritasında iki yakınlık birlikte gösterilir** (Ömer'in kararı, 2026-12-21): komşular özgün çok boyutlu uzaydan gelir ve çizgiyle bağlanır; 2B haritada en yakın görünen 4 karodan komşu olmayanlar ayrıca ince kısa kesikli çizgiyle işaretlenir ve panelde "haritada yakın" diye ayrı listelenir. Komşuluk hesabı, geçiş özeti ve komşuluk yolu bundan etkilenmez.
 - Kopan komşunun çizgisi onun yeni yerine kadar çizilir: ne kadar uzaklaştığı görünür. Komşu bitişikse çizgi kutuların altında kalır ve görünmeyebilir; durumu panelde yazıyla da verilir.
 
 ### 6.8 Odak görünümü (2026-12-14, kullanıcı isteği)

@@ -48,3 +48,23 @@ test.describe('komşuluk çizgileri', () => {
     await expect(page.locator('[data-komsu-durum]')).toHaveCount(0)
   })
 })
+
+// Benzerlik haritasında iki yakınlık (2026-12-21): komşular çok boyutlu uzaydan, haritada yakın görünenler ayrı işaretli.
+test('Benzerlik haritasında kalsiyum: komşular çizgiyle, haritada yakın olanlar ayrı işaretle', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/?mercek=benzerlik')
+  await page.locator('button[data-z="20"]').click()
+
+  // Magpie komşuları: Mg, Mn, Sr, Ba
+  await expect(page.locator('[data-komsu-durum="plain"]')).toHaveCount(4)
+  for (const z of [12, 25, 38, 56]) await expect(page.locator(`[data-komsu-durum="plain"][data-komsu-z="${z}"]`)).toHaveCount(1)
+  // Haritada en yakın görünen 4 karo (Na, K, Sc, Y) komşu değil: ayrı işaret
+  await expect(page.locator('[data-komsu-durum="mapNear"]')).toHaveCount(4)
+  for (const z of [11, 19, 21, 39]) await expect(page.locator(`[data-komsu-durum="mapNear"][data-komsu-z="${z}"]`)).toHaveCount(1)
+  await expect(page.locator('[data-harita-yakin] [data-komsu-liste="mapNear"]')).toHaveCount(4)
+
+  // Başka mercekte haritada yakın işareti yoktur
+  await page.keyboard.press('4')
+  await expect(page.locator('[data-komsu-durum="mapNear"]')).toHaveCount(0)
+  await expect(page.locator('[data-harita-yakin]')).toHaveCount(0)
+})
