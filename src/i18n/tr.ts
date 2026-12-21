@@ -844,6 +844,11 @@ export const tr = {
         url: 'https://doi.org/10.1016/0038-1098(84)90765-8',
       },
       {
+        label: 'Villars, P. ve ark. (2004)',
+        detail: 'Data-driven atomic environment prediction for binaries using the Mendeleev number. J. Alloys Compd. 367, 167–175. Sitedeki Mendeleev numaraları bu sıralamadandır (Rf ve sonrası mendeleev paketinin genişletmesi).',
+        url: 'https://doi.org/10.1016/j.jallcom.2003.08.060',
+      },
+      {
         label: 'Allahyari, Z. ve Oganov, A. R. (2020)',
         detail: 'Nonempirical definition of the Mendeleev numbers. J. Phys. Chem. C 124, 23867–23878.',
         url: 'https://doi.org/10.1021/acs.jpcc.0c07857',
