@@ -537,6 +537,9 @@ export const tr = {
     neighborsIn: 'mercek:',
     noNeighbors: 'Bu mercekte komşusu yok; gereken değerlerden biri eksik.',
     overlap: 'Korunan komşuluk',
+    mapNearNote:
+      'Haritada en yakın görünen ama komşu olmayanlar (ince kesikli çizgi). Sıkıştırma ve karoların itilmesi onları yan yana getirmiş; çok boyutlu uzayda dört komşudan daha uzaktalar.',
+    mapNearState: 'haritada yakın',
     overlapNote: 'önceki mercekteki komşulardan bu mercekte de komşu kalanlar',
     neighborState: {
       kept: 'kalıcı',
@@ -546,7 +549,8 @@ export const tr = {
     neighborRule: {
       tower: 'Kuantum kulesinde komşu, Janet ızgarasında bitişik elementtir.',
       classic: 'Klasik tabloda komşu, ızgarada bitişik elementtir.',
-      similarity: 'Benzerlik haritasında komşu, özgün çok boyutlu vektör uzayında en yakın dört elementtir.',
+      similarity:
+        'Benzerlik haritasında komşu, özgün çok boyutlu vektör uzayında en yakın dört elementtir. Harita bu uzayın iki boyuta sıkıştırılmış hâli olduğundan, haritada yan yana duran her element komşu değildir.',
       property: 'Özellik uzayında komşu, seçili eksenlerin standartlaştırılmış değerlerine göre en yakın dört elementtir.',
       lines: 'Kimyasal hatlarda komşu, aynı aile hattı üzerinde atom numarası bakımından bitişik elementtir.',
     },
@@ -842,6 +846,11 @@ export const tr = {
         label: 'Pettifor, D. G. (1984)',
         detail: 'A chemical scale for crystal-structure maps. Solid State Commun. 51, 31–34.',
         url: 'https://doi.org/10.1016/0038-1098(84)90765-8',
+      },
+      {
+        label: 'Villars, P. ve ark. (2004)',
+        detail: 'Data-driven atomic environment prediction for binaries using the Mendeleev number. J. Alloys Compd. 367, 167–175. Sitedeki Mendeleev numaraları bu sıralamadandır (Rf ve sonrası mendeleev paketinin genişletmesi).',
+        url: 'https://doi.org/10.1016/j.jallcom.2003.08.060',
       },
       {
         label: 'Allahyari, Z. ve Oganov, A. R. (2020)',

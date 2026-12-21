@@ -41,6 +41,8 @@ interface InspectorProps {
   showEstimates?: boolean
   mobileSheet?: boolean
   neighbors: NeighborView | null
+  /** Benzerlik haritasında yakın görünen ama komşu sayılmayan elementler; başka mercekte null */
+  mapNear?: readonly number[] | null
   bridges?: IsoBridgeResult | null
   comparison?: ElementComparison | null
   /** Karşılaştırmada komşuluk yolu: sahnedeki yol ve her mercekte adım sayısı */
@@ -240,6 +242,7 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
     showEstimates = false,
     mobileSheet = false,
     neighbors,
+    mapNear = null,
     bridges = null,
     comparison = null,
     neighborPaths = null,
@@ -671,6 +674,33 @@ export const Inspector = forwardRef<HTMLHeadingElement, InspectorProps>(function
             })}
           </ul>
         )}
+        {mapNear && mapNear.length > 0 ? (
+          <div data-harita-yakin="">
+            <p className={styles.remark}>{tr.inspector.mapNearNote}</p>
+            <ul className={styles.neighbors}>
+              {mapNear.map((z) => {
+                const n = ELEMENTS_BY_Z.get(z)
+                if (!n) return null
+                return (
+                  <li key={z} data-komsu-liste="mapNear">
+                    <button type="button" className={styles.neighbor} onClick={() => onSelect(z)}>
+                      <span className={styles.neighborSymbol} translate="no">
+                        {n.symbol}
+                      </span>{' '}
+                      <span>{n.name_tr}</span>
+                    </button>
+                    <span className={styles.state} data-durum="mapNear">
+                      <svg className={styles.stateSample} viewBox="0 0 20 6" aria-hidden="true">
+                        <line x1="2" y1="3" x2="18" y2="3" className={styles.line_mapNear} />
+                      </svg>
+                      {trSentence(tr.inspector.mapNearState)}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ) : null}
       </Section>
 
       {bridges ? (

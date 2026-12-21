@@ -183,6 +183,13 @@
   stroke-dasharray: var(--komsu-kesik);
 }
 
+/* Benzerlik haritası: haritada yakın görünen ama komşu sayılmayan element (komşu çizgisinden ince ve soluk) */
+.linkMapNear {
+  stroke: var(--metin-ikincil);
+  stroke-width: 1px;
+  stroke-dasharray: var(--komsu-harita);
+}
+
 /* Eş-değer köprüleri: farklı kimyasal aileler arası yay çizgileri */
 .bridges path {
   fill: none;

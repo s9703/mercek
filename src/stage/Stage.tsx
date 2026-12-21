@@ -2203,6 +2203,7 @@ const LINK_CLASS = {
   added: styles.linkAdded,
   lost: styles.linkLost,
   diagonal: styles.linkDiagonal,
+  mapNear: styles.linkMapNear,
 } as const
 
 const SHAPE_CLASS = {

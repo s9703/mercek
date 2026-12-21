@@ -46,7 +46,7 @@ import { searchElements } from './lib/search.ts'
 import { colorableValue, normalize, propertyDomain, sequentialColor, type ColorMode } from './lib/palette.ts'
 import { classifyPhase, type Phase } from './lib/phase.ts'
 import { timeRange, undiscoveredAt } from './lib/time.ts'
-import { classicLayout, neighborSpecKey, type NeighborSpec } from './lib/neighbors.ts'
+import { classicLayout, neighborSpecKey, neighborsOf, type NeighborSpec } from './lib/neighbors.ts'
 import { pathSteps, shortestNeighborPath, type NeighborPathView } from './lib/neighborPath.ts'
 import { computeIsoBridges } from './lib/bridges.ts'
 import { computeFocusSet, computeSecondaryFocusSet } from './lib/focus.ts'
@@ -60,6 +60,7 @@ import {
   getSimilarityScene,
   isSimilarityLoaded,
   loadSimilarity,
+  mapNearest,
   similarityNotes,
   type VectorSet,
 } from './lenses/similarity.ts'
@@ -397,14 +398,26 @@ export function App() {
     }
   }, [route.page, state])
 
+  /** Benzerlik haritasında yakın görünen ama komşu sayılmayan elementler (komşular çok boyutlu uzaydan gelir). */
+  const mapNearOnly = useMemo(() => {
+    if (lens !== 'similarity' || selectedZ === null || !similarityReady) return null
+    const real = new Set(neighborsOf({ kind: 'similarity', vectors }, selectedZ))
+    return mapNearest(vectors, selectedZ).filter((z) => !real.has(z))
+  }, [lens, selectedZ, similarityReady, vectors])
+
   const stageNeighborLinks = useMemo(() => {
     const base = neighbors?.links ?? null
+    if (mapNearOnly && mapNearOnly.length > 0) {
+      const shown = new Set(base?.map((l) => l.z))
+      const extra = mapNearOnly.filter((z) => !shown.has(z)).map((z) => ({ z, state: 'mapNear' as const }))
+      return [...(base ?? []), ...extra]
+    }
     if (lens !== 'classic' || selectedZ === null) return base
     const diag = DIAGONAL_BY_Z.get(selectedZ)
     if (!diag) return base
     if (base?.some((l) => l.z === diag.partnerZ)) return base
     return [...(base ?? []), { z: diag.partnerZ, state: 'diagonal' as const }]
-  }, [neighbors, lens, selectedZ])
+  }, [neighbors, lens, selectedZ, mapNearOnly])
 
   const bridgesAvailable = lens === 'classic' || lens === 'lines'
   const colorPropMeta = PROPERTIES.find((p) => p.id === colorProperty)
@@ -1345,6 +1358,7 @@ export function App() {
             showEstimates={showEstimates}
             mobileSheet={isMobile}
             neighbors={neighbors}
+            mapNear={mapNearOnly}
             bridges={isoBridges}
             comparison={comparison}
             neighborPaths={neighborPaths}
