@@ -65,7 +65,7 @@ import {
   type VectorSet,
 } from './lenses/similarity.ts'
 import type { Camera } from './stage/projection.ts'
-import { MOBILE_BREAKPOINT } from './stage/responsive.ts'
+import { MOBILE_BREAKPOINT, PORTRAIT_TOWER_MIN_HEIGHT, isPortraitPhone } from './stage/responsive.ts'
 import { Stage, type StageHandle, type StageViewportInfo } from './stage/Stage.tsx'
 import stageStyles from './stage/Stage.module.css'
 import { ViewportHud, type ViewPresetItem, type ViewportHudHandle } from './stage/ViewportHud.tsx'
@@ -289,11 +289,13 @@ export function App() {
 
   const [drawerWidth, setDrawerWidth] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(() => (typeof window === 'undefined' ? 1440 : window.innerWidth))
+  const [viewportHeight, setViewportHeight] = useState(() => (typeof window === 'undefined' ? 900 : window.innerHeight))
   useLayoutEffect(() => {
     const read = () => {
       const token = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cekmece-genislik'))
       setDrawerWidth(Math.min(Number.isFinite(token) ? token : 0, window.innerWidth))
       setViewportWidth(window.innerWidth)
+      setViewportHeight(window.innerHeight)
     }
     read()
     window.addEventListener('resize', read)
@@ -301,6 +303,8 @@ export function App() {
   }, [])
   const isMobile = viewportWidth <= MOBILE_BREAKPOINT
   const compactTower = viewportWidth <= 1100
+  // Dik tutulan telefonda sahne ekranın boyuna çevrilir (DESIGN.md §6.0, kullanıcı kararı 2026-12-28).
+  const portraitPhone = isPortraitPhone(viewportWidth, viewportHeight)
   const selectedElement = selectedZ === null ? null : (ELEMENTS_BY_Z.get(selectedZ) ?? null)
   const showInspector = selectedElement !== null && inspectorOpen && !(isMobile && comparePicking)
   const rightInset = !isMobile && showInspector ? drawerWidth : 0
@@ -316,10 +320,15 @@ export function App() {
     }
   }, [lens, similarityReady])
 
-  const classicScene = useMemo(() => getClassicScene(columns, group3), [columns, group3])
+  const classicScene = useMemo(() => getClassicScene(columns, group3, portraitPhone), [columns, group3, portraitPhone])
   const towerScene = useMemo(
-    () => getTowerScene(towerCamera, TOWER_LABELS, compactTower),
-    [towerCamera, compactTower],
+    () =>
+      getTowerScene(
+        towerCamera,
+        TOWER_LABELS,
+        portraitPhone && viewportHeight >= PORTRAIT_TOWER_MIN_HEIGHT ? 'portrait' : compactTower ? 'compact' : 'wide',
+      ),
+    [towerCamera, compactTower, portraitPhone, viewportHeight],
   )
   const propertyScene = useMemo(
     () =>
@@ -335,12 +344,13 @@ export function App() {
         exactPositions,
         trendMode,
         camera: propertyCamera,
+        portrait: portraitPhone,
       }),
-    [property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, exactPositions, trendMode, propertyCamera],
+    [portraitPhone, property3d, axisX, axisY, axisZ, axisXLog, axisYLog, axisZLog, showEstimates, exactPositions, trendMode, propertyCamera],
   )
   const similarityScene = useMemo(
-    () => (similarityReady ? getSimilarityScene(vectors) : null),
-    [vectors, similarityReady],
+    () => (similarityReady ? getSimilarityScene(vectors, portraitPhone) : null),
+    [vectors, similarityReady, portraitPhone],
   )
   const linesScene = useMemo(
     () =>

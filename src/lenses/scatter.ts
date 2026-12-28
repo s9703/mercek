@@ -11,6 +11,15 @@ import { CLASSIC_CAMERA } from './classic.ts'
 /** 2B çizim alanı (dünya birimi). 0,04'lük kutu payı × 32 = 1,28 ≥ kutu genişliği; × 17,5 = 0,7 ≥ kutu yüksekliği. */
 export const PLOT_W = 32
 export const PLOT_H = 17.5
+/**
+ * Dik telefonda 2B çizim alanı (DESIGN.md §6.0, 2026-12-28): ekranın boyuna uzar, "Veri yok" şeridi
+ * alta iner. Kutu genişliği çizim alanının 1/13'ü olur (yatayda 1/32 yerine).
+ */
+export const PORTRAIT_PLOT_W = 13
+export const PORTRAIT_PLOT_H = 26
+/** Dik çizim alanında çakışma payı: yatayda kutu genişliği (1 birim), dikeyde kutu yüksekliği (0,7 birim) ve az pay. */
+export const PORTRAIT_BOX_X = 1.1 / PORTRAIT_PLOT_W
+export const PORTRAIT_BOX_Y = 0.75 / PORTRAIT_PLOT_H
 /** 3B dağılım küpü boyutları (döndürürken dengeli hacim) */
 export const PLOT_3D_W = 20
 export const PLOT_3D_H = 16
@@ -58,11 +67,15 @@ export interface ScatterInput {
   camera?: Camera
   selectedZ?: number | null
   stripLabel: string
+  /** 2B çizim alanının dünya boyutu (varsayılan PLOT_W × PLOT_H) */
+  plot?: { w: number; h: number }
+  /** 2B'de "Veri yok" şeridi çizim alanının altında yatay satırlar olur (dik telefon) */
+  stripBelow?: boolean
 }
 
 /** Normalleştirilmiş 2B (nx, ny) → dünya. y yukarı doğru artar. */
-export function plotToWorld(nx: number, ny: number): WorldPoint {
-  return { x: (nx - 0.5) * PLOT_W, y: (0.5 - ny) * PLOT_H, depth: 0 }
+export function plotToWorld(nx: number, ny: number, w = PLOT_W, h = PLOT_H): WorldPoint {
+  return { x: (nx - 0.5) * w, y: (0.5 - ny) * h, depth: 0 }
 }
 
 /** Normalleştirilmiş 3B (nx, ny, nz) → dünya. nz = 0 arkada (+depth), nz = 1 önde (−depth). */
@@ -76,13 +89,15 @@ export function plotToWorld3D(nx: number, ny: number, nz: number): WorldPoint {
 
 export function buildScatterScene(input: ScatterInput): SceneSpec {
   const is3d = Boolean(input.zAxis)
-  const plotW = is3d ? PLOT_3D_W : PLOT_W
-  const plotH = is3d ? PLOT_3D_H : PLOT_H
+  const plotW = is3d ? PLOT_3D_W : (input.plot?.w ?? PLOT_W)
+  const plotH = is3d ? PLOT_3D_H : (input.plot?.h ?? PLOT_H)
+  const stripBelow = !is3d && Boolean(input.stripBelow)
+  const toWorld2D = (nx: number, ny: number) => plotToWorld(nx, ny, plotW, plotH)
   const positions = new Map<number, WorldPoint>()
   const missing: number[] = []
   for (const [z, p] of [...input.points].sort((a, b) => a[0] - b[0])) {
     if (p) {
-      positions.set(z, is3d ? plotToWorld3D(p.nx, p.ny, p.nz ?? 0.5) : plotToWorld(p.nx, p.ny))
+      positions.set(z, is3d ? plotToWorld3D(p.nx, p.ny, p.nz ?? 0.5) : toWorld2D(p.nx, p.ny))
     } else {
       missing.push(z)
     }
@@ -93,7 +108,17 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
   const perCol = Math.floor(plotH / STRIP_ROW_STEP) + 1
   const stripLineX = plotW / 2 + STRIP_LINE
   const stripLeft = stripLineX + STRIP_COL_GAP
+  // Alttaki şerit: x ekseni yazılarının altında, çizim alanı genişliğinde satırlar.
+  const perRow = Math.floor(plotW / STRIP_COL_STEP) + 1
+  const stripLineY = plotH / 2 + 0.8 + (input.xAxis ? 2.3 : 0.9)
+  const stripTop = stripLineY + 1.0
   missing.forEach((z, i) => {
+    if (stripBelow) {
+      const row = Math.floor(i / perRow)
+      const col = i % perRow
+      positions.set(z, { x: -plotW / 2 + col * STRIP_COL_STEP, y: stripTop + row * STRIP_ROW_STEP, depth: 0 })
+      return
+    }
     const col = Math.floor(i / perCol)
     const row = i % perCol
     positions.set(z, { x: stripLeft + col * STRIP_COL_STEP, y: -plotH / 2 + row * STRIP_ROW_STEP, depth: 0 })
@@ -141,7 +166,7 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
         ],
       })
       for (const t of input.xAxis.ticks) {
-        const p = plotToWorld(t.at, 0)
+        const p = toWorld2D(t.at, 0)
         guides.push({
           kind: 'text',
           key: `xt-${t.label}`,
@@ -175,7 +200,7 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
         ],
       })
       for (const t of input.yAxis.ticks) {
-        const p = plotToWorld(0, t.at)
+        const p = toWorld2D(0, t.at)
         guides.push({
           kind: 'text',
           key: `yt-${t.label}`,
@@ -199,7 +224,25 @@ export function buildScatterScene(input: ScatterInput): SceneSpec {
       })
     }
 
-    if (missing.length > 0) {
+    if (missing.length > 0 && stripBelow) {
+      guides.push({
+        kind: 'shape',
+        key: 'strip',
+        tone: 'placeholder',
+        points: [
+          { x: left, y: stripLineY, depth: 0 },
+          { x: right, y: stripLineY, depth: 0 },
+        ],
+      })
+      guides.push({
+        kind: 'text',
+        key: 'strip-label',
+        at: { x: left, y: stripLineY - 0.4, depth: 0 },
+        text: input.stripLabel,
+        anchor: 'start',
+        tone: 'series',
+      })
+    } else if (missing.length > 0) {
       const x = stripLineX
       guides.push({
         kind: 'shape',
@@ -283,6 +326,7 @@ export function resolveCollisions(
   points: ReadonlyMap<number, { nx: number; ny: number }>,
   box = SCATTER_BOX,
   maxRounds = 300,
+  boxY = box,
 ): Map<number, { nx: number; ny: number }> {
   const ids = [...points.keys()].sort((a, b) => a - b)
   const cur = new Map(ids.map((z) => [z, { ...points.get(z)! }]))
@@ -295,10 +339,11 @@ export function resolveCollisions(
         const dx = b.nx - a.nx
         const dy = b.ny - a.ny
         const px = box - Math.abs(dx)
-        const py = box - Math.abs(dy)
+        const py = boxY - Math.abs(dy)
         if (px <= 1e-9 || py <= 1e-9) continue
         moved = true
-        if (px < py) {
+        // Eksenlerin payı farklıysa (dik çizim alanı) giriş, kendi payına oranla karşılaştırılır.
+        if (px / box < py / boxY) {
           const s = (dx >= 0 ? 1 : -1) * (px / 2 + 1e-6)
           a.nx = clamp01(a.nx - s)
           b.nx = clamp01(b.nx + s)

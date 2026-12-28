@@ -5,6 +5,12 @@ import type { PropertyTrendMode } from '../lib/urlState.ts'
 import type { Camera, WorldPoint } from '../stage/projection.ts'
 import type { SceneSpec } from '../stage/scene.ts'
 import {
+  PLOT_H,
+  PLOT_W,
+  PORTRAIT_BOX_X,
+  PORTRAIT_BOX_Y,
+  PORTRAIT_PLOT_H,
+  PORTRAIT_PLOT_W,
   SCATTER_3D_CAMERA,
   buildScatterScene,
   niceTicks,
@@ -80,6 +86,8 @@ export interface PropertyLensOptions {
   trendMode?: PropertyTrendMode
   camera?: Camera
   selectedZ?: number | null
+  /** Dik telefon: 2B çizim alanı ekranın boyuna uzar, "Veri yok" şeridi alta iner (DESIGN.md §6.0). */
+  portrait?: boolean
 }
 
 export interface PropertyTrendPath {
@@ -132,6 +140,7 @@ export function buildPropertyTrendPaths(
   points: ReadonlyMap<number, ScatterPoint | null>,
   mode: PropertyTrendMode,
   selectedZ: number | null,
+  plot: { w: number; h: number } = { w: PLOT_W, h: PLOT_H },
 ): PropertyTrendPath[] {
   if (mode === 'off') return []
   const selectedEl = selectedZ !== null ? ELEMENTS.find((e) => e.z === selectedZ) ?? null : null
@@ -159,7 +168,7 @@ export function buildPropertyTrendPaths(
     const worldPts: WorldPoint[] = []
     for (const z of zs) {
       const pt = points.get(z)
-      if (pt) worldPts.push(plotToWorld(pt.nx, pt.ny))
+      if (pt) worldPts.push(plotToWorld(pt.nx, pt.ny, plot.w, plot.h))
     }
     if (worldPts.length < 2) continue
     paths.push({
@@ -188,9 +197,11 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
   const zLog = Boolean(o.zLog)
   const exact = Boolean(o.exactPositions)
   const trendMode: PropertyTrendMode = !is3d && o.trendMode ? o.trendMode : 'off'
+  const portrait = !is3d && Boolean(o.portrait)
+  const plot = portrait ? { w: PORTRAIT_PLOT_W, h: PORTRAIT_PLOT_H } : { w: PLOT_W, h: PLOT_H }
   const key = is3d
     ? `3d|${o.x}|${o.y}|${zProp}|${o.xLog}|${o.yLog}|${zLog}|${o.showEstimates}|${exact}`
-    : `2d|${o.x}|${o.y}|${o.xLog}|${o.yLog}|${o.showEstimates}|${exact}`
+    : `2d|${o.x}|${o.y}|${o.xLog}|${o.yLog}|${o.showEstimates}|${exact}${portrait ? '|dik' : ''}`
 
   if (cache?.key !== key) {
     const estimated = new Set<number>()
@@ -250,7 +261,11 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
       const ys: Scale = { min: Math.min(...present.map((p) => p.y)), max: Math.max(...present.map((p) => p.y)), log: o.yLog }
       const norm = new Map<number, { nx: number; ny: number }>()
       for (const [elZ, p] of raw) if (p) norm.set(elZ, { nx: scaleNormalize(p.x, xs), ny: scaleNormalize(p.y, ys) })
-      const finalPts = exact ? norm : resolveCollisions(norm)
+      const finalPts = exact
+        ? norm
+        : portrait
+          ? resolveCollisions(norm, PORTRAIT_BOX_X, 300, PORTRAIT_BOX_Y)
+          : resolveCollisions(norm)
       if (!exact) {
         for (const [elZ, p] of norm) {
           const r = finalPts.get(elZ)
@@ -276,10 +291,12 @@ export function getPropertyScene(o: PropertyLensOptions): PropertyScene {
     camera: is3d ? (o.camera ?? SCATTER_3D_CAMERA) : undefined,
     selectedZ: o.selectedZ,
     stripLabel: tr.propertySpace.strip,
+    plot: is3d ? undefined : plot,
+    stripBelow: portrait,
   })
   c.positions ??= built.positions
   const scene: SceneSpec = { ...built, positions: c.positions }
-  const trendPaths = buildPropertyTrendPaths(c.points, trendMode, o.selectedZ ?? null)
+  const trendPaths = buildPropertyTrendPaths(c.points, trendMode, o.selectedZ ?? null, plot)
 
   const notes = new Map<number, string>()
   for (const e of ELEMENTS) {

@@ -280,10 +280,25 @@
     display: none;
   }
 
+  .compact {
+    padding-block: 0;
+  }
+
+  /* Yatık kısa kutu (dik telefonda kule, 2026-12-28): sembol çerçeve ve üst şerit düşülmüş yüksekliğe sığar. */
   .compact .symbol,
   .compact:has(.compactMetric) .symbol {
     margin-block: auto;
-    font-size: min(var(--yazi-md), var(--kutu-ic));
+    font-size: min(
+      var(--yazi-md),
+      var(--kutu-ic),
+      calc(var(--kutu-yukseklik) - 2 * var(--kutu-cerceve) - var(--kutu-serit) - 1px)
+    );
+  }
+
+  /* Sapma işareti kısa kutuda alttaki kutuya taşmasın. */
+  .compact .marked {
+    text-underline-offset: 1px;
+    text-decoration-thickness: 1.5px;
   }
 }
 
