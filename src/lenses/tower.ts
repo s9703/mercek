@@ -75,6 +75,21 @@ const COMPACT_ROW_CENTER = 5.75
 /** f-bloğu en arka düzlemdedir (ℓ = 3): üstten bakışta yukarı, eğik (alttan) bakışta aşağı kayar. Telefonda sahne genişliğe takılır, yükseklik boştur; on satırlık aralık üstten bakışta f-bloğunun büyük kısmını d ve p bloklarının arkasından çıkarır. */
 const COMPACT_F_ROW_OFFSET = 10
 
+/**
+ * Dik telefon düzeni (kullanıcı kararı 2026-12-28, DESIGN.md §6.0): Janet tablosu çevrilir.
+ * Yatay eksen satır (n + ℓ, soldan sağa 1–8), dikey eksen Janet sütunu (yukarıdan aşağı f, d, p, s);
+ * her sütunda atom numarası aşağı doğru artar. Derinlik yine ℓ'dir. Kutular yatık dikdörtgendir.
+ */
+export const TOWER_PORTRAIT_ASPECT = 0.52
+/** Dik düzende iki Janet sütunu arasındaki dikey adım (dünya birimi) */
+const PORTRAIT_COL_STEP = 0.52
+/** Dik düzende bloklar arasındaki ek dikey aralık */
+const PORTRAIT_BLOCK_GAP = 0.45
+const PORTRAIT_BLOCK_INDEX: Readonly<Record<BlockLetter, number>> = { f: 0, d: 1, p: 2, s: 3 }
+const PORTRAIT_Y_CENTER = (31 * PORTRAIT_COL_STEP + 3 * PORTRAIT_BLOCK_GAP) / 2
+
+export type TowerLayout = 'wide' | 'compact' | 'portrait'
+
 function blockXOffset(block: BlockLetter): number {
   // f: 0, d: 1, p: 2, s: 3 aralık
   return (3 - BLOCK_L[block]) * TOWER_BLOCK_SPACING
@@ -86,7 +101,10 @@ const DEPTH_CENTER = 1.5 * TOWER_LAYER_GAP
  * Bloklar Janet sütunlarında yan yana (önden bakınca Janet tablosu, örtüşme yok).
  * Dar ekranlarda (compact = true) f-bloğu okunabilirlik için alt bölüme iner; derinlik ℓ korunur.
  */
-export function getTowerPositions(compact = false): ReadonlyMap<number, TowerPoint> {
+export function getTowerPositions(layoutOrCompact: TowerLayout | boolean = 'wide'): ReadonlyMap<number, TowerPoint> {
+  const layout: TowerLayout =
+    typeof layoutOrCompact === 'boolean' ? (layoutOrCompact ? 'compact' : 'wide') : layoutOrCompact
+  const compact = layout === 'compact'
   const janet = LAYOUTS.janet
   if (!janet) throw new Error('Düzen bulunamadı: janet')
   const out = new Map<number, TowerPoint>()
@@ -97,7 +115,10 @@ export function getTowerPositions(compact = false): ReadonlyMap<number, TowerPoi
     const k = p.col - JANET_BLOCK_START[block] + 1
     let x: number
     let y: number
-    if (compact) {
+    if (layout === 'portrait') {
+      x = row - ROW_CENTER
+      y = p.col * PORTRAIT_COL_STEP + PORTRAIT_BLOCK_INDEX[block] * PORTRAIT_BLOCK_GAP - PORTRAIT_Y_CENTER
+    } else if (compact) {
       if (block === 'f') {
         x = (k - 1) - 6.5
         y = row + COMPACT_F_ROW_OFFSET - COMPACT_ROW_CENTER
@@ -126,7 +147,10 @@ export function getTowerPositions(compact = false): ReadonlyMap<number, TowerPoi
 }
 
 /** Her bloğun kapladığı satır ve koordinat aralığı (kılavuz çerçeveleri için). */
-export function getTowerBlockExtents(positions: ReadonlyMap<number, TowerPoint>): TowerBlockExtent[] {
+export function getTowerBlockExtents(
+  positions: ReadonlyMap<number, TowerPoint>,
+  halfH = 0.5,
+): TowerBlockExtent[] {
   return BLOCK_ORDER.map((block) => {
     const members = [...positions.values()].filter((p) => p.block === block)
     const rows = members.map((p) => p.row)
@@ -141,8 +165,8 @@ export function getTowerBlockExtents(positions: ReadonlyMap<number, TowerPoint>)
       depth: BLOCK_L[block] * TOWER_LAYER_GAP - DEPTH_CENTER,
       xMin: Math.min(...xs) - 0.5,
       xMax: Math.max(...xs) + 0.5,
-      yMin: Math.min(...ys) - 0.5,
-      yMax: Math.max(...ys) + 0.5,
+      yMin: Math.min(...ys) - halfH,
+      yMax: Math.max(...ys) + halfH,
     }
   })
 }
@@ -214,6 +238,24 @@ export const TOWER_CAMERAS: Readonly<Record<TowerView, Camera>> = {
  */
 export const TOWER_COMPACT_OBLIQUE: Camera = { yaw: -0.45, pitch: -0.5, distance: 46 }
 
+/**
+ * Dik telefon düzeninde hazır bakışlar. Kule çevrildiği için eğik bakış blok düzlemlerini yana ayırır
+ * (yaw); üstten bakış düzlemleri dikeyde ayırır. Sürüklenmiş kamera olduğu gibi kalır.
+ */
+export const TOWER_PORTRAIT_CAMERAS: Readonly<Record<TowerView, Camera>> = {
+  front: { yaw: 0, pitch: 0, distance: 48 },
+  oblique: { yaw: 0.42, pitch: 0, distance: 70 },
+  side: { yaw: 0.62, pitch: 0, distance: 70 },
+  top: { yaw: 0, pitch: 0.5, distance: 60 },
+}
+
+function portraitCamera(camera: Camera): Camera {
+  for (const view of Object.keys(TOWER_CAMERAS) as TowerView[]) {
+    if (camera === TOWER_CAMERAS[view]) return TOWER_PORTRAIT_CAMERAS[view]
+  }
+  return camera
+}
+
 export interface TowerLabels {
   blockSuffix: string
   lPrefix: string
@@ -222,6 +264,7 @@ export interface TowerLabels {
 
 let cachedWidePositions: ReadonlyMap<number, TowerPoint> | null = null
 let cachedCompactPositions: ReadonlyMap<number, TowerPoint> | null = null
+let cachedPortraitPositions: ReadonlyMap<number, TowerPoint> | null = null
 
 /**
  * Kuantum kulesi → sahne. Konumlar her çağrıda aynı nesnedir (sahne yalnızca kamera
@@ -230,11 +273,15 @@ let cachedCompactPositions: ReadonlyMap<number, TowerPoint> | null = null
 export function getTowerScene(
   camera: Camera,
   labels: TowerLabels,
-  compact = false,
+  layoutOrCompact: TowerLayout | boolean = 'wide',
 ): SceneSpec {
+  const layout: TowerLayout =
+    typeof layoutOrCompact === 'boolean' ? (layoutOrCompact ? 'compact' : 'wide') : layoutOrCompact
+  if (layout === 'portrait') return getTowerPortraitScene(camera, labels)
+  const compact = layout === 'compact'
   const positions = compact
-    ? (cachedCompactPositions ??= getTowerPositions(true))
-    : (cachedWidePositions ??= getTowerPositions(false))
+    ? (cachedCompactPositions ??= getTowerPositions('compact'))
+    : (cachedWidePositions ??= getTowerPositions('wide'))
   const guides: Guide[] = []
   const depthGroups: Array<{ id: string; center: WorldPoint }> = []
   const extents = getTowerBlockExtents(positions)
@@ -338,6 +385,115 @@ export function getTowerScene(
     positions,
     camera: compact && camera === TOWER_CAMERAS.oblique ? TOWER_COMPACT_OBLIQUE : camera,
     cellAspect: 1,
+    rotatable: true,
+    guides,
+    foreshortenMode: 'grid',
+    depthGroups,
+    compassLabels: tr.compass.tower,
+  }
+}
+
+/**
+ * Dik telefon düzeni → sahne. Bloklar üst üste (f üstte, s altta), satır numaraları (n + ℓ) altta,
+ * blok harfleri bloğun solunda.
+ */
+function getTowerPortraitScene(camera: Camera, labels: TowerLabels): SceneSpec {
+  const positions = (cachedPortraitPositions ??= getTowerPositions('portrait'))
+  const halfH = TOWER_PORTRAIT_ASPECT / 2
+  const guides: Guide[] = []
+  const depthGroups: Array<{ id: string; center: WorldPoint }> = []
+  const extents = getTowerBlockExtents(positions, halfH)
+  for (const ext of extents) {
+    const groupId = `block-${ext.block}`
+    const pad = 0.12
+    const x0 = ext.xMin - pad
+    const x1 = ext.xMax + pad
+    const y0 = ext.yMin - pad
+    const y1 = ext.yMax + pad
+    depthGroups.push({
+      id: groupId,
+      center: { x: (x0 + x1) / 2, y: (y0 + y1) / 2, depth: ext.depth + TOWER_SLAB_THICKNESS / 2 },
+    })
+    const back = ext.depth + TOWER_SLAB_THICKNESS
+    guides.push({
+      kind: 'shape',
+      key: `slab-${ext.block}`,
+      tone: 'slab',
+      hull: true,
+      depthGroup: groupId,
+      points: [
+        { x: x0, y: y0, depth: ext.depth },
+        { x: x1, y: y0, depth: ext.depth },
+        { x: x1, y: y1, depth: ext.depth },
+        { x: x0, y: y1, depth: ext.depth },
+        { x: x0, y: y0, depth: back },
+        { x: x1, y: y0, depth: back },
+        { x: x1, y: y1, depth: back },
+        { x: x0, y: y1, depth: back },
+      ],
+    })
+    guides.push({
+      kind: 'shape',
+      key: `plane-${ext.block}`,
+      tone: 'plane',
+      depthGroup: groupId,
+      points: [
+        { x: x0, y: y0, depth: ext.depth },
+        { x: x1, y: y0, depth: ext.depth },
+        { x: x1, y: y1, depth: ext.depth },
+        { x: x0, y: y1, depth: ext.depth },
+      ],
+    })
+    guides.push({
+      kind: 'text',
+      key: `block-${ext.block}`,
+      depthGroup: groupId,
+      at: { x: x0 - 0.2, y: (y0 + y1) / 2, depth: ext.depth },
+      text: ext.block,
+      anchor: 'end',
+      tone: 'blockLabel',
+    })
+  }
+  // Satır (n + ℓ) numaraları en alttaki bloğun (s) altında tek satırdır. 8. sütunda s-bloğu elementi
+  // yoktur; numaraya p-bloğunun alt kenarından ince kılavuz çizgisi iner.
+  const sExt = extents.find((e) => e.block === 's')!
+  const pExt = extents.find((e) => e.block === 'p')!
+  const labelY = sExt.yMax + 0.55
+  for (let row = 1; row <= 8; row += 1) {
+    const x = row - ROW_CENTER
+    if (row === 8) {
+      guides.push({
+        kind: 'shape',
+        key: 'row-8-leader',
+        tone: 'placeholder',
+        points: [
+          { x, y: pExt.yMax + 0.08, depth: pExt.depth },
+          { x, y: sExt.yMax, depth: sExt.depth },
+        ],
+      })
+    }
+    guides.push({
+      kind: 'text',
+      key: `row-${row}`,
+      at: { x, y: labelY, depth: sExt.depth },
+      text: String(row),
+      anchor: 'middle',
+      tone: 'axis',
+    })
+  }
+  guides.push({
+    kind: 'text',
+    key: 'row-axis',
+    at: { x: 1 - ROW_CENTER - 0.45, y: labelY, depth: sExt.depth },
+    text: labels.rowPrefix.replace(/=\s*$/, '').trim(),
+    anchor: 'end',
+    tone: 'axis',
+  })
+  return {
+    id: 'tower-portrait',
+    positions,
+    camera: portraitCamera(camera),
+    cellAspect: TOWER_PORTRAIT_ASPECT,
     rotatable: true,
     guides,
     foreshortenMode: 'grid',

@@ -8,6 +8,20 @@ export const MOBILE_BREAKPOINT = 860
 export const PHONE_BREAKPOINT = 640
 export const COMPACT_RAIL_BREAKPOINT = 720
 
+/**
+ * Dik tutulan telefon: sahne ekranın boyuna çevrilir (kule, Klasik, Benzerlik, 2B Özellik uzayı).
+ * Yatay telefon ve tablette bugünkü yerleşim kalır.
+ */
+export function isPortraitPhone(width: number, height: number): boolean {
+  return width <= PHONE_BREAKPOINT && height > width * 1.2
+}
+
+/**
+ * Dik kule 32 Janet sütununu üst üste dizer; kısa ekranda (ör. 360 × 640) kutular 11 px'in altına iner
+ * ve sembol okunmaz. Bu yükseklikten kısa dik telefonda kule dar (yatay) düzende kalır.
+ */
+export const PORTRAIT_TOWER_MIN_HEIGHT = 700
+
 export interface StagePad {
   top: number
   right: number

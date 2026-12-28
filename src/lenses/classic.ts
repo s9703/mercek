@@ -1,4 +1,5 @@
 import {
+  ELEMENTS_BY_Z,
   LAYOUTS,
   type ClassicColumns,
   type Group3Option,
@@ -107,8 +108,9 @@ export interface ClassicScene extends SceneSpec {
  * Klasik mercek → sahne (docs/plan/ASAMA-3.md M3). Konumlar layouts.json sütun/satırından
  * türetilir; eksen etiketleri ve 3. grup yer tutucuları kılavuz olarak verilir.
  */
-export function getClassicScene(columns: ClassicColumns, group3: Group3Option): ClassicScene {
+export function getClassicScene(columns: ClassicColumns, group3: Group3Option, portrait = false): ClassicScene {
   const spec = getClassicLayout(columns, group3)
+  if (portrait) return getClassicPortraitScene(spec, columns)
   const aspect = columns === 32 ? CLASSIC32_ASPECT : 1
   const rowWorld = (row: number) =>
     spec.spacerRow !== null && row > spec.spacerRow ? (row - 1 + SPACER_HEIGHT) * aspect : row * aspect
@@ -173,6 +175,101 @@ export function getClassicScene(columns: ClassicColumns, group3: Group3Option): 
 
   return {
     id: spec.id,
+    positions,
+    camera: CLASSIC_CAMERA,
+    cellAspect: aspect,
+    rotatable: false,
+    guides,
+    iupacFallbackToLuLr: spec.iupacFallbackToLuLr,
+  }
+}
+
+/**
+ * Dik telefonda Klasik tablo çevrilir (kullanıcı kararı 2026-12-28, DESIGN.md §6.0): sütunlar periyot
+ * (soldan sağa 1–7), satırlar grup (yukarıdan aşağı); 18 sütunlu düzende lantanit ve aktinit dizileri
+ * sağda iki ayrı sütundur. Komşuluklar ve yer tutucular aynıdır, yalnızca izdüşüm değişir.
+ */
+function getClassicPortraitScene(spec: StageGridSpec, columns: ClassicColumns): ClassicScene {
+  // 32 sütunlu düzende kutular yatıktır (yatay düzende 1,4 olan oranın tersi).
+  const aspect = columns === 32 ? 1 / CLASSIC32_ASPECT : 1
+  const colWorld = (row: number) => (spec.spacerRow !== null && row > spec.spacerRow ? row - 1 + SPACER_HEIGHT : row)
+  const maxRow = Math.max(...[...spec.positions.values()].map((p) => p.row))
+  const cx = colWorld(maxRow) / 2
+  const cy = ((spec.cols - 1) * aspect) / 2
+  const at = (col: number, row: number): WorldPoint => ({ x: colWorld(row) - cx, y: col * aspect - cy, depth: 0 })
+
+  const positions = new Map<number, WorldPoint>()
+  for (const [z, p] of spec.positions) positions.set(z, at(p.col, p.row))
+
+  const guides: Guide[] = []
+  // Grup numaraları her satırın en soldaki kutusunun solunda.
+  const leftRowByCol = new Map<number, number>()
+  for (const p of spec.positions.values()) {
+    if (spec.spacerRow !== null && p.row > spec.spacerRow) continue
+    const prev = leftRowByCol.get(p.col)
+    if (prev === undefined || p.row < prev) leftRowByCol.set(p.col, p.row)
+  }
+  for (const lbl of spec.colLabels) {
+    if (lbl.col === undefined) continue
+    const c = at(lbl.col, leftRowByCol.get(lbl.col) ?? 0)
+    guides.push({ kind: 'text', key: `col-${lbl.col}`, at: { ...c, x: c.x - 0.62 }, text: lbl.text, anchor: 'end', tone: 'axis' })
+  }
+  // Periyot numaraları sütunların üstünde; dizi sütunlarının üstüne atom numarası aralığı yazılır.
+  const fStartCol = spec.effectiveGroup3 === 'iupac' ? 2 : 3
+  for (const lbl of spec.rowLabels) {
+    if (lbl.row === undefined) continue
+    const series = lbl.row >= 8
+    let text = lbl.text
+    let topCol = 0
+    if (series) {
+      // Dizi sütunu dardır: başlık dizinin ilk elementinin sembolüdür (La, Ac).
+      const zs = [...spec.positions].filter(([, p]) => p.row === lbl.row).map(([z]) => z)
+      text = ELEMENTS_BY_Z.get(Math.min(...zs))?.symbol ?? lbl.text
+      topCol = fStartCol
+    }
+    const c = at(topCol, lbl.row)
+    guides.push({
+      kind: 'text',
+      key: `row-${lbl.row}`,
+      at: { ...c, y: c.y - 0.5 * aspect - 0.3 },
+      text,
+      anchor: 'middle',
+      tone: series ? 'series' : 'axis',
+    })
+  }
+  for (const ph of spec.placeholders) {
+    const c = at(ph.col, ph.row)
+    const hw = 0.45
+    const hh = 0.45 * aspect
+    guides.push({
+      kind: 'shape',
+      key: `ph-${ph.label}`,
+      tone: 'placeholder',
+      points: [
+        { x: c.x - hw, y: c.y - hh, depth: 0 },
+        { x: c.x + hw, y: c.y - hh, depth: 0 },
+        { x: c.x + hw, y: c.y + hh, depth: 0 },
+        { x: c.x - hw, y: c.y + hh, depth: 0 },
+      ],
+    })
+    guides.push({ kind: 'text', key: `pht-${ph.label}`, at: c, text: ph.label, anchor: 'middle', tone: 'placeholderText' })
+  }
+  if (spec.spacerRow !== null) {
+    const from = at(2, 6)
+    const to = at(2, 8)
+    guides.push({
+      kind: 'shape',
+      key: 'f-guide',
+      tone: 'line',
+      points: [
+        { ...from, x: from.x + 0.5 },
+        { ...to, x: to.x - 0.5 },
+      ],
+    })
+  }
+
+  return {
+    id: `${spec.id}-dik`,
     positions,
     camera: CLASSIC_CAMERA,
     cellAspect: aspect,
