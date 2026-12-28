@@ -175,10 +175,11 @@ def test_no_float_noise() -> None:
 def test_lanthanide_and_actinide_affinities_use_modern_measurements() -> None:
     # 2026-12-14: mendeleev'deki eski lantanit değerleri (ör. Nd 1,916 eV) fotoelektron görüntüleme
     # ölçümlerinin dokuz-yirmi katıydı; yerlerine güncel ölçümler girdi. Th ve U ilk kez ölçümle dolar.
+    # 2026-12-28 (R2): Th ve U birincil ölçüm makalelerinden (Tang ve ark. 2019, 2021).
     expected = {
         "La": ("blondel2020-la", 0.557546), "Ce": ("fu2020-ce", 0.60016), "Pr": ("fu2020-prndtb", 0.10923),
         "Nd": ("fu2020-prndtb", 0.09748), "Eu": ("cheng2015-eu", 0.116), "Tb": ("fu2020-prndtb", 0.13131),
-        "Lu": ("fu2019-lu", 0.23882), "Th": ("ciborowski2021-u", 0.608), "U": ("ciborowski2021-u", 0.309),
+        "Lu": ("fu2019-lu", 0.23882), "Th": ("tang2019-th", 0.60769), "U": ("tang2021-u", 0.31497),
     }
     for sym, (source, value) in expected.items():
         ea = v(sym, "electron_affinity")

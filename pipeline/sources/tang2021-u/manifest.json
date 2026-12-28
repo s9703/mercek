@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 1105679,
+      "name": "tsinghua-ning-145.pdf",
+      "sha256": "f3480feff30aca66820c8361f7918eca54f094b53eab5cd886d74efae945701a",
+      "stored": false,
+      "url": "https://info.phys.tsinghua.edu.cn/henucl/ning/145.pdf"
+    }
+  ],
+  "id": "tang2021-u",
+  "retrieved": "2026-12-28",
+  "version": "Phys. Rev. A 103, L050801 (2021)"
+}

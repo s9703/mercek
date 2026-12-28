@@ -12,7 +12,7 @@
     ],
     "id": "blondel2020-la",
     "license": "Açık lisans yok (© American Physical Society)",
-    "license_note": "Yazarın kabul edilmiş metni HAL'de ücretsiz (hal-02928751), ancak bu oturumda bot korumasından açılamadı; değer herkese açık özetten birebir alıntıyla alınır, depoya alınmaz. Ölçümün kendisi Lu ve ark., Phys. Rev. A 99, 062507 (2019); Blondel aynı eşik verilerini yeniden değerlendirir. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_note": "Yazarın kabul edilmiş metni HAL'de ücretsiz (hal-02928751), ancak bu oturumda bot korumasından açılamadı; değer herkese açık özetten birebir alıntıyla alınır, depoya alınmaz. Ölçümün kendisi Lu ve ark., Phys. Rev. A 99, 062507 (2019); Blondel aynı eşik verilerini yeniden değerlendirir. Bilim denetiminde (R2, 2026-12-28) HAL kaydındaki özetle karşılaştırıldı; değer eşleşiyor.",
     "license_url": "https://hal.science/hal-02928751",
     "name": "Blondel (2020) — Lantan atomunun elektron ilgisi üzerine yorum",
     "retrieved": "2026-12-14",
@@ -117,30 +117,6 @@
   },
   {
     "attribution_required": true,
-    "citation": "Ciborowski, S. M., Liu, G., Blankenhorn, M., Harris, R. M., Marshall, M. A., Zhu, Z., Bowen, K. H., Peterson, K. A. (2021). The electron affinity of the uranium atom. J. Chem. Phys. 154, 224307. doi:10.1063/5.0046315",
-    "files": [
-      {
-        "name": "osti-1832017.pdf",
-        "sha256": "c747f45e2581d1f86f0a8c17defdeaf3e3dc071e3d133338982fbd5e39e01fb4",
-        "stored": false,
-        "url": "https://www.osti.gov/pages/servlets/purl/1832017"
-      }
-    ],
-    "id": "ciborowski2021-u",
-    "license": "Açık lisans yok (© yazarlar; AIP Publishing'e münhasır lisans)",
-    "license_note": "Tam metin OSTI üzerinden herkese ücretsiz açık (ABD Enerji Bakanlığı kamu erişimi, osti.gov 1832017); depoya alınmaz, yalnızca sha256 kaydedilir (AGENTS.md §4.3). Uranyumun ölçülen elektron ilgisi (özet ve sonuç bölümü) ile toryumun ölçülen değeri (özet; kaynak 27 = Tang ve ark., Phys. Rev. Lett. 123, 203002, 2019) birebir alıntıyla kullanılır.",
-    "license_url": "https://www.osti.gov/pages/biblio/1832017",
-    "name": "Ciborowski ve ark. (2021) — The electron affinity of the uranium atom",
-    "retrieved": "2026-12-14",
-    "stored_in_repo": false,
-    "upstream": [],
-    "url": "https://doi.org/10.1063/5.0046315",
-    "verified_by": "Claude Code (Opus 5.5), 2026-12-14",
-    "verified_on": "2026-12-14",
-    "version": "J. Chem. Phys. 154, 224307 (2021)"
-  },
-  {
-    "attribution_required": true,
     "citation": "Onwuli, A. ve ark. (2023), Digital Discovery — ElementEmbeddings.",
     "files": [
       {
@@ -214,7 +190,7 @@
     ],
     "id": "fu2019-lu",
     "license": "Açık lisans yok (© Chinese Physical Society)",
-    "license_note": "Tam metin ücretli; yalnızca özet herkese açık. Değer özetten birebir alıntıyla alınır, tam metin okunmadı ve depoya alınmaz. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_note": "Tam metin ücretli; yalnızca özet herkese açık. Değer özetten birebir alıntıyla alınır, tam metin okunmadı ve depoya alınmaz. Bilim denetiminde (R2, 2026-12-28) özetin Crossref kaydıyla karşılaştırıldı; değer eşleşiyor.",
     "license_url": "https://doi.org/10.1063/1674-0068/cjcp1812293",
     "name": "Fu ve ark. (2019) — Measurement of electron affinity of atomic lutetium",
     "retrieved": "2026-12-14",
@@ -262,7 +238,7 @@
     ],
     "id": "fu2020-prndtb",
     "license": "Açık lisans yok (© American Physical Society)",
-    "license_note": "Tam metin ücretli; yalnızca yayıncı sayfasındaki özet herkese açık. Üç değer özetten birebir alıntıyla alınır, tam metin okunmadı ve depoya alınmaz. Bilim denetiminde (R2) ayrıca kontrol edilecek.",
+    "license_note": "Tam metin ücretli; yalnızca yayıncı sayfasındaki özet herkese açık. Üç değer özetten birebir alıntıyla alınır ve depoya alınmaz. Bilim denetiminde (R2, 2026-12-28) özet ve yazarların sitesindeki yayımlanmış PDF ile karşılaştırıldı; üç değer de eşleşiyor.",
     "license_url": "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.101.022502",
     "name": "Fu ve ark. (2020) — Electron affinity measurements of lanthanide atoms: Pr, Nd, and Tb",
     "retrieved": "2026-12-14",
@@ -738,6 +714,60 @@
     "verified_by": "Claude Code (Opus 5.5), G9",
     "verified_on": "2026-12-03",
     "version": "Angew. Chem. Int. Ed. 59, 23636–23640 (2020); PMC7814676"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Tang, R., Si, R., Fei, Z., Fu, X., Lu, Y., Brage, T., Liu, H., Chen, C., Ning, C. (2019). Candidate for Laser Cooling of a Negative Ion: High-Resolution Photoelectron Imaging of Th−. Phys. Rev. Lett. 123, 203002. doi:10.1103/PhysRevLett.123.203002",
+    "files": [
+      {
+        "name": "lup-825cc254_ozet.html",
+        "sha256": null,
+        "stored": false,
+        "url": "https://lup.lub.lu.se/record/825cc254-4653-47be-933b-fa920e932b02"
+      },
+      {
+        "name": "arXiv-1910.02188v1.pdf",
+        "sha256": "8b28dfc1454f3725dd6b2c649752b20139196f84f88a69cd4ee34a20d935096d",
+        "stored": false,
+        "url": "https://arxiv.org/pdf/1910.02188v1"
+      }
+    ],
+    "id": "tang2019-th",
+    "license": "Açık lisans yok (© American Physical Society)",
+    "license_note": "Özet Lund Üniversitesi araştırma portalında herkese açık; yazarların ön baskısı arXiv:1910.02188'de ücretsiz. Değer özetten birebir alıntıyla alınır, depoya alınmaz (AGENTS.md §4.3). Bilim denetiminde (R2, 2026-12-28) özet ve arXiv metni karşılaştırıldı.",
+    "license_url": "https://lup.lub.lu.se/record/825cc254-4653-47be-933b-fa920e932b02",
+    "name": "Tang ve ark. (2019) — Toryum anyonunun yüksek çözünürlüklü fotoelektron görüntülemesi",
+    "retrieved": "2026-12-28",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1103/PhysRevLett.123.203002",
+    "verified_by": "Claude Code (Opus 5.5), R2 bilim denetimi, 2026-12-28",
+    "verified_on": "2026-12-28",
+    "version": "Phys. Rev. Lett. 123, 203002 (2019)"
+  },
+  {
+    "attribution_required": true,
+    "citation": "Tang, R., Lu, Y., Liu, H., Ning, C. (2021). Electron affinity of uranium and bound states of opposite parity in its anion. Phys. Rev. A 103, L050801. doi:10.1103/PhysRevA.103.L050801",
+    "files": [
+      {
+        "name": "tsinghua-ning-145.pdf",
+        "sha256": "f3480feff30aca66820c8361f7918eca54f094b53eab5cd886d74efae945701a",
+        "stored": false,
+        "url": "https://info.phys.tsinghua.edu.cn/henucl/ning/145.pdf"
+      }
+    ],
+    "id": "tang2021-u",
+    "license": "Açık lisans yok (© American Physical Society)",
+    "license_note": "Yayımlanmış makalenin PDF'i yazarların Tsinghua Üniversitesi sayfasında ücretsiz (info.phys.tsinghua.edu.cn/henucl/ning/145.pdf); depoya alınmaz (AGENTS.md §4.3). Değer özetten birebir alıntıyla alınır. Bilim denetiminde (R2, 2026-12-28) okundu.",
+    "license_url": "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.103.L050801",
+    "name": "Tang ve ark. (2021) — Uranyumun elektron ilgisi",
+    "retrieved": "2026-12-28",
+    "stored_in_repo": false,
+    "upstream": [],
+    "url": "https://doi.org/10.1103/PhysRevA.103.L050801",
+    "verified_by": "Claude Code (Opus 5.5), R2 bilim denetimi, 2026-12-28",
+    "verified_on": "2026-12-28",
+    "version": "Phys. Rev. A 103, L050801 (2021)"
   },
   {
     "attribution_required": true,

@@ -28,7 +28,7 @@ from mercek_pipeline.madelung import block
 from mercek_pipeline.paths import DATA_DIR
 from mercek_pipeline.properties import BY_ID, PROPERTIES, PROPERTY_IDS
 from mercek_pipeline.schema import Value, absent, present, validate_value
-from mercek_pipeline.sources import article_in_repo, article_text, ungroup_digits
+from mercek_pipeline.sources import article_in_repo, article_text, value_in_quote
 
 SUPERHEAVY_MIN_Z = 104  # aktinitlerden (Ac–Lr; IUPAC Red Book 2005, IR-3.5) sonraki elementler
 
@@ -266,7 +266,7 @@ def literature_value(row: dict[str, str], unit: str | None) -> Value:
     key = f"Z={row['z']} {row['property']}"
     if article_in_repo(row["source"]) and row["match"] not in article_text(row["source"]):
         raise ValueError(f"{key}: '{row['match']}' {row['source']} metninde yok.")
-    if row["value"] not in ungroup_digits(row["match"]):
+    if not value_in_quote(row["value"], row["match"]):
         raise ValueError(f"{key}: değer {row['value']} alıntıda geçmiyor.")
     return present(clean_float(float(row["value"])), unit, row["status"], row["source"])
 

@@ -407,7 +407,8 @@ export const tr = {
     'calvo2013-hg': 'Calvo ve ark. 2013',
     'nist-handbook': 'NIST Tayf El Kitabı',
     'cheng2015-eu': 'Cheng ve Castleman 2015',
-    'ciborowski2021-u': 'Ciborowski ve ark. 2021',
+    'tang2019-th': 'Tang ve ark. 2019',
+    'tang2021-u': 'Tang ve ark. 2021',
     'fu2020-ce': 'Fu ve ark. 2020',
     'fu2020-prndtb': 'Fu ve ark. 2020',
     'fu2019-lu': 'Fu ve ark. 2019',
@@ -465,6 +466,8 @@ export const tr = {
     spectrumWavelengthUnit: 'nm',
     spectrumLinesCount: 'güçlü çizgi',
     spectrumStrongest: 'En güçlü çizgiler:',
+    spectrumLinesHeading: 'Çizgiler:',
+    spectrumUnratedNote: 'Nötr atomun görünür bölgedeki yayma çizgileri (NIST). Kaynak bu çizgiler için şiddet vermez; hepsi aynı parlaklıkta çizildi.',
     orbitalShapeAriaPrefix: 'orbitalinin iki boyutlu açısal olasılık kesiti',
     orbitalQuantumPrefix: 'ℓ =',
     orbitalMagneticPrefix: 'm =',
@@ -709,7 +712,7 @@ export const tr = {
           },
           {
             term: 'Hat sırası: Ailelere göre, Mendeleev sırası',
-            desc: 'Ailelere göre, her aileyi ayrı hatta atom numarası sırasıyla dizer. Mendeleev sırası, Villars–Pettifor Mendeleev numarasına (Pettifor\'un kimyasal ölçeği) göre bütün elementleri tek sürekli diziye koyar: atom numarasından farklı olarak kimyasal davranışı benzeyen elementler yan yana gelir.',
+            desc: 'Ailelere göre, her aileyi ayrı hatta atom numarası sırasıyla dizer. Mendeleev sırası, Villars ve arkadaşlarının (2004) Mendeleev numarasına göre bütün elementleri tek sürekli diziye koyar: atom numarasından farklı olarak kimyasal davranışı benzeyen elementler yan yana gelir.',
           },
           {
             term: 'Yükseklik ölçütü',
@@ -849,7 +852,7 @@ export const tr = {
       },
       {
         label: 'Villars, P. ve ark. (2004)',
-        detail: 'Data-driven atomic environment prediction for binaries using the Mendeleev number. J. Alloys Compd. 367, 167–175. Sitedeki Mendeleev numaraları bu sıralamadandır (Rf ve sonrası mendeleev paketinin genişletmesi).',
+        detail: 'Data-driven atomic environment prediction for binaries using the Mendeleev number. J. Alloys Compd. 367, 167–175. Sitedeki Mendeleev numaraları bu sıralamadandır. mendeleev paketi tabloyu makaledeki kuralla (her grupta yukarıdan aşağı, gruplar soldan sağa) bütün elementlere genişletir; makalede hangi elementlerin bulunduğu bu sitede ayrıca denetlenmedi.',
         url: 'https://doi.org/10.1016/j.jallcom.2003.08.060',
       },
       {
@@ -926,7 +929,7 @@ export const tr = {
       'Mat2Vec vektörleri bilimsel makalelerdeki kelime birlikte geçişlerinden öğrenildiği için nadir veya kısa ömürlü radyoaktif elementlerde ve İngilizce kısa sözcüklerle çakışan sembollerde (In, As, At, I, C, K) metin sıklığına bağlı gürültü içerebilir.',
       'Yoğunluk değerleri PubChem\'den alınır: gazlar için standart sıcaklık ve basınç (0 °C, 1 atm), katı ve sıvılar için çoğunlukla 25 °C değerleridir. Astatin yoğunluğu kuramsal tahmin olduğu için "tahmini" olarak işaretlidir.',
       'Pauling elektronegatifliği soy gazlarda tanımsızdır. Yalnızca bileşikleri bilinen ksenon ve kripton değerleri üst kaynakta (CRC / Allred 1961) yer alır. Allen elektronegatifliği alternatif ölçek olarak sunulur.',
-      'Elektron ilgisi çoğunlukla mendeleev (CRC) değerleridir. Lantan, seryum, praseodim, neodim, evropiyum, terbiyum ve lütesyumda bu değerler yerine 2015–2020 fotoelektron ölçümleri kullanılır: eski değerler bazı elementlerde yeni ölçümlerin dokuz ile yirmi katıydı (ör. neodim 1,916 eV yerine 0,097 eV). Toryum ve uranyumun ilk ölçümleri de eklendi. Pr, Nd, Tb, Lu ve La değerleri makalelerin herkese açık özetlerinden alınmıştır. Tam metinleri ücretlidir.',
+      'Elektron ilgisi çoğunlukla mendeleev (CRC) değerleridir. Lantan, seryum, praseodim, neodim, evropiyum, terbiyum ve lütesyumda bu değerler yerine 2015–2020 fotoelektron ölçümleri kullanılır: eski değerler bazı elementlerde yeni ölçümlerin dokuz ile yirmi katıydı (ör. neodim 1,916 eV yerine 0,097 eV). Toryum (2019) ve uranyum (2021) için ilk ölçümler de eklendi. Pr, Nd, Tb, Lu ve La değerleri makalelerin herkese açık özetlerinden alınmıştır. Tam metinleri ücretlidir.',
       'Hidrojenin birinci iyonlaşma enerjisi QED kuramsal hesabı olduğu için "hesap", Rahm ve ark. (2016/2017) serbest atom yarıçapları "hesap", yarı deneysel doldurmalar "tahmini" durumundadır.',
       'Cordero ve ark. (2008) kovalent yarıçaplarında karbon için sp/sp²/sp³ ortalaması, Mn, Fe ve Co için düşük/yüksek spin ortalaması kullanılır.',
       'Kategori sınıflaması PubChem\'in 10 sınıfına dayanır. Altı yarı metal (B, Si, Ge, As, Sb, Te) kullanılır, polonyum geçiş sonrası metal olarak sınıflandırılır, 12. grup geçiş metalleri içindedir. Z ≥ 104 elementlerinde kategori gruptan çıkarıldığından kutular çapraz taramalıdır.',

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import html
 import re
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -83,3 +84,12 @@ def article_in_repo(source_id: str) -> bool:
 def ungroup_digits(text: str) -> str:
     """Yayıncıların basamak gruplama boşluklarını kaldırır: "0.109 23(46)" → "0.10923(46)"."""
     return re.sub(r"(?<=\d)[   ](?=\d)", "", text)
+
+
+def value_in_quote(value: str, match: str) -> bool:
+    """eV cinsinden değer alıntıda geçer mi? Alıntı değeri meV ile verebilir: 0.31497 → "314.97(9) meV"."""
+    quote = ungroup_digits(match)
+    if value in quote:
+        return True
+    mev = format((Decimal(value) * 1000).normalize(), "f")
+    return re.search(rf"(?<![\d.]){re.escape(mev)}(?:\(\d+\))?\s*meV", quote) is not None
