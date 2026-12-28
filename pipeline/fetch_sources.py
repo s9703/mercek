@@ -154,7 +154,7 @@ REMOTE_SOURCES: tuple[Source, ...] = (
         {"pmcid": "PMC7393155"},
     ),
     # Evropiyumun elektron ilgisi (2026-12-14), Europe PMC, CC BY. Açık lisansı olmayan diğer elektron
-    # ilgisi makalelerinin (ciborowski2021-u, fu2020-*, fu2019-lu, blondel2020-la) manifestleri elle yazıldı;
+    # ilgisi makalelerinin (tang2019-th, tang2021-u, fu2020-*, fu2019-lu, blondel2020-la) manifestleri elle yazıldı;
     # metinleri depoya alınmaz (AGENTS.md §4.3).
     Source(
         "cheng2015-eu",

@@ -163,6 +163,15 @@ describe('NIST görünür emisyon tayfı ve dalga boyu rengi', () => {
     expect(og.lines.length).toBe(0)
   })
 
+  it('fransiyumun şiddetsiz NIST çizgilerini eşit ve notlu taşır, astatin boş kalır (R2, 2026-12-28)', () => {
+    const fr = rawSpectra.elements['87']
+    expect(fr.status).toBe('measured')
+    expect(fr.note).toBe('intensity_unknown')
+    expect(fr.lines.map((l) => l.nm)).toEqual([422.57, 432.54, 717.99])
+    expect(fr.lines.every((l) => l.rel === 1)).toBe(true)
+    expect(rawSpectra.elements['85'].status).toBe('absent')
+  })
+
   it('380–750 nm aralığında geçerli sRGB değerleri döndürür', () => {
     expect(wavelengthToRgb(380)).toMatch(/^rgb\(\d+, \d+, \d+\)$/)
     expect(wavelengthToRgb(550)).toMatch(/^rgb\(\d+, \d+, \d+\)$/)
