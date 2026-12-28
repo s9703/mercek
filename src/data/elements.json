@@ -16527,10 +16527,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "ciborowski2021-u",
+        "source": "tang2019-th",
         "status": "measured",
         "unit": "eV",
-        "value": 0.608
+        "value": 0.60769
       },
       "en_allen": {
         "note": "not_measured",
@@ -16977,10 +16977,10 @@
       },
       "electron_affinity": {
         "note": null,
-        "source": "ciborowski2021-u",
+        "source": "tang2021-u",
         "status": "measured",
         "unit": "eV",
-        "value": 0.309
+        "value": 0.31497
       },
       "en_allen": {
         "note": "not_measured",

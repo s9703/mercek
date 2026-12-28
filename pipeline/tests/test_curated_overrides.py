@@ -13,7 +13,7 @@ from mercek_pipeline.jsonio import load_json
 from mercek_pipeline.paths import CURATED_DIR
 from mercek_pipeline.properties import BASIS_PREFIXES, PROPERTY_IDS
 from mercek_pipeline.schema import ABSENT_NOTES, STATUSES
-from mercek_pipeline.sources import article_in_repo, article_text, ungroup_digits
+from mercek_pipeline.sources import article_in_repo, article_text, value_in_quote
 
 REGISTERED = {s["id"] for s in load_json(CURATED_DIR / "sources.json")}
 SYMBOLS = {z: r["Symbol"] for z, r in pubchem_rows().items()}
@@ -57,7 +57,7 @@ def test_literature_values_are_valid() -> None:
         assert row["status"] in STATUSES - {"absent"}
         src = sources[row["source"]]
         assert row["locator"].strip() and row["reason"].strip()
-        assert row["value"] in ungroup_digits(row["match"])
+        assert value_in_quote(row["value"], row["match"])
         if src["stored_in_repo"]:
             # Açık lisanslı tam metin depoda: alıntı her çalıştırmada metinde aranır.
             assert src["license"].startswith("CC BY") and article_in_repo(row["source"])
@@ -117,3 +117,10 @@ def test_read_curated_csv_rejects_unquoted_comma(tmp_path: Path, monkeypatch: py
     monkeypatch.setattr(inputs_mod, "CURATED_DIR", tmp_path)
     with pytest.raises(ValueError, match="sütun sayısı"):
         inputs_mod.read_curated_csv("bad.csv")
+
+
+def test_value_in_quote_accepts_mev() -> None:
+    assert value_in_quote("0.31497", "The electron affinity of U was measured to be 314.97(9) meV.")
+    assert value_in_quote("0.10923", "881.0(37) cm−1 or 0.109 23(46) eV")
+    assert not value_in_quote("0.31497", "measured to be 1314.97(9) meV")
+    assert not value_in_quote("0.31497", "measured to be 314.97 eV")

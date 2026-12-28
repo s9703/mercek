@@ -7,6 +7,9 @@ sağlama toplamları pipeline/sources/nist-handbook/manifest.json içinde). Bu b
 Çıktı: src/data/spectra.json (118 element için 380–750 nm görünür emisyon çizgileri; Z ≥ 100 için absent).
 `rel`, elementin seçilen en güçlü çizgisine göre NIST şiddetidir (0–1); çizimdeki alt sınır yalnızca
 arayüzde (SpectrumStrip) uygulanır, veriye yazılmaz. NIST şiddetleri yalnızca aynı element içinde karşılaştırılabilir.
+
+NIST'in çizgiyi listeleyip şiddet vermediği element (fransiyum) `note: "intensity_unknown"` alır; çizgileri
+`rel = 1` ile eşit yazılır ve arayüz bunu açıkça söyler.
 """
 
 from __future__ import annotations
@@ -24,7 +27,14 @@ MAX_NM = 750.0
 MAX_LINES = 24
 
 
+def select_unrated_lines(visible: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Şiddeti verilmemiş çizgiler: hepsi eşit (rel = 1), dalga boyu sırasıyla."""
+    lines = sorted({(round(float(r["wavelength_a"]) / 10.0, 2), str(r["stage"])) for r in visible})
+    return [{"nm": nm, "rel": 1.0, "stage": stage} for nm, stage in lines[:MAX_LINES]]
+
+
 def select_lines(visible: list[dict[str, object]]) -> list[dict[str, object]]:
+    visible = [r for r in visible if r["intensity"] is not None]
     raw_lines = [(float(r["wavelength_a"]) / 10.0, float(r["intensity"]), str(r["stage"])) for r in visible]
     if not raw_lines:
         return []
@@ -61,12 +71,22 @@ def main() -> None:
     elements_out: dict[str, dict[str, object]] = {}
     measured_count = 0
     for z in range(1, 119):
-        lines = select_lines(curated.get(str(z), []))
+        visible = curated.get(str(z), [])
+        lines = select_lines(visible)
         if lines:
             measured_count += 1
             elements_out[str(z)] = {"status": "measured", "note": None, "source": "nist-handbook", "lines": lines}
+        elif visible:
+            # Fr: NIST görünür bölgede üç Fr I çizgisi listeler ama şiddet sütunu boştur.
+            measured_count += 1
+            elements_out[str(z)] = {
+                "status": "measured",
+                "note": "intensity_unknown",
+                "source": "nist-handbook",
+                "lines": select_unrated_lines(visible),
+            }
         else:
-            # Z ≥ 100 Handbook'ta yok; At ve Fr sayfalarında görünür bölgede güçlü çizgi yok.
+            # Z ≥ 100 Handbook'ta yok; At sayfasında görünür bölgede çizgi yok.
             elements_out[str(z)] = {"status": "absent", "note": "not_measured", "source": "nist-handbook", "lines": []}
 
     payload = {"source": "nist-handbook", "range_nm": [MIN_NM, MAX_NM], "elements": elements_out}

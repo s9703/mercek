@@ -83,13 +83,15 @@ export default function SpectrumStrip({
   }
 
   const span = VISIBLE_MAX_NM - VISIBLE_MIN_NM
+  // Fransiyum: NIST çizgileri listeler ama şiddet vermez; hepsi eşit çizilir ve not bunu söyler.
+  const unrated = record.note === 'intensity_unknown'
   const strongest = [...record.lines]
     .sort((a, b) => b.rel - a.rel || a.nm - b.nm)
     .slice(0, 6)
     .sort((a, b) => a.nm - b.nm)
 
   return (
-    <div className={styles.wrap} data-tayf-durum="measured">
+    <div className={styles.wrap} data-tayf-durum={unrated ? 'unrated' : 'measured'}>
       <svg
         className={styles.band}
         viewBox="0 0 300 44"
@@ -132,7 +134,7 @@ export default function SpectrumStrip({
         <span>{`750${NBSP}${tr.inspector.spectrumWavelengthUnit}`}</span>
       </div>
 
-      <p className={styles.note}>{tr.inspector.spectrumStrongest}</p>
+      <p className={styles.note}>{unrated ? tr.inspector.spectrumLinesHeading : tr.inspector.spectrumStrongest}</p>
       <ul className={styles.lines}>
         {strongest.map((line, i) => (
           <li key={`${line.nm}-${i}`} className={styles.lineItem}>
@@ -145,7 +147,7 @@ export default function SpectrumStrip({
       </ul>
 
       <p className={styles.note}>
-        {tr.inspector.spectrumNote} {tr.inspector.sourcePrefix} {sourceEl}
+        {unrated ? tr.inspector.spectrumUnratedNote : tr.inspector.spectrumNote} {tr.inspector.sourcePrefix} {sourceEl}
       </p>
     </div>
   )

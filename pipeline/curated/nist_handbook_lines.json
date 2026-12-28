@@ -20199,7 +20199,23 @@
     "wavelength_a": 7450.0
    }
   ],
-  "87": [],
+  "87": [
+   {
+    "intensity": null,
+    "stage": "I",
+    "wavelength_a": 4225.655
+   },
+   {
+    "intensity": null,
+    "stage": "I",
+    "wavelength_a": 4325.361
+   },
+   {
+    "intensity": null,
+    "stage": "I",
+    "wavelength_a": 7179.866
+   }
+  ],
   "88": [
    {
     "intensity": 1000.0,

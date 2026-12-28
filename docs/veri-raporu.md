@@ -431,8 +431,8 @@ Birincil kaynaktaki değerin yerine hakemli makalelerden alınan değerler. Tam 
 | 63 | Eu | Elektron ilgisi | 0,116 | ölçüm | cheng2015-eu | Özet ve Tartışma (belirsizlik ±0,013 eV) | otomatik | 0,864 |
 | 65 | Tb | Elektron ilgisi | 0,13131 | ölçüm | fu2020-prndtb | Özet | elle (R2) | 1,165 |
 | 71 | Lu | Elektron ilgisi | 0,23882 | ölçüm | fu2019-lu | Özet | elle (R2) | 0,34 |
-| 90 | Th | Elektron ilgisi | 0,608 | ölçüm | ciborowski2021-u | Özet; değer kaynak 27'den (Tang ve ark., Phys. Rev. Lett. 123, 203002, 2019; özetinde 0,607690(60) eV) | elle (R2) | yok |
-| 92 | U | Elektron ilgisi | 0,309 | ölçüm | ciborowski2021-u | Özet ve Sonuç (belirsizlik ±0,025 eV) | elle (R2) | yok |
+| 90 | Th | Elektron ilgisi | 0,60769 | ölçüm | tang2019-th | Özet (Lund Üniversitesi deposundaki kayıt; arXiv:1910.02188 tam metni ücretsiz; belirsizlik son hanelerde ±60) | elle (R2) | yok |
+| 92 | U | Elektron ilgisi | 0,31497 | ölçüm | tang2021-u | Özet (yazarların sitesindeki yayımlanmış PDF; belirsizlik ±0,09 meV) | elle (R2) | yok |
 
 ### Faz satırı seçimleri ve süblimleşme
 
@@ -525,7 +525,7 @@ CIAAW standart atom kütlesi vermeyen 34 element; CIAAW radyoaktif elementler ta
 - Kimlik alanlarında `derived:` öneki (ör. `sources.block: "derived:madelung"`) dış kaynak yerine deterministik algoritmadan türetilen alanları gösterir; Yöntem sayfasında açıklanır.
 - Varsayılan "ölçüm" politikası (K1b.4): derlenmiş tablolar değer bazında durum bildirmez; bilinen sınırlamalar Yöntem sayfasında belirtilir.
 
-Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `blondel2020-la`, `calvo2013-hg`, `ciaaw`, `ciborowski2021-u`, `fu2019-lu`, `fu2020-ce`, `fu2020-prndtb`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tdk-gts`, `tubitak-bt-poster`.
+Açık lisans metni taşımayan, atıfla kullanılan kaynaklar: `blondel2020-la`, `calvo2013-hg`, `ciaaw`, `fu2019-lu`, `fu2020-ce`, `fu2020-prndtb`, `glantschnig2010-au`, `iupac-jwp-2016`, `iupac-pt`, `iupac-redbook-2005`, `iupac-twg-1993`, `meb-kimya10`, `pyykko1988-au`, `tang2019-th`, `tang2021-u`, `tdk-gts`, `tubitak-bt-poster`.
 
 ## 10. Türkçe adlar
 

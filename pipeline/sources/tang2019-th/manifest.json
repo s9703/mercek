@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": null,
+      "name": "lup-825cc254_ozet.html",
+      "sha256": null,
+      "stored": false,
+      "url": "https://lup.lub.lu.se/record/825cc254-4653-47be-933b-fa920e932b02"
+    },
+    {
+      "bytes": 820943,
+      "name": "arXiv-1910.02188v1.pdf",
+      "sha256": "8b28dfc1454f3725dd6b2c649752b20139196f84f88a69cd4ee34a20d935096d",
+      "stored": false,
+      "url": "https://arxiv.org/pdf/1910.02188v1"
+    }
+  ],
+  "id": "tang2019-th",
+  "retrieved": "2026-12-28",
+  "version": "Phys. Rev. Lett. 123, 203002 (2019)"
+}
