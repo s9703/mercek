@@ -88,12 +88,7 @@ Her oturum bu dosyayı okuyarak başlar; her görev ve aşama sonunda güncellen
 
 **Aşama 9 tamamlandı — yayın (v1.0)** (2026-12-13, plan ve kayıt: `docs/plan/ASAMA-9.md`). Son görsel kusurlar kapatıldı. Yayın öncesi zorunlu görsel (R3) ve Türkçe (R4) denetimler bağımsız bağlamda yapıldı; bütün maddeler yanıtlandı. Site `/mercek/` alt yolunda çalışıyor; Aşama 9 `main`'e birleştirildi (s9703/mercek#2). `v1.0` etiketi ve GitHub sürümü bu oturumdan oluşturulamadı: oturumun git vekili etiket gönderimini (HTTP 403), GitHub API'si de sürüm oluşturmayı bu oturum türü için reddediyor. İkisi kullanıcıya kaldı (aşağıdaki kontrol listesi); sürüm notları `docs/SURUM-NOTLARI-v1.0.md` içinde hazır.
 
-**Canlı yayın kullanıcıyı bekliyor.** GitHub Pages iş akışı (`.github/workflows/yayin.yml`) hazır, ama çalışamıyor. Nedenleri:
-
-1. GitHub hesabı ödeme sorunu nedeniyle kilitli; Actions iş akışları başlamıyor.
-2. Depo ayarlarında Pages kaynağı "GitHub Actions" seçilmeli (Settings → Pages → Source). Bu ortamdan değiştirilemiyor; Pages API'si vekil sunucuda kapalı.
-
-İki adım yapılıp `v1.0` etiketi gönderilince "Yayın" iş akışı kendiliğinden başlar (ya da Actions sekmesinden elle başlatılır). Site `https://s9703.github.io/mercek/` adresinde açılır.
+**Canlı yayın açık** (2026-12-28). Kullanıcı ödeme kilidini kaldırdı ve Pages kaynağını "GitHub Actions" yaptı. `v1.0` etiketi ve "Mercek v1.0" sürümü 13 Aralık commit'i `5a6484d` üzerinde (sürüm notlarıyla eşleşsin diye; kullanıcı kararı). Site güncel `main`'den yayımlandı: "Yayın" iş akışı `main` üzerinde elle başlatıldı, `https://s9703.github.io/mercek/` açılıyor. `github-pages` ortamının koruma kuralı etiketten yayına izin vermiyor; `v*` etiketiyle başlayan çalıştırma derlenir ama yüklenemez. Yayın için iş akışını `main` üzerinde elle başlatmak gerekiyor (ya da ortamın izinli dallarına etiket kuralı eklenmeli). Etiket bu bulut ortamından gönderilemiyor (git vekili 403); kullanıcının bilgisayarından gönderildi.
 
 ## Tamamlanan aşamalar
 
@@ -168,10 +163,10 @@ Aşama 9 denetimlerinde ertelenen ya da bilim denetimine (R2) devredilen maddele
 
 ## Yayın sonrası kontrol listesi (kullanıcı)
 
-- [ ] GitHub hesabındaki ödeme kilidini kaldırmak (Actions ve CI bunu bekliyor).
-- [ ] Settings → Pages → Source: **GitHub Actions**.
-- [ ] `main`'in son commit'i üzerinde `v1.0` etiketi ve "Mercek v1.0" GitHub sürümü: Releases → "Draft a new release" → yeni etiket `v1.0`, hedef `main`; açıklama `docs/SURUM-NOTLARI-v1.0.md`'den. (Ya da yerelde `git fetch origin`, `git tag v1.0 origin/main`, `git push origin v1.0`, ardından sürüm.)
-- [ ] "Yayın" iş akışının bittiğini görmek; `https://s9703.github.io/mercek/` adresini açıp Yöntem ve Hakkında sayfalarına geçmek.
+- [x] GitHub hesabındaki ödeme kilidini kaldırmak (Actions ve CI bunu bekliyor).
+- [x] Settings → Pages → Source: **GitHub Actions**.
+- [x] (2026-12-28, `5a6484d` üzerinde) `main`'in son commit'i üzerinde `v1.0` etiketi ve "Mercek v1.0" GitHub sürümü: Releases → "Draft a new release" → yeni etiket `v1.0`, hedef `main`; açıklama `docs/SURUM-NOTLARI-v1.0.md`'den. (Ya da yerelde `git fetch origin`, `git tag v1.0 origin/main`, `git push origin v1.0`, ardından sürüm.)
+- [x] "Yayın" iş akışının bittiğini görmek; `https://s9703.github.io/mercek/` adresini açıp Yöntem ve Hakkında sayfalarına geçmek.
 - [ ] CI'nin (`ci.yml`) ilk gerçek çalıştırmasını izlemek.
 
 ## Kullanıcının vereceği kararlar
